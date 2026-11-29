@@ -67,7 +67,8 @@ static eink_refresh_t refresh;
 static render_image_t image;
 /* Négatif de l'image, dessiné seulement pour un rafraîchissement complet. */
 static render_image_t negative;
-static bool low_battery = false;
+/* CMD-08 : niveau affiché ; BATTERY_UNKNOWN avant la première mesure. */
+static battery_level_t battery = BATTERY_UNKNOWN;
 static int64_t last_battery_measure = INT64_MIN / 2;
 
 /* Format du tampon déclaré par le pilote de l'écran (render.h, eink_display.h). */
@@ -139,8 +140,9 @@ static void measure_battery(int64_t now)
     }
     last_battery_measure = now;
     uint32_t mv = power_battery_mv();
-    low_battery = controller_low_battery(mv); /* ERR-07 */
-    ESP_LOGI(TAG, "batterie %lu mV", (unsigned long)mv);
+    battery = controller_battery_level(battery, mv); /* CMD-08, ERR-07 */
+    ESP_LOGI(TAG, "batterie %lu mV, niveau %d", (unsigned long)mv,
+             (int)battery);
 }
 
 static void show_screen(int64_t now)
@@ -148,7 +150,7 @@ static void show_screen(int64_t now)
     ktimer_view_t view;
     ktimer_view(&rtc.timer, now, &view);
     render_options_t options = {
-        .low_battery = low_battery,
+        .battery = battery,
         .polarity = DISPLAY_POLARITY,
     };
     render_draw(&image, &view, &options);

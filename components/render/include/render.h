@@ -74,8 +74,21 @@ typedef struct {
     bool one_is_black; /* bit à 1 = noir dans bytes (rempli par render) */
 } render_image_t;
 
+/*
+ * Niveau montré par l'indicateur de batterie (CMD-08, docs/EINK.md, INK-53).
+ * Le CoreInk ne lit que la tension : pas de niveau « en charge » ni
+ * « chargée ».
+ */
+typedef enum {
+    BATTERY_UNKNOWN = 0, /* mesure impossible : pas d'icône */
+    BATTERY_LOW,         /* moins de 10 % : icône vide (ERR-07) */
+    BATTERY_33,          /* un tiers */
+    BATTERY_66,          /* deux tiers */
+    BATTERY_FULL,        /* pleine */
+} battery_level_t;
+
 typedef struct {
-    bool low_battery; /* ERR-07 */
+    battery_level_t battery; /* CMD-08 ; jamais affiché en Veille */
     /* Format du tampon, déclaré par le pilote de l'écran. */
     render_polarity_t polarity;
     /*
@@ -87,7 +100,7 @@ typedef struct {
 
 /*
  * Dessine l'écran correspondant à la vue. options peut être NULL : rendu
- * par défaut (bit à 1 = noir, sans négatif ni batterie faible).
+ * par défaut (bit à 1 = noir, sans négatif ni indicateur de batterie).
  */
 void render_draw(render_image_t *image, const ktimer_view_t *view,
                  const render_options_t *options);

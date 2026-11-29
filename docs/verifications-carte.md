@@ -218,6 +218,27 @@ quoi regarder pendant l'essai.
 | L7 | Sur USB, bouton maintenu 3 s (extinction). Regarder : « ÉTEINT », puis le message de veille. | « ÉTEINT » en complet ; sur USB, la carte reste alimentée et repart comme après une coupure : le message de veille est aussi un complet (nouveau, voulu). || OK (29/11/2026), deux fois : « ÉTEINT » en complet, « toujours alimentée (USB) : retour en veille », message de veille en complet, puis veille profonde. |
 | L8 | Facultatif, compilation temporaire non publiée : `CST_DISPLAY_PARTIALS_BEFORE_FULL` à 10 dans `constants.h`. Globale 1:30 (précis : une mise à jour par seconde). Compter dans le journal. Remettre 300 et reflasher après. | Un complet après chaque série de 10 partiels (11e mise à jour) ; pas de trace après le complet. Avec 300, ce serait toutes les 5 min environ en précis. || Non fait (facultatif). |
 
+## Étape 8 du plan : indicateur de batterie
+
+Le CoreInk ne lit que la tension de la batterie (docs/coreink.md, section 3,
+« Chargeur et état de charge ») : l'icône en haut à droite a quatre niveaux
+(trois, deux, un ou aucun segment), hors Veille seulement (INK-53). La
+tension est mesurée au plus une fois par minute ; le journal dit « batterie
+… mV, niveau N » (0 inconnu, 1 moins de 10 %, 2 33 %, 3 66 %, 4 pleine). Les
+seuils sont provisoires : leur calibrage demanderait une décharge de
+plusieurs jours, non faite (point d'attention, docs/EINK.md, section 12).
+
+Avant chaque ligne, lire les questions de la colonne « Faire » : elles disent
+quoi regarder pendant l'essai.
+
+| # | Faire | Attendu | Résultat |
+|---|---|---|---|
+| M1 | Sur USB, depuis la Veille, régler la globale (quelques crans). Regarder le coin haut droit, et le journal. L'icône est-elle nette, à la hauteur de la jauge ? | Icône pleine (trois segments), à droite de la jauge, même hauteur ; journal : « batterie 4 2xx-4 3xx mV, niveau 4 ». | |
+| M2 | Laisser finir ou ramener la globale à zéro, jusqu'au message de veille. | Pas d'icône en Veille. | |
+| M3 | Sur USB, globale 3 min sans toucher, en regardant le journal à chaque mesure (une par minute). L'icône change-t-elle ? Y a-t-il une mise à jour de l'écran due à la seule mesure ? | Icône inchangée ; aucune mise à jour en plus de celles du décompte (une image inchangée n'est pas envoyée). | |
+| M4 | Débrancher l'USB (sur batterie, la carte ne redémarre pas), régler une globale. Regarder l'icône. | Une icône est affichée (niveau selon la charge, sans doute pleine ou 66 %) ; noter le niveau. Pas de journal sur batterie. | |
+| M5 | Facultatif : pendant l'alerte de fin (écran inversé), regarder l'icône. | Icône inversée avec le reste de l'écran, segments en blanc. | |
+
 ## Soirée suivante : alimentation et horloge BM8563 (propositions, à valider par Benoît)
 
 Issues de la lecture du schéma du 24 novembre 2026 (`coreink.md`, sections 3,

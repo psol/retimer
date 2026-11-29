@@ -18,6 +18,7 @@
 #include "constants.h"
 #include "input.h"
 #include "kitchen_timer.h"
+#include "render.h"
 
 /* Mémoire de la commande entre deux événements (RAM ordinaire). */
 typedef struct {
@@ -60,8 +61,16 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
  */
 const cst_note_t *controller_ring(uint32_t signals, size_t *count);
 
-/* ERR-07 : batterie faible. 0 mV veut dire « mesure impossible ». */
-bool controller_low_battery(uint32_t battery_mv);
+/*
+ * CMD-08, CST-11 : niveau de l'indicateur de batterie pour la tension
+ * mesurée, sachant le niveau affiché jusque-là (`previous`). Un niveau
+ * descend dès que la tension passe sous son seuil ; il ne remonte qu'au-dessus
+ * du seuil plus CST_BATTERY_HYSTERESIS_MV. 0 mV veut dire « mesure
+ * impossible » : BATTERY_UNKNOWN, pas d'icône. BATTERY_LOW vaut batterie
+ * faible (ERR-07, CST-09).
+ */
+battery_level_t controller_battery_level(battery_level_t previous,
+                                         uint32_t battery_mv);
 
 /*
  * Note l'instant `shown_ms` pour lequel l'image affichée a été calculée

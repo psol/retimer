@@ -97,10 +97,39 @@ const cst_note_t *controller_ring(uint32_t signals, size_t *count)
     return NULL;
 }
 
-bool controller_low_battery(uint32_t battery_mv)
+/* Niveau sans hystérésis : `margin` s'ajoute à chaque seuil. */
+static battery_level_t battery_level_above(uint32_t mv, uint32_t margin)
 {
-    /* Sur USB, la mesure donne la tension de charge. */
-    return battery_mv > 0 && battery_mv < CST_LOW_BATTERY_MV;
+    if (mv >= CST_BATTERY_66_MV + margin) {
+        return BATTERY_FULL;
+    }
+    if (mv >= CST_BATTERY_33_MV + margin) {
+        return BATTERY_66;
+    }
+    if (mv >= CST_BATTERY_10_MV + margin) {
+        return BATTERY_33;
+    }
+    return BATTERY_LOW;
+}
+
+battery_level_t controller_battery_level(battery_level_t previous,
+                                         uint32_t battery_mv)
+{
+    if (battery_mv == 0) {
+        return BATTERY_UNKNOWN;
+    }
+    battery_level_t down = battery_level_above(battery_mv, 0);
+    if (previous == BATTERY_UNKNOWN || down < previous) {
+        return down;
+    }
+    /*
+     * Pour remonter, il faut dépasser le seuil plus l'hystérésis ; sinon on
+     * garde le niveau affiché. Sur USB, la mesure lit la tension de charge
+     * et l'icône remonte comme la batterie.
+     */
+    battery_level_t up = battery_level_above(battery_mv,
+                                             CST_BATTERY_HYSTERESIS_MV);
+    return up > previous ? up : previous;
 }
 
 void controller_shown(controller_t *c, int64_t shown_ms)

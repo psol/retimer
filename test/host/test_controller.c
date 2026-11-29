@@ -319,14 +319,80 @@ static void test_ECH_02_end_ring_wins(void)
         controller_ring(SIGNAL_END_RING | SIGNAL_REMINDER_RING, &count));
 }
 
-/* ERR-07 : seuil de batterie faible ; 0 = mesure impossible, pas d'alerte. */
-static void test_ERR_07_low_battery_threshold(void)
+/*
+ * CMD-08, CST-11 : niveau selon la tension, depuis un niveau inconnu (premier
+ * affichage) ; 0 = mesure impossible, pas d'icône. Sous CST_BATTERY_10_MV :
+ * batterie faible (ERR-07, CST-09).
+ */
+static void test_CMD_08_ERR_07_battery_level_thresholds(void)
 {
-    TEST_ASSERT_FALSE(controller_low_battery(0));
-    TEST_ASSERT_TRUE(controller_low_battery(1));
-    TEST_ASSERT_TRUE(controller_low_battery(CST_LOW_BATTERY_MV - 1));
-    TEST_ASSERT_FALSE(controller_low_battery(CST_LOW_BATTERY_MV));
-    TEST_ASSERT_FALSE(controller_low_battery(4300));
+    TEST_ASSERT_EQUAL(BATTERY_UNKNOWN,
+                      controller_battery_level(BATTERY_UNKNOWN, 0));
+    TEST_ASSERT_EQUAL(BATTERY_UNKNOWN, controller_battery_level(BATTERY_66, 0));
+    TEST_ASSERT_EQUAL(BATTERY_LOW, controller_battery_level(BATTERY_UNKNOWN, 1));
+    TEST_ASSERT_EQUAL(BATTERY_LOW, controller_battery_level(
+                                       BATTERY_UNKNOWN, CST_BATTERY_10_MV - 1));
+    TEST_ASSERT_EQUAL(BATTERY_33, controller_battery_level(BATTERY_UNKNOWN,
+                                                           CST_BATTERY_10_MV));
+    TEST_ASSERT_EQUAL(BATTERY_33, controller_battery_level(
+                                      BATTERY_UNKNOWN, CST_BATTERY_33_MV - 1));
+    TEST_ASSERT_EQUAL(BATTERY_66, controller_battery_level(BATTERY_UNKNOWN,
+                                                           CST_BATTERY_33_MV));
+    TEST_ASSERT_EQUAL(BATTERY_66, controller_battery_level(
+                                      BATTERY_UNKNOWN, CST_BATTERY_66_MV - 1));
+    TEST_ASSERT_EQUAL(BATTERY_FULL, controller_battery_level(BATTERY_UNKNOWN,
+                                                             CST_BATTERY_66_MV));
+    /* Sur USB, la mesure lit 4,29 à 4,33 V (docs/coreink.md, section 3). */
+    TEST_ASSERT_EQUAL(BATTERY_FULL,
+                      controller_battery_level(BATTERY_UNKNOWN, 4300));
+    /* Les seuils sont dans l'ordre. */
+    TEST_ASSERT_TRUE(CST_BATTERY_10_MV + CST_BATTERY_HYSTERESIS_MV <
+                     CST_BATTERY_33_MV);
+    TEST_ASSERT_TRUE(CST_BATTERY_33_MV + CST_BATTERY_HYSTERESIS_MV <
+                     CST_BATTERY_66_MV);
+}
+
+/*
+ * CMD-08, INK-53 : un niveau descend dès le passage sous son seuil, mais ne
+ * remonte qu'au-dessus du seuil plus l'hystérésis : une mesure qui oscille
+ * autour d'un seuil ne fait pas changer l'icône à chaque minute.
+ */
+static void test_CMD_08_INK_53_battery_level_hysteresis(void)
+{
+    battery_level_t level = BATTERY_UNKNOWN;
+    /* Décharge lente, avec un bruit de ±20 mV autour du seuil de 33 %. */
+    static const uint32_t noisy[] = {
+        CST_BATTERY_33_MV + 20, CST_BATTERY_33_MV - 1, CST_BATTERY_33_MV + 20,
+        CST_BATTERY_33_MV - 20, CST_BATTERY_33_MV + 20, CST_BATTERY_33_MV,
+    };
+    level = controller_battery_level(level, noisy[0]);
+    TEST_ASSERT_EQUAL(BATTERY_66, level);
+    int changes = 0;
+    for (size_t i = 1; i < sizeof noisy / sizeof noisy[0]; i++) {
+        battery_level_t next = controller_battery_level(level, noisy[i]);
+        changes += next != level;
+        level = next;
+    }
+    TEST_ASSERT_EQUAL(BATTERY_33, level);
+    TEST_ASSERT_EQUAL_INT(1, changes);
+
+    /* Remontée : juste sous le seuil plus l'hystérésis, on garde 33 %. */
+    TEST_ASSERT_EQUAL(BATTERY_33,
+                      controller_battery_level(
+                          BATTERY_33, CST_BATTERY_33_MV +
+                                          CST_BATTERY_HYSTERESIS_MV - 1));
+    TEST_ASSERT_EQUAL(BATTERY_66,
+                      controller_battery_level(
+                          BATTERY_33,
+                          CST_BATTERY_33_MV + CST_BATTERY_HYSTERESIS_MV));
+    /* Branchement sur USB : on remonte de plusieurs niveaux d'un coup. */
+    TEST_ASSERT_EQUAL(BATTERY_FULL, controller_battery_level(BATTERY_LOW, 4300));
+    /* Chute brutale : on descend de plusieurs niveaux d'un coup. */
+    TEST_ASSERT_EQUAL(BATTERY_LOW, controller_battery_level(
+                                       BATTERY_FULL, CST_BATTERY_10_MV - 1));
+    /* Batterie faible (ERR-07) tant qu'on ne dépasse pas l'hystérésis. */
+    TEST_ASSERT_EQUAL(BATTERY_LOW,
+                      controller_battery_level(BATTERY_LOW, CST_BATTERY_10_MV));
 }
 
 /* GEN-05 : le réveil le plus proche, de la minuterie ou de la saisie. */
@@ -388,7 +454,8 @@ int main(void)
     RUN_TEST(test_INK_12_each_press_restarts_precision);
     RUN_TEST(test_GEN_03_acknowledge_not_swallowed);
     RUN_TEST(test_ECH_02_end_ring_wins);
-    RUN_TEST(test_ERR_07_low_battery_threshold);
+    RUN_TEST(test_CMD_08_ERR_07_battery_level_thresholds);
+    RUN_TEST(test_CMD_08_INK_53_battery_level_hysteresis);
     RUN_TEST(test_GEN_05_next_wakeup_is_earliest);
     RUN_TEST(test_GEN_05_INK_13_J2_wakeup_counted_from_shown_image);
     return UNITY_END();

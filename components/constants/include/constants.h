@@ -171,8 +171,27 @@ extern const size_t CST_END_RING_NOTE_COUNT;
 #define CST_ALERT_LED_PERIOD_MS (4 * SECOND_MS)
 #define CST_ALERT_LED_FLASH_MS 30
 
-/* ---- Batterie (ERR-07, CST-09) ------------------------------------------ */
+/* ---- Batterie (CMD-08, CST-09, CST-11, ERR-07) -------------------------- */
 
-#define CST_LOW_BATTERY_MV 3500
+/*
+ * CST-11 : seuils entre les niveaux de l'indicateur, en millivolts mesurés
+ * (power_battery_mv). Le CoreInk ne lit que la tension (docs/coreink.md,
+ * section 3) : pas d'état « en charge » ni « chargée ».
+ *
+ * Valeurs provisoires, non calibrées (docs/EINK.md, section 12) : courbe
+ * de décharge typique d'une LiPo au repos (66 % ≈ 3,87 V, 33 % ≈ 3,77 V,
+ * 10 % ≈ 3,69 V), relevée de 2,6 % parce que la mesure lit 4,29 à 4,33 V
+ * pour une batterie chargée à 4,2 V (carte, 23/11/2026).
+ */
+#define CST_BATTERY_66_MV 3970
+#define CST_BATTERY_33_MV 3870
+/* CST-09 : sous ce seuil, batterie faible (ERR-07). */
+#define CST_BATTERY_10_MV 3790
+/*
+ * Hystérésis : un niveau ne remonte qu'au-dessus de son seuil plus cet
+ * écart, pour que le bruit de mesure ne fasse pas changer l'icône (et
+ * rafraîchir l'écran) d'une minute à l'autre (INK-53).
+ */
+#define CST_BATTERY_HYSTERESIS_MV 40
 
 #endif /* CONSTANTS_H */

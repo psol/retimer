@@ -357,24 +357,46 @@ void render_format_duration(int64_t duration_ms, ktimer_level_t level,
 #define REMINDER_ZONE_Y (RENDER_SEPARATOR_Y + 2)
 
 /*
- * ERR-07 : petite pile barrée en haut à droite, dans la bande libre
- * (INK-52), de x = 162 à 193 et y = 6 à 17.
+ * CMD-08 : icône de batterie en haut à droite, dans la bande libre (INK-52),
+ * à la hauteur de la jauge (y = 6 à 17) : contour 24 × 12 et borne, de
+ * x = 168 à 193. Seul le remplissage varie, sans chiffre (INK-53) : trois
+ * segments pour « pleine », deux pour 66 %, un pour 33 %, aucun sous 10 %
+ * (batterie faible, ERR-07).
  */
-static void battery_indicator(render_image_t *im)
+#define BATTERY_X (RENDER_WIDTH - MARGIN - 26)
+#define BATTERY_Y RENDER_GAUGE_Y
+
+static void battery_indicator(render_image_t *im, battery_level_t level)
 {
-    int x = RENDER_WIDTH - MARGIN - 26;
-    int y = MARGIN;
-    /* Contour 24 × 12 et borne. */
+    int segments;
+    switch (level) {
+    case BATTERY_FULL:
+        segments = 3;
+        break;
+    case BATTERY_66:
+        segments = 2;
+        break;
+    case BATTERY_33:
+        segments = 1;
+        break;
+    case BATTERY_LOW:
+        segments = 0;
+        break;
+    case BATTERY_UNKNOWN:
+    default:
+        return;
+    }
+    int x = BATTERY_X;
+    int y = BATTERY_Y;
     rectangle(im, x, y, 24, 2);
     rectangle(im, x, y + 10, 24, 2);
     rectangle(im, x, y, 2, 12);
     rectangle(im, x + 22, y, 2, 12);
     rectangle(im, x + 24, y + 3, 2, 6);
-    /* Charge presque vide. */
-    rectangle(im, x + 4, y + 4, 4, 4);
-    /* Point d'exclamation à gauche. */
-    rectangle(im, x - 6, y, 3, 8);
-    rectangle(im, x - 6, y + 10, 3, 2);
+    /* Segments de 4 × 4, séparés de 2 points, dans l'intérieur 20 × 8. */
+    for (int i = 0; i < segments; i++) {
+        rectangle(im, x + 4 + 6 * i, y + 4, 4, 4);
+    }
 }
 
 /*
@@ -523,8 +545,9 @@ void render_draw(render_image_t *im, const ktimer_view_t *view,
         break;
     }
 
-    if (options != NULL && options->low_battery) {
-        battery_indicator(im);
+    /* CMD-08 : hors de la Veille seulement (ETA-01). */
+    if (options != NULL && view->state != STATE_IDLE) {
+        battery_indicator(im, options->battery);
     }
 
     /* Alertes à l'écran (docs/EINK.md, INK-41) : zone du rappel ou écran entier. */
