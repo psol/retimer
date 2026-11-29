@@ -83,9 +83,15 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   `04:09`. Une version antérieure arrondissait l'affichage vers le haut ou vers
   le bas : cela dérouta à l'usage et c'est exclu.
 
-- **INK-04. Les minuteries sont indépendantes.** Chaque minuterie suit sa règle
-  de niveau selon son propre temps restant. Exemple : globale `01:59` (précis)
-  avec rappel `00:5-` (dizaine). Les deux niveaux se combinent librement.
+- **INK-04. Les minuteries suivent chacune leur règle, le rappel jamais moins
+  précis que la globale.** Chaque minuterie suit sa règle de niveau selon son
+  propre temps restant (INK-05), avec une exception : quand la globale est en
+  précis, le rappel l'est aussi. L'écran se met alors à jour chaque seconde de
+  toute façon ; un rappel en dizaine à côté d'une globale qui défile à la
+  seconde n'économise rien et déroute (essai I2 du 29 novembre 2026, décision
+  de Benoît). L'inverse ne vaut pas : un rappel en précis laisse la globale à
+  son niveau. Exemples : globale `05:4-` (dizaine) avec rappel `00:12`
+  (précis) ; globale `01:59` avec rappel `00:54`, et non `00:5-`.
 
 - **INK-05. Seuils de niveau.** Le niveau se détermine sur la valeur précise s
   (en secondes). Le seuil du précis appartient au précis ; le seuil de la

@@ -96,7 +96,10 @@ typedef struct {
     bool alert_inverted;
     /* DEM-02 : phase éteinte du clignotement de démarrage imminent. */
     bool blink_hidden;
-    /* INK-01, INK-04 : niveau de chaque minuterie, indépendants. */
+    /*
+     * INK-01, INK-04 : niveau de chaque minuterie, chacune selon son temps
+     * restant ; le rappel n'est jamais moins précis que la globale.
+     */
     ktimer_level_t total_level;
     ktimer_level_t reminder_level;
     /* CST-06 : instant d'un éclat de la LED, en complément d'une alerte. */

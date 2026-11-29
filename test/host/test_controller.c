@@ -234,17 +234,17 @@ static void test_INK_14_precise_reminder_adjusts_at_once(void)
 }
 
 /*
- * INK-14 : globale précise (« 01:30 »), rappel partiel : la molette règle
- * tout de suite, le bouton révèle.
+ * INK-14, INK-04 : globale précise (« 01:30 ») : le rappel l'est aussi, même
+ * à 1:20 de son échéance. La molette et le bouton règlent tout de suite.
  */
-static void test_INK_14_precise_total_adjusts_at_once(void)
+static void test_INK_14_INK_04_precise_total_adjusts_at_once(void)
 {
     int64_t start = start_with_reminder(M(2), M(1) + S(50));
     int64_t t = start + S(30); /* globale 1:30, rappel 1:20 */
     look(t);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
-    TEST_ASSERT_EQUAL(LEVEL_TENS, view.reminder_level);
-    TEST_ASSERT_EQUAL(CONTROLLER_REVEALED,
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+    TEST_ASSERT_EQUAL(CONTROLLER_ADJUSTED,
                       press(EV_NEXT_REMINDER, 0, t).action);
     controller_init(&c);
     ktimer_init(&m);
@@ -409,7 +409,7 @@ int main(void)
     RUN_TEST(test_INK_15_during_reveal_everything_adjusts);
     RUN_TEST(test_INK_14_reminder_button_reveals_partial_reminder);
     RUN_TEST(test_INK_14_precise_reminder_adjusts_at_once);
-    RUN_TEST(test_INK_14_precise_total_adjusts_at_once);
+    RUN_TEST(test_INK_14_INK_04_precise_total_adjusts_at_once);
     RUN_TEST(test_INK_15_reminder_off_adjusts_at_once);
     RUN_TEST(test_INK_12_each_press_restarts_precision);
     RUN_TEST(test_GEN_03_acknowledge_not_swallowed);

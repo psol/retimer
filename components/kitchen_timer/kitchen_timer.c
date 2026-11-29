@@ -374,7 +374,14 @@ void ktimer_view(const ktimer_t *m, int64_t now,
             view->total_level =
                 ktimer_level(view->total_ms, CST_TOTAL_TENS_ABOVE_MS,
                              CST_TOTAL_MINUTES_ABOVE_MS);
-            if (reminder_active) {
+            /*
+             * INK-04 : le rappel n'est jamais moins précis que la globale.
+             * Globale précise : l'écran se met déjà à jour chaque seconde,
+             * le rappel suit (essai I2, décision de Benoît). L'inverse ne
+             * vaut pas : un rappel précis laisse la globale à son niveau.
+             */
+            if (reminder_active &&
+                view->total_level != LEVEL_PRECISE) {
                 view->reminder_level = ktimer_level(
                     reminder_remaining, CST_REMINDER_TENS_ABOVE_MS,
                     CST_REMINDER_MINUTES_ABOVE_MS);

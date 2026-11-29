@@ -224,14 +224,24 @@ static void test_INK_01_countdown_tens_level(void)
     snapshot("05_countdown_tens");
 }
 
-/* INK-04 : globale « 01:59 » (précis) et rappel « 00:5- » (dizaine). */
-static void test_INK_04_independent_levels_on_screen(void)
+/* INK-04 : globale en dizaine « 05:4- », rappel en précis « 00:12 ». */
+static void test_INK_04_reminder_finer_than_total_on_screen(void)
+{
+    int64_t start_value = start_countdown(M(6), S(30));
+    draw(start_value + S(18));
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+    snapshot("14_reminder_finer_than_total");
+}
+
+/* INK-04 : globale précise « 01:59 », rappel précis aussi « 00:54 ». */
+static void test_INK_04_total_precise_reminder_precise_on_screen(void)
 {
     int64_t start_value = start_countdown(M(2) + S(30), S(85));
     draw(start_value + S(31));
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
-    TEST_ASSERT_EQUAL(LEVEL_TENS, view.reminder_level);
-    snapshot("14_levels_independent");
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+    snapshot("15_total_precise_reminder_precise");
 }
 
 static void test_CMD_05_countdown_over_one_hour(void)
@@ -574,7 +584,8 @@ int main(void)
     RUN_TEST(test_DEM_02_blink_off_phase);
     RUN_TEST(test_INK_01_countdown_minute_level);
     RUN_TEST(test_INK_01_countdown_tens_level);
-    RUN_TEST(test_INK_04_independent_levels_on_screen);
+    RUN_TEST(test_INK_04_reminder_finer_than_total_on_screen);
+    RUN_TEST(test_INK_04_total_precise_reminder_precise_on_screen);
     RUN_TEST(test_CMD_05_countdown_over_one_hour);
     RUN_TEST(test_ECH_01_INK_41_reminder_alert_inverted_zone);
     RUN_TEST(test_ECH_07_spent_reminder_shows_off);

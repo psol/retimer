@@ -500,22 +500,52 @@ static void test_INK_05_level_function(void)
 }
 
 /*
- * INK-04 : les deux minuteries sont indépendantes. Exemple d'EINK.md :
- * globale « 01:59 » (précis) avec rappel « 00:5- » (dizaine), puis
- * l'inverse : globale en dizaine, rappel en précis.
+ * INK-04 : chaque minuterie suit sa règle, sauf que le rappel n'est jamais
+ * moins précis que la globale. Globale en dizaine, rappel en précis : chacun
+ * le sien. Globale en précis : le rappel aussi, même loin de son échéance
+ * (« 01:59 » et « 00:54 », pas « 00:5- » : l'écran se met déjà à jour
+ * chaque seconde ; essai I2 du 29 novembre 2026, décision de Benoît).
  */
-static void test_INK_04_independent_levels(void)
+static void test_INK_04_reminder_never_coarser_than_total(void)
 {
-    int64_t start_value = start_countdown(M(2) + S(30), S(85));
-    look(start_value + S(31)); /* globale 1:59, rappel 0:54 */
-    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
-    TEST_ASSERT_EQUAL(LEVEL_TENS, view.reminder_level);
-
-    ktimer_init(&m);
-    start_value = start_countdown(M(6), S(30));
+    int64_t start_value = start_countdown(M(6), S(30));
     look(start_value + S(18)); /* globale 5:42, rappel 0:12 */
     TEST_ASSERT_EQUAL(LEVEL_TENS, view.total_level);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+
+    ktimer_init(&m);
+    start_value = start_countdown(M(2) + S(30), S(85));
+    look(start_value + S(30)); /* globale 2:00, rappel 0:55 */
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+    look(start_value + S(29)); /* globale 2:01, rappel 0:56 */
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.reminder_level);
+
+    /* Rappel au niveau minute, globale précise : précis aussi. */
+    ktimer_init(&m);
+    start_value = start_countdown(M(2), M(15));
+    look(start_value + S(30));
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+}
+
+/*
+ * INK-04, INK-17 : globale précise, rappel décalé d'une demi-seconde sur la
+ * grille de la globale (acquitté 500 ms après l'échéance) : le rappel, en
+ * précis, réveille à ses propres changements de seconde.
+ */
+static void test_INK_04_INK_17_precise_reminder_wakes_on_its_own_seconds(void)
+{
+    int64_t start_value = start_countdown(M(3), M(1));
+    ktimer_advance(&m, start_value + M(1));
+    ktimer_acknowledge(&m, start_value + M(1) + 500);
+    int64_t t = start_value + M(1) + S(1); /* globale 1:59 */
+    look(t);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+    TEST_ASSERT_EQUAL_INT64(t + 500, ktimer_next_wakeup(&m, t));
+    TEST_ASSERT_EQUAL_INT64(t + S(1), ktimer_next_wakeup(&m, t + 500));
 }
 
 /*
@@ -847,7 +877,8 @@ int main(void)
     RUN_TEST(test_INK_01_INK_05_CST_08_total_levels);
     RUN_TEST(test_INK_05_CST_08_reminder_levels);
     RUN_TEST(test_INK_05_level_function);
-    RUN_TEST(test_INK_04_independent_levels);
+    RUN_TEST(test_INK_04_reminder_never_coarser_than_total);
+    RUN_TEST(test_INK_04_INK_17_precise_reminder_wakes_on_its_own_seconds);
     RUN_TEST(test_INK_06_levels_only_in_countdown);
     RUN_TEST(test_INK_10_INK_13_precise_at_start_then_level);
     RUN_TEST(test_INK_13_reveal_without_adjusting);

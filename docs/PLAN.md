@@ -79,7 +79,7 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
   - Tests : images de référence du rendu mises à jour et relues par Benoît.
   - Carte : lisibilité de la disposition sans libellé.
 
-- [ ] **4. Trois niveaux d'affichage par minuterie** (INK-01 à INK-06, INK-13,
+- [x] **4. Trois niveaux d'affichage par minuterie** (INK-01 à INK-06, INK-13,
   INK-16, INK-17 ; MAT-04, CST-08).
   - `kitchen_timer` rend, pour chaque minuterie, son niveau (précis, dizaine,
     minute) à la place de l'indicateur unique « réduit » ; niveaux seulement
