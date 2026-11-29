@@ -94,7 +94,26 @@ et une nuit en veille. Le résultat est noté dans la pull request de la version
 Les tests d'usage vérifient que **ce que dit SPEC.md convient en cuisine**. Ils
 ne cherchent pas des bogues (c'est le rôle des tests techniques), mais des
 réponses : les valeurs CST, les comportements OUV, et les points à observer sur
-le CoreInk listés dans CLAUDE.md et EINK.md.
+le CoreInk listés en section 2.1.
+
+### 2.1 Points à observer sur le CoreInk
+
+Pendant les essais, on observe en particulier (voir aussi [EINK.md](EINK.md)) :
+
+1. lisibilité et traces après des heures de rafraîchissement partiel ;
+2. rendu de la jauge de démarrage imminent (EINK.md, INK-36) ;
+3. intérêt des niveaux d'affichage dizaine et minute (MAT-04, EINK.md) ;
+4. réveil par la molette et le bouton depuis la veille (non documenté par
+   M5Stack ; vérifié depuis le 24 novembre 2026) et réveil par l'alarme du
+   BM8563 depuis l'extinction complète (à tester) ;
+5. audibilité du buzzer en cuisine ;
+6. autonomie réelle de la batterie : courant total sur batterie dans chaque
+   mode (veille profonde, veille légère, extinction). Le pont de mesure de la
+   batterie consomme à lui seul environ 170 µA tant que la carte est allumée
+   (il est coupé avec Q4 à l'extinction), plus que l'ESP32 en veille
+   profonde (calcul d'après le schéma, `coreink.md`, section 6).
+
+### 2.2 Tests techniques et tests d'usage
 
 Les deux sortes de tests sont séparées :
 
@@ -103,7 +122,7 @@ Les deux sortes de tests sont séparées :
 | Question | Le logiciel est-il conforme à la spécification ? | La spécification est-elle la bonne ? |
 | Qui | Automatique, et Claude ou Benoît sur la carte | Benoît, en cuisinant |
 | Quand | En continu | Sur une version d'essai, après la recette technique |
-| Référence | Partie 1 de SPEC.md | Partie 2 de SPEC.md et points d'observation de CLAUDE.md et d'EINK.md |
+| Référence | Partie 1 de SPEC.md | Partie 2 de SPEC.md et points d'observation de la section 2.1 |
 | Résultat | Vert ou rouge | Rapport d'essai |
 | Où c'est rangé | `test/` | `docs/essais/` |
 
@@ -128,7 +147,7 @@ Un fichier par tour, `docs/essais/essai-N.md` :
 3. **Réponses aux questions ouvertes** : pour chaque OUV et CST concerné,
    ce qui a été observé, la valeur ou le comportement proposé, et le degré de
    certitude (net, à confirmer, pas d'avis).
-4. **Points d'observation du CoreInk** (CLAUDE.md et EINK.md) : lisibilité et traces,
+4. **Points d'observation du CoreInk** (section 2.1) : lisibilité et traces,
    démarrage imminent, niveaux d'affichage, réveil, audibilité du buzzer, autonomie
    mesurée.
 5. **Observations** : tout le reste, chacune classée :

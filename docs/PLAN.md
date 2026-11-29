@@ -120,7 +120,7 @@ simplifie toutes les autres.
 - [ ] **11. Correctifs.** Tri du rapport, corrections, constantes, évolutions
   de SPEC.md avec l'accord de Benoît (DEVELOPMENT.md, section 3).
 - [ ] **12. Bilan matériel.** Décision e-ink ou Sharp Memory LCD, à partir des
-  points d'observation de CLAUDE.md. Livrable : note de décision.
+  points d'observation de DEVELOPMENT.md, section 2.1. Livrable : note de décision.
 
 ## 3. Évolutions et ajustements déjà notés
 

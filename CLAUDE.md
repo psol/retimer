@@ -91,20 +91,8 @@ Le choix tactique rejoint cette question : le CoreInk permet de **tester l'e-ink
 sur le terrain**, lors des essais d'utilisation. Si l'e-ink ne convient pas,
 cela confirmera le besoin de la solution à souder avec écran Sharp.
 
-Points à observer pendant les essais :
-
-1. lisibilité et traces après des heures de rafraîchissement partiel ;
-2. rendu du clignotement de démarrage imminent ;
-3. intérêt des niveaux d'affichage dizaine et minute (MAT-04, EINK.md) ;
-4. réveil par la molette et le bouton depuis la veille (non documenté par
-   M5Stack ; vérifié depuis le 24 novembre 2026) et réveil par l'alarme du
-   BM8563 depuis l'extinction complète (à tester) ;
-5. audibilité du buzzer en cuisine ;
-6. autonomie réelle de la batterie : courant total sur batterie dans chaque
-   mode (veille profonde, veille légère, extinction). Le pont de mesure de la
-   batterie consomme à lui seul environ 170 µA tant que la carte est allumée
-   (il est coupé avec Q4 à l'extinction), plus que l'ESP32 en veille profonde (calcul d'après le schéma, `docs/coreink.md`,
-   section 6).
+Les points à observer sur le CoreInk pendant les essais sont dans
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), section 2.1.
 
 ## Interface réduite et affichage e-ink (résumé)
 
