@@ -239,6 +239,26 @@ quoi regarder pendant l'essai.
 | M4 | Débrancher l'USB (sur batterie, la carte ne redémarre pas), régler une globale. Regarder l'icône. | Une icône est affichée (niveau selon la charge, sans doute pleine ou 66 %) ; noter le niveau. Pas de journal sur batterie. | |
 | M5 | Facultatif : pendant l'alerte de fin (écran inversé), regarder l'icône. | Icône inversée avec le reste de l'écran, segments en blanc. | |
 
+### Décharge pour calibrer les seuils (M6)
+
+Application `test/board/discharge` (mode d'emploi en tête de
+`discharge.c`) : elle consomme le plus possible (Wi-Fi qui balaie les canaux,
+deux cœurs à 240 MHz, environ 120 mA attendus), vide la batterie de 390 mAh en
+3 à 4 h, et note chaque minute la tension au repos (charge arrêtée 3 s) et en
+charge, en flash. Sous 3 300 mV au repos, elle s'éteint d'elle-même.
+
+| # | Faire | Attendu | Résultat |
+|---|---|---|---|
+| M6a | Batterie chargée (LED rouge éteinte), sur USB : `cd test/board/discharge`, `idf.py set-target esp32`, `idf.py -p … -b 115200 build flash monitor`. Regarder l'écran et la console. | Écran « JOURNAL / 0 MESURES » ; console : journal vide, puis la tension de la batterie (4 2xx-4 3xx mV sur USB). | |
+| M6b | Fermer la console, débrancher l'USB, appuyer sur la molette. Regarder l'écran pendant 2 min. | « DÉCHARGE / EN COURS », puis chaque minute la tension au repos et la durée (« 0:01 EN COURS »). La carte tiédit un peu. | |
+| M6c | Le soir : noter l'écran (dernière tension et durée, ou « FIN »), puis rebrancher l'USB et ouvrir la console, sans flasher. | Le journal CSV, entre « DÉBUT DU JOURNAL » et « FIN DU JOURNAL » (réécrit toutes les 30 s). Le copier dans `docs/essais/decharge-AAAA-MM-JJ.csv`. | |
+| M6d | Analyse (Claude) : durée totale = 100 % ; seuils de CST-11 lus au tiers (66 %), aux deux tiers (33 %) et à 90 % (10 %) de la durée, sur la tension au repos. Les inscrire dans `constants.h` et EINK.md, section 11. | Seuils calibrés ; le point d'attention de EINK.md, section 12, est mis à jour. | |
+
+Réserves : la décharge à ~120 mA est bien plus rapide que l'usage réel
+(quelques mA), ce qui abaisse un peu la courbe ; la tension au repos après
+3 s n'est pas tout à fait la tension à vide. Les seuils obtenus restent bien
+meilleurs que la courbe typique.
+
 ## Soirée suivante : alimentation et horloge BM8563 (propositions, à valider par Benoît)
 
 Issues de la lecture du schéma du 24 novembre 2026 (`coreink.md`, sections 3,

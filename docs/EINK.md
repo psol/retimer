@@ -469,7 +469,9 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
    33 % tombent au bon moment. Seuls la logique (niveaux, hystérésis) et le
    dessin sont testés sur l'hôte. À observer pendant les essais
    d'utilisation : la durée passée à chaque niveau, et la tension lue
-   (journal série) quand la carte s'éteint.
+   (journal série) quand la carte s'éteint. Une décharge accélérée, en
+   quelques heures, est préparée (`test/board/discharge`,
+   verifications-carte.md, M6).
 
 ## 13. Retouches de SPEC.md appelées par ce document
 

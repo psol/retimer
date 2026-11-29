@@ -98,6 +98,7 @@ The method is meant to keep the human in control:
 | `main/` | Firmware entry point: wires the components together. |
 | `test/host/` | Host unit tests (Unity, CMake), with reference screen images. |
 | `test/board/diagnostic/` | On-board diagnostic app, one step per driver. |
+| `test/board/discharge/` | Battery discharge app: drains the battery in a few hours and logs its voltage every minute, to calibrate the battery indicator thresholds. |
 | `docs/` | Plan, hardware notes, on-board checklist, field-trial templates. |
 
 ## Building
