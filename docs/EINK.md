@@ -19,7 +19,9 @@ retenues des constantes que SPEC.md laisse ouvertes (CST-07, CST-08).
 
 Il traite : la précision de l'affichage selon le temps restant, les règles
 de rafraîchissement, le démarrage imminent, les alertes à l'écran, les
-recommandations du fabricant et nos écarts. Il ne traite ni la logique de la
+commandes de la molette et des boutons, les recommandations du fabricant et
+nos écarts. L'état d'avancement de l'implémentation n'est pas suivi ici : les
+étapes à faire sont dans [PLAN.md](PLAN.md). Il ne traite ni la logique de la
 minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
 
 ### Comment le lire
@@ -29,12 +31,8 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   commentaires du code (« Implémente INK-04 »). Un besoin retiré est barré, pas
   supprimé.
 - Un besoin qui précise une exigence de SPEC.md la cite entre parenthèses.
-- **État** de chaque besoin : *essayé* (validé en essai sur la carte),
-  *implémenté* (dans le code, pas encore validé en essai), *à implémenter* (décidé,
-  pas dans le code), *à définir*. La section 12 liste les écarts entre ce
-  document et le code actuel.
 - Ce document ne modifie pas SPEC.md. Les retouches de SPEC.md qu'il appelle
-  sont dans la section 14.
+  sont dans la section 13.
 - Ce document est provisoire comme le matériel : si l'e-ink est abandonné
   (CLAUDE.md, « La question ouverte »), il disparaît avec lui.
 
@@ -63,8 +61,7 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
 
   Il n'y a pas de niveau supplémentaire : le niveau minute s'écrit déjà
   `h:mm:--` au-delà d'une heure, et chaque niveau ajouté multiplie les
-  transitions à documenter et à tester. *État : à implémenter (le code ne
-  connaît que précis et minute).*
+  transitions à documenter et à tester.
 
 - **INK-02. Pourquoi.** Plus le temps restant est long, moins on a besoin de
   précision : en fin de cuisson on veut les secondes, en milieu de cuisson une
@@ -84,13 +81,11 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   (9,3 s restantes → `00:10`). Les tirets s'appliquent à cette valeur, donc
   `04:1-` ne devient `04:0-` que lorsque la valeur précise passe de `04:10` à
   `04:09`. Une version antérieure arrondissait l'affichage vers le haut ou vers
-  le bas : cela dérouta à l'usage et c'est exclu. *État : implémenté pour le
-  niveau minute ; à implémenter pour le niveau dizaine.*
+  le bas : cela dérouta à l'usage et c'est exclu.
 
 - **INK-04. Les minuteries sont indépendantes.** Chaque minuterie suit sa règle
   de niveau selon son propre temps restant. Exemple : globale `01:59` (précis)
   avec rappel `00:5-` (dizaine). Les deux niveaux se combinent librement.
-  *État : à implémenter (le code actuel pilote les deux par la globale).*
 
 - **INK-05. Seuils de niveau.** Le niveau se détermine sur la valeur précise s
   (en secondes) : bornes incluses vers le niveau le plus fin.
@@ -105,23 +100,18 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   validé en essai ; les autres valeurs sont à valider.
   Le rappel est une tâche (retourner, arroser) qui n'a pas besoin de la même
   précision que la globale.
-  Valeurs retenues pour CST-08 (`CST_FULL_DISPLAY_THRESHOLD_MS`, et deux
-  constantes à créer pour les autres seuils). *État : seuil de 2 min implémenté
-  pour la globale ; autres seuils à implémenter. Le code actuel passe en
-  minute au-delà de 30 min.*
+  Valeurs retenues pour CST-08 (section 11).
 
 - **INK-06. Les niveaux partiels n'existent qu'en Décompte (ETA-04).** En
   Réglage, en Démarrage imminent et en Terminé, l'affichage est précis. Une
   minuterie sans temps restant à montrer (rappel à l'arrêt, rappel consommé
-  par ECH-07, `00:00`) n'a pas de niveau partiel. *État : à implémenter pour
-  le rappel.*
+  par ECH-07, `00:00`) n'a pas de niveau partiel.
 
 ## 2. Précision temporaire
 
 - **INK-10. Départ du décompte.** Les 15 premières secondes du décompte sont en
   précis sur les deux minuteries (par exemple 5:00, 4:59, 4:58…), puis chaque
-  minuterie reprend son niveau (`CST_FULL_DISPLAY_AT_START_MS`). *État :
-  essayé.*
+  minuterie reprend son niveau (`CST_FULL_DISPLAY_AT_START_MS`).
 
 - **INK-11. Pourquoi les 15 s.** Après avoir réglé, on s'attend à voir les
   secondes tourner un instant ; un passage immédiat à `05:--` surprend.
@@ -131,9 +121,7 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   (`CST_FULL_DISPLAY_AFTER_ADJUST_MS`). Chaque nouvel appui relance les 5 s.
   Quand on règle, on voit la valeur précise : sans cela, certains changements
   du réglage seraient invisibles (un pas de 10 s sur `12:5-`). Les deux
-  minuteries suivent la même logique pour que l'écran reste cohérent. *État :
-  essayé pour la minuterie réglée ; l'extension aux deux minuteries est à
-  implémenter.*
+  minuteries suivent la même logique pour que l'écran reste cohérent.
 
 - **INK-13. Retour au niveau.** À la fin du délai, chaque minuterie reprend son
   niveau selon INK-05, sans autre action de l'utilisateur.
@@ -145,8 +133,7 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   (déclenche INK-12). Un cran sur une minuterie en précis règle tout de suite.
   La molette règle la globale ; le bouton sous la molette règle le rappel :
   c'est le niveau de la minuterie réglée qui décide si le cran est consommé
-  par la révélation. *État : essayé en niveau minute ; la règle par minuterie
-  est à implémenter.*
+  par la révélation.
 
 - **INK-15. Pendant la rémanence, tout règle.** Puisque les deux minuteries sont
   alors en précis, les crans suivants règlent directement, quelle que soit la
@@ -156,11 +143,10 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
 
   **Molette tenue.** Les répétitions du même appui, tant qu'il est tenu, ne
   règlent pas non plus après une révélation (essai E18 : `44:02` devenait
-  `44:00`). *État : essayé.*
+  `44:00`). Validé en essai.
 
   **Rappel à l'arrêt.** Le premier cran de bouton sur un rappel à l'arrêt
   (INK-06) règle tout de suite, même si la globale est en niveau partiel.
-  *État : à implémenter ; le code actuel révèle dans ce cas.*
 
 ## 4. Cadence de rafraîchissement
 
@@ -169,7 +155,7 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   acquittement, alerte). Une minuterie en niveau minute change au plus une
   fois par minute, en niveau dizaine au plus toutes les 10 s, en niveau précis
   toutes les secondes. Le changement se calcule sur l'échéance, pas sur
-  l'horloge murale (INK-03). *État : implémenté pour précis et minute.*
+  l'horloge murale (INK-03).
 
 - **INK-17. Prochain réveil.** Le matériel se réveille à la prochaine date de
   changement d'affichage parmi les deux minuteries : changement de la valeur
@@ -186,8 +172,7 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   localement » vaut pour les pixels, pas pour une fenêtre. Une image identique
   à celle déjà affichée ne déclenche aucun rafraîchissement. Un rafraîchissement
   complet est fait en deux mises à jour successives (négatif, puis image).
-  *État : implémenté et essayé (`eink_display`). Limiter la fenêtre à la zone qui
-  change est possible, sans besoin identifié.*
+  Limiter la fenêtre à la zone qui change est possible, sans besoin identifié.
 
 - **INK-19. Écart assumé avec la recommandation du fabricant.** Les niveaux de
   l'INK-05 provoquent davantage de mises à jour que ce que recommande le
@@ -207,21 +192,18 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   aujourd'hui). Valeur validée en essai : à ce rythme, aucune rémanence de
   l'image n'est apparue. Un rafraîchissement complet est aussi fait au
   démarrage, à la sortie de la Veille et à l'allumage : il remet le compteur à
-  zéro, quel que soit le mode de veille traversé. *État : la borne est
-  essayée ; le complet à la sortie de la Veille et à l'allumage est à
-  implémenter (aujourd'hui, la sortie de veille profonde fait une mise à jour
-  partielle et le compteur, en RAM, repart de zéro sans complet).*
+  zéro, quel que soit le mode de veille traversé.
 
 - **INK-21. Complet aux alertes.** Un rafraîchissement complet est fait à
   l'entrée et à la sortie d'une alerte inversée (noir et blanc inversés), pour
   éviter la rémanence vue à l'essai B5
-  (`controller_full_refresh`). *État : essayé.*
+  (`controller_full_refresh`). Validé en essai.
 
 - **INK-22. Complet toutes les 24 h.** Besoin nouveau. En Veille et à
   l'arrêt, l'écran doit être rafraîchi (complet) au moins toutes les 24 h, sinon
   rémanence (« ghosting » ou « image collée », fiche du GDEY0154D67,
   section 16). Cela concerne l'image laissée affichée une nuit (ETA-08, MAT-12).
-  Ce document ne dit pas comment le garantir. *État : à implémenter.*
+  Ce document ne dit pas comment le garantir.
 
 ## 6. Recommandations du fabricant et écarts
 
@@ -255,7 +237,7 @@ obtenue) par hypothèse : même fabricant, même génération.
 - **INK-32. Jauge de démarrage.** À la place du clignotement, une jauge se
   remplit au fur et à mesure du délai de démarrage. Quand elle est pleine, le
   décompte démarre (DEM-04). Elle montre que le décompte va démarrer et dans
-  combien de temps, sans clignoter. *État : à implémenter.*
+  combien de temps, sans clignoter.
 - **INK-33. Proportionnelle au délai.** La jauge est proportionnelle à la durée
   du délai de démarrage, qui est donnée par SPEC.md (CST-01) et non par ce
   document. Elle se remplit **un cran par seconde** : un délai de 3 s la remplit
@@ -304,11 +286,9 @@ obtenue) par hypothèse : même fabricant, même génération.
   minuterie rappel s'affiche plus petit, en dessous, séparée par une barre
   horizontale. La taille et la place suffisent à comprendre que le grand
   chiffre est le total : aucun libellé n'est nécessaire. Chaque commande est
-  à côté de la valeur qu'elle règle (section 10). *État : implémenté, à
-  l'exception des libellés (INK-51).*
+  à côté de la valeur qu'elle règle (section 10).
 - **INK-51. Pas de libellé.** Les libellés « TOTAL » et « AVANT DÉPART »
-  ne servent à rien et sont retirés de l'affichage. *État : à retirer du code
-  (`render.c`).*
+  ne servent à rien et sont retirés de l'affichage.
 - **INK-52. Zone libre.** Les libellés libèrent une bande en haut de l'écran. À
   gauche, la jauge de démarrage (INK-32, INK-34) ; à droite, l'indicateur de
   batterie (INK-53), à la même hauteur que la jauge.
@@ -316,8 +296,7 @@ obtenue) par hypothèse : même fabricant, même génération.
   l'écran affiche, en haut à droite comme sur un téléphone, une icône classique
   de batterie dont seul le remplissage varie, sans chiffre : en charge, chargée, 66 %, 33 %, moins de 10 %. Il n'est
   affiché que hors de la Veille. Comme l'e-ink garde l'image, l'icône n'est mise
-  à jour que lorsque le niveau change, jamais à chaque seconde. *État : à
-  implémenter.*
+  à jour que lorsque le niveau change, jamais à chaque seconde.
 
 ## 10. Interface réduite (CoreInk, option 3)
 
@@ -381,35 +360,20 @@ toujours sur quelques valeurs rondes.
 
 Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 
-| Constante | Valeur | Besoin | État |
-|---|---|---|---|
-| `CST_FULL_DISPLAY_THRESHOLD_MS` | 2 min (précis ↔ dizaine, globale) | INK-05, CST-08 | existe ; rôle à redéfinir |
-| seuil dizaine ↔ minute, globale | 20 min | INK-05 | à créer (le code a 30 min : `CST_REDUCED_ABOVE_MS`) |
-| seuils du rappel (précis, dizaine) | 20 s, 10 min | INK-05 | à créer |
-| `CST_FULL_DISPLAY_AT_START_MS` | 15 s | INK-10 | existe |
-| `CST_FULL_DISPLAY_AFTER_ADJUST_MS` | 5 s | INK-12 | existe |
-| `CST_DISPLAY_PARTIALS_BEFORE_FULL` | 300 | INK-20 | existe |
-| `CST_BLINK_PERIOD_MS` | 0 | INK-30 | existe |
-| `CST_ALERT_LED` | `false` | INK-40 | existe |
-| période du complet de 24 h | 24 h | INK-22 | à créer |
+| Constante | Valeur | Besoin |
+|---|---|---|
+| seuil précis ↔ dizaine, globale | 2 min | INK-05, CST-08 |
+| seuil dizaine ↔ minute, globale | 20 min | INK-05, CST-08 |
+| seuil précis ↔ dizaine, rappel | 20 s | INK-05, CST-08 |
+| seuil dizaine ↔ minute, rappel | 10 min | INK-05, CST-08 |
+| `CST_FULL_DISPLAY_AT_START_MS` | 15 s | INK-10 |
+| `CST_FULL_DISPLAY_AFTER_ADJUST_MS` | 5 s | INK-12 |
+| `CST_DISPLAY_PARTIALS_BEFORE_FULL` | 300 | INK-20 |
+| période du complet en Veille et à l'arrêt | 24 h | INK-22 |
+| `CST_BLINK_PERIOD_MS` | 0 | INK-30 |
+| `CST_ALERT_LED` | `false` | INK-40 |
 
-## 12. Écarts avec l'implémentation actuelle
-
-Décidés, non implémentés (aucun développement dans ce fil) :
-
-1. trois niveaux au lieu de deux (INK-01) : le niveau dizaine est nouveau ;
-2. un niveau par minuterie, et non un seul indicateur « réduit » piloté par la
-   globale (INK-04) ; le rappel suit désormais ses propres seuils (INK-05) ;
-3. seuil minute à 20 min au lieu de 30 min (INK-05) ;
-4. rémanence du réglage sur les deux minuteries (INK-12) ;
-5. révélation décidée par le niveau de la minuterie réglée ; pas de révélation
-   sur un rappel à l'arrêt (INK-14, INK-15) ;
-6. rafraîchissement complet toutes les 24 h (INK-22) ;
-7. jauge de démarrage à la place du libellé « AVANT DÉPART » (INK-32 à INK-37), libellés retirés (INK-51) ;
-8. complet à la sortie de la Veille et à l'allumage (INK-20) ;
-9. indicateur de batterie (INK-53).
-
-## 13. Points ouverts et à observer
+## 12. Points ouverts et à observer
 
 1. Rendu de la jauge de démarrage en essai : partiel suffisant ou complet
    nécessaire (INK-36) ; dessin exact de l'icône de batterie (INK-53).
@@ -426,7 +390,7 @@ Décidés, non implémentés (aucun développement dans ce fil) :
    (INK-43).
 5. Voir aussi CLAUDE.md, « La question ouverte : e-ink ou Sharp Memory LCD ».
 
-## 14. Retouches de SPEC.md appelées par ce document
+## 13. Retouches de SPEC.md appelées par ce document
 
 Faites avec l'accord de Benoît (26 et 29 novembre 2026) :
 

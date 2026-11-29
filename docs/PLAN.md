@@ -5,17 +5,124 @@ README et les étapes 0 à 4 (chaîne, logique métier, pilotes CoreInk,
 assemblage) sont faits. La méthode de test, d'essai et de versions est dans
 [DEVELOPMENT.md](DEVELOPMENT.md). Les besoins sont dans [SPEC.md](../SPEC.md),
 le matériel provisoire et l'architecture dans [CLAUDE.md](../CLAUDE.md),
-l'affichage e-ink dans [EINK.md](EINK.md).
+l'affichage e-ink et les commandes dans [EINK.md](EINK.md).
 
-## 1. Étapes restantes
+Chaque étape a sa case : on la coche quand l'étape est réalisée, c'est-à-dire
+fusionnée dans `master` avec ses tests sur l'hôte et, si elle touche le
+matériel, sa vérification sur la carte (`verifications-carte.md`). Une étape =
+une pull request. Les commits, les tests et le code citent les identifiants
+`INK-xx`, `CMD-xx`… concernés. Les étapes se font dans l'ordre : la première
+simplifie toutes les autres.
 
-| Étape | Contenu | Livrable | Fin d'étape |
-|---|---|---|---|
-| **5. Essais d'utilisation, tour 1** | Quelques jours en cuisine (DEVELOPMENT.md, section 2). | Rapport d'essai. | Rapport rédigé. |
-| **6. Correctifs** | Tri du rapport, corrections, ajustement des constantes, évolutions de SPEC.md avec l'accord de Benoît (DEVELOPMENT.md, section 3). | `v2.1`, puis nouveau tour d'essai si nécessaire. | Critères de sortie ci-dessous. |
-| **7. Bilan matériel** | Décision e-ink ou Sharp Memory LCD, à partir des points d'observation de CLAUDE.md. | Note de décision. | Choix du matériel suivant, ou CoreInk confirmé. |
+## 1. Étapes d'implémentation
 
-## 2. Évolutions et ajustements déjà notés
+- [ ] **1. Rendu directement dans le tampon d'affichage** (changement technique,
+  remarque de Benoît du 24 novembre 2026).
+  Aujourd'hui `render` dessine en « 1 = noir » et le pilote `eink_display`
+  recopie chaque ligne en l'inversant pour le contrôleur, et en produit un
+  négatif pour le rafraîchissement complet.
+  - Passer à `render` une option de rendu (polarité des points, rendu en
+    négatif). Le pilote déclare sa polarité ; `main` fait le branchement ;
+    `render` reste indépendant du contrôleur.
+  - Le pilote envoie le tampon tel quel (plus de copie inversée ligne à
+    ligne) ; le négatif du rafraîchissement complet est un second rendu.
+  - Tests sur l'hôte : le rendu dans chaque polarité est le complément bit à
+    bit de l'autre ; les images de référence existantes ne changent pas.
+  - Carte : les écrans sont identiques avant et après (complet, partiel,
+    alerte inversée).
+  - Fin : plus aucune inversion dans `eink_display.c`.
+
+- [ ] **2. Disposition sans libellés** (INK-50, INK-51, INK-52).
+  - Retirer les libellés « TOTAL » et « AVANT DÉPART » de `render`.
+  - Réserver en haut de l'écran une bande libre, à gauche pour la jauge, à
+    droite pour la batterie, à la même hauteur (INK-52).
+  - Tests : images de référence du rendu mises à jour et relues par Benoît.
+  - Carte : lisibilité de la disposition sans libellé.
+
+- [ ] **3. Trois niveaux d'affichage par minuterie** (INK-01 à INK-06, INK-13,
+  INK-16, INK-17 ; MAT-04, CST-08).
+  - `kitchen_timer` rend, pour chaque minuterie, son niveau (précis, dizaine,
+    minute) à la place de l'indicateur unique « réduit » ; niveaux seulement
+    en Décompte ; rappel à l'arrêt ou consommé : pas de niveau.
+  - Constantes : seuils de la globale (2 min, 20 min) et du rappel (20 s,
+    10 min) ; retrait de `CST_REDUCED_ABOVE_MS` et de l'ancien seuil commun.
+  - `render_format_duration` : format dizaine (`05:2-`), format minute
+    (`32:--`, `1:32:--`), règle des tirets sur la valeur précise (INK-03).
+  - Prochain réveil : pour chaque minuterie, prochain changement de la valeur
+    affichée (toutes les 10 s en dizaine) et prochain changement de niveau.
+  - Tests : exemples d'INK-03 et INK-05 (`32:--`, `04:1-`, `20:0-`, `02:00`),
+    indépendance des deux minuteries (`01:59` et `00:5-`), réveils.
+  - Carte : remplacer C9 et E16 de `verifications-carte.md`.
+
+- [ ] **4. Précision temporaire et première pression** (INK-10, INK-12,
+  INK-14, INK-15).
+  - Rémanence du réglage de 5 s et 15 s de départ : les deux minuteries en
+    précis, relancées à chaque réglage.
+  - Première pression : décidée par le niveau de la minuterie réglée (molette :
+    globale ; bouton : rappel) ; rappel à l'arrêt : règle tout de suite ; les
+    répétitions d'une molette tenue ne règlent pas après une révélation.
+  - Tests : exemples d'INK-15 (globale `35:--` et rappel `05:2-`).
+  - Carte : adapter E17 et E18.
+
+- [ ] **5. Jauge de démarrage** (INK-32 à INK-37 ; DEM-02, ETA-03).
+  - `kitchen_timer` rend le cran de la jauge (un par seconde du délai de
+    démarrage, nombre donné par CST-01), remis à zéro à chaque réglage ;
+    prochain réveil chaque seconde pendant le délai.
+  - `render` dessine la ligne et son remplissage dans la bande libre de
+    gauche ; pas de jauge pendant le décompte.
+  - Tests : 3 crans pour 3 s, 5 crans pour 5 s, vidage par un réglage.
+  - Carte : traces et lisibilité ; décider si un complet est nécessaire au
+    vidage ou à la fin du délai (INK-36), puis ajuster EINK.md.
+  - Ensuite : retirer le clignotement devenu inutile (`CST_BLINK_PERIOD_MS`,
+    phases éteintes dans `kitchen_timer` et `render`).
+
+- [ ] **6. Complet à l'allumage et à la sortie de la Veille** (INK-20).
+  - Le premier affichage après un allumage ou un réveil de la veille profonde
+    est un rafraîchissement complet, qui remet le compteur de partiels à zéro
+    (décision dans `controller`, testée sur l'hôte).
+  - Carte : constater le complet au réveil ; vérifier l'effet sur le « premier
+    appui perdu au réveil » de la section 3.
+
+- [ ] **7. Indicateur de batterie** (CMD-08, CST-09, CST-11, ERR-07 ;
+  INK-53).
+  - Constater ce que la carte fournit : la tension est mesurée ; l'état « en
+    charge » et « chargée » est-il lisible (chargeur TP4057, schéma) ? Sinon,
+    voir avec Benoît quels états on affiche (CMD-08 est conditionnelle à
+    l'information disponible).
+  - `controller` : niveaux de CST-11 (en charge, chargée, 66 %, 33 %, moins de
+    10 %) à la place du seul seuil `CST_LOW_BATTERY_MV` ; CST-09 aligné.
+  - `render` : icône de batterie en haut à droite, sans chiffre, hors Veille,
+    mise à jour seulement au changement de niveau.
+  - Retirer CMD-08 de `NOT_ON_HOST` dans `tools/coverage.py` et le tester.
+  - Carte : branché, chargé, sur batterie.
+
+- [ ] **8. Rafraîchissement complet toutes les 24 h** (INK-22).
+  - Choisir le mécanisme, d'abord en Veille (réveil de la veille profonde par
+    la minuterie de l'ESP32) puis à l'arrêt (réveil par l'alarme du BM8563,
+    à mesurer : section 3, options A à C et essais F de
+    `verifications-carte.md`). Si l'arrêt ne peut pas réveiller la carte, le
+    dire à Benoît avant de continuer.
+  - Décision « 24 h écoulées » dans `controller`, testée sur l'hôte.
+  - Carte : réveil après 24 h (ou durée réduite en essai), puis retour en
+    veille.
+
+- [ ] **9. Vérification d'ensemble et mise à jour des documents.**
+  - Recette technique complète (DEVELOPMENT.md, section 1.4) sur la carte.
+  - `verifications-carte.md` et `docs/coreink.md` à jour ; renvois vers
+    EINK.md corrects.
+  - Version d'essai suivante taguée (DEVELOPMENT.md, section 4) : numéro à
+    décider avec Benoît.
+
+## 2. Étapes suivantes
+
+- [ ] **10. Essais d'utilisation, tour suivant.** Quelques jours en cuisine
+  (DEVELOPMENT.md, section 2). Livrable : rapport d'essai.
+- [ ] **11. Correctifs.** Tri du rapport, corrections, constantes, évolutions
+  de SPEC.md avec l'accord de Benoît (DEVELOPMENT.md, section 3).
+- [ ] **12. Bilan matériel.** Décision e-ink ou Sharp Memory LCD, à partir des
+  points d'observation de CLAUDE.md. Livrable : note de décision.
+
+## 3. Évolutions et ajustements déjà notés
 
 Notés pendant les vérifications sur la carte (soirée 1, 23 novembre 2026), à
 traiter dans une étape suivante, après les essais :
@@ -124,12 +231,6 @@ traiter dans une étape suivante, après les essais :
 - **Rafraîchissement de l'écran** : déplacé dans [EINK.md](EINK.md)
   (INK-19 à INK-22 : usure, complet périodique, complet toutes les 24 h,
   compteur de rafraîchissements à ajouter aux essais).
-- **Format de l'image** (remarque de Benoît, 24 novembre 2026) : `render`
-  dessine en « 1 = noir » et le pilote recopie chaque ligne en l'inversant
-  pour le contrôleur. Passer à `render` une option de rendu (polarité des
-  points, négatif) pour que le pilote envoie le tampon tel quel ; le négatif
-  du rafraîchissement complet serait un second rendu. `render` reste
-  indépendant du contrôleur : c'est le pilote qui déclare sa polarité.
 - **Délai de démarrage** (ajustement, CST) : 3 s, jugé court pour régler
   plusieurs minutes.
 - **Premier appui perdu au réveil** (défaut) : depuis la Veille, il faut
@@ -137,4 +238,4 @@ traiter dans une étape suivante, après les essais :
 
 **Critères de sortie** des essais : aucun défaut bloquant ou gênant ouvert, les
 OUV et CST concernés tranchés, les points d'observation du CoreInk renseignés.
-On passe alors au bilan matériel (étape 7).
+On passe alors au bilan matériel (étape 12).

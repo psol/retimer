@@ -35,16 +35,17 @@ attendu de la minuterie, indépendamment du matériel.
 
 ## Rôle d'EINK.md
 
-[docs/EINK.md](docs/EINK.md) décrit le comportement de l'affichage sur l'écran e-ink du
-CoreInk. La hiérarchie est la suivante :
+[docs/EINK.md](docs/EINK.md) décrit le comportement de l'écran e-ink du CoreInk et de
+ses commandes : l'affichage, et la logique de la molette et des boutons
+(interface réduite). La hiérarchie est la suivante :
 
 - **SPEC.md est générique** : il dit *quoi* afficher (CMD-05, MAT-04, CMD-08…)
   sans supposer un écran. Il ne parle ni de grands et petits chiffres, ni de
   jauge, ni de rafraîchissement partiel : une version avec un écran LCD à deux
   lignes aurait une implémentation très différente.
 - **EINK.md est spécifique à l'écran e-ink** : il dit *comment* l'afficher
-  (disposition, niveaux de précision, jauge, rafraîchissements), avec ses
-  besoins numérotés `INK-xx`, et définit les valeurs retenues des constantes que
+  (disposition, niveaux de précision, jauge, rafraîchissements) et comment la
+  molette et les boutons sont interprétés, avec ses besoins numérotés `INK-xx`, et définit les valeurs retenues des constantes que
   SPEC.md laisse ouvertes (CST-07, CST-08). Il ne contredit pas SPEC.md : quand
   il précise une exigence, il la cite.
 - **Ce qui concerne tout affichage** va dans SPEC.md (avec l'accord de
@@ -105,7 +106,7 @@ Points à observer pendant les essais :
    (il est coupé avec Q4 à l'extinction), plus que l'ESP32 en veille profonde (calcul d'après le schéma, `docs/coreink.md`,
    section 6).
 
-## Interface réduite et affichage e-ink
+## Interface réduite et affichage e-ink (résumé)
 
 L'interface réduite du CoreInk (molette pour la globale, intervalles prédéfinis
 pour le rappel, au lieu des deux encodeurs de CMD-01 et CMD-02), la logique
@@ -204,5 +205,5 @@ Points de conception :
   (RAM conservée, réveil par minuterie ou par commande) ; en Veille, il passe en
   veille profonde, l'état tenant en mémoire RTC. L'extinction complète avec
   réveil par l'horloge BM8563 est une piste non retenue à ce jour : elle est
-  décrite, avec ses réserves, dans [docs/PLAN.md](docs/PLAN.md), section 2, et
+  décrite, avec ses réserves, dans [docs/PLAN.md](docs/PLAN.md), section 3, et
   dans `docs/coreink.md`, section 4, « La BM8563 ».
