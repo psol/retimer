@@ -31,10 +31,10 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
 - Un besoin qui précise une exigence de SPEC.md la cite entre parenthèses.
 - **État** de chaque besoin : *essayé* (validé en essai sur la carte),
   *implémenté* (dans le code, pas encore validé en essai), *à implémenter* (décidé,
-  pas dans le code), *à définir*. La section 11 liste les écarts entre ce
+  pas dans le code), *à définir*. La section 12 liste les écarts entre ce
   document et le code actuel.
 - Ce document ne modifie pas SPEC.md. Les retouches de SPEC.md qu'il appelle
-  sont dans la section 13.
+  sont dans la section 14.
 - Ce document est provisoire comme le matériel : si l'e-ink est abandonné
   (CLAUDE.md, « La question ouverte »), il disparaît avec lui.
 
@@ -201,22 +201,27 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
 
 ## 5. Rafraîchissement complet et rémanence de l'image
 
-- **INK-20. Complet périodique.** Un rafraîchissement complet est fait au plus
-  tard après `CST_DISPLAY_PARTIALS_BEFORE_FULL` mises à jour partielles
-  (300 aujourd'hui). Valeur validée en essai : à ce rythme, aucune rémanence
-  de l'image n'est apparue. *État : essayé.*
+- **INK-20. Complet périodique.** Le nombre de mises à jour partielles
+  consécutives est borné : un rafraîchissement complet est fait au plus tard
+  après `CST_DISPLAY_PARTIALS_BEFORE_FULL` mises à jour partielles (300
+  aujourd'hui). Valeur validée en essai : à ce rythme, aucune rémanence de
+  l'image n'est apparue. Un rafraîchissement complet est aussi fait au
+  démarrage, à la sortie de la Veille et à l'allumage : il remet le compteur à
+  zéro, quel que soit le mode de veille traversé. *État : la borne est
+  essayée ; le complet à la sortie de la Veille et à l'allumage est à
+  implémenter (aujourd'hui, la sortie de veille profonde fait une mise à jour
+  partielle et le compteur, en RAM, repart de zéro sans complet).*
 
 - **INK-21. Complet aux alertes.** Un rafraîchissement complet est fait à
   l'entrée et à la sortie d'une alerte inversée (noir et blanc inversés), pour
   éviter la rémanence vue à l'essai B5
   (`controller_full_refresh`). *État : essayé.*
 
-- **INK-22. Complet toutes les 24 h.** Besoin nouveau. L'écran doit être
-  rafraîchi (complet) au moins toutes les 24 h, sinon rémanence
-  (« ghosting » ou « image collée », fiche du GDEY0154D67, section 16). Cela
-  concerne surtout l'écran de Veille laissé affiché une nuit (ETA-08, MAT-12).
-  Comment le garantir (alarme de réveil ? au prochain réveil ? seulement
-  quand l'appareil est allumé ?) est à définir. *État : à définir.*
+- **INK-22. Complet toutes les 24 h.** Besoin nouveau. En Veille et à
+  l'arrêt, l'écran doit être rafraîchi (complet) au moins toutes les 24 h, sinon
+  rémanence (« ghosting » ou « image collée », fiche du GDEY0154D67,
+  section 16). Cela concerne l'image laissée affichée une nuit (ETA-08, MAT-12).
+  Ce document ne dit pas comment le garantir. *État : à implémenter.*
 
 ## 6. Recommandations du fabricant et écarts
 
@@ -244,10 +249,9 @@ obtenue) par hypothèse : même fabricant, même génération.
 - **INK-30. Pas de clignotement.** Le clignotement (DEM-02) n'est pas retenu sur
   l'e-ink : trop lent pour se voir (soirée 2), et chaque rafraîchissement
   consomme (`CST_BLINK_PERIOD_MS` à 0).
-- **INK-31. Libellé fixe (solution actuelle).** Le démarrage imminent est
-  signalé par le libellé « AVANT DÉPART » à la place de « TOTAL » pendant le
-  délai de démarrage (CST-01). *État : essayé. Remplacé par la jauge
-  (INK-32 à INK-37) quand elle sera implémentée.*
+- ~~**INK-31.** Libellé fixe « AVANT DÉPART » à la place de « TOTAL ».~~
+  Retiré : il n'y a plus de libellé (INK-51). La jauge (INK-32 à INK-37) signale
+  le démarrage imminent.
 - **INK-32. Jauge de démarrage.** À la place du clignotement, une jauge se
   remplit au fur et à mesure du délai de démarrage. Quand elle est pleine, le
   décompte démarre (DEM-04). Elle montre que le décompte va démarrer et dans
@@ -274,9 +278,9 @@ obtenue) par hypothèse : même fabricant, même génération.
   des traces ou de mal rendre ; il faudra peut-être un rafraîchissement complet
   au vidage ou à la fin du délai. Ce document sera ajusté après l'essai
   (INK-20, INK-21 comme points de comparaison).
-- **INK-37. Fin du délai.** Quand le décompte démarre, la jauge disparaît et
-  le libellé « TOTAL » revient. *Le détail du libellé pendant le Réglage (qui
-  occupe la même zone) est à définir.*
+- **INK-37. Place et fin de la jauge.** La jauge occupe la zone libre en haut de
+  l'écran (INK-52). Elle est visible pendant le Réglage (ligne seule) et le
+  Démarrage imminent (INK-35). Quand le décompte démarre, elle disparaît.
 
 ## 8. Alertes à l'écran
 
@@ -294,7 +298,28 @@ obtenue) par hypothèse : même fabricant, même génération.
 - **INK-43. À vérifier en essai.** L'inversion est visible de loin et ne
   laisse pas de traces (INK-21).
 
-## 9. Interface réduite (CoreInk, option 3)
+## 9. Disposition de l'écran et batterie
+
+- **INK-50. Disposition.** La minuterie globale s'affiche en grand, en haut ; la
+  minuterie rappel s'affiche plus petit, en dessous, séparée par une barre
+  horizontale. La taille et la place suffisent à comprendre que le grand
+  chiffre est le total : aucun libellé n'est nécessaire. Chaque commande est
+  à côté de la valeur qu'elle règle (section 10). *État : implémenté, à
+  l'exception des libellés (INK-51).*
+- **INK-51. Pas de libellé.** Les libellés « TOTAL » et « AVANT DÉPART »
+  ne servent à rien et sont retirés de l'affichage. *État : à retirer du code
+  (`render.c`).*
+- **INK-52. Zone libre.** Les libellés libèrent une zone en haut de l'écran. Elle
+  est réservée à la jauge de démarrage (INK-32, INK-34). L'indicateur de
+  batterie (INK-53) peut aussi la partager, ou une autre zone : *à définir*.
+- **INK-53. Indicateur de batterie.** Quand l'information est disponible (CMD-08),
+  l'écran affiche une icône classique de batterie dont seul le remplissage
+  varie, sans chiffre : en charge, chargée, 66 %, 33 %, moins de 10 %. Il n'est
+  affiché que hors de la Veille. Comme l'e-ink garde l'image, l'icône n'est mise
+  à jour que lorsque le niveau change, jamais à chaque seconde. *État : à
+  définir et à implémenter ; emplacement de l'icône à définir (INK-52).*
+
+## 10. Interface réduite (CoreInk, option 3)
 
 *Section déplacée de CLAUDE.md. Le texte est inchangé, sauf l'affichage
 réduit, remplacé par les sections 1 à 3.*
@@ -352,7 +377,7 @@ Cette interface permet de commencer les essais d'utilisation tout de suite, en
 une main, avec des doigts sales : en cuisine, le rappel se règle presque
 toujours sur quelques valeurs rondes.
 
-## 10. Constantes
+## 11. Constantes
 
 Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 
@@ -368,7 +393,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | `CST_ALERT_LED` | `false` | INK-40 | existe |
 | période du complet de 24 h | 24 h | INK-22 | à créer |
 
-## 11. Écarts avec l'implémentation actuelle
+## 12. Écarts avec l'implémentation actuelle
 
 Décidés, non implémentés (aucun développement dans ce fil) :
 
@@ -380,36 +405,40 @@ Décidés, non implémentés (aucun développement dans ce fil) :
 5. révélation décidée par le niveau de la minuterie réglée ; pas de révélation
    sur un rappel à l'arrêt (INK-14, INK-15) ;
 6. rafraîchissement complet toutes les 24 h (INK-22) ;
-7. jauge de démarrage à la place du libellé « AVANT DÉPART » (INK-32 à INK-37).
+7. jauge de démarrage à la place du libellé « AVANT DÉPART » (INK-32 à INK-37), libellés retirés (INK-51) ;
+8. complet à la sortie de la Veille et à l'allumage (INK-20) ;
+9. indicateur de batterie (INK-53).
 
-## 12. Points ouverts et à observer
+## 13. Points ouverts et à observer
 
 1. Rendu de la jauge de démarrage en essai : partiel suffisant ou complet
-   nécessaire (INK-36) ; place de la ligne et du libellé « TOTAL » (INK-37).
+   nécessaire (INK-36) ; place de l'indicateur de batterie (INK-52, INK-53).
 2. ~~Recherche sur l'intervalle minimal entre mises à jour : 180 s contre 15 s.~~
    Faite le 26 novembre 2026, voir la table de la section 6 : les deux chiffres
    viennent de sources différentes (15 s : M5Stack, formule ambiguë ; 180 s :
    Good Display et Waveshare, pour le complet). Le manuel Waveshare 1,54" n'a pas
    pu être lu. Les deux sont dépassés par notre rythme en précis, sans
    rémanence constatée.
-3. Mécanisme du complet de 24 h (INK-22).
+3. Mécanisme du complet de 24 h (INK-22) : piste de l'horloge RTC, à étudier
+   hors de ce document.
 4. À observer en essai : traces après des heures de mises à jour fréquentes
    (INK-19), lisibilité des niveaux dizaine et minute, rendu de l'inversion
    (INK-43).
 5. Voir aussi CLAUDE.md, « La question ouverte : e-ink ou Sharp Memory LCD ».
 
-## 13. Retouches de SPEC.md appelées par ce document
+## 14. Retouches de SPEC.md appelées par ce document
 
-Faites avec l'accord de Benoît (26 novembre 2026) :
+Faites avec l'accord de Benoît (26 et 29 novembre 2026) :
 
 - **DEM-02** : le signal de démarrage imminent n'est plus forcément un
   clignotement, selon l'écran (INK-30 à INK-37) ;
 - **ETA-03** : même retouche, par cohérence ;
 - **ETA-04** : les réveils programmés suivent le prochain changement de valeur
   affichée de chacune des deux minuteries (INK-17) ;
+- **MAT-03** : la possibilité de clignoter devient un plus, non une obligation ;
 - **MAT-04** : trois niveaux, minuteries indépendantes (INK-01 à INK-05) ;
 - **CST-08** : seuil aligné sur INK-05. CST-07 reste tel quel : il indique que
-  le choix dépend du matériel, la valeur retenue est dans ce document.
+  le choix dépend du matériel, la valeur retenue est dans ce document ;
+- **CMD-08, CST-11, ERR-07** : indicateur de batterie (INK-53).
 
-À revoir plus tard : **CMD-05** (affichage) et **MAT-03** (écran qui doit
-pouvoir clignoter).
+À revoir : **CMD-05** (affichage), une fois ce document relu.
