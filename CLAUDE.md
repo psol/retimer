@@ -176,9 +176,9 @@ Découpage prévu (composants ESP-IDF sous `components/`) :
 | `adjust` (réglage) | Pas de réglage selon la valeur de départ et l'accélération (REG, CST-03, CST-04), liste des intervalles de rappel. | Non |
 | `constants` | Tables de constantes (GEN-06, CST). | Non |
 | `render` (rendu) | Construit l'image à afficher (temps restants et leurs niveaux de précision, jauge de démarrage, alertes) dans un tampon, sans connaître l'écran. | Non |
-| `controller` (commande) | Applique les événements de saisie à la minuterie (réglage, première pression sur un affichage partiel, acquittement, extinction) et prend les petites décisions de `main` : rafraîchissement complet de l'écran, sonnerie, batterie faible, prochain réveil. | Non |
+| `controller` (commande) | Applique les événements de saisie à la minuterie (réglage, première pression sur un affichage partiel, acquittement, extinction) et prend les petites décisions de `main` : sonnerie, batterie faible, prochain réveil. | Non |
 | `input` (saisie) | Traduit la molette et les boutons en événements abstraits (globale +/-, rappel suivant, acquitter) : anti-rebond, répétition accélérée. | Oui (CoreInk) |
-| `eink_display` | Pilote de l'écran e-ink : envoi du tampon, mise à jour partielle, rafraîchissement complet périodique contre les traces. | Oui (CoreInk) |
+| `eink_display` | Écran e-ink. `eink_refresh.c` (sans matériel, testé sur l'hôte) choisit entre partiel et complet contre les traces : allumage, sortie de Veille, alertes inversées, borne de partiels (INK-20, INK-21). `coreink/eink_display.c` envoie le tampon au contrôleur. Un autre écran ne reprend pas ces règles. | `coreink/` seulement |
 | `signals` (signaux) | Motifs de sonnerie (buzzer) et d'alerte (LED, écran). | Oui (CoreInk) |
 | `power` (veille, alimentation) | Veille légère et veille profonde de l'ESP32, réveil par minuterie et par broche, conservation de l'état en mémoire RTC. | Oui (ESP32) |
 | `main` | Branche les pilotes : réveil, tâche de saisie, appel de `controller`, rendu, affichage, programmation du prochain réveil, mise en veille. | Oui |

@@ -15,7 +15,6 @@
 
 #include <string.h>
 
-#include "constants.h"
 #include "driver/gpio.h"
 #include "driver/spi_master.h"
 #include "esp_log.h"
@@ -119,7 +118,6 @@ static bool controller_ready = false;
  */
 static _Alignas(4) uint8_t displayed[EINK_SIZE];
 static bool displayed_known = false;
-static uint32_t partials = 0;
 
 static void send(bool data, const uint8_t *bytes, size_t n)
 {
@@ -283,25 +281,15 @@ bool eink_init(const uint8_t *known_image)
     return true;
 }
 
-eink_update_t eink_choose(const uint8_t *image, bool full)
-{
-    if (!displayed_known || full) {
-        return EINK_FULL;
-    }
-    if (memcmp(image, displayed, EINK_SIZE) == 0) {
-        return EINK_NONE;
-    }
-    if (partials + 1 >= CST_DISPLAY_PARTIALS_BEFORE_FULL) {
-        return EINK_FULL;
-    }
-    return EINK_PARTIAL;
-}
-
 void eink_show(const uint8_t *image, const uint8_t *negative,
                eink_update_t kind)
 {
     if (kind == EINK_NONE) {
         return;
+    }
+    if (kind == EINK_PARTIAL && !displayed_known) {
+        /* Erreur d'appel : partiel sans ancienne image connue. */
+        ESP_LOGW(TAG, "partiel demandé sans image connue");
     }
     if (kind == EINK_FULL && negative == NULL) {
         /* Erreur d'appel : complet sans passer par le négatif. */
@@ -319,10 +307,8 @@ void eink_show(const uint8_t *image, const uint8_t *negative,
         const uint8_t *before = displayed_known ? displayed : image;
         update(before, negative);
         update(negative, image);
-        partials = 0;
     } else {
-        update(displayed, image);
-        partials++;
+        update(displayed_known ? displayed : image, image);
     }
     memcpy(displayed, image, EINK_SIZE);
     displayed_known = true;

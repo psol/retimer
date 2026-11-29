@@ -37,7 +37,10 @@ target_link_options(unity PUBLIC ${SANITIZERS})
 # Composants sans dépendance au matériel.
 set(LOGIC_SOURCES "")
 set(LOGIC_INCLUDES "")
-foreach(component constants adjust kitchen_timer input render controller)
+# eink_display : seul eink_refresh.c est à la racine du composant, le pilote
+# est dans coreink/ (même découpage que input).
+foreach(component constants adjust kitchen_timer input render controller
+        eink_display)
   file(GLOB _sources ${COMPONENTS}/${component}/*.c)
   list(APPEND LOGIC_SOURCES ${_sources})
   list(APPEND LOGIC_INCLUDES ${COMPONENTS}/${component}/include)

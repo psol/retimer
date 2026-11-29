@@ -206,7 +206,7 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
 - **INK-21. Complet aux alertes.** Un rafraîchissement complet est fait à
   l'entrée et à la sortie d'une alerte inversée (noir et blanc inversés), pour
   éviter la rémanence vue à l'essai B5
-  (`controller_full_refresh`). Validé en essai.
+  (`eink_refresh_choose`). Validé en essai.
 
 - **INK-22. Complet toutes les 24 h.** Besoin nouveau. En Veille et à
   l'arrêt, l'écran doit être rafraîchi (complet) au moins toutes les 24 h, sinon

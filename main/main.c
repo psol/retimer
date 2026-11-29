@@ -62,6 +62,8 @@ static input_t input;
 static SemaphoreHandle_t input_lock;
 static QueueHandle_t input_queue;
 static controller_t controller;
+/* Choix partiel ou complet de l'écran (RAM ordinaire, INK-20, INK-21). */
+static eink_refresh_t refresh;
 static render_image_t image;
 /* Négatif de l'image, dessiné seulement pour un rafraîchissement complet. */
 static render_image_t negative;
@@ -81,15 +83,17 @@ static void turn_off(void)
 {
     render_options_t options = {.polarity = DISPLAY_POLARITY};
     render_message(&image, "RETIMER", "ÉTEINT", &options);
-    eink_update_t kind = eink_choose(image.bytes, true);
     options.negative = true;
     render_message(&negative, "RETIMER", "ÉTEINT", &options);
-    eink_show(image.bytes, negative.bytes, kind);
+    eink_show(image.bytes, negative.bytes, EINK_FULL);
+    rtc.displayed = image;
     eink_sleep();
     power_off();
     vTaskDelay(pdMS_TO_TICKS(1000));
     ESP_LOGI(TAG, "toujours alimentée (USB) : retour en veille");
     ktimer_init(&rtc.timer);
+    /* Comme après une coupure : premier affichage complet (INK-20). */
+    eink_refresh_init(&refresh);
 }
 
 /* Applique un événement de saisie à la minuterie (composant controller). */
@@ -148,9 +152,18 @@ static void show_screen(int64_t now)
         .polarity = DISPLAY_POLARITY,
     };
     render_draw(&image, &view, &options);
-    /* Complet à l'entrée et à la sortie d'une alerte inversée (B5). */
-    eink_update_t kind =
-        eink_choose(image.bytes, controller_full_refresh(&controller, &view));
+    /*
+     * Complet au premier affichage (allumage, réveil de la veille profonde),
+     * à la sortie de la Veille, aux alertes inversées et après
+     * CST_DISPLAY_PARTIALS_BEFORE_FULL partiels (INK-20, INK-21).
+     */
+    eink_frame_t frame = {
+        .changed = memcmp(image.bytes, rtc.displayed.bytes,
+                          sizeof image.bytes) != 0,
+        .inverted = render_is_inverted(&view),
+        .idle = view.state == STATE_IDLE,
+    };
+    eink_update_t kind = eink_refresh_choose(&refresh, &frame);
     if (kind == EINK_FULL) {
         /* Le négatif est un second rendu (complet : négatif, puis image). */
         options.negative = true;
@@ -209,6 +222,7 @@ void app_main(void)
     }
 
     controller_init(&controller);
+    eink_refresh_init(&refresh);
     signals_init();
     input_hw_init();
     input_init(&input);
