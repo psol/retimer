@@ -19,8 +19,9 @@ sur l'hôte met à jour les tests de `test/host` dans la même pull request (tes
 nouveaux ou modifiés, images de référence du rendu relues par Benoît, noms de
 tests portant l'identifiant du besoin). Le test doit échouer sans le
 changement. Seule exception prévue : le rafraîchissement toutes les 24 h
-(étape 8), qui ne se teste pas tel quel. Ce qui ne se teste que sur la carte a sa
-vérification dans `verifications-carte.md`.
+(étape 9), qui ne se teste pas tel quel. Ce qui ne se teste que sur la carte a sa
+vérification dans `verifications-carte.md`. À partir de l'étape 2, chaque étape
+retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
 
 ## 1. Étapes d'implémentation
 
@@ -40,14 +41,31 @@ vérification dans `verifications-carte.md`.
     alerte inversée).
   - Fin : plus aucune inversion dans `eink_display.c`.
 
-- [ ] **2. Disposition sans libellés** (INK-50, INK-51, INK-52).
+- [ ] **2. Contrôle de couverture des besoins `INK-xx`** (`tools/coverage.py`,
+  CI). Placé tôt pour servir de filet à toutes les étapes suivantes.
+  - Le script lit les besoins de `docs/EINK.md` (les lignes `- **INK-xx.**`, hors
+    besoins barrés) comme il lit déjà ceux de la partie 1 de SPEC.md, et
+    échoue si un besoin n'est cité par aucun nom de test (`test_INK_03_…`).
+  - Trois exceptions, chacune avec sa raison dans le script : les besoins de
+    pure description (par exemple INK-02), ceux qui ne se vérifient que sur la
+    carte (renvoi vers `verifications-carte.md`), et ceux **pas encore
+    implémentés**, avec le numéro de l'étape qui les couvre. Chaque étape
+    retire ses besoins de cette dernière liste en même temps qu'elle ajoute
+    leurs tests : la liste se vide au fil du plan, et un besoin oublié fait
+    rougir la CI.
+  - Tests : le script affiche le décompte comme pour SPEC.md ; vérifier qu'un
+    besoin sans test et hors liste le fait échouer.
+  - Fin : la CI est verte avec la liste initiale, qui contient tous les INK
+    non encore couverts.
+
+- [ ] **3. Disposition sans libellés** (INK-50, INK-51, INK-52).
   - Retirer les libellés « TOTAL » et « AVANT DÉPART » de `render`.
   - Réserver en haut de l'écran une bande libre, à gauche pour la jauge, à
     droite pour la batterie, à la même hauteur (INK-52).
   - Tests : images de référence du rendu mises à jour et relues par Benoît.
   - Carte : lisibilité de la disposition sans libellé.
 
-- [ ] **3. Trois niveaux d'affichage par minuterie** (INK-01 à INK-06, INK-13,
+- [ ] **4. Trois niveaux d'affichage par minuterie** (INK-01 à INK-06, INK-13,
   INK-16, INK-17 ; MAT-04, CST-08).
   - `kitchen_timer` rend, pour chaque minuterie, son niveau (précis, dizaine,
     minute) à la place de l'indicateur unique « réduit » ; niveaux seulement
@@ -62,7 +80,7 @@ vérification dans `verifications-carte.md`.
     indépendance des deux minuteries (`01:59` et `00:5-`), réveils.
   - Carte : remplacer C9 et E16 de `verifications-carte.md`.
 
-- [ ] **4. Précision temporaire et première pression** (INK-10, INK-12,
+- [ ] **5. Précision temporaire et première pression** (INK-10, INK-12,
   INK-14, INK-15).
   - Rémanence du réglage de 5 s et 15 s de départ : les deux minuteries en
     précis, relancées à chaque réglage.
@@ -72,7 +90,7 @@ vérification dans `verifications-carte.md`.
   - Tests : exemples d'INK-15 (globale `35:--` et rappel `05:2-`).
   - Carte : adapter E17 et E18.
 
-- [ ] **5. Jauge de démarrage** (INK-32 à INK-37 ; DEM-02, ETA-03).
+- [ ] **6. Jauge de démarrage** (INK-32 à INK-37 ; DEM-02, ETA-03).
   - `kitchen_timer` rend le cran de la jauge (un par seconde du délai de
     démarrage, nombre donné par CST-01), remis à zéro à chaque réglage ;
     prochain réveil chaque seconde pendant le délai.
@@ -84,14 +102,14 @@ vérification dans `verifications-carte.md`.
   - Ensuite : retirer le clignotement devenu inutile (`CST_BLINK_PERIOD_MS`,
     phases éteintes dans `kitchen_timer` et `render`).
 
-- [ ] **6. Complet à l'allumage et à la sortie de la Veille** (INK-20).
+- [ ] **7. Complet à l'allumage et à la sortie de la Veille** (INK-20).
   - Le premier affichage après un allumage ou un réveil de la veille profonde
     est un rafraîchissement complet, qui remet le compteur de partiels à zéro
     (décision dans `controller`, testée sur l'hôte).
   - Carte : constater le complet au réveil ; vérifier l'effet sur le « premier
     appui perdu au réveil » de la section 3.
 
-- [ ] **7. Indicateur de batterie** (CMD-08, CST-09, CST-11, ERR-07 ;
+- [ ] **8. Indicateur de batterie** (CMD-08, CST-09, CST-11, ERR-07 ;
   INK-53).
   - Constater ce que la carte fournit : la tension est mesurée ; l'état « en
     charge » et « chargée » est-il lisible (chargeur TP4057, schéma) ? Sinon,
@@ -104,7 +122,7 @@ vérification dans `verifications-carte.md`.
   - Retirer CMD-08 de `NOT_ON_HOST` dans `tools/coverage.py` et le tester.
   - Carte : branché, chargé, sur batterie.
 
-- [ ] **8. Rafraîchissement complet toutes les 24 h** (INK-22).
+- [ ] **9. Rafraîchissement complet toutes les 24 h** (INK-22).
   - Choisir le mécanisme, d'abord en Veille (réveil de la veille profonde par
     la minuterie de l'ESP32) puis à l'arrêt (réveil par l'alarme du BM8563,
     à mesurer : section 3, options A à C et essais F de
@@ -116,7 +134,7 @@ vérification dans `verifications-carte.md`.
   - Carte : réveil après 24 h (ou durée réduite en essai), puis retour en
     veille.
 
-- [ ] **9. Vérification d'ensemble et mise à jour des documents.**
+- [ ] **10. Vérification d'ensemble et mise à jour des documents.**
   - Tous les tests de `test/host` à jour et au vert ; recette technique
     complète (DEVELOPMENT.md, section 1.4) sur la carte.
   - `verifications-carte.md` et `docs/coreink.md` à jour ; renvois vers
@@ -126,11 +144,11 @@ vérification dans `verifications-carte.md`.
 
 ## 2. Étapes suivantes
 
-- [ ] **10. Essais d'utilisation, tour suivant.** Quelques jours en cuisine
+- [ ] **11. Essais d'utilisation, tour suivant.** Quelques jours en cuisine
   (DEVELOPMENT.md, section 2). Livrable : rapport d'essai.
-- [ ] **11. Correctifs.** Tri du rapport, corrections, constantes, évolutions
+- [ ] **12. Correctifs.** Tri du rapport, corrections, constantes, évolutions
   de SPEC.md avec l'accord de Benoît (DEVELOPMENT.md, section 3).
-- [ ] **12. Bilan matériel.** Décision e-ink ou Sharp Memory LCD, à partir des
+- [ ] **13. Bilan matériel.** Décision e-ink ou Sharp Memory LCD, à partir des
   points d'observation de DEVELOPMENT.md, section 2.1. Livrable : note de décision.
 
 ## 3. Évolutions et ajustements déjà notés
@@ -249,4 +267,4 @@ traiter dans une étape suivante, après les essais :
 
 **Critères de sortie** des essais : aucun défaut bloquant ou gênant ouvert, les
 OUV et CST concernés tranchés, les points d'observation du CoreInk renseignés.
-On passe alors au bilan matériel (étape 12).
+On passe alors au bilan matériel (étape 13).
