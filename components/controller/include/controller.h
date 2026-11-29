@@ -21,19 +21,22 @@
 /* Mémoire de la commande entre deux événements (RAM ordinaire). */
 typedef struct {
     /*
-     * MAT-04 : un appui en affichage réduit montre les secondes sans régler ;
-     * ses répétitions, molette tenue, ne règlent pas non plus.
+     * INK-14 : un appui sur une minuterie en niveau partiel montre les
+     * secondes sans régler ; ses répétitions, molette tenue, ne règlent pas
+     * non plus (INK-15).
      */
     bool revealing;
     input_type_t revealed_type;
     /* Dernière image affichée en alerte inversée (rafraîchissement complet). */
     bool was_inverted;
+    /* Instant pour lequel l'image affichée a été calculée (controller_shown). */
+    int64_t shown_ms;
 } controller_t;
 
 /* Ce que `main` doit faire après un événement. */
 typedef enum {
     CONTROLLER_NONE = 0,
-    CONTROLLER_REVEALED,  /* MAT-04 : secondes montrées, rien réglé */
+    CONTROLLER_REVEALED,  /* INK-14 : secondes montrées, rien réglé */
     CONTROLLER_ADJUSTED,  /* globale ou rappel réglé */
     CONTROLLER_ACKNOWLEDGED,
     CONTROLLER_POWER_OFF, /* bouton du rappel maintenu : éteindre */
@@ -69,8 +72,23 @@ const cst_note_t *controller_ring(uint32_t signals, size_t *count);
 /* ERR-07 : batterie faible. 0 mV veut dire « mesure impossible ». */
 bool controller_low_battery(uint32_t battery_mv);
 
-/* Prochain réveil : le plus proche de la minuterie et de la saisie. */
-int64_t controller_next_wakeup(const ktimer_t *m, int64_t now,
+/*
+ * Note l'instant `shown_ms` pour lequel l'image affichée a été calculée
+ * (ktimer_view, puis render), à appeler après chaque affichage.
+ */
+void controller_shown(controller_t *c, int64_t shown_ms);
+
+/*
+ * Prochain réveil (GEN-05, INK-17) : le plus proche de la minuterie et de la
+ * saisie. Les changements d'affichage sont comptés depuis l'image affichée,
+ * pas depuis l'heure présente : un changement survenu pendant la mise à
+ * jour de l'écran (environ 330 ms) n'est pas sauté. Le résultat peut donc
+ * être déjà passé : il faut alors redessiner tout de suite. Essai J2 du
+ * 29 novembre 2026 : la fin de la rémanence du réglage tombait pendant la
+ * dernière mise à jour en précis, et l'écran restait figé sur « 35:45 »
+ * jusqu'au changement de minute suivant.
+ */
+int64_t controller_next_wakeup(const controller_t *c, const ktimer_t *m,
                                int64_t input_wakeup);
 
 #endif /* CONTROLLER_H */

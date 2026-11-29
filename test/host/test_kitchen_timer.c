@@ -1,6 +1,7 @@
 /*
  * Tests du composant minuterie : ETA, DEM, ECH, MOD, ACQ, ERR de SPEC.md, et
- * les besoins de docs/EINK.md qui en dépendent (INK-10, INK-30, INK-40, INK-42).
+ * les besoins de docs/EINK.md qui en dépendent (niveaux d'affichage INK-01 à
+ * INK-17, INK-30, INK-40, INK-42).
  * Le temps est simulé : chaque test fixe lui-même « maintenant ».
  */
 #include "constants.h"
@@ -433,102 +434,261 @@ static void test_PLG_03_short_countdown(void)
                              ktimer_advance(&m, start_value + S(45)));
 }
 
-/* ---- Affichage et réveils (GEN-05, MAT-04) ------------------------------ */
+/* ---- Niveaux d'affichage et réveils (GEN-05, MAT-04, docs/EINK.md) ---- */
 
-/* MAT-04, CST-08 : affichage réduit loin des échéances, complet ensuite. */
-static void test_MAT_04_INK_10_reduced_display(void)
+/* Instant où il reste `remaining` à une minuterie d'échéance `deadline`. */
+static int64_t at_remaining(int64_t deadline, int64_t remaining)
 {
-    int64_t start_value = start_countdown(H(1), 0);
-    /* INK-10 : précis pendant les 15 premières secondes du décompte. */
-    look(start_value);
-    TEST_ASSERT_FALSE(view.reduced);
-    look(start_value + CST_FULL_DISPLAY_AT_START_MS - 1);
-    TEST_ASSERT_FALSE(view.reduced);
-    look(start_value + CST_FULL_DISPLAY_AT_START_MS);
-    TEST_ASSERT_TRUE(view.reduced);
-    look(start_value + M(5));
-    TEST_ASSERT_TRUE(view.reduced);
-    /* Réduit seulement au-delà de 30 min de globale. */
-    look(start_value + H(1) - CST_REDUCED_ABOVE_MS - 1);
-    TEST_ASSERT_TRUE(view.reduced);
-    look(start_value + H(1) - CST_REDUCED_ABOVE_MS);
-    TEST_ASSERT_FALSE(view.reduced);
+    return deadline - remaining;
 }
 
-/* MAT-04 : un décompte de 30 min ou moins reste en affichage complet. */
-static void test_MAT_04_short_countdown_stays_full(void)
+/*
+ * INK-01, INK-05, CST-08 : niveaux de la globale, sur la valeur précise
+ * (arrondie à la seconde supérieure). Le seuil de 20 min appartient au
+ * niveau minute (« 20:-- », puis « 19:5- », essai I1 du 29 novembre 2026) ;
+ * celui de 2 min au niveau précis (« 02:00 »).
+ */
+static void test_INK_01_INK_05_CST_08_total_levels(void)
 {
-    int64_t start_value = start_countdown(CST_REDUCED_ABOVE_MS, 0);
-    look(start_value + M(1));
-    TEST_ASSERT_FALSE(view.reduced);
-}
-
-/* MAT-04 : montrer les secondes sans rien régler. */
-static void test_MAT_04_reveal_without_adjusting(void)
-{
-    int64_t start_value = start_countdown(H(1), 0);
-    int64_t t = start_value + M(1);
-    look(t);
-    TEST_ASSERT_TRUE(view.reduced);
+    start_countdown(H(1), 0);
     int64_t end = m.end_ms;
-    ktimer_reveal(&m, t);
-    look(t);
-    TEST_ASSERT_FALSE(view.reduced);
-    TEST_ASSERT_EQUAL_INT64(end, m.end_ms);
-    look(t + CST_FULL_DISPLAY_AFTER_ADJUST_MS);
-    TEST_ASSERT_TRUE(view.reduced);
+    look(at_remaining(end, M(30)));
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    look(at_remaining(end, M(20)));
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    look(at_remaining(end, M(19) + S(59) + 1)); /* valeur précise 20:00 */
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    look(at_remaining(end, M(19) + S(59)));
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.total_level);
+    look(at_remaining(end, M(2) + 1)); /* valeur précise 2:01 */
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.total_level);
+    look(at_remaining(end, M(2)));
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    look(at_remaining(end, S(1)));
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
 }
 
-/* MAT-04 : la minuterie la plus proche de son échéance impose le rythme. */
-static void test_MAT_04_close_reminder_forces_full_display(void)
+/* INK-05, CST-08 : niveaux du rappel, avec ses propres seuils. */
+static void test_INK_05_CST_08_reminder_levels(void)
 {
-    int64_t start_value = start_countdown(H(1), M(5));
+    start_countdown(H(2), M(15));
+    int64_t deadline = m.reminder_ms;
+    look(at_remaining(deadline, M(12)));
+    TEST_ASSERT_EQUAL(REMINDER_RUNNING, view.reminder);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.reminder_level);
+    look(at_remaining(deadline, M(10)));
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.reminder_level);
+    look(at_remaining(deadline, M(9) + S(59)));
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.reminder_level);
+    look(at_remaining(deadline, S(20) + 1));
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.reminder_level);
+    look(at_remaining(deadline, S(20)));
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+}
+
+/* La fonction de niveau seule, sur les bornes (INK-05). */
+static void test_INK_05_level_function(void)
+{
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, ktimer_level(0, S(20), M(10)));
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, ktimer_level(S(20), S(20), M(10)));
+    TEST_ASSERT_EQUAL(LEVEL_TENS, ktimer_level(S(20) + 1, S(20), M(10)));
+    TEST_ASSERT_EQUAL(LEVEL_TENS, ktimer_level(M(9) + S(59), S(20), M(10)));
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, ktimer_level(M(9) + S(59) + 1, S(20),
+                                                  M(10)));
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, ktimer_level(M(10), S(20), M(10)));
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, ktimer_level(H(24), S(20), M(10)));
+}
+
+/*
+ * INK-04 : chaque minuterie suit sa règle, sauf que le rappel n'est jamais
+ * moins précis que la globale. Globale en dizaine, rappel en précis : chacun
+ * le sien. Globale en précis : le rappel aussi, même loin de son échéance
+ * (« 01:59 » et « 00:54 », pas « 00:5- » : l'écran se met déjà à jour
+ * chaque seconde ; essai I2 du 29 novembre 2026, décision de Benoît).
+ */
+static void test_INK_04_reminder_never_coarser_than_total(void)
+{
+    int64_t start_value = start_countdown(M(6), S(30));
+    look(start_value + S(18)); /* globale 5:42, rappel 0:12 */
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+
+    ktimer_init(&m);
+    start_value = start_countdown(M(2) + S(30), S(85));
+    look(start_value + S(30)); /* globale 2:00, rappel 0:55 */
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+    look(start_value + S(29)); /* globale 2:01, rappel 0:56 */
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.reminder_level);
+
+    /* Rappel au niveau minute, globale précise : précis aussi. */
+    ktimer_init(&m);
+    start_value = start_countdown(M(2), M(15));
     look(start_value + S(30));
-    TEST_ASSERT_TRUE(view.reduced);
-    look(start_value + M(3) + S(10));
-    TEST_ASSERT_FALSE(view.reduced);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
 }
 
-/* MAT-04 : après un réglage pendant le décompte, on voit les secondes. */
-static void test_MAT_04_full_display_after_adjust(void)
+/*
+ * INK-04, INK-17 : globale précise, rappel décalé d'une demi-seconde sur la
+ * grille de la globale (acquitté 500 ms après l'échéance) : le rappel, en
+ * précis, réveille à ses propres changements de seconde.
+ */
+static void test_INK_04_INK_17_precise_reminder_wakes_on_its_own_seconds(void)
 {
-    int64_t start_value = start_countdown(H(1), 0);
-    int64_t t = start_value + M(1);
+    int64_t start_value = start_countdown(M(3), M(1));
+    ktimer_advance(&m, start_value + M(1));
+    ktimer_acknowledge(&m, start_value + M(1) + 500);
+    int64_t t = start_value + M(1) + S(1); /* globale 1:59 */
     look(t);
-    TEST_ASSERT_TRUE(view.reduced);
-    ktimer_set_total(&m, t, M(62));
-    look(t);
-    TEST_ASSERT_FALSE(view.reduced);
-    /* Réveil chaque seconde, puis retour à l'affichage réduit. */
-    TEST_ASSERT_EQUAL_INT64(t + S(1), ktimer_next_wakeup(&m, t + 1));
-    TEST_ASSERT_EQUAL_INT64(t + CST_FULL_DISPLAY_AFTER_ADJUST_MS,
-                            ktimer_next_wakeup(
-                                &m, t + CST_FULL_DISPLAY_AFTER_ADJUST_MS - 1));
-    look(t + CST_FULL_DISPLAY_AFTER_ADJUST_MS);
-    TEST_ASSERT_TRUE(view.reduced);
-    /* Pareil pour le rappel. */
-    ktimer_set_reminder(&m, t + S(20), M(5));
-    look(t + S(20));
-    TEST_ASSERT_FALSE(view.reduced);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+    TEST_ASSERT_EQUAL_INT64(t + 500, ktimer_next_wakeup(&m, t));
+    TEST_ASSERT_EQUAL_INT64(t + S(1), ktimer_next_wakeup(&m, t + 500));
 }
 
-/* GEN-05 : en affichage réduit, un réveil par minute au plus. */
-static void test_GEN_05_wakeup_each_minute_in_reduced_display(void)
+/*
+ * INK-06 : niveaux partiels seulement en Décompte. Réglage, Démarrage
+ * imminent et Terminé sont en précis ; un rappel à l'arrêt, consommé
+ * (ECH-07) ou en alerte n'a pas de niveau partiel.
+ */
+static void test_INK_06_levels_only_in_countdown(void)
 {
-    /* 59:40 s'affiche « 59:-- » ; « 58:-- » à 58:59. */
-    int64_t start_value = start_countdown(H(1), 0);
-    int64_t t = start_value + S(20);
-    TEST_ASSERT_EQUAL_INT64(start_value + M(1) + S(1),
-                            ktimer_next_wakeup(&m, t));
-    /* Fin de l'affichage complet du départ : réveil pour passer en réduit. */
+    ktimer_set_reminder(&m, T0, M(30));
+    look(T0);
+    TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+    ktimer_set_total(&m, T0, H(1));
+    look(T0 + S(1));
+    TEST_ASSERT_EQUAL(STATE_STARTING, view.state);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+
+    /* Rappel en alerte, puis rappel à l'arrêt, globale en minute. */
+    int64_t start_value = T0 + CST_START_DELAY_MS;
+    ktimer_advance(&m, start_value + M(30));
+    look(start_value + M(30) + S(1));
+    TEST_ASSERT_EQUAL(REMINDER_ALERT, view.reminder);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+    ktimer_set_reminder(&m, start_value + M(31), 0);
+    look(start_value + M(31) + CST_FULL_DISPLAY_AFTER_ADJUST_MS);
+    TEST_ASSERT_EQUAL(REMINDER_OFF, view.reminder);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+
+    /* Rappel consommé : prochaine échéance après la fin. */
+    ktimer_init(&m);
+    start_value = start_countdown(M(30), M(20));
+    ktimer_advance(&m, start_value + M(20));
+    ktimer_acknowledge(&m, start_value + M(20));
+    look(start_value + M(21));
+    TEST_ASSERT_EQUAL(REMINDER_SPENT, view.reminder);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+
+    /* Terminé. */
+    ktimer_advance(&m, start_value + M(30));
+    look(start_value + M(30) + S(1));
+    TEST_ASSERT_EQUAL(STATE_FINISHED, view.state);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+}
+
+/*
+ * INK-10, INK-13 : précis sur les deux minuteries pendant les 15 premières
+ * secondes du décompte, puis chaque minuterie reprend son niveau.
+ */
+static void test_INK_10_INK_13_precise_at_start_then_level(void)
+{
+    int64_t start_value = start_countdown(H(1), M(15));
+    look(start_value);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+    look(start_value + CST_FULL_DISPLAY_AT_START_MS - 1);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+    look(start_value + CST_FULL_DISPLAY_AT_START_MS);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.reminder_level);
+    /* Réveil pour reprendre le niveau. */
     TEST_ASSERT_EQUAL_INT64(start_value + CST_FULL_DISPLAY_AT_START_MS,
                             ktimer_next_wakeup(
                                 &m, start_value + CST_FULL_DISPLAY_AT_START_MS -
                                         1));
 }
 
-/* GEN-05 : en affichage complet, un réveil par seconde, sur le changement. */
-static void test_GEN_05_wakeup_each_second_in_full_display(void)
+/* INK-13 : montrer les secondes sans régler, puis retour au niveau. */
+static void test_INK_13_reveal_without_adjusting(void)
+{
+    int64_t start_value = start_countdown(H(1), 0);
+    int64_t t = start_value + M(1);
+    look(t);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    int64_t end = m.end_ms;
+    ktimer_reveal(&m, t);
+    look(t);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL_INT64(end, m.end_ms);
+    look(t + CST_FULL_DISPLAY_AFTER_ADJUST_MS);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+}
+
+/*
+ * INK-13 : après un réglage pendant le décompte, les secondes, puis retour
+ * au niveau à la fin du délai, avec un réveil pour cela.
+ */
+static void test_INK_13_back_to_level_after_adjust(void)
+{
+    int64_t start_value = start_countdown(H(1), 0);
+    int64_t t = start_value + M(1);
+    look(t);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    ktimer_set_total(&m, t, M(62));
+    look(t);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    /* Réveil chaque seconde, puis retour au niveau. */
+    TEST_ASSERT_EQUAL_INT64(t + S(1), ktimer_next_wakeup(&m, t + 1));
+    TEST_ASSERT_EQUAL_INT64(t + CST_FULL_DISPLAY_AFTER_ADJUST_MS,
+                            ktimer_next_wakeup(
+                                &m, t + CST_FULL_DISPLAY_AFTER_ADJUST_MS - 1));
+    look(t + CST_FULL_DISPLAY_AFTER_ADJUST_MS);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    /* Pareil pour un réglage du rappel. */
+    ktimer_set_reminder(&m, t + S(20), M(15));
+    look(t + S(20));
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+    look(t + S(20) + CST_FULL_DISPLAY_AFTER_ADJUST_MS);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.reminder_level);
+}
+
+/* INK-16, GEN-05 : au niveau minute, un réveil par minute au plus. */
+static void test_INK_16_GEN_05_wakeup_each_minute_at_minute_level(void)
+{
+    /* 59:40 s'affiche « 59:-- » ; « 58:-- » à 58:59. */
+    int64_t start_value = start_countdown(H(1), 0);
+    int64_t t = start_value + S(20);
+    TEST_ASSERT_EQUAL_INT64(start_value + M(1) + S(1),
+                            ktimer_next_wakeup(&m, t));
+    TEST_ASSERT_EQUAL_INT64(start_value + M(2) + S(1),
+                            ktimer_next_wakeup(&m, start_value + M(1) + S(1)));
+}
+
+/* INK-16 : au niveau dizaine, un réveil toutes les 10 s. */
+static void test_INK_16_wakeup_every_ten_seconds_at_tens_level(void)
+{
+    /* 9:40 s'affiche « 09:4- » ; « 09:3- » à 9:39, « 09:2- » à 9:29. */
+    int64_t start_value = start_countdown(M(10), 0);
+    TEST_ASSERT_EQUAL_INT64(start_value + S(21),
+                            ktimer_next_wakeup(&m, start_value + S(20)));
+    TEST_ASSERT_EQUAL_INT64(start_value + S(31),
+                            ktimer_next_wakeup(&m, start_value + S(21)));
+}
+
+/* GEN-05 : au niveau précis, un réveil par seconde, sur le changement. */
+static void test_GEN_05_wakeup_each_second_at_precise_level(void)
 {
     int64_t start_value = start_countdown(S(45), 0);
     TEST_ASSERT_EQUAL_INT64(start_value + S(1),
@@ -537,14 +697,49 @@ static void test_GEN_05_wakeup_each_second_in_full_display(void)
                             ktimer_next_wakeup(&m, start_value + S(44) + 1));
 }
 
-/* GEN-05 : passage de l'affichage réduit au complet au bon instant. */
-static void test_GEN_05_wakeup_when_switching_to_full_display(void)
+/*
+ * INK-17 : réveil au changement de niveau, de minute à dizaine (globale à
+ * 20:00) et de dizaine à précis (globale à 2:00, rappel à 0:20).
+ */
+static void test_INK_17_wakeup_on_level_change(void)
 {
-    int64_t start_value = start_countdown(M(31) + S(30), 0);
-    int64_t t = start_value + M(1); /* reste 30:30, « 30:-- » */
-    TEST_ASSERT_EQUAL_INT64(start_value + M(31) + S(30) -
-                                CST_REDUCED_ABOVE_MS,
-                            ktimer_next_wakeup(&m, t));
+    /*
+     * Reste 20:10 : « 20:-- » jusqu'à 20:00 inclus, puis « 19:5- » à 19:59,
+     * sans « 20:0- » d'une seconde (essai I1).
+     */
+    int64_t start_value = start_countdown(M(20) + S(30), 0);
+    TEST_ASSERT_EQUAL_INT64(start_value + S(31),
+                            ktimer_next_wakeup(&m, start_value + S(20)));
+
+    /* Reste 2:09 : « 02:0- » ; « 02:00 » à 2:00, avant « 01:5- ». */
+    ktimer_init(&m);
+    start_value = start_countdown(M(2) + S(25), 0);
+    TEST_ASSERT_EQUAL_INT64(start_value + S(25),
+                            ktimer_next_wakeup(&m, start_value + S(16)));
+
+    /* Rappel : reste 0:29, « 00:2- » ; « 00:20 » à 0:20. */
+    ktimer_init(&m);
+    start_value = start_countdown(H(1), S(45));
+    TEST_ASSERT_EQUAL_INT64(start_value + S(25),
+                            ktimer_next_wakeup(&m, start_value + S(16)));
+}
+
+/*
+ * INK-17 : chaque minuterie contribue à son rythme. Globale en minute
+ * (prochain changement dans 41 s), rappel en dizaine (dans 1 s).
+ */
+static void test_INK_17_each_timer_contributes(void)
+{
+    int64_t start_value = start_countdown(H(1), M(5));
+    /* Rappel 4:40 « 04:4- » ; « 04:3- » à 4:39. */
+    TEST_ASSERT_EQUAL_INT64(start_value + S(21),
+                            ktimer_next_wakeup(&m, start_value + S(20)));
+    /* Sans rappel, seule la globale : « 58:-- » à 58:59. */
+    ktimer_set_reminder(&m, start_value + S(20), 0);
+    TEST_ASSERT_EQUAL_INT64(start_value + M(1) + S(1),
+                            ktimer_next_wakeup(
+                                &m, start_value + S(20) +
+                                        CST_FULL_DISPLAY_AFTER_ADJUST_MS));
 }
 
 /* GEN-05 : pendant une alerte, réveil pour l'éclat de la LED (CST-06). */
@@ -679,14 +874,20 @@ int main(void)
     RUN_TEST(test_ERR_06_bounded_values);
     RUN_TEST(test_PLG_01_24_h_countdown);
     RUN_TEST(test_PLG_03_short_countdown);
-    RUN_TEST(test_MAT_04_INK_10_reduced_display);
-    RUN_TEST(test_MAT_04_close_reminder_forces_full_display);
-    RUN_TEST(test_MAT_04_full_display_after_adjust);
-    RUN_TEST(test_MAT_04_short_countdown_stays_full);
-    RUN_TEST(test_MAT_04_reveal_without_adjusting);
-    RUN_TEST(test_GEN_05_wakeup_each_minute_in_reduced_display);
-    RUN_TEST(test_GEN_05_wakeup_each_second_in_full_display);
-    RUN_TEST(test_GEN_05_wakeup_when_switching_to_full_display);
+    RUN_TEST(test_INK_01_INK_05_CST_08_total_levels);
+    RUN_TEST(test_INK_05_CST_08_reminder_levels);
+    RUN_TEST(test_INK_05_level_function);
+    RUN_TEST(test_INK_04_reminder_never_coarser_than_total);
+    RUN_TEST(test_INK_04_INK_17_precise_reminder_wakes_on_its_own_seconds);
+    RUN_TEST(test_INK_06_levels_only_in_countdown);
+    RUN_TEST(test_INK_10_INK_13_precise_at_start_then_level);
+    RUN_TEST(test_INK_13_reveal_without_adjusting);
+    RUN_TEST(test_INK_13_back_to_level_after_adjust);
+    RUN_TEST(test_INK_16_GEN_05_wakeup_each_minute_at_minute_level);
+    RUN_TEST(test_INK_16_wakeup_every_ten_seconds_at_tens_level);
+    RUN_TEST(test_GEN_05_wakeup_each_second_at_precise_level);
+    RUN_TEST(test_INK_17_wakeup_on_level_change);
+    RUN_TEST(test_INK_17_each_timer_contributes);
     RUN_TEST(test_GEN_05_CST_06_wakeup_for_led_flashes);
     RUN_TEST(test_ERR_08_state_after_power_loss);
     return UNITY_END();

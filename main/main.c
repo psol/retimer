@@ -248,6 +248,7 @@ void app_main(void)
 
         measure_battery(now);
         show_screen(now);
+        controller_shown(&controller, now);
         ring(signals);
 
         /* Tant qu'un bouton est tenu, on reste éveillé et on scrute. */
@@ -260,7 +261,13 @@ void app_main(void)
         xSemaphoreTake(input_lock, portMAX_DELAY);
         int64_t input_wakeup = input_next_wakeup(&input);
         xSemaphoreGive(input_lock);
-        int64_t wakeup = controller_next_wakeup(&rtc.timer, now, input_wakeup);
+        /*
+         * Compté depuis l'image affichée : un changement survenu pendant la
+         * mise à jour de l'écran donne un réveil déjà passé, et l'on
+         * redessine tout de suite (essai J2).
+         */
+        int64_t wakeup =
+            controller_next_wakeup(&controller, &rtc.timer, input_wakeup);
 
         if (rtc.timer.state == STATE_IDLE) {
             /* MAT-12 : l'écran garde le message de veille sans consommer. */

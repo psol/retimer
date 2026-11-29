@@ -70,7 +70,7 @@ idf.py -p /dev/cu.usbserial-XXXX build flash monitor
 | C6 | Laisser finir. | À la fin : sonnerie de fin, écran entier inversé, « 00:00 » et « FIN » (ECH-02, ETA-07). Appui sur la molette : retour à la veille (ETA-19). | |
 | C7 | Pendant un décompte, molette bas jusqu'à 0. | Arrêt et retour à la veille (ACQ-01). | |
 | C8 | Décompte de 10 min chronométré au téléphone. | Écart à la fin, en secondes (dérive de l'horloge, coreink.md section 4). | |
-| C9 | Pendant un décompte, regarder l'écran en affichage réduit (« 09:-- »). | Une mise à jour par minute, puis chaque seconde sur la dernière minute (MAT-04). | |
+| ~~C9~~ | ~~Pendant un décompte, regarder l'écran en affichage réduit (« 09:-- »).~~ | Remplacée par I1 à I4 (étape 4 du plan, trois niveaux). | |
 
 ### D. Pour la suite
 
@@ -105,9 +105,9 @@ Flasher de nouveau le diagnostic, puis le firmware.
 | E13 | Diagnostic, étape 7 : appuyer sur la molette bas pendant la veille profonde. | Pas de réveil : c'est voulu, seuls la molette haut et le bouton sous la molette réveillent (coreink.md, section 4). Le réveil de B12 par la molette bas (`bouton 0` après 3,4 s) date de l'ancien réglage et n'est plus possible. | |
 | E14 | Firmware, sur batterie : lancer un décompte de 5 min, puis brancher l'USB **sur un chargeur secteur** (pas le Mac). Refaire en branchant sur le Mac, `monitor` fermé. | Le décompte continue. Soirée 1 : au branchement sur le Mac, l'écran est revenu à « RETIMER EN VEILLE », sans doute une remise à zéro par la puce USB (broche EN), ce qui expliquerait aussi B13. | |
 | E15 | Firmware : globale à 2:00, puis appuyer plusieurs fois sur le bouton sous la molette. | Le rappel passe à 01:00, puis revient à 00:00 ; il ne dépasse jamais la globale. | |
-| E16 | Firmware : décompte de 5 min. Regarder l'affichage à 4:30, puis sous 2:00. | « 04:-- » à 4:30 (les minutes de 04:30) ; les secondes réapparaissent à 2:00. | |
-| E17 | Firmware : pendant un décompte en « 04:-- », donner un cran de molette. | Les secondes réapparaissent tout de suite avec la nouvelle valeur, pendant 5 s, puis retour à « mm:-- ». Rappel : une fois le décompte parti, un cran modifie le temps sans relancer le délai de 3 s (MOD-01). | |
-| E18 | Firmware : décompte de 45 min. Regarder au départ, à 44:30, puis donner un cran de molette, puis un deuxième. | Complet pendant 15 s, puis « 44:-- ». Le premier cran montre les secondes sans rien changer, même si la molette reste tenue un moment ; le deuxième règle. | |
+| ~~E16~~ | ~~Firmware : décompte de 5 min. Regarder l'affichage à 4:30, puis sous 2:00.~~ | Remplacée par I1 à I4 (étape 4 du plan, trois niveaux). | |
+| ~~E17~~ | Remplacée par J1 (étape 5 du plan). ~~Firmware : pendant un décompte en « 04:-- », donner un cran de molette.~~ | Les secondes réapparaissent tout de suite avec la nouvelle valeur, pendant 5 s, puis retour à « mm:-- ». Rappel : une fois le décompte parti, un cran modifie le temps sans relancer le délai de 3 s (MOD-01). | |
+| ~~E18~~ | Remplacée par J2 (étape 5 du plan). ~~Firmware : décompte de 45 min.~~ Regarder au départ, à 44:30, puis donner un cran de molette, puis un deuxième. | Complet pendant 15 s, puis « 44:-- ». Le premier cran montre les secondes sans rien changer, même si la molette reste tenue un moment ; le deuxième règle. | |
 | E19 | Firmware : décompte de 25 min. | Toujours en affichage complet (réduit seulement au-delà de 30 min). | |
 | E20 | Firmware, en Veille, **USB débranché** : attendre 1 min, puis molette haut. Recommencer avec le bouton sous la molette. | Molette haut : réglage « 00:05 ». Bouton : « RAPPEL 01:00 ». Pas de redémarrage à froid (correction du maintien du GPIO 12 au réveil). | |
 | E21 | Firmware : régler une valeur. | « AVANT DÉPART » remplace « TOTAL » pendant le délai de 3 s, sans clignotement ; « TOTAL » revient au départ du décompte. | |
@@ -139,6 +139,39 @@ le délai de démarrage, plus rien ne le signale jusqu'à la jauge de l'étape 6
 |---|---|---|---|
 | H1 | Firmware : régler une globale de quelques minutes avec un rappel, et regarder l'écran à 1 m, puis à 2 m. | Le grand chiffre se lit tout de suite comme le temps total, sans libellé ; le rappel se distingue bien en dessous. || OK (29/11/2026) : lisible, le grand chiffre se lit comme le total ; écrans de référence relus par Benoît. |
 | H2 | Laisser partir le décompte. | Pendant le délai de démarrage, l'écran reste celui du réglage (attendu à cette étape) ; le décompte part comme avant. Bande du haut vide. || OK. |
+
+## Étape 4 du plan : trois niveaux d'affichage par minuterie
+
+Chaque minuterie affiche son temps restant au niveau précis (`01:43`), dizaine
+(`05:2-`) ou minute (`32:--`), selon son propre temps restant (INK-01 à
+INK-05), le rappel jamais moins précis que la globale (INK-04) : globale précise jusqu'à 2 min, minute à partir de 20 min ; rappel
+précis jusqu'à 20 s, minute à partir de 10 min ; dizaine entre les deux. Les 15 premières secondes du
+décompte et les 5 s après un réglage restent en précis (INK-10, INK-13). La
+première pression sur un affichage partiel montre encore les secondes sans
+régler, dès qu'une des deux minuteries est partielle : la règle par minuterie
+arrive à l'étape 5.
+
+| # | Faire | Attendu | Résultat |
+|---|---|---|---|
+| I1 | Firmware : globale 25 min (ou 21 min : au-delà de 20 min, la molette va par pas de 1 min), sans rappel. Regarder au départ, après 15 s, puis vers 20:00 restantes. | Précis pendant 15 s, puis « 24:-- » ; une mise à jour par minute (journal) ; « 20:-- » jusqu'à 20:00, puis directement « 19:5- » au passage de 19:59, et une mise à jour toutes les 10 s. | Premier essai (29/11/2026) : conforme, mais « 20:0- » pendant une seconde à 20:00 ne servait à rien ; règle d'INK-05 changée (commit suivant). Refait avec 21 min : OK, « 20:-- » puis « 19:5- ». |
+| I2 | Firmware : globale 2:30, rappel 1 min. Regarder après 15 s, puis vers 2:00 restantes. | Globale « 02:1- », rappel « 00:4- » ; à 2:00, la globale passe à « 02:00 » et le rappel passe en précis en même temps (INK-04 : jamais moins précis que la globale). | Premier essai (29/11/2026) : conforme à la règle d'alors (rappel en dizaine à côté d'une globale précise), jugé déroutant ; INK-04 changé. Refait (29/11/2026) : OK, les deux passent en précis à 2:00. |
+| I3 | Firmware : même réglage ; laisser venir le rappel, l'acquitter, regarder le rappel repartir. | Rappel inversé et « 00:00 » pendant l'alerte ; après l'acquittement, la globale est précise (vers 1:29) : le rappel repart en précis aussi (« 01:00 », « 00:59 »…). | OK (29/11/2026) : rappel à 01:00 au premier appui, puis précis 5 s (rémanence du réglage, INK-12). |
+| I4 | Lisibilité, à 1 m puis à 2 m : « 24:-- », « 07:4- », « 00:5- ». | Les tirets se comprennent comme des chiffres masqués, pas comme un défaut d'écran ; pas de trace après le passage d'un niveau à l'autre. | Vu pendant I1 à I3 : lisible, rien de signalé. |
+
+## Étape 5 du plan : précision temporaire et première pression
+
+Le premier cran ne montre les secondes sans régler que si la minuterie qu'il
+règle est en niveau partiel : la molette regarde la globale, le bouton
+regarde le rappel (INK-14). Les deux minuteries passent alors en précis pendant
+5 s, relancées à chaque appui (INK-12), et tout cran pendant ces 5 s règle
+(INK-15). Un rappel à l'arrêt se règle au premier appui.
+
+| # | Faire | Attendu | Résultat |
+|---|---|---|---|
+| J1 | Firmware : globale 36 min, rappel 10 min (la liste n'a pas 6 min). Après 15 s (« 35:-- », « 09:4- »), un cran de molette, puis dans la foulée un appui sur le bouton. | Le cran de molette montre les secondes des deux minuteries sans rien changer ; l'appui sur le bouton change le rappel tout de suite. 5 s après le dernier appui, retour aux niveaux. | OK (29/11/2026) : révélation, puis rappel 10 → 15 min tout de suite, retour aux niveaux 5 s après le dernier appui (journal). Pendant la rémanence, une mise à jour toutes les 0,5 s (rappel décalé sur la grille de la globale, PLAN.md, section 3), sans clignotement visible. |
+| J2 | Molette tenue en haut après le cran de révélation (globale en « mm:-- »), puis relâchée. | Rien ne change tant que la molette reste tenue ; 5 s après le cran, retour à « mm:-- » ; un nouvel appui règle (E18). | Premier essai (29/11/2026) : rien ne change pendant le maintien (OK), mais l'écran reste figé sur « 35:45 » jusqu'au changement de minute : la fin de la rémanence tombait pendant la mise à jour de l'écran et le réveil, compté depuis l'heure présente, la sautait. Corrigé (prochain réveil compté depuis l'image affichée, test GEN_05_INK_13_J2). Refait (29/11/2026) : OK. |
+| J3 | Firmware : globale 36 min, sans rappel. Après 15 s, un appui sur le bouton. | Le rappel passe à 01:00 au premier appui, sans révélation. | OK (29/11/2026). |
+| J4 | Firmware : globale 1:30, rappel 1 min. Après 15 s (globale précise « 01:1x », donc rappel précis aussi, INK-04), un cran de molette, puis un appui sur le bouton. | Le cran de molette règle la globale tout de suite et l'appui sur le bouton règle le rappel tout de suite : aucune révélation quand la globale est précise. | OK (29/11/2026). |
 
 ## Soirée suivante : alimentation et horloge BM8563 (propositions, à valider par Benoît)
 

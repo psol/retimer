@@ -83,20 +83,30 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   `04:09`. Une version antérieure arrondissait l'affichage vers le haut ou vers
   le bas : cela dérouta à l'usage et c'est exclu.
 
-- **INK-04. Les minuteries sont indépendantes.** Chaque minuterie suit sa règle
-  de niveau selon son propre temps restant. Exemple : globale `01:59` (précis)
-  avec rappel `00:5-` (dizaine). Les deux niveaux se combinent librement.
+- **INK-04. Les minuteries suivent chacune leur règle, le rappel jamais moins
+  précis que la globale.** Chaque minuterie suit sa règle de niveau selon son
+  propre temps restant (INK-05), avec une exception : quand la globale est en
+  précis, le rappel l'est aussi. L'écran se met alors à jour chaque seconde de
+  toute façon ; un rappel en dizaine à côté d'une globale qui défile à la
+  seconde n'économise rien et déroute (essai I2 du 29 novembre 2026, décision
+  de Benoît). L'inverse ne vaut pas : un rappel en précis laisse la globale à
+  son niveau. Exemples : globale `05:4-` (dizaine) avec rappel `00:12`
+  (précis) ; globale `01:59` avec rappel `00:54`, et non `00:5-`.
 
 - **INK-05. Seuils de niveau.** Le niveau se détermine sur la valeur précise s
-  (en secondes) : bornes incluses vers le niveau le plus fin.
+  (en secondes). Le seuil du précis appartient au précis ; le seuil de la
+  minute appartient à la minute, pour que le passage à la dizaine tombe sur un
+  changement de minute.
 
   | Minuterie | précis | dizaine | minute |
   |---|---|---|---|
-  | globale | s ≤ 2 min | 2 min < s ≤ 20 min | s > 20 min |
-  | rappel | s ≤ 20 s | 20 s < s ≤ 10 min | s > 10 min |
+  | globale | s ≤ 2 min | 2 min < s < 20 min | s ≥ 20 min |
+  | rappel | s ≤ 20 s | 20 s < s < 10 min | s ≥ 10 min |
 
-  Exemple : la globale à 20:00 s'affiche `20:0-`, puis `19:5-` ; à 2:00 elle
-  s'affiche `02:00`, donc en précis. Le seuil de 2 min de la globale est
+  Exemple : la globale s'affiche `20:--` jusqu'à 20:00 inclus, puis `19:5-` à
+  19:59 ; à 2:00 elle s'affiche `02:00`, donc en précis. Un passage à 20:00
+  vers `20:0-` ne montrait ce texte qu'une seconde, sans rien apprendre de
+  plus que `20:--` (essai I1 du 29 novembre 2026, décision de Benoît). Le seuil de 2 min de la globale est
   validé en essai ; les autres valeurs sont à valider.
   Le rappel est une tâche (retourner, arroser) qui n'a pas besoin de la même
   précision que la globale.

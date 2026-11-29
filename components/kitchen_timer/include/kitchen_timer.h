@@ -56,11 +56,22 @@ typedef struct {
     /* Démarrage : instant de la dernière action (phase du clignotement). */
     int64_t last_action_ms;
     /*
-     * Décompte : affichage complet jusqu'à cet instant après un réglage
-     * (CST_FULL_DISPLAY_AFTER_ADJUST_MS), pour voir la valeur réglée.
+     * Décompte : les deux minuteries restent en précis jusqu'à cet instant,
+     * au départ (INK-10) et après un réglage (CST_FULL_DISPLAY_AFTER_ADJUST_MS).
      */
     int64_t full_until_ms;
 } ktimer_t;
+
+/*
+ * Niveau d'affichage d'une minuterie (docs/EINK.md, INK-01) : combien de
+ * chiffres de la valeur précise on montre. Hors Décompte, et pour un rappel
+ * sans temps restant à montrer, le niveau est toujours précis (INK-06).
+ */
+typedef enum {
+    LEVEL_PRECISE = 0, /* « 01:43 » */
+    LEVEL_TENS,        /* « 05:2- » */
+    LEVEL_MINUTES,     /* « 32:-- » */
+} ktimer_level_t;
 
 /* Ce que la minuterie rappel montre à l'écran. */
 typedef enum {
@@ -85,8 +96,12 @@ typedef struct {
     bool alert_inverted;
     /* DEM-02 : phase éteinte du clignotement de démarrage imminent. */
     bool blink_hidden;
-    /* MAT-04 : affichage réduit, sans les secondes. */
-    bool reduced;
+    /*
+     * INK-01, INK-04 : niveau de chaque minuterie, chacune selon son temps
+     * restant ; le rappel n'est jamais moins précis que la globale.
+     */
+    ktimer_level_t total_level;
+    ktimer_level_t reminder_level;
     /* CST-06 : instant d'un éclat de la LED, en complément d'une alerte. */
     bool led_flash;
 } ktimer_view_t;
@@ -104,14 +119,15 @@ uint32_t ktimer_advance(ktimer_t *m, int64_t now);
 uint32_t ktimer_set_total(ktimer_t *m, int64_t now,
                           int64_t new_total_ms);
 
-/* Nouvel intervalle de la minuterie rappel ; 0 la désactive (ACQ-02). */
 /*
- * MAT-04 : pendant le décompte, repasse en affichage complet pour
- * CST_FULL_DISPLAY_AFTER_ADJUST_MS, sans rien régler. Sur le CoreInk, le
- * premier cran donné en affichage réduit ne fait que montrer les secondes.
+ * Pendant le décompte, met les deux minuteries en précis pour
+ * CST_FULL_DISPLAY_AFTER_ADJUST_MS, sans rien régler (révélation). Sur le
+ * CoreInk, le premier cran donné sur un affichage partiel ne fait que
+ * montrer les secondes.
  */
 void ktimer_reveal(ktimer_t *m, int64_t now);
 
+/* Nouvel intervalle de la minuterie rappel ; 0 la désactive (ACQ-02). */
 uint32_t ktimer_set_reminder(ktimer_t *m, int64_t now,
                              int64_t new_interval_ms);
 
@@ -123,9 +139,20 @@ void ktimer_view(const ktimer_t *m, int64_t now,
                  ktimer_view_t *view);
 
 /*
- * Instant du prochain réveil nécessaire (GEN-05) : échéance, délai,
- * changement de l'affichage ou phase d'un motif. KTIMER_NEVER en Veille.
+ * Instant du prochain réveil nécessaire (GEN-05, INK-17) : échéance, délai,
+ * changement du texte affiché ou du niveau de l'une des deux minuteries,
+ * fin de la précision temporaire, phase d'un motif. KTIMER_NEVER en Veille.
  */
 int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now);
+
+/*
+ * INK-05 : niveau d'une minuterie à qui il reste remaining_ms, d'après ses
+ * deux seuils (précis ↔ dizaine, dizaine ↔ minute), comparés à la valeur
+ * précise (arrondie à la seconde supérieure) : précis jusqu'au premier seuil
+ * inclus, minute à partir du second inclus, dizaine entre les deux. Le
+ * second seuil doit être un nombre entier de minutes.
+ */
+ktimer_level_t ktimer_level(int64_t remaining_ms, int64_t tens_above_ms,
+                            int64_t minutes_above_ms);
 
 #endif /* KITCHEN_TIMER_H */
