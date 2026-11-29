@@ -120,10 +120,11 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
   - Ensuite : retirer le clignotement devenu inutile (`CST_BLINK_PERIOD_MS`,
     phases éteintes dans `kitchen_timer` et `render`).
 
-- [ ] **7. Complet à l'allumage et à la sortie de la Veille** (INK-20).
-  - Sortir de `eink_display` le compteur de mises à jour partielles et la
+- [x] **7. Complet à l'allumage et à la sortie de la Veille** (INK-20).
+  - Sortir du pilote le compteur de mises à jour partielles et la
     décision « complet » (CLAUDE.md : la logique testable ne reste pas dans un
-    pilote) : `controller` décide, avec la borne `CST_DISPLAY_PARTIALS_BEFORE_FULL`
+    pilote) : fait dans `eink_display/eink_refresh.c`, sans matériel (choix de
+    Benoît : la règle vient de l'e-ink, pas de `controller`), qui décide, avec la borne `CST_DISPLAY_PARTIALS_BEFORE_FULL`
     (300), et le pilote reçoit seulement l'ordre complet ou partiel.
   - Le premier affichage après un allumage ou un réveil de la veille profonde
     est un rafraîchissement complet, qui remet le compteur de partiels à zéro.
