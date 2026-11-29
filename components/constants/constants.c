@@ -25,7 +25,7 @@ const cst_acceleration_t CST_ACCELERATION[] = {
 };
 const size_t CST_ACCELERATION_COUNT = COUNT_OF(CST_ACCELERATION);
 
-/* CLAUDE.md : arrêt, 1, 2, 3, 5, 10, 15, 20, 30, 45, 60, 90, 120 min. */
+/* docs/EINK.md, section 10 : arrêt, 1, 2, 3, 5, 10, 15, 20, 30, 45, 60, 90, 120 min. */
 const int64_t CST_REMINDER_INTERVALS_MS[] = {
     0,
     1 * MINUTE_MS,

@@ -127,9 +127,13 @@ Certitude : principe général (général) ; durées (carte).
 - Durée annoncée : 2 s pour un rafraîchissement complet, 0,26 s pour un partiel
   (doc, GDEY0154D67).
 - La documentation recommande d'**éviter les rafraîchissements fréquents
-  prolongés** et d'espacer d'environ 15 s. Une minuterie qui affiche les
+  prolongés** et d'espacer (page M5Stack CoreInk, Tutorial > Notes :
+  « The recommended refresh interval is (15s / time) », formule ambiguë que
+  nous lisons « toutes les 15 s »). Le guide d'usage Good Display et la FAQ
+  Waveshare donnent 180 s, pour le rafraîchissement complet (voir EINK.md,
+  section 6). Une minuterie qui affiche les
   secondes rafraîchit chaque seconde : c'est exactement le point 1 des essais
-  de CLAUDE.md. L'affichage réduit « 12:-- » (MAT-04) ramène le rythme à une
+  de CLAUDE.md. Les niveaux dizaine et minute de l'affichage (« 05:2- », « 12:-- », MAT-04, EINK.md) ramènent le rythme à une
   fois par minute pendant l'essentiel du décompte.
 - Un rafraîchissement complet périodique efface les traces : sa période est une
   constante (`CST_ECRAN_RAFRAICHISSEMENT_COMPLET`), à régler en essai.
@@ -162,11 +166,11 @@ Recommandations de la fiche du **GDEY0154D67** (Good Display, rév. 1.2, avril
 - chaleur, humidité, soleil et lumière fluorescente dégradent la dalle.
 
 Estimation (lecture Claude, non mesurée) : à un partiel par seconde, une heure
-de cuisson fait 3 600 rafraîchissements ; avec l'affichage réduit « :-- » (un
-par minute), 60. Si la limite d'un million de cycles est exacte, l'usure par
+de cuisson fait 3 600 rafraîchissements ; avec l'affichage par niveaux (« :-- » : un
+par minute, voir EINK.md), 60. Si la limite d'un million de cycles est exacte, l'usure par
 nombre de cycles n'est pas le premier risque : la rémanence, les UV et la
-température passent avant. Une mesure directe (compteur de rafraîchissements
-en mémoire RTC, affiché au diagnostic) est prévue dans les essais.
+température passent avant. Aucune mesure directe n'est prévue (décision de
+Benoît, 29/11/2026).
 
 ## 3. Alimentation
 
@@ -362,7 +366,7 @@ puce est toujours alimentée. Chaque échange I²C (quelques octets) dure de
 actuelle, réveil par l'horloge lente et les broches RTC ; (B) veille légère
 pendant les décomptes, réveil par INT sur GPIO 19 (alarme ou minuterie de la
 BM8563) ; (C) extinction complète avec alarme de la BM8563 (réserves
-ci-dessus). Voir PLAN.md, section 6.3.
+ci-dessus). Voir PLAN.md, section 3.
 
 ## 5. Buzzer
 
@@ -421,7 +425,7 @@ Ce que l'on en tire :
   « :-- » est donc modeste (remarque 8 de la soirée 2) ; ce qui coûte, c'est
   de **garder le processeur éveillé** pendant les 330 ms d'attente de l'écran,
   d'où la priorité donnée à la veille légère pendant l'attente (PLAN.md,
-  section 6.3).
+  section 3).
 - **Une alarme non acquittée coûte cher** : tant que le drapeau d'alarme du
   BM8563 n'est pas effacé, INT reste à 0 et les rappels R38 et R37 tirent
   plusieurs centaines de µA. Effacer le drapeau tout de suite après le réveil.

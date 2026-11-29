@@ -1,7 +1,7 @@
 /*
  * Réglage des minuteries : pas selon la valeur de départ et accélération
  * (REG-01 à REG-04, CST-03, CST-04), liste des intervalles de rappel
- * (CLAUDE.md, « Interface réduite »).
+ * (docs/EINK.md, section 10).
  *
  * Fonctions pures : elles calculent une nouvelle valeur à partir de la
  * valeur affichée, sans rien savoir de la minuterie ni du matériel.

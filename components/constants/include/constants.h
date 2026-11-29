@@ -58,7 +58,7 @@ extern const size_t CST_TOTAL_TIER_COUNT;
 
 /*
  * Sur le CoreInk, l'accélération dépend de la durée du maintien de la
- * molette (CLAUDE.md, « Interface réduite »). Chaque ligne donne, à partir
+ * molette (docs/EINK.md, section 10). Chaque ligne donne, à partir
  * d'un nombre de répétitions, le multiplicateur du pas.
  * Exemple avec un pas de 5 s : 5 s, puis 10 s, puis 30 s.
  */
@@ -78,12 +78,12 @@ extern const size_t CST_ACCELERATION_COUNT;
 #define CST_DEBOUNCE_MS 20
 
 /*
- * Interface réduite du CoreInk (CLAUDE.md) : le bouton du rappel est aussi le
+ * Interface réduite du CoreInk (docs/EINK.md, section 10) : le bouton du rappel est aussi le
  * bouton marche. Un appui maintenu aussi longtemps éteint l'appareil.
  */
 #define POWER_OFF_HOLD_MS 3000
 
-/* ---- Intervalles de rappel (CLAUDE.md, interface réduite) --------------- */
+/* ---- Intervalles de rappel (docs/EINK.md, section 10) --------------- */
 
 /* Liste parcourue par le bouton sous la molette ; 0 = arrêt (ACQ-02). */
 extern const int64_t CST_REMINDER_INTERVALS_MS[];
@@ -138,7 +138,7 @@ extern const size_t CST_REMINDER_INTERVAL_COUNT;
  * 0 : pas de clignotement. Sur le CoreInk, l'écran e-ink est trop lent pour
  * que le clignotement se voie (soirée 2) : des rafraîchissements qui
  * consomment sans se voir. Le démarrage imminent est signalé par le libellé
- * fixe « AVANT DÉPART » (CLAUDE.md, « Interface réduite »).
+ * fixe « AVANT DÉPART » (docs/EINK.md, section 10).
  */
 #define CST_BLINK_PERIOD_MS 0
 

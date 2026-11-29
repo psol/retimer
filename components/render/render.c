@@ -459,7 +459,7 @@ void render_draw(render_image_t *im, const ktimer_view_t *view,
         battery_indicator(im);
     }
 
-    /* Alertes à l'écran (CLAUDE.md) : zone du rappel ou écran entier. */
+    /* Alertes à l'écran (docs/EINK.md, INK-41) : zone du rappel ou écran entier. */
     if (view->end_alert && view->alert_inverted) {
         invert_rows(im, 0, RENDER_HEIGHT - 1);
     } else if (view->reminder_alert && view->alert_inverted) {

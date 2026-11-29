@@ -67,7 +67,7 @@ static bool low_battery = false;
 static int64_t last_battery_measure = INT64_MIN / 2;
 
 /*
- * Bouton du rappel maintenu (c'est aussi le bouton marche, CLAUDE.md) :
+ * Bouton du rappel maintenu (c'est aussi le bouton marche, docs/EINK.md, section 10) :
  * message à l'écran, puis extinction. Sur USB, la carte reste alimentée :
  * on repart alors de la Veille, comme après une coupure (ERR-08).
  */

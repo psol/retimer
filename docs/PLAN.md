@@ -1,300 +1,187 @@
 # Retimer : plan de réalisation
 
-Version de travail du 23 novembre 2026. Ce plan décrit comment passer du
-prototype de 2020 à une version préliminaire de la nouvelle minuterie, l'essayer
-en cuisine, puis la corriger. Il s'appuie sur [SPEC.md](../SPEC.md) (les besoins)
-et [CLAUDE.md](../CLAUDE.md) (matériel provisoire M5Stack CoreInk, interface
-réduite, chaîne ESP-IDF, architecture modulaire). Il ne modifie pas SPEC.md.
+Ce plan ne garde que ce qui reste à faire. L'archivage du prototype de 2020, le
+README et les étapes 0 à 4 (chaîne, logique métier, pilotes CoreInk,
+assemblage) sont faits. La méthode de test, d'essai et de versions est dans
+[DEVELOPMENT.md](DEVELOPMENT.md). Les besoins sont dans [SPEC.md](../SPEC.md),
+le matériel provisoire et l'architecture dans [CLAUDE.md](../CLAUDE.md),
+l'affichage e-ink et les commandes dans [EINK.md](EINK.md).
 
-Sommaire :
+Chaque étape a sa case : on la coche quand l'étape est réalisée, c'est-à-dire
+fusionnée dans `master` avec ses tests sur l'hôte et, si elle touche le
+matériel, sa vérification sur la carte (`verifications-carte.md`). Une étape =
+une pull request. Les commits, les tests et le code citent les identifiants
+`INK-xx`, `CMD-xx`… concernés. Les étapes se font dans l'ordre : la première
+simplifie toutes les autres.
 
-1. Archivage du prototype de 2020
-2. README
-3. Étapes de développement
-4. Tests techniques
-5. Tests d'usage (essais d'utilisation)
-6. Rapport d'essai et phase de correctifs
-7. Versions et branches
+**Tests automatiques, pour chaque étape** : tout changement qui peut se tester
+sur l'hôte met à jour les tests de `test/host` dans la même pull request (tests
+nouveaux ou modifiés, images de référence du rendu relues par Benoît, noms de
+tests portant l'identifiant du besoin). Le test doit échouer sans le
+changement. Seule exception prévue : le rafraîchissement toutes les 24 h
+(étape 9), qui ne se teste pas tel quel. Ce qui ne se teste que sur la carte a sa
+vérification dans `verifications-carte.md`. À partir de l'étape 2, chaque étape
+retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
 
----
+## 1. Étapes d'implémentation
 
-## 1. Archivage du prototype de 2020
+- [ ] **1. Rendu directement dans le tampon d'affichage** (changement technique,
+  remarque de Benoît du 24 novembre 2026).
+  Aujourd'hui `render` dessine en « 1 = noir » et le pilote `eink_display`
+  recopie chaque ligne en l'inversant pour le contrôleur, et en produit un
+  négatif pour le rafraîchissement complet.
+  - Passer à `render` une option de rendu (polarité des points, rendu en
+    négatif). Le pilote déclare sa polarité ; `main` fait le branchement ;
+    `render` reste indépendant du contrôleur.
+  - Le pilote envoie le tampon tel quel (plus de copie inversée ligne à
+    ligne) ; le négatif du rafraîchissement complet est un second rendu.
+  - Tests sur l'hôte : le rendu dans chaque polarité est le complément bit à
+    bit de l'autre ; les images de référence existantes ne changent pas.
+  - Carte : les écrans sont identiques avant et après (complet, partiel,
+    alerte inversée).
+  - Fin : plus aucune inversion dans `eink_display.c`.
 
-### Les deux options
+- [ ] **2. Contrôle de couverture des besoins `INK-xx`** (`tools/coverage.py`,
+  CI). Placé tôt pour servir de filet à toutes les étapes suivantes.
+  - Le script lit les besoins de `docs/EINK.md` (les lignes `- **INK-xx.**`, hors
+    besoins barrés) comme il lit déjà ceux de la partie 1 de SPEC.md, et
+    échoue si un besoin n'est cité par aucun nom de test (`test_INK_03_…`).
+  - Trois exceptions, chacune avec sa raison dans le script : les besoins de
+    pure description (par exemple INK-02), ceux qui ne se vérifient que sur la
+    carte (renvoi vers `verifications-carte.md`), et ceux **pas encore
+    implémentés**, avec le numéro de l'étape qui les couvre. Chaque étape
+    retire ses besoins de cette dernière liste en même temps qu'elle ajoute
+    leurs tests : la liste se vide au fil du plan, et un besoin oublié fait
+    rougir la CI.
+  - Les besoins `INK-xx` **déjà implémentés** sont marqués comme tels : leurs
+    tests existants sont renommés ou complétés pour citer l'identifiant (par
+    exemple INK-10, INK-21, INK-30, INK-40, INK-41) ; ils ne figurent dans
+    aucune liste d'exceptions. Exception : la borne de 300 partiels (INK-20) est
+    comptée dans le pilote `eink_display`, qui n'a pas de test sur l'hôte ; INK-20
+    reste donc « pas encore implémenté » (étape 7), qui sort ce compteur du
+    pilote.
+  - Tests : le script affiche le décompte comme pour SPEC.md ; vérifier qu'un
+    besoin sans test et hors liste le fait échouer.
+  - Fin : la CI est verte avec la liste initiale, qui contient tous les INK
+    non encore couverts.
 
-| Option | Principe | Avantages | Inconvénients |
-|---|---|---|---|
-| **A. Tag puis suppression** | On pose un tag sur le dernier état du prototype, puis on supprime ses fichiers de la branche de développement. | Pratique la plus courante. L'arborescence de la nouvelle version reste propre. Le prototype reste consultable, téléchargeable et restaurable en une commande (`git checkout v1.1`). Rien n'est perdu : tout l'historique reste dans Git. | Le prototype n'est plus visible en parcourant les fichiers : il faut passer par le tag (lien dans le README). |
-| B. Dossier `archive/` | On déplace les fichiers dans un dossier. | Visible tout de suite. | Du code mort dans l'arborescence, qui encombre les recherches, les outils (CI, analyse) et les sessions d'IA, qui le lisent comme s'il était actuel. L'historique Git le conserve déjà : c'est un doublon. |
+- [ ] **3. Disposition sans libellé pour la globale** (INK-50, INK-52).
+  - Retirer les libellés « TOTAL » et « AVANT DÉPART » de `render` ; les
+    libellés « RAPPEL », « FIN » et ceux de la veille restent.
+  - **Régression temporaire acceptée** : sans « AVANT DÉPART », le test de
+    DEM-02 de `test_render.c` échoue jusqu'à l'étape 6, qui rétablit un signal
+    de démarrage imminent avec la jauge. Pour que la CI reste verte, ce test
+    est ignoré explicitement (`TEST_IGNORE_MESSAGE` d'Unity, avec le numéro de
+    l'étape 6 dans le message) et réactivé à l'étape 6. C'est une exception
+    décidée par Benoît, pas un test supprimé.
+  - Réserver en haut de l'écran une bande libre, à gauche pour la jauge, à
+    droite pour la batterie, à la même hauteur (INK-52).
+  - Tests : images de référence du rendu mises à jour et relues par Benoît.
+  - Carte : lisibilité de la disposition sans libellé.
 
-**Ce qui se fait le plus : l'option A.** Un dossier d'archive se rencontre surtout
-dans les projets sans gestion de version, ou quand l'ancien code doit continuer à
-être compilé à côté du nouveau, ce qui n'est pas le cas ici : le code de 2020
-fonctionne sur la carte de l'époque, flashée avec CircuitPython 5.3, mais la
-nouvelle version ne le réutilise pas.
+- [ ] **4. Trois niveaux d'affichage par minuterie** (INK-01 à INK-06, INK-13,
+  INK-16, INK-17 ; MAT-04, CST-08).
+  - `kitchen_timer` rend, pour chaque minuterie, son niveau (précis, dizaine,
+    minute) à la place de l'indicateur unique « réduit » ; niveaux seulement
+    en Décompte ; rappel à l'arrêt ou consommé : pas de niveau.
+  - Constantes : seuils de la globale (2 min, 20 min) et du rappel (20 s,
+    10 min) ; retrait de `CST_REDUCED_ABOVE_MS` et de l'ancien seuil commun.
+  - `render_format_duration` : format dizaine (`05:2-`), format minute
+    (`32:--`, `1:32:--`), règle des tirets sur la valeur précise (INK-03).
+  - Prochain réveil : pour chaque minuterie, prochain changement de la valeur
+    affichée (toutes les 10 s en dizaine) et prochain changement de niveau.
+  - Tests : exemples d'INK-03 et INK-05 (`32:--`, `04:1-`, `20:0-`, `02:00`),
+    indépendance des deux minuteries (`01:59` et `00:5-`), réveils.
+  - Carte : remplacer C9 et E16 de `verifications-carte.md`.
 
-### Solution retenue : option A
+- [ ] **5. Précision temporaire et première pression** (INK-10, INK-12,
+  INK-14, INK-15).
+  - Rémanence du réglage de 5 s et 15 s de départ : les deux minuteries en
+    précis, relancées à chaque réglage.
+  - Première pression : décidée par le niveau de la minuterie réglée (molette :
+    globale ; bouton : rappel) ; rappel à l'arrêt : règle tout de suite ; les
+    répétitions d'une molette tenue ne règlent pas après une révélation.
+  - Tests : exemples d'INK-15 (globale `35:--` et rappel `05:2-`).
+  - Carte : adapter E17 et E18.
 
-Constat sur le dépôt :
+- [ ] **6. Jauge de démarrage** (INK-32 à INK-37 ; DEM-02, ETA-03 ; CST-01).
+  - Délai de démarrage porté à 4 s (`CST_START_DELAY_MS`, CST-01 de SPEC.md) :
+    la jauge pleine compte un cran de moins que de secondes, donc 3 crans.
+  - `kitchen_timer` rend le cran de la jauge (un par seconde ; la jauge
+    pleine compte « délai en secondes − 1 » crans), remis à zéro à chaque réglage ;
+    prochain réveil chaque seconde pendant le délai.
+  - `render` dessine la ligne et son remplissage dans la bande libre de
+    gauche ; pas de jauge pendant le décompte.
+  - Tests : 3 crans pour 4 s, 5 crans pour 6 s, jauge qui disparaît au
+    démarrage, vidage par un réglage ; réactiver le test de DEM-02 ignoré à
+    l'étape 3.
+  - Carte : traces et lisibilité ; décider si un complet est nécessaire au
+    vidage ou à la fin du délai (INK-36), puis ajuster EINK.md.
+  - Ensuite : retirer le clignotement devenu inutile (`CST_BLINK_PERIOD_MS`,
+    phases éteintes dans `kitchen_timer` et `render`).
 
-- un tag `v1.0` existe déjà, sur le commit `1b45b58` (« Minimal set of
-  features », 23 mai 2020) ;
-- `master` a un commit de plus, `de68c8c` (« Photo added », 26 mai 2020) : la
-  photo, son lien dans le README, et une petite correction de `code.py`
-  (couleur des libellés).
+- [ ] **7. Complet à l'allumage et à la sortie de la Veille** (INK-20).
+  - Sortir de `eink_display` le compteur de mises à jour partielles et la
+    décision « complet » (CLAUDE.md : la logique testable ne reste pas dans un
+    pilote) : `controller` décide, avec la borne `CST_DISPLAY_PARTIALS_BEFORE_FULL`
+    (300), et le pilote reçoit seulement l'ordre complet ou partiel.
+  - Le premier affichage après un allumage ou un réveil de la veille profonde
+    est un rafraîchissement complet, qui remet le compteur de partiels à zéro.
+  - Tests sur l'hôte : le complet à la 300e mise à jour partielle (borne
+    ramenée à une petite valeur dans le test), au démarrage, à la sortie de la
+    Veille, aux entrées et sorties d'alerte ; INK-20 sort de la liste « pas
+    encore implémentés » de `coverage.py`.
+  - Carte : constater le complet au réveil ; vérifier l'effet sur le « premier
+    appui perdu au réveil » de la section 3.
 
-On **ne déplace pas** `v1.0` : modifier un tag déjà publié est une mauvaise
-pratique (les copies existantes gardent l'ancien). On ajoute un tag pour le
-dernier état :
+- [ ] **8. Indicateur de batterie** (CMD-08, CST-09, CST-11, ERR-07 ;
+  INK-53).
+  - Constater ce que la carte fournit : la tension est mesurée ; les états
+    « en charge » et « chargée » (accord de Benoît) sont-ils lisibles (chargeur
+    TP4057, schéma, tension du port USB) ? Sinon, le dire à Benoît avant de
+    continuer (CMD-08 est conditionnelle à l'information disponible).
+  - `controller` : niveaux de CST-11 (en charge, chargée, 66 %, 33 %, moins de
+    10 %) à la place du seul seuil `CST_LOW_BATTERY_MV` ; CST-09 aligné.
+  - **Calibrage sur la carte** des seuils en millivolts pour 66 %, 33 % et 10 % :
+    mesurer la tension de la batterie LiPo de 390 mAh à ces niveaux de charge
+    (ou prendre la courbe de décharge, vérifiée par une mesure), puis inscrire
+    les valeurs dans la table de constantes (CST-11). Les niveaux « en charge »
+    et « chargée » ne dépendent pas de ces seuils.
+  - `render` : icône de batterie en haut à droite, sans chiffre, hors Veille,
+    mise à jour seulement au changement de niveau.
+  - Retirer CMD-08 de `NOT_ON_HOST` dans `tools/coverage.py` et le tester.
+  - Carte : branché, chargé, sur batterie.
 
-1. **Tag annoté `v1.1`** sur `de68c8c` (le `master` actuel), avec le message
-   « Prototype CircuitPython sur Adafruit PyBadge (2020), dernier état avant la
-   nouvelle version ». Tag poussé sur GitHub.
-2. **Release GitHub** sur ce tag (facultatif, recommandé) : une page visible
-   avec une archive zip et un résumé du prototype.
-3. **Suppression sur la branche de développement**, en un commit dédié :
-   - `code.py` et `fonts/Noto-18.bdf` (code et police du prototype) ;
-   - les entrées propres à CircuitPython dans `.gitignore` (`boot_out.txt`,
-     `lib`, `.fseventsd`, `.metadata_never_index`, `.Trashes`), remplacées par
-     celles d'ESP-IDF (`build/`, `sdkconfig.old`, `managed_components/`…).
-4. **On garde** : `LICENSE`, `.gitattributes`, et la photo
-   `img/retimer_1055.jpg`, déplacée dans `docs/img/` : elle illustre la première
-   version dans le nouveau README.
-5. **CLAUDE.md** : la phrase « le prototype reste dans le dépôt comme référence
-   historique » devient « le prototype est archivé sous le tag `v1.1` ».
-6. Le README renvoie au tag : `https://github.com/psol/retimer/tree/v1.1`.
+- [ ] **9. Rafraîchissement complet toutes les 24 h** (INK-22).
+  - Choisir le mécanisme, d'abord en Veille (réveil de la veille profonde par
+    la minuterie de l'ESP32) puis à l'arrêt (réveil par l'alarme du BM8563,
+    à mesurer : section 3, options A à C et essais F de
+    `verifications-carte.md`). Si l'arrêt ne peut pas réveiller la carte, le
+    dire à Benoît avant de continuer.
+  - Test : un délai de 24 h ne se teste pas tel quel. Définir un test ad hoc à
+    cette étape (par exemple la décision « 24 h écoulées » avec un temps
+    simulé sur l'hôte, et une durée réduite sur la carte).
+  - Carte : réveil après 24 h (ou durée réduite en essai), puis retour en
+    veille.
 
-Pour retrouver le prototype : `git checkout v1.1`, ou le lien du tag sur GitHub.
+- [ ] **10. Vérification d'ensemble et mise à jour des documents.**
+  - Tous les tests de `test/host` à jour et au vert ; recette technique
+    complète (DEVELOPMENT.md, section 1.4) sur la carte.
+  - `verifications-carte.md` et `docs/coreink.md` à jour ; renvois vers
+    EINK.md corrects.
+  - Version d'essai suivante taguée (DEVELOPMENT.md, section 4) : numéro à
+    décider avec Benoît.
 
-`master` ne change qu'à la fusion de la pull request de la branche de
-développement (section 7).
+## 2. Étapes suivantes
 
-**À valider par Benoît avant exécution** : la poussée du tag et la suppression
-des fichiers.
+- [ ] **11. Essais d'utilisation, tour suivant.** Quelques jours en cuisine
+  (DEVELOPMENT.md, section 2). Livrable : rapport d'essai.
+- [ ] **12. Correctifs.** Tri du rapport, corrections, constantes, évolutions
+  de SPEC.md avec l'accord de Benoît (DEVELOPMENT.md, section 3).
+- [ ] **13. Bilan matériel.** Décision e-ink ou Sharp Memory LCD, à partir des
+  points d'observation de DEVELOPMENT.md, section 2.1. Livrable : note de décision.
 
-## 2. README
-
-Le README reste en anglais. Un projet sur GitHub est lu par des visiteurs de
-passage : il présente le projet, il ne remplace ni SPEC.md ni CLAUDE.md.
-
-Contenu (le brouillon est sur la branche) :
-
-1. **Retimer** en une phrase : une minuterie de cuisine qui décompte le temps
-   total et rappelle régulièrement d'agir (retourner les légumes, arroser la
-   viande).
-2. **Version 1 (2020)** : prototype CircuitPython sur Adafruit PyBadge, un
-   « retimer » qui se relance et deux minuteries simples, commande sans les mains
-   par le capteur de luminosité. Ce qu'il a validé (l'utilité du rappel
-   régulier) et ses limites (autonomie, capteur peu fiable en faible lumière,
-   code lié à CircuitPython 5.3 : il fonctionne toujours sur la carte de
-   l'époque, mais une carte neuve avec un CircuitPython récent demanderait un
-   portage). Photo et lien vers le tag `v1.1`.
-3. **Version 2 (en cours)** : objectifs : une minuterie globale et une minuterie
-   rappel, pas de modes ni de bouton de démarrage, alertes non intrusives,
-   autonomie maximale (microcontrôleur en veille), tout sur l'appareil. Matériel
-   provisoire M5Stack CoreInk pour essayer l'e-ink en cuisine. Liens vers
-   SPEC.md et CLAUDE.md (en français, signalé).
-4. **Built with AI** : le choix de développer avec Claude Code et la méthode :
-   spécification d'abord, identifiants d'exigences cités jusque dans les tests,
-   règles de travail dans CLAUDE.md, décisions et relectures humaines, essais
-   en cuisine par une personne.
-5. **Project layout**, **Building** (ESP-IDF, Mac Apple Silicon natif) et
-   **Running the tests** : ajoutés quand le code existera (étapes 1 et 2).
-6. **License** : inchangée.
-
-## 3. Étapes de développement
-
-Chaque étape se termine par une pull request relue par Benoît. Les exigences
-couvertes sont citées dans les commits et les tests.
-
-| Étape | Contenu | Livrable | Fin d'étape |
-|---|---|---|---|
-| **0. Préparation** | Archivage (section 1), README (section 2), ce plan. Pas de code applicatif. | PR de documentation. | PR fusionnée dans `master`. |
-| **1. Chaîne et squelette** | Installer ESP-IDF et esptool natifs arm64 sur le Mac, vérifier avec `file`. Projet ESP-IDF vide avec les composants de CLAUDE.md (en-têtes seulement). Projet de tests sur l'hôte (section 4). Intégration continue GitHub Actions. Un « bonjour » flashé sur le CoreInk et lu dans `idf.py monitor`. | Dépôt qui compile, CI au vert, procédure d'installation dans le README. | Le CoreInk affiche un texte flashé depuis le Mac, sans Rosetta. |
-| **2. Logique métier, sur l'hôte** | `constants`, `adjust`, `kitchen_timer`, `render`, écrits avec leurs tests, sans carte. Ordre : constantes → reglage (REG, PLG) → minuterie (ETA, DEM, ECH, ACQ, MOD, ERR) → rendu (CMD-05, alertes inversées, clignotement, affichage réduit). | Composants testés ; images de référence du rendu. | Toutes les exigences de la partie 1 applicables au CoreInk ont au moins un test. |
-| **3. Pilotes CoreInk** | `eink_display`, `input`, `signals`, `power`. Chacun avec une petite application de test sur la carte. | Pilotes et applications de test. | Chaque pilote passe sa vérification sur la carte (section 4.3). Consommation en veille mesurée. |
-| **4. Intégration** | `main` : réveil, événements, logique, rendu, prochain réveil, mise en veille. Tests de bout en bout sur la carte. | Version préliminaire `v2.0`. | Recette technique passée (section 4.4). |
-| **5. Essais d'utilisation, tour 1** | Quelques jours en cuisine (section 5). | Rapport d'essai. | Rapport rédigé. |
-| **6. Correctifs** | Tri du rapport, corrections, ajustement des constantes, évolutions de SPEC.md avec l'accord de Benoît (section 6). | `v2.1`, puis nouveau tour d'essai si nécessaire. | Critères de sortie de la section 6. |
-| **7. Bilan matériel** | Décision e-ink ou Sharp Memory LCD, à partir des points d'observation de CLAUDE.md. | Note de décision. | Choix du matériel suivant, ou CoreInk confirmé. |
-
-La logique métier (étape 2) est la plus grosse partie et ne demande pas la
-carte : on peut avancer dessus pendant que la chaîne de flashage se met en
-place.
-
-### Travail sans le Mac ni le CoreInk
-
-Benoît n'a accès au Mac et au CoreInk que le soir. Le travail est donc réparti
-en deux files : la journée, Claude avance dans le cloud sur ce qui ne demande
-ni la carte ni le Mac, et Benoît relit les pull requests depuis son téléphone ;
-le soir, on fait sur le Mac seulement ce qui en a vraiment besoin.
-
-| Sans le Mac (journée, dans le cloud) | Avec le Mac et le CoreInk (soir) |
-|---|---|
-| **Recherche documentaire** sur le CoreInk : brochage de la molette, du bouton, du buzzer et de la LED, contrôleur de l'écran et ses modes de mise à jour partielle, broches capables de réveiller l'ESP32 depuis la veille profonde, mesure de la tension de la batterie. Résultat : une fiche `docs/coreink.md` avec ses sources, qui sert d'entrée aux pilotes. | Installer ESP-IDF et esptool, vérifier qu'ils sont natifs (`file`). |
-| **Étape 1, partie hôte** : squelette du dépôt, projet de tests `test/host/`, intégration continue GitHub Actions (tests sur un runner macOS arm64, compilation du firmware dans l'image Docker d'ESP-IDF). | Flasher le « bonjour » et lire la console : fin de l'étape 1. |
-| **Étape 2 en entier** : `constants`, `adjust`, `kitchen_timer`, `render`, avec leurs tests. Les images du rendu sont jointes aux pull requests, pour relire les écrans sans carte. | — |
-| **Étape 3, premier jet** : pilotes écrits d'après la fiche `docs/coreink.md` et compilés par la CI, mais pas encore vérifiés. | Applications de test des pilotes sur la carte, mesures de consommation, corrections. |
-| **Étape 4** : assemblage dans `main`, compilé par la CI. | Recette technique (section 4.4), tag `v2.0`. |
-| Modèles de journal et de rapport d'essai (`docs/essais/`). | — |
-
-Limites :
-
-- un pilote écrit sans la carte n'est qu'une hypothèse : il n'est réputé
-  fonctionner qu'après sa vérification sur la carte, et il faut s'attendre à
-  des corrections le soir ;
-- la CI vérifie que le firmware compile, pas qu'il tourne ;
-- le temps du soir passe surtout à flasher et observer : il vaut mieux
-  préparer une liste précise de vérifications pour chaque soirée.
-
-## 4. Tests techniques
-
-Les tests techniques vérifient que le logiciel **fait ce que dit SPEC.md**. Ils
-sont automatisés autant que possible et ne demandent pas de cuisiner.
-
-### 4.1 Pourquoi pas seulement un firmware de test suivi sur la console
-
-La pratique Arduino (flasher un programme de test et lire la console) marche,
-mais elle est lente : flasher prend du temps, il faut la carte, et on ne peut pas
-attendre 24 h pour tester une échéance. La pratique courante en embarqué est de
-**séparer la logique du matériel** et de tester la logique **sur l'ordinateur**
-(tests sur l'hôte), en quelques secondes. L'architecture de CLAUDE.md est
-conçue pour cela. Le test sur la carte reste utile, mais seulement pour ce qui
-touche au matériel.
-
-| Niveau | Quoi | Où | Quand |
-|---|---|---|---|
-| Tests unitaires sur l'hôte | `constants`, `adjust`, `kitchen_timer`, `render` | Mac et CI | À chaque modification ; avant chaque commit. |
-| Tests de scénario sur l'hôte | Séquences d'événements complètes (régler, démarrer, rappels, fin) avec une horloge simulée | Mac et CI | Idem. |
-| Compilation du firmware | Projet ESP-IDF complet | CI | À chaque poussée. |
-| Tests sur la carte | Pilotes `eink_display`, `input`, `signals`, `power` | CoreInk, console série | À chaque modification d'un pilote. |
-| Recette technique | Version complète, liste de contrôle | CoreInk | Avant chaque version d'essai. |
-
-### 4.2 Tests sur l'hôte
-
-- **Outil** : [Unity](https://github.com/ThrowTheSwitch/Unity), framework de
-  test en C très répandu en embarqué, celui qu'utilise ESP-IDF. Le même code de
-  test pourra tourner sur la carte si besoin.
-- **Projet** : `test/host/`, un projet CMake indépendant d'ESP-IDF, compilé
-  avec le compilateur du Mac (clang natif arm64) et lancé avec `ctest`. Il ne
-  compile que les composants sans dépendance matérielle : c'est aussi la
-  preuve qu'ils restent portables.
-- **Temps simulé** : `kitchen_timer` reçoit l'heure de l'extérieur (CLAUDE.md). Un
-  test peut donc faire avancer le temps de 24 h en une microseconde et vérifier
-  chaque échéance au milliseconde près (PLG-01, ECH-05, ECH-07, ERR-03).
-- **Traçabilité** : chaque test porte dans son nom l'exigence qu'il vérifie,
-  par exemple `test_ECH_05_rappel_repart_de_l_acquittement`. Un petit script
-  liste les identifiants de la partie 1 sans test.
-- **Rendu** : `render` produit un tampon 200×200. Les tests l'écrivent en image
-  PBM et le comparent à une image de référence enregistrée dans le dépôt (tests
-  d'instantané). On relit ainsi les écrans sans flasher, et on voit toute
-  modification involontaire de l'affichage.
-- **Qualité** : avertissements traités comme des erreurs (`-Wall -Wextra
-  -Werror`), et AddressSanitizer et UndefinedBehaviorSanitizer activés sur
-  l'hôte pour détecter les débordements et calculs indéfinis.
-- **Intégration continue** : GitHub Actions lance les tests sur un runner
-  macOS arm64 (ce qui vérifie aussi GEN-07 pour cette partie) et compile le
-  firmware dans l'image Docker officielle d'ESP-IDF.
-
-### 4.3 Tests sur la carte
-
-Pour les pilotes, on garde la pratique connue, en la structurant : une
-**application de test par pilote** (sous `test/board/`), avec des tests Unity
-qui s'affichent dans `idf.py monitor`, et des vérifications à l'œil ou à
-l'oreille quand l'automatisme n'est pas possible :
-
-- `eink_display` : mise à jour partielle chaque seconde pendant une heure, puis
-  observation des traces ; rafraîchissement complet ; inversion d'une zone ;
-- `input` : anti-rebond, répétition accélérée au maintien de la molette ;
-- `signals` : motifs de sonnerie (CST-05) et LED ;
-- `power` : réveil par minuterie et par chacune des commandes, conservation
-  de l'état en mémoire RTC, et **mesure de la consommation** en veille et
-  éveillé (multimètre ou wattmètre USB), pour estimer l'autonomie.
-
-Plus tard, l'outil `pytest-embedded` d'Espressif peut lire la console
-automatiquement ; il ne vaut l'investissement que si les tests sur la carte se
-multiplient.
-
-### 4.4 Recette technique
-
-Liste de contrôle passée sur le CoreInk avant de remettre une version à
-l'essai : chaque transition du tableau ETA (ETA-10 à ETA-21), les cas d'erreur
-(ERR-01 à ERR-08), un décompte court (PLG-03), un décompte long avec rappels,
-et une nuit en veille. Le résultat est noté dans la pull request de la version.
-
-## 5. Tests d'usage (essais d'utilisation)
-
-Les tests d'usage vérifient que **ce que dit SPEC.md convient en cuisine**. Ils
-ne cherchent pas des bogues (c'est le rôle des tests techniques), mais des
-réponses : les valeurs CST, les comportements OUV, et les points à observer sur
-le CoreInk listés dans CLAUDE.md.
-
-Les deux sortes de tests sont séparées :
-
-| | Tests techniques | Tests d'usage |
-|---|---|---|
-| Question | Le logiciel est-il conforme à la spécification ? | La spécification est-elle la bonne ? |
-| Qui | Automatique, et Claude ou Benoît sur la carte | Benoît, en cuisinant |
-| Quand | En continu | Sur une version d'essai, après la recette technique |
-| Référence | Partie 1 de SPEC.md | Partie 2 de SPEC.md et points d'observation de CLAUDE.md |
-| Résultat | Vert ou rouge | Rapport d'essai |
-| Où c'est rangé | `test/` | `docs/essais/` |
-
-Déroulement d'un tour d'essai :
-
-1. une version taguée (`v2.0`, `v2.1`…), avec ses constantes ;
-2. quelques jours d'utilisation normale, sans forcer les situations ;
-3. un journal court rempli après chaque utilisation (5 minutes) ;
-4. le rapport d'essai rédigé à la fin du tour, à partir du journal.
-
-Un modèle de journal et de rapport sera créé dans `docs/essais/` avant le
-premier tour (étape 4).
-
-## 6. Rapport d'essai et phase de correctifs
-
-### 6.1 Ce qu'on attend du rapport d'essai
-
-Un fichier par tour, `docs/essais/essai-N.md` :
-
-1. **Contexte** : dates, version et commit essayés, valeurs des constantes.
-2. **Journal résumé** : une ligne par utilisation (date, plat, programme
-   réglé, durée, nombre de rappels, incident éventuel).
-3. **Réponses aux questions ouvertes** : pour chaque OUV et CST concerné,
-   ce qui a été observé, la valeur ou le comportement proposé, et le degré de
-   certitude (net, à confirmer, pas d'avis).
-4. **Points d'observation du CoreInk** (CLAUDE.md) : lisibilité et traces,
-   clignotement, affichage réduit, réveil, audibilité du buzzer, autonomie
-   mesurée.
-5. **Observations** : tout le reste, chacune classée :
-   - **défaut** : la minuterie ne fait pas ce que dit SPEC.md ;
-   - **ajustement** : une constante à changer ;
-   - **évolution** : SPEC.md devrait dire autre chose ;
-   - **matériel** : limite du CoreInk, à garder pour le bilan de l'étape 7.
-
-   Avec une gravité : **bloquant** (empêche d'utiliser la minuterie),
-   **gênant**, **mineur**.
-6. **Avis global** : la minuterie a-t-elle servi ? qu'est-ce qui a manqué ?
-
-Claude peut préparer le rapport à partir du journal ; Benoît le valide.
-
-### 6.2 Phase de correctifs
-
-Le rapport est trié en lots, chaque lot dans sa propre pull request :
-
-| Catégorie | Traitement |
-|---|---|
-| Défaut | D'abord un test qui reproduit le défaut et échoue, puis la correction. Le test reste. |
-| Ajustement | Changement de la table de constantes, avec l'observation qui le justifie dans le commit. |
-| Évolution | Mise à jour de SPEC.md avec `/spec`, **avec l'accord de Benoît** : un OUV tranché devient une exigence de la partie 1 avec un nouvel identifiant. Puis développement et tests. |
-| Matériel | Noté pour le bilan de l'étape 7 ; contournement logiciel si c'est simple. |
-
-Ordre : les défauts bloquants, puis les évolutions de SPEC.md (elles changent ce
-qu'on teste), puis le reste.
-
-Après les correctifs, recette technique (section 4.4), version suivante
-(`v2.1`, `v2.2`…), et nouveau tour d'essai si des questions restent ouvertes.
-
-### 6.3 Évolutions et ajustements déjà notés
+## 3. Évolutions et ajustements déjà notés
 
 Notés pendant les vérifications sur la carte (soirée 1, 23 novembre 2026), à
 traiter dans une étape suivante, après les essais :
@@ -400,50 +287,14 @@ traiter dans une étape suivante, après les essais :
   batterie que l'extinction tient (essais F1 à F5, `docs/verifications-carte.md`).
   Décision d'ergonomie à poser à Benoît : ne rien inscrire dans SPEC.md sans son
   accord (ERR-08 dit aujourd'hui que rien n'est conservé après une coupure).
-- **Rafraîchissement de l'écran** (fiche du GDEY0154D67, valable par hypothèse
-  pour le GDEW0154M09) : rafraîchir au moins toutes les 24 h, et un complet
-  après 5 partiels consécutifs. À comparer à `CST_DISPLAY_PARTIALS_BEFORE_FULL`
-  et à l'écran de veille laissé affiché une nuit. À poser à Benoît (pas à
-  inscrire dans SPEC.md sans son accord). Ajouter aux essais un compteur de
-  rafraîchissements (complets et partiels) en mémoire RTC, affiché au
-  diagnostic, et des photos du contraste avant et après plusieurs heures.
-- **Format de l'image** (remarque de Benoît, 24 novembre 2026) : `render`
-  dessine en « 1 = noir » et le pilote recopie chaque ligne en l'inversant
-  pour le contrôleur. Passer à `render` une option de rendu (polarité des
-  points, négatif) pour que le pilote envoie le tampon tel quel ; le négatif
-  du rafraîchissement complet serait un second rendu. `render` reste
-  indépendant du contrôleur : c'est le pilote qui déclare sa polarité.
-- **Délai de démarrage** (ajustement, CST) : 3 s, jugé court pour régler
-  plusieurs minutes.
+- **Rafraîchissement de l'écran** : déplacé dans [EINK.md](EINK.md)
+  (INK-19 à INK-22 : usure, complet périodique, complet toutes les 24 h).
+- **Délai de démarrage** (ajustement, CST) : porté à 4 s avec la jauge
+  (étape 6) ; à réévaluer en essai, car il reste court pour régler plusieurs
+  minutes.
 - **Premier appui perdu au réveil** (défaut) : depuis la Veille, il faut
   appuyer, attendre, puis appuyer de nouveau.
 
 **Critères de sortie** des essais : aucun défaut bloquant ou gênant ouvert, les
 OUV et CST concernés tranchés, les points d'observation du CoreInk renseignés.
-On passe alors au bilan matériel (étape 7).
-
-## 7. Versions et branches
-
-- `master` : la version stable. On y arrive par pull request, après relecture.
-- Branches de travail : une par étape ou par lot de correctifs.
-- Tags, dans la continuité de `v1.0` et `v1.1` (le prototype) :
-  - `v2.0` : la première version préliminaire, remise en essai ;
-  - `v2.1`, `v2.2`… : une version par tour de correctifs, chacune remise en
-    essai ;
-  - `v2.0.1`, `v2.1.1`… : une correction urgente pendant un tour d'essai (un
-    défaut bloquant), sans attendre la fin du tour.
-- Le rapport d'essai cite la version essayée. La fin des essais n'a pas de
-  numéro à part : c'est la dernière version `v2.x` qui remplit les critères de
-  sortie, notée comme telle dans sa release.
-- Les tags sont annotés et ne sont jamais déplacés une fois poussés.
-
-## Points à valider par Benoît
-
-1. Archivage par tag `v1.1` puis suppression (section 1), avec la release GitHub.
-2. Le contenu du README (brouillon sur la branche).
-3. Le découpage en étapes et les deux sortes de tests.
-
-Remarque sans modification : dans la section 13 de SPEC.md, la phrase « Seules
-les questions à valider pendant les essais restent ici… » est placée entre
-l'en-tête du tableau des OUV et ses lignes, ce qui casse l'affichage du tableau
-sur GitHub. À corriger avec ton accord.
+On passe alors au bilan matériel (étape 13).

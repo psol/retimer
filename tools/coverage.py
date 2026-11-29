@@ -3,7 +3,7 @@
 
 Un test « couvre » une exigence quand son nom contient l'identifiant, par
 exemple test_ECH_05_ETA_16_reminder_restarts_from_ack couvre ECH-05
-(docs/PLAN.md, section 4.2).
+(docs/DEVELOPMENT.md, section 1.2).
 
 Certaines exigences ne se vérifient pas sur l'hôte (matériel, principes) :
 elles sont listées dans NOT_ON_HOST avec la raison, et vérifiées sur la carte ou
@@ -26,6 +26,7 @@ NOT_ON_HOST = {
     "GEN-07": "vérifié par la CI sur macOS arm64 et sur le Mac",
     "CMD-04": "capteur « mains sales » absent de cette étape (CLAUDE.md)",
     "CMD-07": "indicateurs d'alerte : vérifiés sur la carte",
+    "CMD-08": "indicateur de batterie : pas encore implémenté (docs/EINK.md, INK-53), à tester dans render",
     "ACQ-06": "capteur « mains sales » absent de cette étape",
     "ACQ-07": "capteur « mains sales » absent de cette étape",
     "ACQ-08": "capteur « mains sales » absent de cette étape",

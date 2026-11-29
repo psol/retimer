@@ -63,7 +63,9 @@ Apple Silicon Macs, without Rosetta.
 Project documents (in French):
 
 - [SPEC.md](SPEC.md): the requirements, each with a stable identifier;
-- [docs/PLAN.md](docs/PLAN.md): the development plan, tests and field trials;
+- [docs/EINK.md](docs/EINK.md): how the e-ink display behaves, with numbered `INK-xx` requirements;
+- [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md): testing, field trials and versioning method;
+- [docs/PLAN.md](docs/PLAN.md): what remains to be done;
 - [CLAUDE.md](CLAUDE.md): working rules, hardware choice and software architecture;
 - [docs/comparaison-materiel.md](docs/comparaison-materiel.md): hardware comparison.
 

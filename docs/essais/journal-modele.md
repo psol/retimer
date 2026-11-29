@@ -1,7 +1,7 @@
 # Journal d'essai, tour N
 
 Une ligne par utilisation, remplie juste après (5 minutes). Recopier ce
-fichier en `journal-N.md` au début du tour (docs/PLAN.md, section 5).
+fichier en `journal-N.md` au début du tour (docs/DEVELOPMENT.md, section 2).
 
 Version essayée : `v2.x` (commit `…`), constantes inchangées / modifiées :
 …
@@ -21,4 +21,4 @@ Questions à garder en tête pendant l'utilisation (sans forcer les situations) 
 - **CST-03 / CST-04** : pas et accélération de la molette.
 - **CST-05 / CST-06** : sonnerie audible ? alerte inversée visible de loin ?
 - Points d'observation du CoreInk (CLAUDE.md) : traces, clignotement,
-  affichage réduit, réveil, buzzer, autonomie.
+  niveaux d'affichage, jauge de démarrage, réveil, buzzer, autonomie.

@@ -1,7 +1,7 @@
 /*
  * Signaux sonores et lumineux (CMD-06, CMD-07) : sonnerie sur le buzzer,
- * éclats de la LED en complément des alertes à l'écran (CLAUDE.md, « Alertes
- * à l'écran »).
+ * éclats de la LED en complément des alertes à l'écran (docs/EINK.md, INK-41 ;
+ * INK-40).
  */
 #ifndef SIGNALS_H
 #define SIGNALS_H

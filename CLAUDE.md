@@ -10,7 +10,8 @@ temps total, une minuterie rappel facultative sonne à intervalle régulier pend
 le décompte (retourner les légumes, arroser la viande). Le prototype de 2020
 (CircuitPython sur Adafruit PyBadge) est archivé sous le tag `v1.1`
 (`git checkout v1.1`) ; il n'est plus maintenu. Le plan de réalisation est
-dans [docs/PLAN.md](docs/PLAN.md).
+dans [docs/PLAN.md](docs/PLAN.md) (ce qui reste à faire), la méthode de test, d'essai
+et de versions dans [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 On écrit en français : documentation, messages de commit, commentaires.
 
@@ -29,8 +30,28 @@ attendu de la minuterie, indépendamment du matériel.
   Benoît.
 - **On ne modifie pas SPEC.md sans l'accord de Benoît.** La commande
   `/spec` (`.claude/commands/spec.md`) sert à le faire évoluer.
-- Les écarts imposés par le matériel du moment sont décrits ici, dans
-  CLAUDE.md, et non dans SPEC.md (voir « Interface réduite »).
+- Les écarts imposés par le matériel du moment ne vont pas dans SPEC.md : voir
+  « Rôle d'EINK.md » ci-dessous.
+
+## Rôle d'EINK.md
+
+[docs/EINK.md](docs/EINK.md) décrit le comportement de l'écran e-ink du CoreInk et de
+ses commandes : l'affichage, et la logique de la molette et des boutons
+(interface réduite). La hiérarchie est la suivante :
+
+- **SPEC.md est générique** : il dit *quoi* afficher (CMD-05, MAT-04, CMD-08…)
+  sans supposer un écran. Il ne parle ni de grands et petits chiffres, ni de
+  jauge, ni de rafraîchissement partiel : une version avec un écran LCD à deux
+  lignes aurait une implémentation très différente.
+- **EINK.md est spécifique à l'écran e-ink** : il dit *comment* l'afficher
+  (disposition, niveaux de précision, jauge, rafraîchissements) et comment la
+  molette et les boutons sont interprétés, avec ses besoins numérotés `INK-xx`, et définit les valeurs retenues des constantes que
+  SPEC.md laisse ouvertes (CST-07, CST-08). Il ne contredit pas SPEC.md : quand
+  il précise une exigence, il la cite.
+- **Ce qui concerne tout affichage** va dans SPEC.md (avec l'accord de
+  Benoît) ; **ce qui dépend de l'écran** va dans EINK.md. Les écarts imposés
+  par le matériel du moment sont décrits dans EINK.md ou ici, pas dans SPEC.md.
+- Une autre technologie d'écran aurait son propre fichier, à côté d'EINK.md.
 
 ## Choix du matériel (provisoire) : M5Stack CoreInk
 
@@ -70,98 +91,23 @@ Le choix tactique rejoint cette question : le CoreInk permet de **tester l'e-ink
 sur le terrain**, lors des essais d'utilisation. Si l'e-ink ne convient pas,
 cela confirmera le besoin de la solution à souder avec écran Sharp.
 
-Points à observer pendant les essais :
+Les points à observer sur le CoreInk pendant les essais sont dans
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), section 2.1.
 
-1. lisibilité et traces après des heures de rafraîchissement partiel ;
-2. rendu du clignotement de démarrage imminent ;
-3. intérêt de l'affichage réduit « 12:-- » (MAT-04) ;
-4. réveil par la molette et le bouton depuis la veille (non documenté par
-   M5Stack ; vérifié depuis le 24 novembre 2026) et réveil par l'alarme du
-   BM8563 depuis l'extinction complète (à tester) ;
-5. audibilité du buzzer en cuisine ;
-6. autonomie réelle de la batterie : courant total sur batterie dans chaque
-   mode (veille profonde, veille légère, extinction). Le pont de mesure de la
-   batterie consomme à lui seul environ 170 µA tant que la carte est allumée
-   (il est coupé avec Q4 à l'extinction), plus que l'ESP32 en veille profonde (calcul d'après le schéma, `docs/coreink.md`,
-   section 6).
+## Interface réduite et affichage e-ink (résumé)
 
-## Interface réduite (CoreInk, option 3)
+L'interface réduite du CoreInk (molette pour la globale, intervalles prédéfinis
+pour le rappel, au lieu des deux encodeurs de CMD-01 et CMD-02), la logique
+d'affichage de l'écran e-ink (niveaux précis, dizaine et minute, rémanence du
+réglage, rafraîchissements, démarrage imminent, alertes à l'écran) et les
+écarts assumés sont décrits dans [docs/EINK.md](docs/EINK.md), avec des besoins numérotés
+`INK-xx`. Même règle que pour SPEC.md : on cite ces identifiants dans les
+commits, les tests et le code, et on ne les renumérote pas.
 
-Le CoreInk n'a pas les deux encodeurs prévus par CMD-01 et CMD-02. Ses
-commandes sont une molette à trois positions (haut, appui, bas), le bouton
-marche situé sous la molette (GPIO 27), un bouton au-dessus de l'écran (GPIO 5,
-inutilisé : il ne réveille pas de la veille profonde) et un bouton de
-réinitialisation (vérifié sur la carte le 23 novembre 2026). L'interface
-retenue pour cette étape est « molette pour la globale, intervalles prédéfinis
-pour le rappel ».
-
-La disposition physique guide l'écran : la molette est au-dessus du bouton, donc
-la minuterie globale s'affiche en haut de l'écran et la minuterie rappel en
-dessous. Chaque commande se trouve ainsi à côté de la valeur qu'elle règle.
-
-| Commande CoreInk | Fonction | Remplace |
-|---|---|---|
-| Molette haut / bas | Augmente / diminue la minuterie globale, à partir de la valeur affichée. | CMD-01 |
-| Molette maintenue en haut ou en bas | Répétition dont le pas grandit avec la durée du maintien. | REG-03 (rotation continue) |
-| Bouton sous la molette (bouton marche), appui court | Chaque appui passe à l'intervalle de rappel suivant dans une liste prédéfinie, puis revient à « arrêt » après le dernier. | CMD-02 |
-| Appui sur la molette | Acquitte l'échéance en attente. | CMD-03 |
-| Bouton sous la molette, maintenu 3 s | Extinction de l'appareil ; le même bouton l'allume (circuit d'alimentation). L'appui d'allumage ne compte pas comme un réglage du rappel. | — |
-
-La liste des intervalles de rappel est une table de constantes (GEN-06), par
-exemple : arrêt, 1, 2, 3, 5, 10, 15, 20, 30, 45, 60, 90, 120 min. La liste
-s'arrête aux intervalles inférieurs à la minuterie globale affichée : avec
-2:00, seul 1 min est proposé (soirée 2).
-
-Affichage réduit (MAT-04) : seulement quand la globale dépasse 30 min (le gain
-d'énergie est modeste sur un décompte court). « 45:-- » montre les minutes de
-l'affichage complet (45:59 donne « 45:-- »). Il reste complet pendant les
-15 premières secondes du décompte et pendant 5 s après chaque réglage. En
-affichage réduit, le premier cran de molette ou de bouton ne règle rien : il
-montre les secondes ; les crans suivants règlent.
-
-Ce qui reste conforme à SPEC.md :
-
-- pas de modes (GEN-03) : chaque commande garde toujours la même fonction ;
-- démarrage automatique après le délai de démarrage, relancé par toute action
-  de réglage (DEM-01 à DEM-04) ;
-- ramener la globale à zéro arrête le décompte et acquitte tout (ACQ-01) ;
-  choisir « arrêt » dans la liste du rappel vaut ACQ-02 ;
-- modification pendant le décompte (MOD-01 à MOD-03), les règles d'échéance
-  (ECH), les états (ETA) et les erreurs (ERR) sont inchangés.
-
-Écarts assumés :
-
-- le rappel se règle par valeurs discrètes et non en continu (PLG-02, REG-01 à
-  REG-03 pour le rappel) ; pour diminuer, il faut faire le tour de la liste ;
-- l'accélération du réglage dépend de la durée du maintien de la molette, pas
-  d'une rotation continue ;
-- pas de clignotement pendant le délai de démarrage (DEM-02) : l'e-ink est
-  trop lent pour qu'il se voie (soirée 2), et chaque rafraîchissement
-  consomme. Le démarrage imminent est signalé par le libellé fixe « AVANT
-  DÉPART » à la place de « TOTAL » (`CST_BLINK_PERIOD_MS` à 0) ;
-- les alertes ne reposent pas sur la seule LED (voir « Alertes à l'écran » ci-dessous) ;
-- pas de capteur « mains sales » dans cette étape (CMD-04 est souhaitable) ; un
-  capteur pourra être branché plus tard sur le port Grove.
-
-### Alertes à l'écran
-
-La fiche technique du CoreInk mentionne une LED, mais elle est trop petite pour
-être vue (vérifié sur la carte) : elle n'est pas utilisée pour les alertes
-(`CST_ALERT_LED` à `false`, CMD-07, MAT-05). Le signal principal passe
-par l'écran, en inversant le noir et le blanc, par exemple :
-
-- **alerte de rappel** : seule la zone du rappel (en bas) est inversée ;
-- **alerte de fin** : tout l'écran est inversé.
-
-Avantage de l'e-ink : l'image inversée reste affichée sans consommer, ce qui
-convient à une alerte persistante et non intrusive (GEN-04). Le motif exact
-(fixe ou clignotant lent) et l'usage de la LED en complément sont à régler en
-essai (CST-06). À vérifier en essai :
-que l'inversion reste visible de loin et ne laisse pas de traces.
-
-Cette interface permet de commencer les essais d'utilisation tout de suite, en
-une main, avec des doigts sales : en cuisine, le rappel se règle presque
-toujours sur quelques valeurs rondes.
+Commandes, en résumé : molette haut / bas pour la globale, bouton sous la
+molette (appui court) pour le rappel suivant, appui sur la molette pour
+acquitter, bouton maintenu 3 s pour éteindre. La minuterie globale s'affiche
+en haut, le rappel en dessous.
 
 ## Chaîne de développement
 
@@ -229,12 +175,12 @@ Découpage prévu (composants ESP-IDF sous `components/`) :
 | `kitchen_timer` (minuterie) | États ETA, échéances ECH, acquittements ACQ, modifications MOD. Reçoit des événements et l'heure, rend l'état à afficher et la date du prochain réveil nécessaire. | Non |
 | `adjust` (réglage) | Pas de réglage selon la valeur de départ et l'accélération (REG, CST-03, CST-04), liste des intervalles de rappel. | Non |
 | `constants` | Tables de constantes (GEN-06, CST). | Non |
-| `render` (rendu) | Construit l'image à afficher (temps restants, alertes, clignotement, affichage réduit) dans un tampon, sans connaître l'écran. | Non |
-| `controller` (commande) | Applique les événements de saisie à la minuterie (réglage, affichage réduit, acquittement, extinction) et prend les petites décisions de `main` : rafraîchissement complet de l'écran, sonnerie, batterie faible, prochain réveil. | Non |
+| `render` (rendu) | Construit l'image à afficher (temps restants et leurs niveaux de précision, jauge de démarrage, alertes) dans un tampon, sans connaître l'écran. | Non |
+| `controller` (commande) | Applique les événements de saisie à la minuterie (réglage, première pression sur un affichage partiel, acquittement, extinction) et prend les petites décisions de `main` : rafraîchissement complet de l'écran, sonnerie, batterie faible, prochain réveil. | Non |
 | `input` (saisie) | Traduit la molette et les boutons en événements abstraits (globale +/-, rappel suivant, acquitter) : anti-rebond, répétition accélérée. | Oui (CoreInk) |
 | `eink_display` | Pilote de l'écran e-ink : envoi du tampon, mise à jour partielle, rafraîchissement complet périodique contre les traces. | Oui (CoreInk) |
 | `signals` (signaux) | Motifs de sonnerie (buzzer) et d'alerte (LED, écran). | Oui (CoreInk) |
-| `power` (veille, alimentation) | Mise en veille profonde de l'ESP32, réveil par minuterie et par broche, conservation de l'état en mémoire RTC. | Oui (ESP32) |
+| `power` (veille, alimentation) | Veille légère et veille profonde de l'ESP32, réveil par minuterie et par broche, conservation de l'état en mémoire RTC. | Oui (ESP32) |
 | `main` | Branche les pilotes : réveil, tâche de saisie, appel de `controller`, rendu, affichage, programmation du prochain réveil, mise en veille. | Oui |
 
 Points de conception :
@@ -243,16 +189,9 @@ Points de conception :
   `kitchen_timer` doit tenir dans une structure simple, copiable en mémoire RTC ;
 - le prochain réveil est calculé par `kitchen_timer` (échéance, rafraîchissement
   de l'affichage, motif d'alerte) et appliqué par `power` (GEN-05) ;
-- on commence par la veille profonde de l'ESP32 (réveil par minuterie et par
-  broche). L'extinction complète avec réveil par l'horloge BM8563 est faisable
-  matériellement d'après le schéma lu par Benoît le 24 novembre 2026 : VDD du
-  BM8563 sur SYS_BAT (l'horloge compte carte éteinte), INT reliée à PWR_TRIG,
-  qui rallume la carte. Mais seuls le bouton marche et l'alarme rallument
-  (la molette ne passe pas par PWR_TRIG), le drapeau d'alarme doit être
-  effacé avant l'extinction (sinon la carte ne s'éteint pas), l'état de la
-  minuterie doit être gardé ailleurs que dans la mémoire RTC de l'ESP32 (flash,
-  ou date de fin dans l'alarme du BM8563, qui n'a pas de mémoire libre). Le gain d'énergie est important
-  (le pont de batterie, ~170 µA, est coupé avec Q4 ; reste quelques µA) mais
-  le démarrage à froid coûte cher pour des réveils fréquents : à tester et à
-  mesurer avant de l'adopter. La broche CLKOUT de la BM8563 n'est pas connectée. Voir
-  `docs/coreink.md`, section 4, « La BM8563 ».
+- veilles (état actuel) : pendant le décompte, l'ESP32 est en veille légère
+  (RAM conservée, réveil par minuterie ou par commande) ; en Veille, il passe en
+  veille profonde, l'état tenant en mémoire RTC. L'extinction complète avec
+  réveil par l'horloge BM8563 est une piste non retenue à ce jour : elle est
+  décrite, avec ses réserves, dans [docs/PLAN.md](docs/PLAN.md), section 3, et
+  dans `docs/coreink.md`, section 4, « La BM8563 ».
