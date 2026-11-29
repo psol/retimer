@@ -113,8 +113,11 @@ static const uint8_t INIT_SEQUENCE[] = {
 static spi_device_handle_t spi;
 static bool bus_ready = false;
 static bool controller_ready = false;
-/* Image actuellement à l'écran, au format Retimer (1 = noir). */
-static uint8_t displayed[EINK_SIZE];
+/*
+ * Image actuellement à l'écran, au format du contrôleur (1 = blanc). Alignée
+ * sur 4 octets pour être envoyée par DMA sans copie, comme les images reçues.
+ */
+static _Alignas(4) uint8_t displayed[EINK_SIZE];
 static bool displayed_known = false;
 static uint32_t partials = 0;
 
@@ -238,29 +241,16 @@ static void init_controller(void)
     controller_ready = true;
 }
 
-/*
- * Envoie une image au format du contrôleur. Sur ce contrôleur, un bit à 1 est
- * un point blanc : on inverse l'image de Retimer (1 = noir).
- * Le paramètre inverser permet d'envoyer le négatif (rafraîchissement
- * complet).
- */
-static void send_image(uint8_t cmd, const uint8_t *image, bool invert)
+/* Envoie une image, déjà au format du contrôleur, telle quelle. */
+static void send_image(uint8_t cmd, const uint8_t *image)
 {
-    static uint8_t row[EINK_WIDTH / 8];
     wait_ready();
     command(cmd);
-    for (int y = 0; y < EINK_HEIGHT; y++) {
-        const uint8_t *src = &image[y * (EINK_WIDTH / 8)];
-        for (int i = 0; i < EINK_WIDTH / 8; i++) {
-            row[i] = invert ? src[i] : (uint8_t)~src[i];
-        }
-        data_bytes(row, sizeof row);
-    }
+    data_bytes(image, EINK_SIZE);
 }
 
 /* Mise à jour de tout l'écran par la fenêtre partielle. */
-static void update(const uint8_t *previous, bool previous_inverted,
-                   const uint8_t *updated, bool updated_inverted)
+static void update(const uint8_t *previous, const uint8_t *updated)
 {
     wait_ready();
     command(CMD_PARTIAL_IN);
@@ -272,8 +262,8 @@ static void update(const uint8_t *previous, bool previous_inverted,
         0x01,                          /* balayage dans la fenêtre */
     };
     data_bytes(window, sizeof window);
-    send_image(CMD_OLD_IMAGE, previous, previous_inverted);
-    send_image(CMD_NEW_IMAGE, updated, updated_inverted);
+    send_image(CMD_OLD_IMAGE, previous);
+    send_image(CMD_NEW_IMAGE, updated);
     command(CMD_REFRESH);
     vTaskDelay(pdMS_TO_TICKS(10));
     wait_ready();
@@ -293,36 +283,51 @@ bool eink_init(const uint8_t *known_image)
     return true;
 }
 
-void eink_show(const uint8_t *image, bool full)
+eink_update_t eink_choose(const uint8_t *image, bool full)
 {
-    if (displayed_known && !full &&
-        memcmp(image, displayed, EINK_SIZE) == 0) {
+    if (!displayed_known || full) {
+        return EINK_FULL;
+    }
+    if (memcmp(image, displayed, EINK_SIZE) == 0) {
+        return EINK_NONE;
+    }
+    if (partials + 1 >= CST_DISPLAY_PARTIALS_BEFORE_FULL) {
+        return EINK_FULL;
+    }
+    return EINK_PARTIAL;
+}
+
+void eink_show(const uint8_t *image, const uint8_t *negative,
+               eink_update_t kind)
+{
+    if (kind == EINK_NONE) {
         return;
     }
+    if (kind == EINK_FULL && negative == NULL) {
+        /* Erreur d'appel : complet sans passer par le négatif. */
+        ESP_LOGW(TAG, "complet demandé sans négatif");
+        negative = image;
+    }
     init_controller();
-    if (!displayed_known) {
-        full = true;
-    }
-    if (++partials >= CST_DISPLAY_PARTIALS_BEFORE_FULL) {
-        full = true;
-    }
 
     int64_t start = esp_timer_get_time();
-    if (full) {
+    if (kind == EINK_FULL) {
         /*
          * Contre les traces : on passe par le négatif de la nouvelle image,
          * puis on affiche l'image (comme le mode « qualité » de M5GFX).
          */
         const uint8_t *before = displayed_known ? displayed : image;
-        update(before, false, image, true);
-        update(image, true, image, false);
+        update(before, negative);
+        update(negative, image);
         partials = 0;
     } else {
-        update(displayed, false, image, false);
+        update(displayed, image);
+        partials++;
     }
     memcpy(displayed, image, EINK_SIZE);
     displayed_known = true;
-    ESP_LOGI(TAG, "mise à jour %s en %lld ms", full ? "complète" : "partielle",
+    ESP_LOGI(TAG, "mise à jour %s en %lld ms",
+             kind == EINK_FULL ? "complète" : "partielle",
              (long long)((esp_timer_get_time() - start) / 1000));
 }
 

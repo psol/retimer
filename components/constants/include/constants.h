@@ -137,8 +137,8 @@ extern const size_t CST_REMINDER_INTERVAL_COUNT;
  * DEM-02 : période du clignotement de démarrage imminent (allumé + éteint).
  * 0 : pas de clignotement. Sur le CoreInk, l'écran e-ink est trop lent pour
  * que le clignotement se voie (soirée 2) : des rafraîchissements qui
- * consomment sans se voir. Le démarrage imminent est signalé par le libellé
- * fixe « AVANT DÉPART » (docs/EINK.md, section 10).
+ * consomment sans se voir (docs/EINK.md, INK-30). Le démarrage imminent sera
+ * signalé par la jauge de démarrage (INK-32, étape 6 de docs/PLAN.md).
  */
 #define CST_BLINK_PERIOD_MS 0
 

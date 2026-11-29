@@ -113,6 +113,33 @@ Flasher de nouveau le diagnostic, puis le firmware.
 | E21 | Firmware : régler une valeur. | « AVANT DÉPART » remplace « TOTAL » pendant le délai de 3 s, sans clignotement ; « TOTAL » revient au départ du décompte. | |
 | E8 | Bloc C de la soirée 1 (C1 à C9), avec le bouton sous la molette pour le rappel. | Voir C1 à C9. | |
 
+## Étape 1 du plan : rendu directement dans le tampon d'affichage
+
+`render` dessine désormais au format du contrôleur (bit à 1 = blanc,
+`EINK_ONE_IS_WHITE`) et le pilote envoie le tampon tel quel ; le négatif du
+rafraîchissement complet est un second rendu. Rien ne doit changer à l'écran :
+chaque vérification compare à ce qu'on voyait avant.
+
+| # | Faire | Attendu | Résultat |
+|---|---|---|---|
+| G1 | Diagnostic, étape 2 : rafraîchissement complet. | Comme B3 : « 12:34 » en haut, « RAPPEL 05:00 » en bas, noir sur blanc, pas de négatif ; le complet clignote (négatif, puis image). || OK (29/11/2026) : complet de 646 ms, noir sur blanc. |
+| G2 | Diagnostic, étape 2 : 20 partielles. | Comme B4 : décompte 00:20 → 00:01, sans clignotement ; durée de chaque partielle comparable (environ 330 ms). || OK : 20 partielles de 323 ms, sans clignotement ni traces. |
+| G3 | Diagnostic, étape 2 : alerte de fin. | Comme B5 : fond noir, « 00:00 » et « FIN » en blanc. || Non visible dans le diagnostic : l'écran « 3. buzzer » remplace l'alerte 320 ms après (partielle). Vérifiée dans G4 : OK. |
+| G4 | Firmware : veille, réglage, décompte avec rappel, alerte de rappel acquittée, alerte de fin, extinction (bouton maintenu 3 s). | Mêmes écrans qu'avant ; un complet à l'entrée et à la sortie de chaque alerte (INK-21) ; « RETIMER ÉTEINT » noir sur blanc. || OK : veille (complet 647 ms), alerte de fin et alerte de rappel nettes avec un complet à l'entrée et à la sortie (648 ms), extinction propre. |
+| G5 | Firmware : en Veille (veille profonde), molette haut. | L'écran passe au réglage par une partielle propre, sans image fantôme ni négatif : l'image gardée en mémoire RTC est bien au format du contrôleur. || OK : partielle propre de 324 ms au réveil, sans fantôme ni négatif. |
+
+## Étape 3 du plan : disposition sans libellé pour la globale
+
+La globale n'a plus de libellé (INK-50) : « TOTAL » et « AVANT DÉPART »
+disparaissent, et une bande libre reste en haut de l'écran (INK-52). Pendant
+le délai de démarrage, plus rien ne le signale jusqu'à la jauge de l'étape 6
+(régression temporaire acceptée).
+
+| # | Faire | Attendu | Résultat |
+|---|---|---|---|
+| H1 | Firmware : régler une globale de quelques minutes avec un rappel, et regarder l'écran à 1 m, puis à 2 m. | Le grand chiffre se lit tout de suite comme le temps total, sans libellé ; le rappel se distingue bien en dessous. || OK (29/11/2026) : lisible, le grand chiffre se lit comme le total ; écrans de référence relus par Benoît. |
+| H2 | Laisser partir le décompte. | Pendant le délai de démarrage, l'écran reste celui du réglage (attendu à cette étape) ; le décompte part comme avant. Bande du haut vide. || OK. |
+
 ## Soirée suivante : alimentation et horloge BM8563 (propositions, à valider par Benoît)
 
 Issues de la lecture du schéma du 24 novembre 2026 (`coreink.md`, sections 3,
@@ -135,7 +162,7 @@ nécessaire pour F5 (multimètre en série, ou sonde de courant).
 
 | Si… | Alors… |
 |---|---|
-| B3 : image en négatif | Inverser la polarité dans `eink_display.c` (une ligne). |
+| B3 : image en négatif | Changer `EINK_ONE_IS_WHITE` dans `eink_display.h` (une ligne). |
 | B3 : rien ne s'affiche | Vérifier le journal (`BUSY toujours actif`) ; essayer l'autre écran (GDEY0154D67). |
 | B4 : partielles trop lentes ou traces | Ajuster `CST_DISPLAY_PARTIALS_BEFORE_FULL`, et l'affichage réduit. |
 | B7 : allumée à 1 | Décocher `RETIMER_LED_ACTIVE_LOW` dans `idf.py menuconfig`. |

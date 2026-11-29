@@ -41,15 +41,52 @@ static const char *TAG = "diag";
 static RTC_DATA_ATTR uint32_t deep_sleep_count;
 static RTC_DATA_ATTR int64_t before_sleep_ms;
 
+/*
+ * L'image et son négatif, dessinés ensemble au format du contrôleur : le
+ * pilote envoie le tampon tel quel et le complet passe par le négatif.
+ */
 static render_image_t image;
+static render_image_t negative;
+
+static render_options_t options_for(bool negative_image)
+{
+    render_options_t options = {
+        .polarity = EINK_ONE_IS_WHITE ? RENDER_ONE_IS_WHITE
+                                      : RENDER_ONE_IS_BLACK,
+        .negative = negative_image,
+    };
+    return options;
+}
+
+static void draw_message(const char *line1, const char *line2)
+{
+    render_options_t normal = options_for(false);
+    render_options_t inverted = options_for(true);
+    render_message(&image, line1, line2, &normal);
+    render_message(&negative, line1, line2, &inverted);
+}
+
+static void draw_view(const ktimer_view_t *view)
+{
+    render_options_t normal = options_for(false);
+    render_options_t inverted = options_for(true);
+    render_draw(&image, view, &normal);
+    render_draw(&negative, view, &inverted);
+}
+
+/* Affiche l'image dessinée ; full force un rafraîchissement complet. */
+static void show(bool full)
+{
+    eink_show(image.bytes, negative.bytes, eink_choose(image.bytes, full));
+}
 
 /* Affiche l'étape à l'écran et attend un appui sur la molette. */
 static void wait_for_press(int number, const char *name, const char *label)
 {
     char title[16];
     snprintf(title, sizeof title, "ÉTAPE %d", number);
-    render_message(&image, title, label);
-    eink_show(image.bytes, false);
+    draw_message(title, label);
+    show(false);
     ESP_LOGI(TAG, "---- %d. %s : appuyer sur la molette pour lancer ----",
              number, name);
     while (gpio_get_level(38) == 1) {
@@ -69,8 +106,7 @@ static void draw_value(int64_t total_ms, int64_t reminder_ms)
     view.total_ms = total_ms;
     view.reminder = reminder_ms > 0 ? REMINDER_SET : REMINDER_OFF;
     view.reminder_ms = reminder_ms;
-    render_options_t options = {0};
-    render_draw(&image, &view, &options);
+    draw_view(&view);
 }
 
 static void step_power(void)
@@ -91,13 +127,13 @@ static void step_display(void)
     draw_value(12 * MINUTE_MS + 34 * SECOND_MS, 5 * MINUTE_MS);
     ESP_LOGI(TAG, "écran : rafraîchissement complet, attendu « 12:34 » et "
                   "« RAPPEL 05:00 »");
-    eink_show(image.bytes, true);
+    show(true);
     vTaskDelay(pdMS_TO_TICKS(2000));
     ESP_LOGI(TAG, "écran : 20 mises à jour partielles, une par seconde");
     for (int i = 0; i < 20; i++) {
         int64_t start = esp_timer_get_time();
         draw_value((20 - i) * SECOND_MS, 5 * MINUTE_MS);
-        eink_show(image.bytes, false);
+        show(false);
         int64_t duration = (esp_timer_get_time() - start) / 1000;
         ESP_LOGI(TAG, "  partielle %d : %lld ms", i + 1, (long long)duration);
         if (duration < 1000) {
@@ -110,8 +146,8 @@ static void step_display(void)
     view.state = STATE_FINISHED;
     view.end_alert = true;
     view.alert_inverted = true;
-    render_draw(&image, &view, NULL);
-    eink_show(image.bytes, false);
+    draw_view(&view);
+    show(false);
 }
 
 static void step_buzzer(void)
@@ -190,7 +226,7 @@ static void step_deep_sleep(void)
                   "rebrancher pour lire la suite.",
              (unsigned long)deep_sleep_count + 1);
     draw_value(30 * SECOND_MS, 0);
-    eink_show(image.bytes, false);
+    show(false);
     eink_sleep();
     vTaskDelay(pdMS_TO_TICKS(500));
     deep_sleep_count++;

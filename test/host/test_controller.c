@@ -201,8 +201,8 @@ static ktimer_view_t alert_view(bool reminder, bool end, bool inverted)
     return v;
 }
 
-/* Soirée 1, B5 : complet à l'entrée et à la sortie d'une alerte inversée. */
-static void test_B5_full_refresh_around_inverted_alert(void)
+/* INK-21, soirée 1, B5 : complet à l'entrée et à la sortie d'une alerte inversée. */
+static void test_INK_21_B5_full_refresh_around_inverted_alert(void)
 {
     ktimer_view_t normal = alert_view(false, false, false);
     ktimer_view_t reminder = alert_view(true, false, true);
@@ -221,14 +221,14 @@ static void test_B5_full_refresh_around_inverted_alert(void)
 }
 
 /* Une alerte dans sa phase non inversée (motif clignotant) compte normale. */
-static void test_B5_non_inverted_phase_counts_as_normal(void)
+static void test_INK_21_B5_non_inverted_phase_counts_as_normal(void)
 {
     ktimer_view_t off_phase = alert_view(true, false, false);
     TEST_ASSERT_FALSE(controller_full_refresh(&c, &off_phase));
 }
 
 /* Avec la vraie minuterie : entrée en alerte de fin, puis acquittement. */
-static void test_B5_with_timer(void)
+static void test_INK_21_B5_with_timer(void)
 {
     int64_t start = start_countdown(S(30));
     look(start + S(1));
@@ -297,9 +297,9 @@ int main(void)
     RUN_TEST(test_MAT_04_reminder_button_reveals);
     RUN_TEST(test_MAT_04_acknowledge_not_swallowed);
     RUN_TEST(test_MAT_04_full_display_adjusts_at_once);
-    RUN_TEST(test_B5_full_refresh_around_inverted_alert);
-    RUN_TEST(test_B5_non_inverted_phase_counts_as_normal);
-    RUN_TEST(test_B5_with_timer);
+    RUN_TEST(test_INK_21_B5_full_refresh_around_inverted_alert);
+    RUN_TEST(test_INK_21_B5_non_inverted_phase_counts_as_normal);
+    RUN_TEST(test_INK_21_B5_with_timer);
     RUN_TEST(test_ECH_02_end_ring_wins);
     RUN_TEST(test_ERR_07_low_battery_threshold);
     RUN_TEST(test_GEN_05_next_wakeup_is_earliest);

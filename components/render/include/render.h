@@ -3,11 +3,15 @@
  * inversées, clignotement du démarrage imminent (DEM-02), affichage réduit
  * (MAT-04), indicateur de batterie faible (ERR-07).
  *
- * L'image est un tampon 1 bit, sans rien savoir de l'écran : c'est le pilote
- * qui le convertit au format de son contrôleur.
+ * L'image est un tampon 1 bit, dessiné directement au format attendu par
+ * l'écran (polarité des points, négatif), donné par les options : le pilote
+ * l'envoie tel quel. `render` ne connaît pas le contrôleur ; c'est `main` qui
+ * lui passe la polarité déclarée par le pilote.
  *
- * Disposition (docs/EINK.md, INK-50) : la minuterie globale en
- * haut, à côté de la molette ; la minuterie rappel en bas, à côté du bouton.
+ * Disposition (docs/EINK.md, INK-50) : la minuterie globale en grand, en
+ * haut, à côté de la molette, sans libellé ; la minuterie rappel plus petite,
+ * en bas, à côté du bouton, après une barre horizontale. En haut, une bande
+ * libre (INK-52).
  */
 #ifndef RENDER_H
 #define RENDER_H
@@ -26,29 +30,65 @@
 #define RENDER_SEPARATOR_Y 128
 
 /*
- * Image 1 bit, ligne par ligne, bit de poids fort à gauche.
- * Bit à 1 = point noir.
+ * Bande libre en haut de l'écran (docs/EINK.md, INK-52), de la ligne 0 à
+ * RENDER_BAND_HEIGHT - 1 : la globale n'a pas de libellé (INK-50). À gauche,
+ * la place de la jauge de démarrage (INK-32, étape 6 du plan) ; à droite,
+ * l'indicateur de batterie (INK-53), à la même hauteur. Rien d'autre n'y
+ * est dessiné.
+ */
+#define RENDER_BAND_HEIGHT 26
+#define RENDER_BAND_MIDDLE (RENDER_WIDTH / 2) /* jauge à gauche, batterie à droite */
+
+/* Polarité des points dans le tampon. */
+typedef enum {
+    RENDER_ONE_IS_BLACK = 0, /* bit à 1 = point noir (par défaut, PBM) */
+    RENDER_ONE_IS_WHITE,     /* bit à 1 = point blanc */
+} render_polarity_t;
+
+/*
+ * Image 1 bit, ligne par ligne, bit de poids fort à gauche, au format choisi
+ * par les options de rendu. Le format est gardé avec l'image pour que
+ * render_pixel lise toujours la couleur affichée.
  */
 typedef struct {
-    uint8_t bytes[RENDER_SIZE];
+    /*
+     * Aligné sur 4 octets : le pilote envoie le tampon tel quel par DMA, et
+     * le pilote SPI d'ESP-IDF recopie un tampon non aligné.
+     */
+    _Alignas(4) uint8_t bytes[RENDER_SIZE];
+    bool one_is_black; /* bit à 1 = noir dans bytes (rempli par render) */
 } render_image_t;
 
 typedef struct {
     bool low_battery; /* ERR-07 */
+    /* Format du tampon, déclaré par le pilote de l'écran. */
+    render_polarity_t polarity;
+    /*
+     * Négatif : noir et blanc échangés sur tout l'écran. Sert au
+     * rafraîchissement complet (négatif, puis image ; docs/EINK.md, INK-18).
+     */
+    bool negative;
 } render_options_t;
 
-/* Dessine l'écran correspondant à la vue. */
+/*
+ * Dessine l'écran correspondant à la vue. options peut être NULL : rendu
+ * par défaut (bit à 1 = noir, sans négatif ni batterie faible).
+ */
 void render_draw(render_image_t *image, const ktimer_view_t *view,
                  const render_options_t *options);
 
 /*
  * Écran de message : deux lignes centrées, en grand puis en moyen (écran
  * d'extinction, application de diagnostic). Une ligne peut être NULL.
+ * Des options, seuls la polarité et le négatif servent ; NULL : par défaut.
  */
 void render_message(render_image_t *image, const char *line1,
-                    const char *line2);
+                    const char *line2, const render_options_t *options);
 
-/* Lecture d'un point (tests, pilotes). */
+/*
+ * Lecture d'un point (tests, pilotes) : vrai si le point est noir à l'écran,
+ * quel que soit le format du tampon.
+ */
 bool render_pixel(const render_image_t *image, int x, int y);
 
 /*
