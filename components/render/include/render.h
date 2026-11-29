@@ -8,8 +8,10 @@
  * l'envoie tel quel. `render` ne connaît pas le contrôleur ; c'est `main` qui
  * lui passe la polarité déclarée par le pilote.
  *
- * Disposition (docs/EINK.md, INK-50) : la minuterie globale en
- * haut, à côté de la molette ; la minuterie rappel en bas, à côté du bouton.
+ * Disposition (docs/EINK.md, INK-50) : la minuterie globale en grand, en
+ * haut, à côté de la molette, sans libellé ; la minuterie rappel plus petite,
+ * en bas, à côté du bouton, après une barre horizontale. En haut, une bande
+ * libre (INK-52).
  */
 #ifndef RENDER_H
 #define RENDER_H
@@ -26,6 +28,16 @@
 
 /* Ligne de séparation entre la zone globale et la zone rappel. */
 #define RENDER_SEPARATOR_Y 128
+
+/*
+ * Bande libre en haut de l'écran (docs/EINK.md, INK-52), de la ligne 0 à
+ * RENDER_BAND_HEIGHT - 1 : la globale n'a pas de libellé (INK-50). À gauche,
+ * la place de la jauge de démarrage (INK-32, étape 6 du plan) ; à droite,
+ * l'indicateur de batterie (INK-53), à la même hauteur. Rien d'autre n'y
+ * est dessiné.
+ */
+#define RENDER_BAND_HEIGHT 26
+#define RENDER_BAND_MIDDLE (RENDER_WIDTH / 2) /* jauge à gauche, batterie à droite */
 
 /* Polarité des points dans le tampon. */
 typedef enum {

@@ -94,8 +94,6 @@ INK_NOT_YET = {
     "INK-37": "étape 6 (place et disparition de la jauge)",
     "INK-20": "étape 7 (compteur de partiels sorti du pilote)",
     "INK-22": "étape 9 (complet toutes les 24 h)",
-    "INK-50": "étape 3 (disposition sans libellé)",
-    "INK-52": "étape 3 (zone libre en haut)",
     "INK-53": "étape 8 (indicateur de batterie)",
 }
 

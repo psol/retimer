@@ -352,7 +352,10 @@ void render_format_duration(int64_t duration_ms, bool reduced, char *out)
 #define MARGIN 6
 #define REMINDER_ZONE_Y (RENDER_SEPARATOR_Y + 2)
 
-/* ERR-07 : petite pile barrée en haut à droite. */
+/*
+ * ERR-07 : petite pile barrée en haut à droite, dans la bande libre
+ * (INK-52), de x = 162 à 193 et y = 6 à 17.
+ */
 static void battery_indicator(render_image_t *im)
 {
     int x = RENDER_WIDTH - MARGIN - 26;
@@ -370,12 +373,14 @@ static void battery_indicator(render_image_t *im)
     rectangle(im, x - 6, y + 10, 3, 2);
 }
 
+/*
+ * Zone de la globale, sans libellé (INK-50) : la taille et la place suffisent.
+ * Elle commence sous la bande libre (INK-52) ; les chiffres gardent la place
+ * qu'ils avaient sous l'ancien libellé « TOTAL ».
+ */
 static void total_zone(render_image_t *im, const ktimer_view_t *view,
                        bool mask)
 {
-    /* DEM-02 : libellé fixe pendant le délai de démarrage. */
-    text(im, MARGIN, MARGIN + 2,
-         view->state == STATE_STARTING ? "AVANT DÉPART" : "TOTAL", 2);
     if (mask) {
         return; /* DEM-02 : phase éteinte du clignotement */
     }
@@ -385,7 +390,7 @@ static void total_zone(render_image_t *im, const ktimer_view_t *view,
         t, TOTAL_SIZES, SIZE_COUNT(TOTAL_SIZES),
         RENDER_WIDTH - 2 * MARGIN);
     int l = digits_text_width(t, size);
-    int zone_top = MARGIN + 2 + 14 + 4;
+    int zone_top = RENDER_BAND_HEIGHT;
     int y = zone_top + (RENDER_SEPARATOR_Y - zone_top - size->height) / 2;
     digits_text(im, (RENDER_WIDTH - l) / 2, y, t, size);
 }

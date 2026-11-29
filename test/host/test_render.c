@@ -117,13 +117,29 @@ static void test_CMD_05_setting_total_and_reminder(void)
     snapshot("02_setting");
 }
 
-/* DEM-02 : libellé « AVANT DÉPART » pendant le délai de démarrage. */
+/*
+ * DEM-02 : le démarrage imminent se distingue du réglage à l'écran.
+ *
+ * Régression temporaire acceptée par Benoît (docs/PLAN.md, étape 3) : le
+ * libellé « AVANT DÉPART » est retiré (INK-50) et la jauge de démarrage
+ * (INK-32) n'arrive qu'à l'étape 6. Le test est ignoré jusque-là ; l'étape 6
+ * le réactive, avec l'image de référence 03_starting de la jauge.
+ */
 static void test_DEM_02_starting_indicator(void)
 {
+    TEST_IGNORE_MESSAGE("DEM-02 : pas de signal de démarrage imminent entre "
+                        "l'étape 3 (libellé retiré) et l'étape 6 (jauge) "
+                        "de docs/PLAN.md");
     ktimer_set_reminder(&m, T0, M(5));
     ktimer_set_total(&m, T0, M(20));
+    ktimer_view_t setting = view;
+    ktimer_view(&m, T0, &setting);
+    render_image_t setting_image;
+    render_draw(&setting_image, &setting, &options);
     draw(T0 + S(1));
     TEST_ASSERT_EQUAL(STATE_STARTING, view.state);
+    TEST_ASSERT_FALSE(memcmp(setting_image.bytes, image.bytes,
+                             RENDER_SIZE) == 0);
     snapshot("03_starting");
 }
 
@@ -240,6 +256,89 @@ static void test_PLG_01_24_h_fit_on_screen(void)
     }
 }
 
+/* ---- Disposition (docs/EINK.md, section 9) ----------------------------- */
+
+/* Rectangle englobant les points noirs d'une zone, -1 si aucun. */
+static int ink_height(int x0, int x1, int y0, int y1)
+{
+    int top = -1;
+    int bottom = -1;
+    for (int y = y0; y <= y1; y++) {
+        for (int x = x0; x <= x1; x++) {
+            if (render_pixel(&image, x, y)) {
+                if (top < 0) {
+                    top = y;
+                }
+                bottom = y;
+            }
+        }
+    }
+    return top < 0 ? -1 : bottom - top + 1;
+}
+
+/* Aucun point noir dans la zone. */
+static void assert_blank(int x0, int x1, int y0, int y1)
+{
+    TEST_ASSERT_EQUAL_INT(-1, ink_height(x0, x1, y0, y1));
+}
+
+/*
+ * INK-50 : la globale en grand en haut, sans libellé ; le rappel plus petit
+ * en bas, après une barre horizontale. Vérifié en réglage, au démarrage
+ * imminent et en décompte.
+ */
+static void test_INK_50_layout_without_total_label(void)
+{
+    ktimer_set_reminder(&m, T0, M(5));
+    ktimer_set_total(&m, T0, M(20));
+    int64_t times[] = {T0, T0 + S(1), T0 + CST_START_DELAY_MS + S(1)};
+    for (size_t i = 0; i < sizeof times / sizeof times[0]; i++) {
+        ktimer_advance(&m, times[i]);
+        draw(times[i]);
+        /* Barre de séparation sur toute la largeur. */
+        for (int x = 0; x < RENDER_WIDTH; x++) {
+            TEST_ASSERT_TRUE(render_pixel(&image, x, RENDER_SEPARATOR_Y));
+        }
+        /* Rien au-dessus des chiffres de la globale : pas de libellé. */
+        assert_blank(0, RENDER_WIDTH - 1, 0, RENDER_BAND_HEIGHT - 1);
+        /* La globale est plus grande que le rappel (chiffres à droite). */
+        int total = ink_height(0, RENDER_WIDTH - 1, RENDER_BAND_HEIGHT,
+                               RENDER_SEPARATOR_Y - 1);
+        int reminder = ink_height(RENDER_WIDTH / 2, RENDER_WIDTH - 1,
+                                  RENDER_SEPARATOR_Y + 2, RENDER_HEIGHT - 1);
+        TEST_ASSERT_TRUE(reminder > 0);
+        TEST_ASSERT_TRUE(total > reminder);
+    }
+    TEST_ASSERT_EQUAL(STATE_RUNNING, view.state);
+}
+
+/*
+ * INK-52 : bande libre en haut. Rien n'y est dessiné, sauf l'indicateur de
+ * batterie dans sa moitié droite ; la moitié gauche reste pour la jauge.
+ */
+static void test_INK_52_free_band_at_the_top(void)
+{
+    int64_t start_value = start_countdown(M(30), M(5));
+    draw(start_value + M(3));
+    assert_blank(0, RENDER_WIDTH - 1, 0, RENDER_BAND_HEIGHT - 1);
+
+    options.low_battery = true;
+    draw(start_value + M(3));
+    assert_blank(0, RENDER_BAND_MIDDLE - 1, 0, RENDER_BAND_HEIGHT - 1);
+    TEST_ASSERT_TRUE(ink_height(RENDER_BAND_MIDDLE, RENDER_WIDTH - 1, 0,
+                                RENDER_BAND_HEIGHT - 1) > 0);
+    /* L'indicateur ne déborde pas de la bande. */
+    render_image_t with_battery = image;
+    options.low_battery = false;
+    draw(start_value + M(3));
+    for (int y = RENDER_BAND_HEIGHT; y < RENDER_HEIGHT; y++) {
+        for (int x = 0; x < RENDER_WIDTH; x++) {
+            TEST_ASSERT_EQUAL(render_pixel(&with_battery, x, y),
+                              render_pixel(&image, x, y));
+        }
+    }
+}
+
 /* Écran d'extinction (bouton du rappel maintenu, docs/EINK.md, section 10). */
 static void test_power_off_screen(void)
 {
@@ -348,5 +447,7 @@ int main(void)
     RUN_TEST(test_PLG_01_24_h_fit_on_screen);
     RUN_TEST(test_power_off_screen);
     RUN_TEST(test_INK_18_polarity_and_negative_are_bitwise_complements);
+    RUN_TEST(test_INK_50_layout_without_total_label);
+    RUN_TEST(test_INK_52_free_band_at_the_top);
     return UNITY_END();
 }

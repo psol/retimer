@@ -65,7 +65,7 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
   - Fin : la CI est verte avec la liste initiale, qui contient tous les INK
     non encore couverts.
 
-- [ ] **3. Disposition sans libellé pour la globale** (INK-50, INK-52).
+- [x] **3. Disposition sans libellé pour la globale** (INK-50, INK-52).
   - Retirer les libellés « TOTAL » et « AVANT DÉPART » de `render` ; les
     libellés « RAPPEL », « FIN » et ceux de la veille restent.
   - **Régression temporaire acceptée** : sans « AVANT DÉPART », le test de
@@ -195,14 +195,6 @@ traiter dans une étape suivante, après les essais :
   par exemple). À rédiger dans SPEC.md avec `/spec` : quel programme est
   gardé, s'il survit à l'extinction (ERR-08 dit aujourd'hui que rien n'est
   conservé après une coupure), et le retour à l'écran.
-- **Aligner le rappel sur la seconde de la globale** (consommation, remarque
-  de Benoît du 29 novembre 2026, à traiter avec le travail sur la
-  consommation d'énergie) : après un acquittement, le rappel repart de
-  l'instant de l'appui (ECH-05), décalé de quelques centaines de
-  millisecondes sur la grille des secondes de la globale. Les deux
-  minuteries changent alors d'affichage à des instants différents (INK-17) :
-  jusqu'à deux mises à jour de l'écran par seconde au lieu d'une. Caler les
-  échéances du rappel sur la grille de la globale.
 - **Accélération de la molette** (ajustement, CST-04) : elle accélère trop vite
   sur les petites valeurs. Pistes : faire dépendre l'accélération de la valeur
   (petits pas sous 1 à 2 min), ou allonger les paliers de maintien.
@@ -226,7 +218,15 @@ traiter dans une étape suivante, après les essais :
   4. fréquence du CPU à 80 MHz au lieu de 160 MHz ;
   5. ~~couper la sortie 32 kHz de l'horloge BM8563 par I2C au démarrage~~ :
      abandonné le 24 novembre 2026, la broche CLKOUT n'est pas connectée
-     (schéma lu par Benoît) : rien à gagner côté carte.
+     (schéma lu par Benoît) : rien à gagner côté carte ;
+  6. **aligner le rappel sur la seconde de la globale** (remarque de Benoît
+     du 29 novembre 2026) : après un acquittement, le rappel repart de
+     l'instant de l'appui (ECH-05), décalé de quelques centaines de
+     millisecondes sur la grille des secondes de la globale. Les deux
+     minuteries changent alors d'affichage à des instants différents
+     (INK-17) : jusqu'à deux mises à jour de l'écran (et deux réveils) par
+     seconde au lieu d'une. Caler les échéances du rappel sur la grille de
+     la globale.
   Éléments chiffrés trouvés depuis (calculs d'après le schéma, non mesurés,
   détail dans `docs/coreink.md`, section 6) : le pont de mesure de la batterie
   (R41 + R42, 25,1 kΩ) consomme ~170 µA, plus de quinze fois l'ESP32 en veille

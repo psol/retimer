@@ -128,6 +128,18 @@ chaque vérification compare à ce qu'on voyait avant.
 | G4 | Firmware : veille, réglage, décompte avec rappel, alerte de rappel acquittée, alerte de fin, extinction (bouton maintenu 3 s). | Mêmes écrans qu'avant ; un complet à l'entrée et à la sortie de chaque alerte (INK-21) ; « RETIMER ÉTEINT » noir sur blanc. || OK : veille (complet 647 ms), alerte de fin et alerte de rappel nettes avec un complet à l'entrée et à la sortie (648 ms), extinction propre. |
 | G5 | Firmware : en Veille (veille profonde), molette haut. | L'écran passe au réglage par une partielle propre, sans image fantôme ni négatif : l'image gardée en mémoire RTC est bien au format du contrôleur. || OK : partielle propre de 324 ms au réveil, sans fantôme ni négatif. |
 
+## Étape 3 du plan : disposition sans libellé pour la globale
+
+La globale n'a plus de libellé (INK-50) : « TOTAL » et « AVANT DÉPART »
+disparaissent, et une bande libre reste en haut de l'écran (INK-52). Pendant
+le délai de démarrage, plus rien ne le signale jusqu'à la jauge de l'étape 6
+(régression temporaire acceptée).
+
+| # | Faire | Attendu | Résultat |
+|---|---|---|---|
+| H1 | Firmware : régler une globale de quelques minutes avec un rappel, et regarder l'écran à 1 m, puis à 2 m. | Le grand chiffre se lit tout de suite comme le temps total, sans libellé ; le rappel se distingue bien en dessous. || OK (29/11/2026) : lisible, le grand chiffre se lit comme le total ; écrans de référence relus par Benoît. |
+| H2 | Laisser partir le décompte. | Pendant le délai de démarrage, l'écran reste celui du réglage (attendu à cette étape) ; le décompte part comme avant. Bande du haut vide. || OK. |
+
 ## Soirée suivante : alimentation et horloge BM8563 (propositions, à valider par Benoît)
 
 Issues de la lecture du schéma du 24 novembre 2026 (`coreink.md`, sections 3,
