@@ -75,12 +75,6 @@ INK_BOARD_ONLY = {
 
 # Besoins pas encore implémentés, avec l'étape de docs/PLAN.md qui les couvre.
 INK_NOT_YET = {
-    "INK-32": "étape 6 (jauge de démarrage)",
-    "INK-33": "étape 6 (jauge proportionnelle au délai)",
-    "INK-34": "étape 6 (forme de la jauge)",
-    "INK-35": "étape 6 (toute action vide la jauge)",
-    "INK-36": "étape 6 (rafraîchissement de la jauge)",
-    "INK-37": "étape 6 (place et disparition de la jauge)",
     "INK-20": "étape 7 (compteur de partiels sorti du pilote)",
     "INK-22": "étape 9 (complet toutes les 24 h)",
     "INK-53": "étape 8 (indicateur de batterie)",

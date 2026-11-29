@@ -293,6 +293,30 @@ static bool off_phase(int64_t start, int64_t period, int64_t now)
     return (elapsed % period) >= period / 2;
 }
 
+/*
+ * INK-33 : la jauge pleine compte un cran de moins que de secondes dans le
+ * délai de démarrage ; le dernier cran tomberait au départ, quand la jauge
+ * disparaît.
+ */
+#define GAUGE_STEPS ((int)(CST_START_DELAY_MS / SECOND_MS) - 1)
+_Static_assert(CST_START_DELAY_MS % SECOND_MS == 0,
+               "CST-01 : délai de démarrage en secondes entières (INK-33)");
+_Static_assert(GAUGE_STEPS >= 3, "INK-33 : au moins 3 crans lisibles");
+
+/*
+ * INK-33, INK-35 : un cran par seconde écoulée depuis la dernière action ;
+ * pleine pendant la dernière seconde du délai (INK-32).
+ */
+static int gauge_filled(const ktimer_t *m, int64_t now)
+{
+    int64_t elapsed = now - m->last_action_ms;
+    if (elapsed < 0) {
+        return 0;
+    }
+    int64_t filled = elapsed / SECOND_MS;
+    return filled > GAUGE_STEPS ? GAUGE_STEPS : (int)filled;
+}
+
 /* CST-06 : la LED brille brièvement au début de chaque période. */
 static bool is_led_flash(int64_t start, int64_t now)
 {
@@ -320,7 +344,9 @@ void ktimer_view(const ktimer_t *m, int64_t now,
     view->reminder_alert = m->reminder_alert;
     view->end_alert = m->end_alert;
     view->alert_inverted = false;
-    view->blink_hidden = false;
+    view->gauge_shown = false;
+    view->gauge_filled = 0;
+    view->gauge_steps = 0;
     /* INK-06 : précis hors Décompte. */
     view->total_level = LEVEL_PRECISE;
     view->reminder_level = LEVEL_PRECISE;
@@ -336,10 +362,11 @@ void ktimer_view(const ktimer_t *m, int64_t now,
         view->total_ms = m->total_ms;
         break;
 
-    case STATE_STARTING: /* DEM-02 */
+    case STATE_STARTING: /* DEM-02, INK-32 */
         view->total_ms = m->total_ms;
-        view->blink_hidden = off_phase(
-            m->last_action_ms, CST_BLINK_PERIOD_MS, now);
+        view->gauge_shown = true;
+        view->gauge_steps = GAUGE_STEPS;
+        view->gauge_filled = gauge_filled(m, now);
         break;
 
     case STATE_RUNNING: {
@@ -503,9 +530,9 @@ int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now)
         break;
 
     case STATE_STARTING:
+        /* INK-36 : chaque cran est une mise à jour, puis le départ. */
         t = min64(m->limit_ms,
-                  next_phase(m->last_action_ms,
-                             CST_BLINK_PERIOD_MS, now));
+                  next_multiple(m->last_action_ms, SECOND_MS, now));
         break;
 
     case STATE_RUNNING:

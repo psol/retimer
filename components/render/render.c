@@ -378,16 +378,37 @@ static void battery_indicator(render_image_t *im)
 }
 
 /*
+ * DEM-02 : jauge de démarrage (docs/EINK.md, INK-32 à INK-37), dans la
+ * moitié gauche de la bande libre (INK-52). Dessin retenu (EINK.md, section
+ * 7, « Décision d'implémentation », variante B) : une ligne qui figure la
+ * jauge vide, et des crans séparés posés au-dessus. Le cran i occupe
+ * [x0 + i (L + e) / n, x0 + (i + 1) (L + e) / n - e[ : le dernier finit au
+ * bout de la ligne, quel que soit le nombre de crans.
+ */
+static void start_gauge(render_image_t *im, int filled, int steps)
+{
+    rectangle(im, RENDER_GAUGE_X, RENDER_GAUGE_LINE_Y, RENDER_GAUGE_LENGTH,
+              RENDER_GAUGE_LINE_THICKNESS);
+    if (steps <= 0) {
+        return;
+    }
+    int pitch_total = RENDER_GAUGE_LENGTH + RENDER_GAUGE_STEP_GAP;
+    for (int i = 0; i < filled && i < steps; i++) {
+        int left = RENDER_GAUGE_X + i * pitch_total / steps;
+        int right = RENDER_GAUGE_X + (i + 1) * pitch_total / steps -
+                    RENDER_GAUGE_STEP_GAP;
+        rectangle(im, left, RENDER_GAUGE_Y, right - left,
+                  RENDER_GAUGE_STEP_HEIGHT);
+    }
+}
+
+/*
  * Zone de la globale, sans libellé (INK-50) : la taille et la place suffisent.
  * Elle commence sous la bande libre (INK-52) ; les chiffres gardent la place
  * qu'ils avaient sous l'ancien libellé « TOTAL ».
  */
-static void total_zone(render_image_t *im, const ktimer_view_t *view,
-                       bool mask)
+static void total_zone(render_image_t *im, const ktimer_view_t *view)
 {
-    if (mask) {
-        return; /* DEM-02 : phase éteinte du clignotement */
-    }
     char t[10];
     render_format_duration(view->total_ms, view->total_level, t);
     const digit_size_t *size = size_for(
@@ -403,16 +424,12 @@ static void total_zone(render_image_t *im, const ktimer_view_t *view,
  * Zone du rappel : libellé à gauche, centré verticalement ; valeur à droite,
  * dans la place qui reste.
  */
-static void reminder_zone(render_image_t *im, const ktimer_view_t *view,
-                          bool mask)
+static void reminder_zone(render_image_t *im, const ktimer_view_t *view)
 {
     int top = REMINDER_ZONE_Y;
     int height = RENDER_HEIGHT - top;
     int middle = top + height / 2;
     text(im, MARGIN, middle - 7, "RAPPEL", 2);
-    if (mask) {
-        return;
-    }
     int value_left = MARGIN + text_width("RAPPEL", 2) + 8;
     int available_width = RENDER_WIDTH - MARGIN - value_left;
     switch (view->reminder) {
@@ -457,7 +474,7 @@ static void idle_screen(render_image_t *im)
 static void finished_screen(render_image_t *im, const ktimer_view_t *view)
 {
     /* ETA-07 : « 00:00 ». */
-    total_zone(im, view, false);
+    total_zone(im, view);
     rectangle(im, 0, RENDER_SEPARATOR_Y, RENDER_WIDTH, 2);
     text_centered(im, REMINDER_ZONE_Y + 20, "FIN", 5);
 }
@@ -492,9 +509,12 @@ void render_draw(render_image_t *im, const ktimer_view_t *view,
     case STATE_SETTING:
     case STATE_STARTING:
     case STATE_RUNNING:
-        total_zone(im, view, view->blink_hidden);
+        if (view->gauge_shown) {
+            start_gauge(im, view->gauge_filled, view->gauge_steps);
+        }
+        total_zone(im, view);
         rectangle(im, 0, RENDER_SEPARATOR_Y, RENDER_WIDTH, 2);
-        reminder_zone(im, view, view->blink_hidden);
+        reminder_zone(im, view);
         break;
     }
 
