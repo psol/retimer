@@ -25,7 +25,7 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
 
 ## 1. Étapes d'implémentation
 
-- [ ] **1. Rendu directement dans le tampon d'affichage** (changement technique,
+- [x] **1. Rendu directement dans le tampon d'affichage** (changement technique,
   remarque de Benoît du 24 novembre 2026).
   Aujourd'hui `render` dessine en « 1 = noir » et le pilote `eink_display`
   recopie chaque ligne en l'inversant pour le contrôleur, et en produit un
@@ -195,6 +195,14 @@ traiter dans une étape suivante, après les essais :
   par exemple). À rédiger dans SPEC.md avec `/spec` : quel programme est
   gardé, s'il survit à l'extinction (ERR-08 dit aujourd'hui que rien n'est
   conservé après une coupure), et le retour à l'écran.
+- **Aligner le rappel sur la seconde de la globale** (consommation, remarque
+  de Benoît du 29 novembre 2026, à traiter avec le travail sur la
+  consommation d'énergie) : après un acquittement, le rappel repart de
+  l'instant de l'appui (ECH-05), décalé de quelques centaines de
+  millisecondes sur la grille des secondes de la globale. Les deux
+  minuteries changent alors d'affichage à des instants différents (INK-17) :
+  jusqu'à deux mises à jour de l'écran par seconde au lieu d'une. Caler les
+  échéances du rappel sur la grille de la globale.
 - **Accélération de la molette** (ajustement, CST-04) : elle accélère trop vite
   sur les petites valeurs. Pistes : faire dépendre l'accélération de la valeur
   (petits pas sous 1 à 2 min), ou allonger les paliers de maintien.

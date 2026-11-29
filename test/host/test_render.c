@@ -243,8 +243,89 @@ static void test_PLG_01_24_h_fit_on_screen(void)
 /* Écran d'extinction (bouton du rappel maintenu, docs/EINK.md, section 10). */
 static void test_power_off_screen(void)
 {
-    render_message(&image, "RETIMER", "ÉTEINT");
+    render_message(&image, "RETIMER", "ÉTEINT", NULL);
     snapshot("13_power_off");
+}
+
+/* ---- Format du tampon (polarité, négatif) ------------------------------- */
+
+/*
+ * Vérifie, pour la vue en cours (ou un message si message_screen), que les
+ * quatre formats de tampon sont cohérents : l'autre polarité et le négatif
+ * sont le complément bit à bit du rendu par défaut, le négatif dans l'autre
+ * polarité lui est identique, et render_pixel lit la couleur affichée.
+ */
+static void check_formats(bool message_screen)
+{
+    static render_image_t formats[2][2]; /* [polarité][négatif] */
+    for (int p = 0; p < 2; p++) {
+        for (int n = 0; n < 2; n++) {
+            render_options_t o = options;
+            o.polarity = p ? RENDER_ONE_IS_WHITE : RENDER_ONE_IS_BLACK;
+            o.negative = n != 0;
+            if (message_screen) {
+                render_message(&formats[p][n], "RETIMER", "ÉTEINT", &o);
+            } else {
+                render_draw(&formats[p][n], &view, &o);
+            }
+        }
+    }
+    const render_image_t *base = &formats[0][0];
+    /* Les images de référence restent en « bit à 1 = noir ». */
+    TEST_ASSERT_EQUAL_MEMORY(image.bytes, base->bytes, RENDER_SIZE);
+    for (int i = 0; i < RENDER_SIZE; i++) {
+        uint8_t complement = (uint8_t)~base->bytes[i];
+        TEST_ASSERT_EQUAL_HEX8(complement, formats[1][0].bytes[i]);
+        TEST_ASSERT_EQUAL_HEX8(complement, formats[0][1].bytes[i]);
+        TEST_ASSERT_EQUAL_HEX8(base->bytes[i], formats[1][1].bytes[i]);
+    }
+    for (int y = 0; y < RENDER_HEIGHT; y++) {
+        for (int x = 0; x < RENDER_WIDTH; x++) {
+            bool black = render_pixel(base, x, y);
+            TEST_ASSERT_EQUAL(black, render_pixel(&formats[1][0], x, y));
+            TEST_ASSERT_EQUAL(!black, render_pixel(&formats[0][1], x, y));
+            TEST_ASSERT_EQUAL(!black, render_pixel(&formats[1][1], x, y));
+        }
+    }
+}
+
+/*
+ * INK-18 : le tampon est dessiné au format du contrôleur (polarité des
+ * points) et le négatif du rafraîchissement complet est un second rendu.
+ * Les deux polarités sont le complément bit à bit l'une de l'autre, sur des
+ * écrans de chaque sorte, alertes inversées et batterie faible comprises.
+ */
+static void test_INK_18_polarity_and_negative_are_bitwise_complements(void)
+{
+    draw(T0); /* veille */
+    check_formats(false);
+
+    ktimer_set_reminder(&m, T0, M(5));
+    ktimer_set_total(&m, T0, M(20));
+    draw(T0); /* réglage */
+    check_formats(false);
+
+    ktimer_init(&m);
+    int64_t start_value = start_countdown(M(30), M(5));
+    options.low_battery = true;
+    draw(start_value + M(3)); /* décompte, batterie faible */
+    check_formats(false);
+    options.low_battery = false;
+
+    ktimer_advance(&m, start_value + M(5));
+    draw(start_value + M(5) + S(20)); /* alerte de rappel */
+    TEST_ASSERT_TRUE(view.reminder_alert && view.alert_inverted);
+    check_formats(false);
+
+    ktimer_init(&m);
+    start_value = start_countdown(M(1), 0);
+    ktimer_advance(&m, start_value + M(1));
+    draw(start_value + M(1) + S(5)); /* alerte de fin */
+    TEST_ASSERT_TRUE(view.end_alert && view.alert_inverted);
+    check_formats(false);
+
+    render_message(&image, "RETIMER", "ÉTEINT", NULL); /* message */
+    check_formats(true);
 }
 
 int main(void)
@@ -266,5 +347,6 @@ int main(void)
     RUN_TEST(test_ERR_07_low_battery);
     RUN_TEST(test_PLG_01_24_h_fit_on_screen);
     RUN_TEST(test_power_off_screen);
+    RUN_TEST(test_INK_18_polarity_and_negative_are_bitwise_complements);
     return UNITY_END();
 }

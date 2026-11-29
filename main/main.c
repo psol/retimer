@@ -63,8 +63,14 @@ static SemaphoreHandle_t input_lock;
 static QueueHandle_t input_queue;
 static controller_t controller;
 static render_image_t image;
+/* Négatif de l'image, dessiné seulement pour un rafraîchissement complet. */
+static render_image_t negative;
 static bool low_battery = false;
 static int64_t last_battery_measure = INT64_MIN / 2;
+
+/* Format du tampon déclaré par le pilote de l'écran (render.h, eink_display.h). */
+static const render_polarity_t DISPLAY_POLARITY =
+    EINK_ONE_IS_WHITE ? RENDER_ONE_IS_WHITE : RENDER_ONE_IS_BLACK;
 
 /*
  * Bouton du rappel maintenu (c'est aussi le bouton marche, docs/EINK.md, section 10) :
@@ -73,8 +79,12 @@ static int64_t last_battery_measure = INT64_MIN / 2;
  */
 static void turn_off(void)
 {
-    render_message(&image, "RETIMER", "ÉTEINT");
-    eink_show(image.bytes, true);
+    render_options_t options = {.polarity = DISPLAY_POLARITY};
+    render_message(&image, "RETIMER", "ÉTEINT", &options);
+    eink_update_t kind = eink_choose(image.bytes, true);
+    options.negative = true;
+    render_message(&negative, "RETIMER", "ÉTEINT", &options);
+    eink_show(image.bytes, negative.bytes, kind);
     eink_sleep();
     power_off();
     vTaskDelay(pdMS_TO_TICKS(1000));
@@ -133,10 +143,20 @@ static void show_screen(int64_t now)
 {
     ktimer_view_t view;
     ktimer_view(&rtc.timer, now, &view);
-    render_options_t options = {.low_battery = low_battery};
+    render_options_t options = {
+        .low_battery = low_battery,
+        .polarity = DISPLAY_POLARITY,
+    };
     render_draw(&image, &view, &options);
     /* Complet à l'entrée et à la sortie d'une alerte inversée (B5). */
-    eink_show(image.bytes, controller_full_refresh(&controller, &view));
+    eink_update_t kind =
+        eink_choose(image.bytes, controller_full_refresh(&controller, &view));
+    if (kind == EINK_FULL) {
+        /* Le négatif est un second rendu (complet : négatif, puis image). */
+        options.negative = true;
+        render_draw(&negative, &view, &options);
+    }
+    eink_show(image.bytes, negative.bytes, kind);
     rtc.displayed = image;
 
     /* CST-06 : éclat de la LED en complément d'une alerte. */

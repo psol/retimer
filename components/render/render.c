@@ -14,6 +14,12 @@
 
 /* ---- Primitives --------------------------------------------------------- */
 
+/*
+ * Le dessin se fait toujours en « bit à 1 = noir », alertes inversées
+ * comprises ; finish() met ensuite le tampon au format demandé par les
+ * options (polarité de l'écran, négatif), en une passe sur le tampon. Le
+ * pilote n'a plus rien à convertir.
+ */
 static void plot(render_image_t *im, int x, int y, bool black)
 {
     if (x < 0 || y < 0 || x >= RENDER_WIDTH || y >= RENDER_HEIGHT) {
@@ -28,13 +34,39 @@ static void plot(render_image_t *im, int x, int y, bool black)
     }
 }
 
+/* Écran blanc, en « bit à 1 = noir » le temps du dessin. */
+static void clear(render_image_t *im)
+{
+    memset(im->bytes, 0, sizeof im->bytes);
+    im->one_is_black = true;
+}
+
+/*
+ * Met l'image finie au format des options. Les deux réglages s'annulent :
+ * un négatif en « bit à 1 = blanc » a les mêmes octets que l'image en
+ * « bit à 1 = noir ». one_is_black garde la couleur affichée d'un bit à 1.
+ */
+static void finish(render_image_t *im, const render_options_t *options)
+{
+    bool one_is_white =
+        options != NULL && options->polarity == RENDER_ONE_IS_WHITE;
+    bool negative = options != NULL && options->negative;
+    if (one_is_white != negative) {
+        for (size_t i = 0; i < sizeof im->bytes; i++) {
+            im->bytes[i] ^= 0xFF;
+        }
+    }
+    im->one_is_black = !one_is_white;
+}
+
 bool render_pixel(const render_image_t *im, int x, int y)
 {
     if (x < 0 || y < 0 || x >= RENDER_WIDTH || y >= RENDER_HEIGHT) {
         return false;
     }
-    return (im->bytes[y * RENDER_BYTES_PER_ROW + x / 8] &
-            (0x80u >> (x % 8))) != 0;
+    bool one = (im->bytes[y * RENDER_BYTES_PER_ROW + x / 8] &
+                (0x80u >> (x % 8))) != 0;
+    return one == im->one_is_black;
 }
 
 static void rectangle(render_image_t *im, int x, int y, int l, int h)
@@ -421,21 +453,22 @@ static void finished_screen(render_image_t *im, const ktimer_view_t *view)
 }
 
 void render_message(render_image_t *im, const char *line1,
-                    const char *line2)
+                    const char *line2, const render_options_t *options)
 {
-    memset(im->bytes, 0, sizeof im->bytes);
+    clear(im);
     if (line1 != NULL) {
         text_centered(im, 60, line1, 4);
     }
     if (line2 != NULL) {
         text_centered(im, 120, line2, 2);
     }
+    finish(im, options);
 }
 
 void render_draw(render_image_t *im, const ktimer_view_t *view,
                  const render_options_t *options)
 {
-    memset(im->bytes, 0, sizeof im->bytes);
+    clear(im);
 
     switch (view->state) {
     case STATE_IDLE:
@@ -465,4 +498,6 @@ void render_draw(render_image_t *im, const ktimer_view_t *view,
     } else if (view->reminder_alert && view->alert_inverted) {
         invert_rows(im, REMINDER_ZONE_Y, RENDER_HEIGHT - 1);
     }
+
+    finish(im, options);
 }
