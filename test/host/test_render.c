@@ -167,8 +167,8 @@ static void test_CMD_05_countdown_over_one_hour(void)
     snapshot("06_countdown_hours");
 }
 
-/* Alerte de rappel : seule la zone du rappel est inversée. */
-static void test_ECH_01_reminder_alert_inverted_zone(void)
+/* INK-41 : alerte de rappel, seule la zone du rappel est inversée. */
+static void test_ECH_01_INK_41_reminder_alert_inverted_zone(void)
 {
     int64_t start_value = start_countdown(M(30), M(5));
     ktimer_advance(&m, start_value + M(5));
@@ -188,8 +188,8 @@ static void test_ECH_07_spent_reminder_shows_off(void)
     snapshot("08_reminder_spent");
 }
 
-/* ETA-07, ECH-02 : alerte de fin, tout l'écran inversé, « 00:00 ». */
-static void test_ETA_07_end_alert_inverted_screen(void)
+/* ETA-07, ECH-02, INK-41 : alerte de fin, tout l'écran inversé, « 00:00 ». */
+static void test_ETA_07_INK_41_end_alert_inverted_screen(void)
 {
     int64_t start_value = start_countdown(M(1), 0);
     ktimer_advance(&m, start_value + M(1));
@@ -340,9 +340,9 @@ int main(void)
     RUN_TEST(test_MAT_04_reduced_countdown);
     RUN_TEST(test_CMD_05_full_countdown);
     RUN_TEST(test_CMD_05_countdown_over_one_hour);
-    RUN_TEST(test_ECH_01_reminder_alert_inverted_zone);
+    RUN_TEST(test_ECH_01_INK_41_reminder_alert_inverted_zone);
     RUN_TEST(test_ECH_07_spent_reminder_shows_off);
-    RUN_TEST(test_ETA_07_end_alert_inverted_screen);
+    RUN_TEST(test_ETA_07_INK_41_end_alert_inverted_screen);
     RUN_TEST(test_PLG_03_short_countdown_without_reminder);
     RUN_TEST(test_ERR_07_low_battery);
     RUN_TEST(test_PLG_01_24_h_fit_on_screen);

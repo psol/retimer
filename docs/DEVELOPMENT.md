@@ -50,8 +50,11 @@ touche au matériel.
   test peut donc faire avancer le temps de 24 h en une microseconde et vérifier
   chaque échéance au milliseconde près (PLG-01, ECH-05, ECH-07, ERR-03).
 - **Traçabilité** : chaque test porte dans son nom l'exigence qu'il vérifie,
-  par exemple `test_ECH_05_rappel_repart_de_l_acquittement`. Un petit script
-  liste les identifiants de la partie 1 sans test.
+  par exemple `test_ECH_05_rappel_repart_de_l_acquittement`. Le script
+  `tools/coverage.py` liste les identifiants de la partie 1 de SPEC.md et
+  les besoins `INK-xx` de [EINK.md](EINK.md) sans test (CI) ; un besoin INK
+  sans test doit figurer dans l'une de ses listes d'exceptions (description,
+  carte ou essai, pas encore implémenté avec l'étape de PLAN.md).
 - **Rendu** : `render` produit un tampon 200×200. Les tests l'écrivent en image
   PBM et le comparent à une image de référence enregistrée dans le dépôt (tests
   d'instantané). On relit ainsi les écrans sans flasher, et on voit toute

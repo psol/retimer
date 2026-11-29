@@ -1,5 +1,6 @@
 /*
- * Tests du composant minuterie : ETA, DEM, ECH, MOD, ACQ, ERR de SPEC.md.
+ * Tests du composant minuterie : ETA, DEM, ECH, MOD, ACQ, ERR de SPEC.md, et
+ * les besoins de docs/EINK.md qui en dépendent (INK-10, INK-30, INK-40, INK-42).
  * Le temps est simulé : chaque test fixe lui-même « maintenant ».
  */
 #include "constants.h"
@@ -435,10 +436,10 @@ static void test_PLG_03_short_countdown(void)
 /* ---- Affichage et réveils (GEN-05, MAT-04) ------------------------------ */
 
 /* MAT-04, CST-08 : affichage réduit loin des échéances, complet ensuite. */
-static void test_MAT_04_reduced_display(void)
+static void test_MAT_04_INK_10_reduced_display(void)
 {
     int64_t start_value = start_countdown(H(1), 0);
-    /* Affichage complet pendant les premières secondes du décompte. */
+    /* INK-10 : précis pendant les 15 premières secondes du décompte. */
     look(start_value);
     TEST_ASSERT_FALSE(view.reduced);
     look(start_value + CST_FULL_DISPLAY_AT_START_MS - 1);
@@ -571,9 +572,80 @@ static void test_ERR_08_state_after_power_loss(void)
     TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
 }
 
+/* ---- Écran e-ink (docs/EINK.md) ----------------------------------------- */
+
+/*
+ * INK-30 : pas de clignotement pendant le délai de démarrage. Rien n'est
+ * masqué, et le seul réveil est la fin du délai.
+ */
+static void test_INK_30_no_blink_during_start_delay(void)
+{
+    TEST_ASSERT_EQUAL_INT64(0, CST_BLINK_PERIOD_MS);
+    ktimer_set_total(&m, T0, M(1));
+    for (int64_t t = T0; t < T0 + CST_START_DELAY_MS; t += 100) {
+        look(t);
+        TEST_ASSERT_EQUAL(STATE_STARTING, view.state);
+        TEST_ASSERT_FALSE(view.blink_hidden);
+    }
+    TEST_ASSERT_EQUAL_INT64(T0 + CST_START_DELAY_MS,
+                            ktimer_next_wakeup(&m, T0 + 1));
+}
+
+/* INK-40 : la LED n'est pas utilisée, ni aux rappels ni à la fin. */
+static void test_INK_40_no_led_during_alerts(void)
+{
+    TEST_ASSERT_FALSE(CST_ALERT_LED);
+    int64_t start_value = start_countdown(M(10), M(2));
+    ktimer_advance(&m, start_value + M(2));
+    for (int64_t t = start_value + M(2); t < start_value + M(3); t += 50) {
+        look(t);
+        TEST_ASSERT_TRUE(view.reminder_alert);
+        TEST_ASSERT_FALSE(view.led_flash);
+    }
+    ktimer_advance(&m, start_value + M(10));
+    for (int64_t t = start_value + M(10); t < start_value + M(11); t += 50) {
+        look(t);
+        TEST_ASSERT_TRUE(view.end_alert);
+        TEST_ASSERT_FALSE(view.led_flash);
+    }
+}
+
+/*
+ * INK-42 : l'alerte inversée est fixe. Elle reste inversée sans réveil pour
+ * changer de phase : l'e-ink la garde sans consommer.
+ */
+static void test_INK_42_inverted_alert_is_steady(void)
+{
+    TEST_ASSERT_EQUAL_INT64(0, CST_REMINDER_ALERT_PERIOD_MS);
+    TEST_ASSERT_EQUAL_INT64(0, CST_END_ALERT_PERIOD_MS);
+    int64_t start_value = start_countdown(M(10), M(2));
+    int64_t alert = start_value + M(2);
+    ktimer_advance(&m, alert);
+    for (int64_t t = alert; t < alert + M(1); t += 50) {
+        look(t);
+        TEST_ASSERT_TRUE(view.reminder_alert && view.alert_inverted);
+    }
+    /* Prochain réveil : l'affichage de la globale, pas l'alerte. */
+    look(alert + 1);
+    int64_t wakeup = ktimer_next_wakeup(&m, alert + 1);
+    TEST_ASSERT_TRUE(wakeup > alert + 1);
+    look(wakeup);
+    TEST_ASSERT_TRUE(view.reminder_alert && view.alert_inverted);
+
+    int64_t end = start_value + M(10);
+    ktimer_advance(&m, end);
+    for (int64_t t = end; t < end + M(1); t += 50) {
+        look(t);
+        TEST_ASSERT_TRUE(view.end_alert && view.alert_inverted);
+    }
+}
+
 int main(void)
 {
     UNITY_BEGIN();
+    RUN_TEST(test_INK_30_no_blink_during_start_delay);
+    RUN_TEST(test_INK_40_no_led_during_alerts);
+    RUN_TEST(test_INK_42_inverted_alert_is_steady);
     RUN_TEST(test_ETA_01_initial_state_idle);
     RUN_TEST(test_ETA_10_ETA_11_setting_then_imminent_start);
     RUN_TEST(test_ETA_10_reminder_alone_opens_setting);
@@ -607,7 +679,7 @@ int main(void)
     RUN_TEST(test_ERR_06_bounded_values);
     RUN_TEST(test_PLG_01_24_h_countdown);
     RUN_TEST(test_PLG_03_short_countdown);
-    RUN_TEST(test_MAT_04_reduced_display);
+    RUN_TEST(test_MAT_04_INK_10_reduced_display);
     RUN_TEST(test_MAT_04_close_reminder_forces_full_display);
     RUN_TEST(test_MAT_04_full_display_after_adjust);
     RUN_TEST(test_MAT_04_short_countdown_stays_full);

@@ -41,7 +41,7 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
     alerte inversée).
   - Fin : plus aucune inversion dans `eink_display.c`.
 
-- [ ] **2. Contrôle de couverture des besoins `INK-xx`** (`tools/coverage.py`,
+- [x] **2. Contrôle de couverture des besoins `INK-xx`** (`tools/coverage.py`,
   CI). Placé tôt pour servir de filet à toutes les étapes suivantes.
   - Le script lit les besoins de `docs/EINK.md` (les lignes `- **INK-xx.**`, hors
     besoins barrés) comme il lit déjà ceux de la partie 1 de SPEC.md, et
