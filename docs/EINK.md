@@ -403,6 +403,8 @@ Faites avec l'accord de Benoît (26 et 29 novembre 2026) :
 - **MAT-04** : trois niveaux, minuteries indépendantes (INK-01 à INK-05) ;
 - **CST-08** : seuil aligné sur INK-05. CST-07 reste tel quel : il indique que
   le choix dépend du matériel, la valeur retenue est dans ce document ;
-- **CMD-08, CST-11, ERR-07** : indicateur de batterie (INK-53).
-
-À revoir : **CMD-05** (affichage), une fois ce document relu.
+- **CMD-08, CST-09, CST-11, ERR-07** : indicateur de batterie (INK-53) ;
+- **CMD-05** : renvoi vers CMD-08 et vocabulaire « affichage moins précis ». Le
+  reste de CMD-05 est inchangé : l'affichage couvre par nature des éléments
+  définis ailleurs, et la disposition (grands et petits chiffres) ne figure que
+  dans ce document (INK-50).

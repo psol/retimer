@@ -175,8 +175,8 @@ Découpage prévu (composants ESP-IDF sous `components/`) :
 | `kitchen_timer` (minuterie) | États ETA, échéances ECH, acquittements ACQ, modifications MOD. Reçoit des événements et l'heure, rend l'état à afficher et la date du prochain réveil nécessaire. | Non |
 | `adjust` (réglage) | Pas de réglage selon la valeur de départ et l'accélération (REG, CST-03, CST-04), liste des intervalles de rappel. | Non |
 | `constants` | Tables de constantes (GEN-06, CST). | Non |
-| `render` (rendu) | Construit l'image à afficher (temps restants, alertes, clignotement, affichage réduit) dans un tampon, sans connaître l'écran. | Non |
-| `controller` (commande) | Applique les événements de saisie à la minuterie (réglage, affichage réduit, acquittement, extinction) et prend les petites décisions de `main` : rafraîchissement complet de l'écran, sonnerie, batterie faible, prochain réveil. | Non |
+| `render` (rendu) | Construit l'image à afficher (temps restants et leurs niveaux de précision, jauge de démarrage, alertes) dans un tampon, sans connaître l'écran. | Non |
+| `controller` (commande) | Applique les événements de saisie à la minuterie (réglage, première pression sur un affichage partiel, acquittement, extinction) et prend les petites décisions de `main` : rafraîchissement complet de l'écran, sonnerie, batterie faible, prochain réveil. | Non |
 | `input` (saisie) | Traduit la molette et les boutons en événements abstraits (globale +/-, rappel suivant, acquitter) : anti-rebond, répétition accélérée. | Oui (CoreInk) |
 | `eink_display` | Pilote de l'écran e-ink : envoi du tampon, mise à jour partielle, rafraîchissement complet périodique contre les traces. | Oui (CoreInk) |
 | `signals` (signaux) | Motifs de sonnerie (buzzer) et d'alerte (LED, écran). | Oui (CoreInk) |

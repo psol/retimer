@@ -1,5 +1,5 @@
 /*
- * Tests de la logique de saisie (CLAUDE.md, « Interface réduite ») :
+ * Tests de la logique de saisie (docs/EINK.md, section 10) :
  * anti-rebond, répétition au maintien de la molette, correspondance des
  * commandes avec CMD-01, CMD-02 et CMD-03.
  */

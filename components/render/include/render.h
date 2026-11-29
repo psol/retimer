@@ -6,7 +6,7 @@
  * L'image est un tampon 1 bit, sans rien savoir de l'écran : c'est le pilote
  * qui le convertit au format de son contrôleur.
  *
- * Disposition (CLAUDE.md, « Interface réduite ») : la minuterie globale en
+ * Disposition (docs/EINK.md, INK-50) : la minuterie globale en
  * haut, à côté de la molette ; la minuterie rappel en bas, à côté du bouton.
  */
 #ifndef RENDER_H

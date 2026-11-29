@@ -1,6 +1,6 @@
 /*
  * Tests du composant rendu : CMD-05, DEM-02, MAT-04, ETA-07, ERR-07 et les
- * alertes à l'écran de CLAUDE.md.
+ * alertes à l'écran de docs/EINK.md (INK-41).
  *
  * Tests d'instantané : chaque écran est écrit dans build/ecrans/ et comparé
  * à test/host/references/. Pour accepter un changement voulu :
@@ -240,7 +240,7 @@ static void test_PLG_01_24_h_fit_on_screen(void)
     }
 }
 
-/* Écran d'extinction (bouton du rappel maintenu, CLAUDE.md). */
+/* Écran d'extinction (bouton du rappel maintenu, docs/EINK.md, section 10). */
 static void test_power_off_screen(void)
 {
     render_message(&image, "RETIMER", "ÉTEINT");

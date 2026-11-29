@@ -166,8 +166,8 @@ Recommandations de la fiche du **GDEY0154D67** (Good Display, rév. 1.2, avril
 - chaleur, humidité, soleil et lumière fluorescente dégradent la dalle.
 
 Estimation (lecture Claude, non mesurée) : à un partiel par seconde, une heure
-de cuisson fait 3 600 rafraîchissements ; avec l'affichage réduit « :-- » (un
-par minute), 60. Si la limite d'un million de cycles est exacte, l'usure par
+de cuisson fait 3 600 rafraîchissements ; avec l'affichage par niveaux (« :-- » : un
+par minute, voir EINK.md), 60. Si la limite d'un million de cycles est exacte, l'usure par
 nombre de cycles n'est pas le premier risque : la rémanence, les UV et la
 température passent avant. Une mesure directe (compteur de rafraîchissements
 en mémoire RTC, affiché au diagnostic) est prévue dans les essais.

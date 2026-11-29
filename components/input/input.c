@@ -1,7 +1,7 @@
 /*
  * Logique de saisie, sans matériel. Voir input.h.
  *
- * Correspondance des commandes (CLAUDE.md, « Interface réduite ») :
+ * Correspondance des commandes (docs/EINK.md, section 10) :
  * molette haut / bas → globale plus / moins, avec répétition au maintien ;
  * bouton sous la molette → rappel suivant, et extinction s'il reste enfoncé
  * POWER_OFF_HOLD_MS (c'est aussi le bouton marche) ; appui sur la molette →

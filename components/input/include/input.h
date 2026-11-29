@@ -1,6 +1,6 @@
 /*
- * Traduction des commandes en événements abstraits (CLAUDE.md, « Interface
- * réduite ») : anti-rebond et répétition au maintien de la molette.
+ * Traduction des commandes en événements abstraits (docs/EINK.md,
+ * section 10) : anti-rebond et répétition au maintien de la molette.
  *
  * Deux parties :
  * - la logique (input.c), sans matériel, testée sur l'hôte : elle reçoit
@@ -30,7 +30,7 @@ typedef enum {
     EV_TOTAL_MINUS,    /* remplace CMD-01 */
     EV_NEXT_REMINDER,  /* remplace CMD-02 */
     EV_ACKNOWLEDGE,    /* CMD-03 */
-    EV_POWER_OFF,      /* bouton du rappel maintenu (CLAUDE.md) */
+    EV_POWER_OFF,      /* bouton du rappel maintenu (docs/EINK.md, section 10) */
 } input_type_t;
 
 typedef struct {

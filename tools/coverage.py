@@ -26,7 +26,7 @@ NOT_ON_HOST = {
     "GEN-07": "vérifié par la CI sur macOS arm64 et sur le Mac",
     "CMD-04": "capteur « mains sales » absent de cette étape (CLAUDE.md)",
     "CMD-07": "indicateurs d'alerte : vérifiés sur la carte",
-    "CMD-08": "indicateur de batterie : pas encore implémenté (EINK.md, INK-53), à tester dans render",
+    "CMD-08": "indicateur de batterie : pas encore implémenté (docs/EINK.md, INK-53), à tester dans render",
     "ACQ-06": "capteur « mains sales » absent de cette étape",
     "ACQ-07": "capteur « mains sales » absent de cette étape",
     "ACQ-08": "capteur « mains sales » absent de cette étape",

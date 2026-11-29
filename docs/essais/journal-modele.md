@@ -21,4 +21,4 @@ Questions à garder en tête pendant l'utilisation (sans forcer les situations) 
 - **CST-03 / CST-04** : pas et accélération de la molette.
 - **CST-05 / CST-06** : sonnerie audible ? alerte inversée visible de loin ?
 - Points d'observation du CoreInk (CLAUDE.md) : traces, clignotement,
-  affichage réduit, réveil, buzzer, autonomie.
+  niveaux d'affichage, jauge de démarrage, réveil, buzzer, autonomie.

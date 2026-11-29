@@ -40,7 +40,7 @@ Certitude : **net**, **à confirmer**, **pas d'avis**.
 |---|---|
 | 1. Lisibilité et traces | |
 | 2. Clignotement de démarrage imminent | |
-| 3. Affichage réduit « 12:-- » | |
+| 3. Niveaux d'affichage (précis, dizaine, minute) | |
 | 4. Réveil par la molette et le bouton | |
 | 5. Audibilité du buzzer | |
 | 6. Autonomie de la batterie | |
