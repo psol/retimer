@@ -26,19 +26,25 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
     ktimer_view(m, now, &view);
 
     /*
-     * Affichage partiel (une minuterie en dizaine ou en minute, INK-01) : le
-     * premier cran (molette ou bouton du rappel) ne fait que montrer les
-     * secondes ; les crans suivants règlent (soirée 2). Les répétitions de ce même appui, si la molette reste
-     * tenue, ne règlent pas non plus (soirée 2, E18 : 44:02 devenait 44:00).
+     * INK-14 : sur une minuterie en niveau partiel (dizaine ou minute), le
+     * premier cran ne règle rien : il montre les secondes des deux
+     * minuteries pour la rémanence du réglage (INK-12). C'est le niveau de
+     * la minuterie réglée qui décide : la molette regarde la globale, le
+     * bouton regarde le rappel. Un rappel à l'arrêt est en précis (INK-06) :
+     * le bouton le règle tout de suite (INK-15). Pendant la rémanence, les
+     * deux minuteries sont en précis : tout règle (INK-15).
+     * Les répétitions de ce même appui, si la molette reste tenue, ne
+     * règlent pas non plus (soirée 2, E18 : 44:02 devenait 44:00).
      */
     if (ev->repeat == 0) {
         c->revealing = false;
     } else if (c->revealing && ev->type == c->revealed_type) {
         return r;
     }
-    bool partial = view.total_level != LEVEL_PRECISE ||
-                   view.reminder_level != LEVEL_PRECISE;
-    if (partial && ev->repeat == 0 && is_adjustment(ev->type)) {
+    ktimer_level_t level = ev->type == EV_NEXT_REMINDER ? view.reminder_level
+                                                        : view.total_level;
+    if (level != LEVEL_PRECISE && ev->repeat == 0 &&
+        is_adjustment(ev->type)) {
         ktimer_reveal(m, now);
         c->revealing = true;
         c->revealed_type = ev->type;

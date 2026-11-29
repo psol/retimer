@@ -117,10 +117,25 @@ static void test_power_off_request(void)
     TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
 }
 
-/* ---- Affichage partiel (MAT-04, docs/EINK.md, INK-01) -------------------- */
+/* ---- Précision temporaire et première pression (docs/EINK.md, 2 et 3) ---- */
 
-/* Soirée 2 : sur un affichage partiel, le premier cran montre les secondes. */
-static void test_MAT_04_first_press_reveals(void)
+/* Décompte avec globale et rappel, rend l'instant du départ. */
+static int64_t start_with_reminder(int64_t total, int64_t reminder)
+{
+    ktimer_set_total(&m, T0, total);
+    ktimer_set_reminder(&m, T0, reminder);
+    int64_t start = T0 + CST_START_DELAY_MS;
+    ktimer_advance(&m, start);
+    TEST_ASSERT_EQUAL(STATE_RUNNING, m.state);
+    return start;
+}
+
+/*
+ * INK-14, INK-12 : sur une globale en niveau partiel, le premier cran de
+ * molette montre les secondes sans régler ; les deux minuteries passent en
+ * précis pour la rémanence du réglage. Le cran suivant règle.
+ */
+static void test_INK_14_INK_12_first_wheel_press_reveals(void)
 {
     int64_t start = start_countdown(M(45));
     int64_t t = start + M(1);
@@ -132,14 +147,16 @@ static void test_MAT_04_first_press_reveals(void)
     TEST_ASSERT_EQUAL_INT64(end, m.end_ms);
     look(t);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    look(t + CST_FULL_DISPLAY_AFTER_ADJUST_MS - 1);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
     /* Le cran suivant règle. */
     r = press(EV_TOTAL_MINUS, 0, t + S(1));
     TEST_ASSERT_EQUAL(CONTROLLER_ADJUSTED, r.action);
     TEST_ASSERT_TRUE(m.end_ms < end);
 }
 
-/* Soirée 2, E18 : molette tenue après le premier cran, rien ne change. */
-static void test_MAT_04_E18_held_reveal_press_does_not_adjust(void)
+/* INK-15, essai E18 : molette tenue après la révélation, rien ne change. */
+static void test_INK_15_E18_held_reveal_press_does_not_adjust(void)
 {
     int64_t start = start_countdown(M(45));
     int64_t t = start + M(1);
@@ -156,19 +173,124 @@ static void test_MAT_04_E18_held_reveal_press_does_not_adjust(void)
     TEST_ASSERT_TRUE(m.end_ms > end);
 }
 
-/* Le bouton du rappel montre aussi les secondes, sans changer le rappel. */
-static void test_MAT_04_reminder_button_reveals(void)
+/*
+ * INK-15, exemple d'EINK.md : globale « 35:-- », rappel « 05:2- ». Un cran
+ * de molette montre « 35:12 » et « 05:23 » sans régler ; un cran de bouton
+ * dans la foulée règle le rappel.
+ */
+static void test_INK_15_during_reveal_everything_adjusts(void)
+{
+    int64_t start = start_with_reminder(M(36), M(6));
+    int64_t t = start + S(37); /* globale 35:23, rappel 5:23 */
+    look(t);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.reminder_level);
+    int64_t interval = m.interval_ms;
+    int64_t end = m.end_ms;
+    TEST_ASSERT_EQUAL(CONTROLLER_REVEALED,
+                      press(EV_TOTAL_PLUS, 0, t).action);
+    look(t);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+    TEST_ASSERT_EQUAL_INT64(end, m.end_ms);
+    TEST_ASSERT_EQUAL_INT64(interval, m.interval_ms);
+    controller_result_t r = press(EV_NEXT_REMINDER, 0, t + S(1));
+    TEST_ASSERT_EQUAL(CONTROLLER_ADJUSTED, r.action);
+    TEST_ASSERT_TRUE(m.interval_ms != interval);
+    TEST_ASSERT_EQUAL_INT64(end, m.end_ms);
+}
+
+/*
+ * INK-14 : c'est le niveau de la minuterie réglée qui décide. Même écran
+ * (« 35:-- », « 05:2- ») : un cran de bouton révèle, puisque le rappel est
+ * partiel, et ne change pas le rappel.
+ */
+static void test_INK_14_reminder_button_reveals_partial_reminder(void)
+{
+    int64_t start = start_with_reminder(M(36), M(6));
+    int64_t t = start + S(37);
+    int64_t interval = m.interval_ms;
+    TEST_ASSERT_EQUAL(CONTROLLER_REVEALED,
+                      press(EV_NEXT_REMINDER, 0, t).action);
+    TEST_ASSERT_EQUAL_INT64(interval, m.interval_ms);
+    look(t);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+}
+
+/*
+ * INK-14 : globale partielle, rappel précis (« 00:12 ») : le bouton règle
+ * tout de suite le rappel, la molette révèle.
+ */
+static void test_INK_14_precise_reminder_adjusts_at_once(void)
+{
+    int64_t start = start_with_reminder(M(36), S(30));
+    int64_t t = start + S(18); /* globale 35:42, rappel 0:12 */
+    look(t);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+    TEST_ASSERT_EQUAL(CONTROLLER_ADJUSTED,
+                      press(EV_NEXT_REMINDER, 0, t).action);
+}
+
+/*
+ * INK-14 : globale précise (« 01:30 »), rappel partiel : la molette règle
+ * tout de suite, le bouton révèle.
+ */
+static void test_INK_14_precise_total_adjusts_at_once(void)
+{
+    int64_t start = start_with_reminder(M(2), M(1) + S(50));
+    int64_t t = start + S(30); /* globale 1:30, rappel 1:20 */
+    look(t);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.reminder_level);
+    TEST_ASSERT_EQUAL(CONTROLLER_REVEALED,
+                      press(EV_NEXT_REMINDER, 0, t).action);
+    controller_init(&c);
+    ktimer_init(&m);
+    start = start_with_reminder(M(2), M(1) + S(50));
+    TEST_ASSERT_EQUAL(CONTROLLER_ADJUSTED,
+                      press(EV_TOTAL_PLUS, 0, start + S(30)).action);
+}
+
+/*
+ * INK-15 : le premier cran de bouton sur un rappel à l'arrêt règle tout de
+ * suite, même si la globale est en niveau partiel.
+ */
+static void test_INK_15_reminder_off_adjusts_at_once(void)
 {
     int64_t start = start_countdown(M(45));
     int64_t t = start + M(1);
-    int64_t interval = m.interval_ms;
+    look(t);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    TEST_ASSERT_EQUAL(REMINDER_OFF, view.reminder);
     controller_result_t r = press(EV_NEXT_REMINDER, 0, t);
-    TEST_ASSERT_EQUAL(CONTROLLER_REVEALED, r.action);
-    TEST_ASSERT_EQUAL_INT64(interval, m.interval_ms);
+    TEST_ASSERT_EQUAL(CONTROLLER_ADJUSTED, r.action);
+    TEST_ASSERT_TRUE(m.interval_ms > 0);
+}
+
+/*
+ * INK-12 : chaque nouvel appui relance les 5 s de rémanence, et les deux
+ * minuteries restent en précis jusqu'au dernier appui + 5 s.
+ */
+static void test_INK_12_each_press_restarts_precision(void)
+{
+    int64_t start = start_with_reminder(M(36), M(6));
+    int64_t t = start + S(37);
+    press(EV_TOTAL_PLUS, 0, t);                /* révélation */
+    press(EV_TOTAL_PLUS, 0, t + S(4));         /* réglage */
+    press(EV_NEXT_REMINDER, 0, t + S(8));      /* réglage */
+    int64_t last = t + S(8);
+    look(last + CST_FULL_DISPLAY_AFTER_ADJUST_MS - 1);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
+    look(last + CST_FULL_DISPLAY_AFTER_ADJUST_MS);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    TEST_ASSERT_TRUE(view.reminder_level != LEVEL_PRECISE);
 }
 
 /* L'acquittement agit toujours, même sur un affichage partiel (GEN-03). */
-static void test_MAT_04_acknowledge_not_swallowed(void)
+static void test_GEN_03_acknowledge_not_swallowed(void)
 {
     int64_t start = start_countdown(M(45));
     int64_t t = start + M(1);
@@ -176,16 +298,6 @@ static void test_MAT_04_acknowledge_not_swallowed(void)
     TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
     TEST_ASSERT_EQUAL(CONTROLLER_ACKNOWLEDGED,
                       press(EV_ACKNOWLEDGE, 0, t).action);
-}
-
-/* En précis, le premier cran règle tout de suite (globale à 1:40). */
-static void test_MAT_04_full_display_adjusts_at_once(void)
-{
-    int64_t start = start_countdown(M(2));
-    look(start + S(20));
-    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
-    TEST_ASSERT_EQUAL(CONTROLLER_ADJUSTED,
-                      press(EV_TOTAL_PLUS, 0, start + S(20)).action);
 }
 
 /* ---- Écran -------------------------------------------------------------- */
@@ -292,11 +404,15 @@ int main(void)
     RUN_TEST(test_PLG_02_reminder_capped_by_displayed_total);
     RUN_TEST(test_ETA_19_acknowledge_end);
     RUN_TEST(test_power_off_request);
-    RUN_TEST(test_MAT_04_first_press_reveals);
-    RUN_TEST(test_MAT_04_E18_held_reveal_press_does_not_adjust);
-    RUN_TEST(test_MAT_04_reminder_button_reveals);
-    RUN_TEST(test_MAT_04_acknowledge_not_swallowed);
-    RUN_TEST(test_MAT_04_full_display_adjusts_at_once);
+    RUN_TEST(test_INK_14_INK_12_first_wheel_press_reveals);
+    RUN_TEST(test_INK_15_E18_held_reveal_press_does_not_adjust);
+    RUN_TEST(test_INK_15_during_reveal_everything_adjusts);
+    RUN_TEST(test_INK_14_reminder_button_reveals_partial_reminder);
+    RUN_TEST(test_INK_14_precise_reminder_adjusts_at_once);
+    RUN_TEST(test_INK_14_precise_total_adjusts_at_once);
+    RUN_TEST(test_INK_15_reminder_off_adjusts_at_once);
+    RUN_TEST(test_INK_12_each_press_restarts_precision);
+    RUN_TEST(test_GEN_03_acknowledge_not_swallowed);
     RUN_TEST(test_INK_21_B5_full_refresh_around_inverted_alert);
     RUN_TEST(test_INK_21_B5_non_inverted_phase_counts_as_normal);
     RUN_TEST(test_INK_21_B5_with_timer);

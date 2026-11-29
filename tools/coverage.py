@@ -75,9 +75,6 @@ INK_BOARD_ONLY = {
 
 # Besoins pas encore implémentés, avec l'étape de docs/PLAN.md qui les couvre.
 INK_NOT_YET = {
-    "INK-12": "étape 5 (rémanence du réglage)",
-    "INK-14": "étape 5 (révélation selon la minuterie réglée)",
-    "INK-15": "étape 5 (pendant la rémanence, tout règle)",
     "INK-32": "étape 6 (jauge de démarrage)",
     "INK-33": "étape 6 (jauge proportionnelle au délai)",
     "INK-34": "étape 6 (forme de la jauge)",
