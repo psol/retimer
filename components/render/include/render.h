@@ -1,7 +1,7 @@
 /*
  * Construction de l'image à afficher (CMD-05) : temps restants à leur
  * niveau d'affichage (MAT-04, docs/EINK.md, INK-01 à INK-05), alertes
- * inversées, clignotement du démarrage imminent (DEM-02), indicateur de
+ * inversées, jauge du démarrage imminent (DEM-02, INK-32), indicateur de
  * batterie faible (ERR-07).
  *
  * L'image est un tampon 1 bit, dessiné directement au format attendu par
@@ -39,6 +39,20 @@
  */
 #define RENDER_BAND_HEIGHT 26
 #define RENDER_BAND_MIDDLE (RENDER_WIDTH / 2) /* jauge à gauche, batterie à droite */
+
+/*
+ * Jauge de démarrage (INK-32 à INK-37), dessin retenu dans docs/EINK.md,
+ * section 7 (variante B) : ligne de 90 × 2 px (x = 6 à 95, y = 16 et 17) ;
+ * crans de 9 px de haut (y = 6 à 14), séparés de 4 px, 1 px au-dessus de la
+ * ligne. Même hauteur que l'icône de pile (y = 6 à 17).
+ */
+#define RENDER_GAUGE_X 6
+#define RENDER_GAUGE_Y 6
+#define RENDER_GAUGE_LENGTH 90
+#define RENDER_GAUGE_STEP_HEIGHT 9
+#define RENDER_GAUGE_STEP_GAP 4
+#define RENDER_GAUGE_LINE_Y 16
+#define RENDER_GAUGE_LINE_THICKNESS 2
 
 /* Polarité des points dans le tampon. */
 typedef enum {

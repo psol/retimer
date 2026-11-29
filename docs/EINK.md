@@ -239,7 +239,7 @@ obtenue) par hypothèse : même fabricant, même génération.
 
 - **INK-30. Pas de clignotement.** Le clignotement (DEM-02) n'est pas retenu sur
   l'e-ink : trop lent pour se voir (soirée 2), et chaque rafraîchissement
-  consomme (`CST_BLINK_PERIOD_MS` à 0).
+  consomme. Le clignotement a été retiré du code à l'étape 6 de PLAN.md.
 - ~~**INK-31.** Libellé fixe « AVANT DÉPART » à la place de « TOTAL ».~~
   Retiré : la globale n'a plus de libellé (INK-50). La jauge (INK-32 à INK-37) signale
   le démarrage imminent.
@@ -269,15 +269,58 @@ obtenue) par hypothèse : même fabricant, même génération.
   plus que la ligne), et elle se remplit de nouveau quand le délai repart. Le
   remplissage compte donc depuis le dernier réglage.
 - **INK-36. Rafraîchissement.** Chaque cran et chaque vidage est une mise à jour
-  de l'écran (INK-16, INK-17 : un réveil par seconde pendant le délai). *À vérifier
-  en essai :* une barre qui apparaît puis disparaît en partiel risque de laisser
-  des traces ou de mal rendre ; il faudra peut-être un rafraîchissement complet
-  au vidage ou à la disparition de la jauge. Ce document sera ajusté après
-  l'essai (INK-20, INK-21 comme points de comparaison).
+  de l'écran (INK-16, INK-17 : un réveil par seconde pendant le délai). Ces mises
+  à jour sont partielles, y compris au vidage et à la disparition de la jauge :
+  l'essai du 29 novembre 2026 (verifications-carte.md, K1 à K3) n'a montré ni
+  trace ni mauvais rendu, un rafraîchissement complet n'est pas nécessaire.
 - **INK-37. Place et disparition de la jauge.** La jauge occupe la zone libre en
   haut de l'écran (INK-52). Elle est visible pendant le Réglage (ligne seule) et
   le Démarrage imminent (INK-35). Quand le décompte démarre, elle disparaît
   entièrement, ligne comprise.
+- **INK-38. Pas de jauge sans démarrage.** Quand la minuterie globale est à
+  zéro (par exemple quand on ne règle que le rappel), le décompte ne démarrera
+  pas (ERR-01) : aucune jauge n'est affichée, pas même la ligne. La jauge
+  n'annonce que ce qui va réellement se produire.
+
+### Décision d'implémentation : dessin de la jauge
+
+*Ce n'est pas un besoin : c'est le dessin retenu pour INK-34, choisi par
+Benoît le 29 novembre 2026 sur les planches ci-dessous (étape 6 de
+[PLAN.md](PLAN.md)). Un autre dessin qui respecte INK-32 à INK-37 resterait
+conforme.*
+
+Trois variantes ont été dessinées sur les écrans de référence, avec les mêmes
+points communs : 90 px de long, en haut à gauche de la bande libre (x = 6),
+entre y = 6 et y = 17, sur la même ligne que l'icône de pile ; vide pendant le
+réglage, vidée par toute action, effacée au démarrage. Repère de taille : 1 px
+mesure environ 0,14 mm, la jauge environ 12,5 × 1,7 mm.
+
+- **A. Ligne et barre jointive** (la piste d'INK-34) : ligne de 2 px, barre de
+  10 px posée dessus, qui avance de 30 px par cran. Simple, mais on lit une
+  longueur : les crans ne se distinguent pas entre eux.
+- **B. Ligne et crans séparés** (**retenue**) : même ligne de 2 px ; chaque cran
+  est un bloc de 9 px de haut, séparé du suivant par 4 px et de la ligne par
+  1 px. On compte les crans d'un coup d'œil.
+- **C. Cadre rempli de l'intérieur** : contour de 2 px, remplissage de 4 px.
+  Forme classique d'une barre de progression, mais le remplissage est fin, et
+  le cadre ressemble à l'icône de pile voisine.
+
+![Les trois variantes pour un délai de 4 s (3 crans)](img/jauge-variantes-4s.png)
+
+![Les trois variantes pour un délai de 6 s (5 crans)](img/jauge-variantes-6s.png)
+
+Dessin retenu (B), en pixels de l'écran :
+
+| Élément | Position et taille |
+|---|---|
+| Ligne (jauge vide) | x = 6 à 95, y = 16 et 17 (90 × 2) |
+| Crans | y = 6 à 14 (9 px de haut) ; 4 px entre deux crans ; le dernier finit à x = 95 |
+| Largeur d'un cran | (90 + 4) / n − 4 px, arrondie : 27 ou 28 px pour 3 crans, 14 ou 15 px pour 5 |
+
+**Contrainte** : la largeur des crans diminue avec leur nombre. Au-delà de 6 à
+7 crans (délai de 7 à 8 s), les blocs deviennent trop étroits pour être lus :
+il faudrait revoir le dessin (jauge plus longue, écart plus petit, ou autre
+forme).
 
 ## 8. Alertes à l'écran
 
@@ -387,13 +430,14 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | `CST_FULL_DISPLAY_AFTER_ADJUST_MS` | 5 s | INK-12 |
 | `CST_DISPLAY_PARTIALS_BEFORE_FULL` | 300 | INK-20 |
 | période du complet en Veille et à l'arrêt | 24 h | INK-22 |
-| `CST_BLINK_PERIOD_MS` | 0 | INK-30 |
+| `CST_START_DELAY_MS` | 4 s (CST-01 de SPEC.md), soit 3 crans | INK-33 |
 | `CST_ALERT_LED` | `false` | INK-40 |
 
 ## 12. Points ouverts et à observer
 
-1. Rendu de la jauge de démarrage en essai : partiel suffisant ou complet
-   nécessaire (INK-36) ; dessin exact de l'icône de batterie (INK-53).
+1. ~~Rendu de la jauge de démarrage en essai : partiel suffisant ou complet
+   nécessaire (INK-36).~~ Partiel suffisant (essai du 29 novembre 2026).
+   Reste : dessin exact de l'icône de batterie (INK-53).
 2. ~~Recherche sur l'intervalle minimal entre mises à jour : 180 s contre 15 s.~~
    Faite le 26 novembre 2026, voir la table de la section 6 : les deux chiffres
    viennent de sources différentes (15 s : M5Stack, formule ambiguë ; 180 s :

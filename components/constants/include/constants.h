@@ -30,8 +30,12 @@
 
 /* ---- Délais (DEM, ETA, ERR) --------------------------------------------- */
 
-/* CST-01 : délai de démarrage (DEM-01). */
-#define CST_START_DELAY_MS (3 * SECOND_MS)
+/*
+ * CST-01 : délai de démarrage (DEM-01). Un nombre entier de secondes : la
+ * jauge de démarrage gagne un cran par seconde et compte, pleine, un cran de
+ * moins que de secondes (docs/EINK.md, INK-33) : 4 s donnent 3 crans.
+ */
+#define CST_START_DELAY_MS (4 * SECOND_MS)
 
 /* CST-02 : délai d'inactivité en réglage avant la veille (ETA-12, ERR-01). */
 #define CST_INACTIVITY_DELAY_MS (2 * MINUTE_MS)
@@ -131,15 +135,6 @@ extern const size_t CST_REMINDER_INTERVAL_COUNT;
  * (soirée 2, demande de Benoît).
  */
 #define CST_FULL_DISPLAY_AT_START_MS (15 * SECOND_MS)
-
-/*
- * DEM-02 : période du clignotement de démarrage imminent (allumé + éteint).
- * 0 : pas de clignotement. Sur le CoreInk, l'écran e-ink est trop lent pour
- * que le clignotement se voie (soirée 2) : des rafraîchissements qui
- * consomment sans se voir (docs/EINK.md, INK-30). Le démarrage imminent sera
- * signalé par la jauge de démarrage (INK-32, étape 6 de docs/PLAN.md).
- */
-#define CST_BLINK_PERIOD_MS 0
 
 /*
  * Rafraîchissement complet de l'écran e-ink contre les traces : au plus tard

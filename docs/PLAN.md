@@ -104,7 +104,7 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
   - Tests : exemples d'INK-15 (globale `35:--` et rappel `05:2-`).
   - Carte : adapter E17 et E18.
 
-- [ ] **6. Jauge de démarrage** (INK-32 à INK-37 ; DEM-02, ETA-03 ; CST-01).
+- [x] **6. Jauge de démarrage** (INK-32 à INK-37 ; DEM-02, ETA-03 ; CST-01).
   - Délai de démarrage porté à 4 s (`CST_START_DELAY_MS`, CST-01 de SPEC.md) :
     la jauge pleine compte un cran de moins que de secondes, donc 3 crans.
   - `kitchen_timer` rend le cran de la jauge (un par seconde ; la jauge

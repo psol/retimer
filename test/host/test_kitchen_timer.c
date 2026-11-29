@@ -108,30 +108,89 @@ static void test_DEM_03_action_restarts_delay(void)
     TEST_ASSERT_EQUAL(STATE_RUNNING, m.state);
 }
 
-/* DEM-02 : l'affichage clignote pendant le délai, et réveille à chaque phase. */
-static void test_DEM_02_blink(void)
+/*
+ * DEM-02, INK-32, INK-33 : la jauge de démarrage gagne un cran par seconde ;
+ * pleine, elle compte un cran de moins que de secondes (3 crans pour 4 s) et
+ * le reste pendant la dernière seconde du délai.
+ */
+static void test_DEM_02_INK_32_INK_33_gauge_one_step_per_second(void)
 {
     ktimer_set_total(&m, T0, M(1));
-    if (CST_BLINK_PERIOD_MS <= 0) {
-        /* Sans clignotement : aucun réveil avant la fin du délai. */
-        look(T0 + S(1));
-        TEST_ASSERT_FALSE(view.blink_hidden);
+    TEST_ASSERT_EQUAL_INT64(4 * SECOND_MS, CST_START_DELAY_MS);
+    int expected[] = {0, 0, 1, 1, 2, 2, 3, 3};
+    int64_t times[] = {T0, T0 + 999, T0 + S(1), T0 + S(1) + 999,
+                       T0 + S(2), T0 + S(2) + 999, T0 + S(3),
+                       T0 + S(4) - 1};
+    for (int i = 0; i < 8; i++) {
+        look(times[i]);
         TEST_ASSERT_EQUAL(STATE_STARTING, view.state);
-        TEST_ASSERT_EQUAL_INT64(T0 + CST_START_DELAY_MS,
-                                ktimer_next_wakeup(&m, T0));
-        return;
+        TEST_ASSERT_TRUE(view.gauge_shown);
+        TEST_ASSERT_EQUAL_INT(3, view.gauge_steps);
+        TEST_ASSERT_EQUAL_INT(expected[i], view.gauge_filled);
+        /* La globale reste affichée : rien n'est masqué. */
+        TEST_ASSERT_EQUAL_INT64(M(1), view.total_ms);
     }
+}
+
+/*
+ * INK-36 : chaque cran est une mise à jour de l'écran (un réveil par seconde
+ * pendant le délai), puis le départ ; aucun autre réveil.
+ */
+static void test_INK_36_gauge_wakes_up_every_second(void)
+{
+    ktimer_set_total(&m, T0, M(1));
+    TEST_ASSERT_EQUAL_INT64(T0 + S(1), ktimer_next_wakeup(&m, T0));
+    TEST_ASSERT_EQUAL_INT64(T0 + S(2), ktimer_next_wakeup(&m, T0 + S(1)));
+    TEST_ASSERT_EQUAL_INT64(T0 + S(3), ktimer_next_wakeup(&m, T0 + 2500));
+    /* Pleine : le prochain réveil est le départ. */
+    TEST_ASSERT_EQUAL_INT64(T0 + CST_START_DELAY_MS,
+                            ktimer_next_wakeup(&m, T0 + S(3)));
+}
+
+/*
+ * INK-35, DEM-03 : toute action vide la jauge, qui se remplit de nouveau
+ * depuis la dernière action (globale ou rappel).
+ */
+static void test_INK_35_DEM_03_action_empties_gauge(void)
+{
+    ktimer_set_total(&m, T0, M(1));
+    look(T0 + S(2) + 500);
+    TEST_ASSERT_EQUAL_INT(2, view.gauge_filled);
+    ktimer_set_total(&m, T0 + S(2) + 500, M(2));
+    look(T0 + S(2) + 500);
+    TEST_ASSERT_EQUAL_INT(0, view.gauge_filled);
+    TEST_ASSERT_EQUAL_INT64(T0 + S(3) + 500,
+                            ktimer_next_wakeup(&m, T0 + S(2) + 500));
+    look(T0 + S(5) + 500);
+    TEST_ASSERT_EQUAL_INT(3, view.gauge_filled);
+    ktimer_set_reminder(&m, T0 + S(5) + 600, M(5));
+    look(T0 + S(5) + 600);
+    TEST_ASSERT_EQUAL(STATE_STARTING, view.state);
+    TEST_ASSERT_EQUAL_INT(0, view.gauge_filled);
+}
+
+/*
+ * INK-37 : pas de jauge hors du Démarrage imminent ; elle disparaît quand
+ * le décompte démarre. INK-38, ERR-01 : globale à zéro, pas de démarrage,
+ * donc pas de jauge.
+ */
+static void test_INK_37_INK_38_gauge_only_while_starting(void)
+{
     look(T0);
-    TEST_ASSERT_FALSE(view.blink_hidden);
-    look(T0 + CST_BLINK_PERIOD_MS / 2);
-    TEST_ASSERT_TRUE(view.blink_hidden);
-    look(T0 + CST_BLINK_PERIOD_MS);
-    TEST_ASSERT_FALSE(view.blink_hidden);
-    TEST_ASSERT_EQUAL_INT64(T0 + CST_BLINK_PERIOD_MS / 2,
-                            ktimer_next_wakeup(&m, T0));
-    /* Plus de clignotement une fois le décompte parti. */
-    look(T0 + CST_START_DELAY_MS + CST_BLINK_PERIOD_MS / 2);
-    TEST_ASSERT_FALSE(view.blink_hidden);
+    TEST_ASSERT_FALSE(view.gauge_shown); /* Veille */
+    ktimer_set_total(&m, T0, M(1));
+    look(T0 + CST_START_DELAY_MS - 1);
+    TEST_ASSERT_TRUE(view.gauge_shown);
+    look(T0 + CST_START_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_RUNNING, view.state);
+    TEST_ASSERT_FALSE(view.gauge_shown);
+    TEST_ASSERT_EQUAL_INT(0, view.gauge_filled);
+
+    ktimer_init(&m);
+    ktimer_set_total(&m, T0, 0);
+    look(T0 + S(1));
+    TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
+    TEST_ASSERT_FALSE(view.gauge_shown);
 }
 
 /* Un réveil tardif ne décale pas le départ (DEM-04). */
@@ -770,20 +829,23 @@ static void test_ERR_08_state_after_power_loss(void)
 /* ---- Écran e-ink (docs/EINK.md) ----------------------------------------- */
 
 /*
- * INK-30 : pas de clignotement pendant le délai de démarrage. Rien n'est
- * masqué, et le seul réveil est la fin du délai.
+ * INK-30 : pas de clignotement pendant le délai de démarrage. Les valeurs
+ * restent affichées, et les seuls réveils sont les crans de la jauge
+ * (chaque seconde pleine depuis l'action) et la fin du délai.
  */
 static void test_INK_30_no_blink_during_start_delay(void)
 {
-    TEST_ASSERT_EQUAL_INT64(0, CST_BLINK_PERIOD_MS);
+    ktimer_set_reminder(&m, T0, M(5));
     ktimer_set_total(&m, T0, M(1));
     for (int64_t t = T0; t < T0 + CST_START_DELAY_MS; t += 100) {
         look(t);
         TEST_ASSERT_EQUAL(STATE_STARTING, view.state);
-        TEST_ASSERT_FALSE(view.blink_hidden);
+        TEST_ASSERT_EQUAL_INT64(M(1), view.total_ms);
+        TEST_ASSERT_EQUAL(REMINDER_SET, view.reminder);
+        TEST_ASSERT_EQUAL_INT64(M(5), view.reminder_ms);
+        int64_t w = ktimer_next_wakeup(&m, t);
+        TEST_ASSERT_EQUAL_INT64(0, (w - T0) % SECOND_MS);
     }
-    TEST_ASSERT_EQUAL_INT64(T0 + CST_START_DELAY_MS,
-                            ktimer_next_wakeup(&m, T0 + 1));
 }
 
 /* INK-40 : la LED n'est pas utilisée, ni aux rappels ni à la fin. */
@@ -848,7 +910,10 @@ int main(void)
     RUN_TEST(test_ETA_13_total_back_to_zero_before_start);
     RUN_TEST(test_DEM_01_DEM_04_ETA_14_start_after_delay);
     RUN_TEST(test_DEM_03_action_restarts_delay);
-    RUN_TEST(test_DEM_02_blink);
+    RUN_TEST(test_DEM_02_INK_32_INK_33_gauge_one_step_per_second);
+    RUN_TEST(test_INK_36_gauge_wakes_up_every_second);
+    RUN_TEST(test_INK_35_DEM_03_action_empties_gauge);
+    RUN_TEST(test_INK_37_INK_38_gauge_only_while_starting);
     RUN_TEST(test_DEM_04_late_wakeup);
     RUN_TEST(test_ETA_17_ECH_02_ETA_07_end_of_countdown);
     RUN_TEST(test_ETA_18_ACQ_01_total_to_zero_stops_all);

@@ -53,7 +53,7 @@ typedef struct {
      * Terminé : fin du délai d'abandon de l'alerte de fin (CST-10).
      */
     int64_t limit_ms;
-    /* Démarrage : instant de la dernière action (phase du clignotement). */
+    /* Démarrage : instant de la dernière action (remplissage de la jauge). */
     int64_t last_action_ms;
     /*
      * Décompte : les deux minuteries restent en précis jusqu'à cet instant,
@@ -94,8 +94,16 @@ typedef struct {
     bool end_alert;
     /* Phase d'un motif d'alerte clignotant (CST-06) : zone inversée ou non. */
     bool alert_inverted;
-    /* DEM-02 : phase éteinte du clignotement de démarrage imminent. */
-    bool blink_hidden;
+    /*
+     * DEM-02 : jauge de démarrage (docs/EINK.md, INK-32 à INK-38), montrée
+     * seulement en Démarrage imminent, donc jamais avec la globale à zéro
+     * (INK-38). gauge_steps : nombre de crans de la jauge pleine (délai en
+     * secondes - 1, INK-33) ; gauge_filled : crans remplis, un par seconde
+     * écoulée depuis la dernière action (INK-35).
+     */
+    bool gauge_shown;
+    int gauge_filled;
+    int gauge_steps;
     /*
      * INK-01, INK-04 : niveau de chaque minuterie, chacune selon son temps
      * restant ; le rappel n'est jamais moins précis que la globale.
@@ -140,8 +148,9 @@ void ktimer_view(const ktimer_t *m, int64_t now,
 
 /*
  * Instant du prochain réveil nécessaire (GEN-05, INK-17) : échéance, délai,
- * changement du texte affiché ou du niveau de l'une des deux minuteries,
- * fin de la précision temporaire, phase d'un motif. KTIMER_NEVER en Veille.
+ * cran de la jauge de démarrage (INK-36), changement du texte affiché ou du
+ * niveau de l'une des deux minuteries, fin de la précision temporaire, phase
+ * d'un motif. KTIMER_NEVER en Veille.
  */
 int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now);
 

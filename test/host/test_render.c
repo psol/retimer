@@ -1,7 +1,7 @@
 /*
  * Tests du composant rendu : CMD-05, DEM-02, MAT-04, ETA-07, ERR-07, et les
- * niveaux d'affichage (INK-01 à INK-05, INK-16) et les alertes à l'écran
- * (INK-41) de docs/EINK.md.
+ * niveaux d'affichage (INK-01 à INK-05, INK-16), la jauge de démarrage
+ * (INK-32 à INK-38) et les alertes à l'écran (INK-41) de docs/EINK.md.
  *
  * Tests d'instantané : chaque écran est écrit dans build/ecrans/ et comparé
  * à test/host/references/. Pour accepter un changement voulu :
@@ -163,45 +163,177 @@ static void test_CMD_05_setting_total_and_reminder(void)
     snapshot("02_setting");
 }
 
+/* Points noirs de la moitié gauche de la bande libre (jauge, INK-52). */
+static long gauge_ink(void)
+{
+    long count = 0;
+    for (int y = 0; y < RENDER_BAND_HEIGHT; y++) {
+        for (int x = 0; x < RENDER_BAND_MIDDLE; x++) {
+            count += render_pixel(&image, x, y);
+        }
+    }
+    return count;
+}
+
 /*
- * DEM-02 : le démarrage imminent se distingue du réglage à l'écran.
- *
- * Régression temporaire acceptée par Benoît (docs/PLAN.md, étape 3) : le
- * libellé « AVANT DÉPART » est retiré (INK-50) et la jauge de démarrage
- * (INK-32) n'arrive qu'à l'étape 6. Le test est ignoré jusque-là ; l'étape 6
- * le réactive, avec l'image de référence 03_starting de la jauge.
+ * Crans remplis de la jauge, comptés sur une ligne qui traverse les crans ;
+ * widths reçoit la largeur de chacun (au plus 16).
+ */
+static int gauge_steps_drawn(int *widths)
+{
+    int count = 0;
+    int run = 0;
+    int y = RENDER_GAUGE_Y + RENDER_GAUGE_STEP_HEIGHT / 2;
+    for (int x = 0; x <= RENDER_BAND_MIDDLE; x++) {
+        bool black = x < RENDER_BAND_MIDDLE && render_pixel(&image, x, y);
+        if (black) {
+            run++;
+        } else if (run > 0) {
+            if (count < 16) {
+                widths[count] = run;
+            }
+            count++;
+            run = 0;
+        }
+    }
+    return count;
+}
+
+/*
+ * DEM-02, INK-32 : le démarrage imminent se voit à l'écran, par la jauge de
+ * démarrage dans la bande libre : vide juste après l'action, un cran après
+ * une seconde, pleine pendant la dernière seconde. Les valeurs restent
+ * affichées (INK-30). Images de référence 03a à 03c.
  */
 static void test_DEM_02_starting_indicator(void)
 {
-    TEST_IGNORE_MESSAGE("DEM-02 : pas de signal de démarrage imminent entre "
-                        "l'étape 3 (libellé retiré) et l'étape 6 (jauge) "
-                        "de docs/PLAN.md");
     ktimer_set_reminder(&m, T0, M(5));
     ktimer_set_total(&m, T0, M(20));
-    ktimer_view_t setting = view;
-    ktimer_view(&m, T0, &setting);
-    render_image_t setting_image;
-    render_draw(&setting_image, &setting, &options);
-    draw(T0 + S(1));
+    int widths[16];
+
+    draw(T0);
     TEST_ASSERT_EQUAL(STATE_STARTING, view.state);
-    TEST_ASSERT_FALSE(memcmp(setting_image.bytes, image.bytes,
-                             RENDER_SIZE) == 0);
-    snapshot("03_starting");
+    TEST_ASSERT_TRUE(gauge_ink() > 0); /* la ligne seule */
+    TEST_ASSERT_EQUAL_INT(0, gauge_steps_drawn(widths));
+    snapshot("03a_gauge_empty");
+
+    draw(T0 + S(1));
+    TEST_ASSERT_EQUAL_INT(1, gauge_steps_drawn(widths));
+    snapshot("03b_gauge_one_step");
+
+    draw(T0 + S(3));
+    TEST_ASSERT_EQUAL_INT(3, gauge_steps_drawn(widths));
+    snapshot("03c_gauge_full");
 }
 
-/* DEM-02 : phase éteinte du clignotement : les valeurs disparaissent. */
-static void test_DEM_02_blink_off_phase(void)
+/*
+ * INK-33, INK-34 : dessin retenu (docs/EINK.md, section 7, variante B) :
+ * une ligne de bout en bout et des crans séparés, de largeurs égales à un
+ * point près, le dernier finissant au bout de la ligne. Vérifié aussi pour 5
+ * crans (délai de 6 s), qui doivent rester lisibles (au moins 12 px).
+ */
+static void test_INK_33_INK_34_gauge_drawing(void)
 {
-    if (CST_BLINK_PERIOD_MS <= 0) {
-        TEST_IGNORE_MESSAGE("clignotement désactivé dans les constantes");
+    int counts[] = {3, 5};
+    for (int c = 0; c < 2; c++) {
+        int steps = counts[c];
+        ktimer_init(&m);
+        ktimer_set_total(&m, T0, M(20));
+        draw(T0);
+        view.gauge_steps = steps;
+        view.gauge_filled = steps;
+        render_draw(&image, &view, &options);
+
+        /* La ligne : x = 6 à 95, rien au-delà. */
+        for (int x = 0; x < RENDER_BAND_MIDDLE; x++) {
+            bool inside = x >= RENDER_GAUGE_X &&
+                          x < RENDER_GAUGE_X + RENDER_GAUGE_LENGTH;
+            TEST_ASSERT_EQUAL(inside,
+                              render_pixel(&image, x, RENDER_GAUGE_LINE_Y));
+        }
+        /* Un point blanc entre les crans et la ligne. */
+        for (int x = 0; x < RENDER_BAND_MIDDLE; x++) {
+            TEST_ASSERT_FALSE(render_pixel(&image, x, RENDER_GAUGE_LINE_Y - 1));
+        }
+        int widths[16];
+        TEST_ASSERT_EQUAL_INT(steps, gauge_steps_drawn(widths));
+        for (int i = 0; i < steps; i++) {
+            TEST_ASSERT_TRUE(widths[i] >= 12);
+            TEST_ASSERT_TRUE(widths[i] - widths[0] <= 1);
+        }
+        /* Le dernier cran finit au bout de la ligne. */
+        int y = RENDER_GAUGE_Y + RENDER_GAUGE_STEP_HEIGHT / 2;
+        TEST_ASSERT_TRUE(render_pixel(
+            &image, RENDER_GAUGE_X + RENDER_GAUGE_LENGTH - 1, y));
+        /* Remplissage partiel : un cran de moins, crans de même largeur. */
+        view.gauge_filled = steps - 1;
+        render_draw(&image, &view, &options);
+        TEST_ASSERT_EQUAL_INT(steps - 1, gauge_steps_drawn(widths));
     }
-    ktimer_set_reminder(&m, T0, M(5));
+}
+
+/*
+ * INK-35, INK-37 : un réglage vide la jauge (ligne seule) ; au démarrage, la
+ * jauge disparaît entièrement, ligne comprise.
+ */
+static void test_INK_35_INK_37_gauge_emptied_then_removed(void)
+{
     ktimer_set_total(&m, T0, M(20));
-    draw(T0 + CST_BLINK_PERIOD_MS / 2);
-    snapshot("03_starting_off");
-    double off = darkness(0, RENDER_HEIGHT - 1);
-    draw(T0);
-    TEST_ASSERT_TRUE(darkness(0, RENDER_HEIGHT - 1) > off * 2);
+    int widths[16];
+    draw(T0 + S(2) + 500);
+    TEST_ASSERT_EQUAL_INT(2, gauge_steps_drawn(widths));
+    ktimer_set_total(&m, T0 + S(2) + 500, M(21));
+    draw(T0 + S(2) + 500);
+    TEST_ASSERT_EQUAL_INT(0, gauge_steps_drawn(widths));
+    TEST_ASSERT_TRUE(gauge_ink() > 0);
+
+    int64_t start = T0 + S(2) + 500 + CST_START_DELAY_MS;
+    ktimer_advance(&m, start);
+    draw(start);
+    TEST_ASSERT_EQUAL(STATE_RUNNING, view.state);
+    TEST_ASSERT_EQUAL_INT(0, gauge_ink());
+}
+
+/*
+ * INK-38 : globale à zéro (seul le rappel est réglé) : le décompte ne
+ * démarrera pas (ERR-01), donc rien dans la bande, pas même la ligne.
+ */
+static void test_INK_38_ERR_01_no_gauge_when_total_is_zero(void)
+{
+    ktimer_set_reminder(&m, T0, M(5));
+    for (int64_t t = T0; t < T0 + S(5); t += 500) {
+        draw(t);
+        TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
+        TEST_ASSERT_EQUAL_INT(0, gauge_ink());
+    }
+}
+
+/*
+ * INK-36 : pendant le délai de démarrage, l'image change exactement aux
+ * réveils (un par cran), et à aucun autre moment.
+ */
+static void test_INK_36_gauge_image_changes_only_at_wakeups(void)
+{
+    ktimer_set_total(&m, T0, M(20));
+    int64_t t = T0;
+    int wakeups = 0;
+    while (m.state == STATE_STARTING) {
+        int64_t w = ktimer_next_wakeup(&m, t);
+        TEST_ASSERT_TRUE(w > t);
+        draw(t);
+        render_image_t before = image;
+        for (int64_t u = t + 50; u < w; u += 50) {
+            draw(u);
+            TEST_ASSERT_EQUAL_MEMORY(before.bytes, image.bytes, RENDER_SIZE);
+        }
+        draw(w);
+        TEST_ASSERT_FALSE(memcmp(before.bytes, image.bytes, RENDER_SIZE) == 0);
+        ktimer_advance(&m, w);
+        t = w;
+        wakeups++;
+    }
+    /* 3 crans, puis le départ. */
+    TEST_ASSERT_EQUAL_INT(4, wakeups);
 }
 
 /* INK-01 : décompte long, globale et rappel au niveau minute. */
@@ -444,8 +576,13 @@ static void test_INK_50_layout_without_total_label(void)
         for (int x = 0; x < RENDER_WIDTH; x++) {
             TEST_ASSERT_TRUE(render_pixel(&image, x, RENDER_SEPARATOR_Y));
         }
-        /* Rien au-dessus des chiffres de la globale : pas de libellé. */
-        assert_blank(0, RENDER_WIDTH - 1, 0, RENDER_BAND_HEIGHT - 1);
+        /*
+         * Rien au-dessus des chiffres de la globale : pas de libellé. Seule
+         * la jauge de démarrage occupe la moitié gauche de la bande pendant
+         * le délai (INK-52).
+         */
+        assert_blank(view.state == STATE_STARTING ? RENDER_BAND_MIDDLE : 0,
+                     RENDER_WIDTH - 1, 0, RENDER_BAND_HEIGHT - 1);
         /* La globale est plus grande que le rappel (chiffres à droite). */
         int total = ink_height(0, RENDER_WIDTH - 1, RENDER_BAND_HEIGHT,
                                RENDER_SEPARATOR_Y - 1);
@@ -581,7 +718,10 @@ int main(void)
     RUN_TEST(test_ETA_08_MAT_12_idle_screen);
     RUN_TEST(test_CMD_05_setting_total_and_reminder);
     RUN_TEST(test_DEM_02_starting_indicator);
-    RUN_TEST(test_DEM_02_blink_off_phase);
+    RUN_TEST(test_INK_33_INK_34_gauge_drawing);
+    RUN_TEST(test_INK_35_INK_37_gauge_emptied_then_removed);
+    RUN_TEST(test_INK_36_gauge_image_changes_only_at_wakeups);
+    RUN_TEST(test_INK_38_ERR_01_no_gauge_when_total_is_zero);
     RUN_TEST(test_INK_01_countdown_minute_level);
     RUN_TEST(test_INK_01_countdown_tens_level);
     RUN_TEST(test_INK_04_reminder_finer_than_total_on_screen);
