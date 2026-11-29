@@ -178,9 +178,16 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   contribue indépendamment : une seule période unique de rafraîchissement
   n'existe pas.
 
-- **INK-18. Mise à jour partielle.** La mise à jour de décompte est partielle
-  (sans clignotement). *Point à vérifier à la relecture : seule la zone qui
-  change est mise à jour, ou toute l'image est envoyée ?*
+- **INK-18. Mise à jour partielle, au niveau du pixel.** La mise à jour de
+  décompte est partielle (sans clignotement) : le contrôleur compare l'ancienne
+  et la nouvelle image et ne commande que les pixels qui changent. Le pilote
+  envoie à chaque fois **toute l'image** (fenêtre de 200 × 200, ancienne et
+  nouvelle image) et ne limite pas la mise à jour à une zone : « rafraîchi
+  localement » vaut pour les pixels, pas pour une fenêtre. Une image identique
+  à celle déjà affichée ne déclenche aucun rafraîchissement. Un rafraîchissement
+  complet est fait en deux mises à jour successives (négatif, puis image).
+  *État : implémenté et essayé (`eink_display`). Limiter la fenêtre à la zone qui
+  change est possible, sans besoin identifié.*
 
 - **INK-19. Écart assumé avec la recommandation du fabricant.** Les niveaux de
   l'INK-05 provoquent davantage de mises à jour que ce que recommande le
@@ -237,12 +244,39 @@ obtenue) par hypothèse : même fabricant, même génération.
 - **INK-30. Pas de clignotement.** Le clignotement (DEM-02) n'est pas retenu sur
   l'e-ink : trop lent pour se voir (soirée 2), et chaque rafraîchissement
   consomme (`CST_BLINK_PERIOD_MS` à 0).
-- **INK-31. Libellé fixe.** Le démarrage imminent est signalé par le libellé
-  « AVANT DÉPART » à la place de « TOTAL » pendant le délai de démarrage
-  (CST-01). *État : essayé.*
-- **INK-32. Autre piste.** Benoît a une autre piste que le clignotement, à
-  documenter ici. *État : à définir.* (Une idée voisine, notée le 24/11 :
-  3 ou 5 barres en haut d'écran qui apparaissent pendant le délai.)
+- **INK-31. Libellé fixe (solution actuelle).** Le démarrage imminent est
+  signalé par le libellé « AVANT DÉPART » à la place de « TOTAL » pendant le
+  délai de démarrage (CST-01). *État : essayé. Remplacé par la jauge
+  (INK-32 à INK-37) quand elle sera implémentée.*
+- **INK-32. Jauge de démarrage.** À la place du clignotement, une jauge se
+  remplit au fur et à mesure du délai de démarrage. Quand elle est pleine, le
+  décompte démarre (DEM-04). Elle montre que le décompte va démarrer et dans
+  combien de temps, sans clignoter. *État : à implémenter.*
+- **INK-33. Proportionnelle au délai.** La jauge est proportionnelle à la durée
+  du délai de démarrage, qui est donnée par SPEC.md (CST-01) et non par ce
+  document. Elle se remplit **un cran par seconde** : un délai de 3 s la remplit
+  en 3 crans (1/3, 2/3, 3/3), un délai de 5 s en 5 crans (1/5 à 5/5). Sa longueur
+  doit permettre de lire chaque cran, quel que soit le délai. Exemple de
+  lisibilité, sans l'imposer : une jauge de 60 pixels de long se remplit par
+  crans de 20 pixels pour 3 s et de 12 pixels pour 5 s.
+- **INK-34. Forme.** Non imposée. Piste envisagée : une ligne d'un ou deux pixels
+  d'épaisseur, d'une longueur fixe, en haut à gauche de l'écran (là où
+  s'affiche aujourd'hui « AVANT DÉPART »), qui représente la jauge vide ; le
+  remplissage est un rectangle jointif à la ligne, dont la longueur vaut 1/3,
+  2/3 puis 3/3 de la ligne.
+- **INK-35. Toute action vide la jauge.** Tant que l'utilisateur règle (molette ou
+  bouton, DEM-03), le délai est relancé : la jauge se vide aussitôt (on ne voit
+  plus que la ligne), et elle se remplit de nouveau quand le délai repart. Le
+  remplissage compte donc depuis le dernier réglage.
+- **INK-36. Rafraîchissement.** Chaque cran et chaque vidage est une mise à jour
+  de l'écran (INK-16, INK-17 : un réveil par seconde pendant le délai). *À vérifier
+  en essai :* une barre qui apparaît puis disparaît en partiel risque de laisser
+  des traces ou de mal rendre ; il faudra peut-être un rafraîchissement complet
+  au vidage ou à la fin du délai. Ce document sera ajusté après l'essai
+  (INK-20, INK-21 comme points de comparaison).
+- **INK-37. Fin du délai.** Quand le décompte démarre, la jauge disparaît et
+  le libellé « TOTAL » revient. *Le détail du libellé pendant le Réglage (qui
+  occupe la même zone) est à définir.*
 
 ## 8. Alertes à l'écran
 
@@ -345,11 +379,13 @@ Décidés, non implémentés (aucun développement dans ce fil) :
 4. rémanence du réglage sur les deux minuteries (INK-12) ;
 5. révélation décidée par le niveau de la minuterie réglée ; pas de révélation
    sur un rappel à l'arrêt (INK-14, INK-15) ;
-6. rafraîchissement complet toutes les 24 h (INK-22).
+6. rafraîchissement complet toutes les 24 h (INK-22) ;
+7. jauge de démarrage à la place du libellé « AVANT DÉPART » (INK-32 à INK-37).
 
 ## 12. Points ouverts et à observer
 
-1. Autre piste pour signaler le démarrage imminent (INK-32).
+1. Rendu de la jauge de démarrage en essai : partiel suffisant ou complet
+   nécessaire (INK-36) ; place de la ligne et du libellé « TOTAL » (INK-37).
 2. ~~Recherche sur l'intervalle minimal entre mises à jour : 180 s contre 15 s.~~
    Faite le 26 novembre 2026, voir la table de la section 6 : les deux chiffres
    viennent de sources différentes (15 s : M5Stack, formule ambiguë ; 180 s :
@@ -357,18 +393,17 @@ Décidés, non implémentés (aucun développement dans ce fil) :
    pu être lu. Les deux sont dépassés par notre rythme en précis, sans
    rémanence constatée.
 3. Mécanisme du complet de 24 h (INK-22).
-4. Mise à jour partielle limitée à une zone ou à toute l'image (INK-18).
-5. À observer en essai : traces après des heures de mises à jour fréquentes
+4. À observer en essai : traces après des heures de mises à jour fréquentes
    (INK-19), lisibilité des niveaux dizaine et minute, rendu de l'inversion
    (INK-43).
-6. Voir aussi CLAUDE.md, « La question ouverte : e-ink ou Sharp Memory LCD ».
+5. Voir aussi CLAUDE.md, « La question ouverte : e-ink ou Sharp Memory LCD ».
 
 ## 13. Retouches de SPEC.md appelées par ce document
 
 Faites avec l'accord de Benoît (26 novembre 2026) :
 
 - **DEM-02** : le signal de démarrage imminent n'est plus forcément un
-  clignotement, selon l'écran (INK-30 à INK-32) ;
+  clignotement, selon l'écran (INK-30 à INK-37) ;
 - **ETA-03** : même retouche, par cohérence ;
 - **ETA-04** : les réveils programmés suivent le prochain changement de valeur
   affichée de chacune des deux minuteries (INK-17) ;
