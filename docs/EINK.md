@@ -180,9 +180,8 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   l'usage (précision utile en fin de cuisson). La fiche du GDEY0154D67 annonce
   « 1 000 000 de cycles ou 5 ans » (conditions non précisées) ; cette limite
   n'a pas été mesurée sur notre écran et on ne donne pas de durée de vie chiffrée.
-  Une mesure (compteur de rafraîchissements en mémoire RTC) reste prévue dans
-  les essais. Si l'écran de remplacement (GDEY0154D67) montre des traces, cette
-  règle sera réexaminée.
+  Si l'écran de remplacement (GDEY0154D67) montre des traces, cette règle sera
+  réexaminée.
 
 ## 5. Rafraîchissement complet et rémanence de l'image
 

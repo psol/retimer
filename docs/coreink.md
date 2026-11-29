@@ -169,8 +169,8 @@ Estimation (lecture Claude, non mesurée) : à un partiel par seconde, une heure
 de cuisson fait 3 600 rafraîchissements ; avec l'affichage par niveaux (« :-- » : un
 par minute, voir EINK.md), 60. Si la limite d'un million de cycles est exacte, l'usure par
 nombre de cycles n'est pas le premier risque : la rémanence, les UV et la
-température passent avant. Une mesure directe (compteur de rafraîchissements
-en mémoire RTC, affiché au diagnostic) est prévue dans les essais.
+température passent avant. Aucune mesure directe n'est prévue (décision de
+Benoît, 29/11/2026).
 
 ## 3. Alimentation
 

@@ -258,8 +258,7 @@ traiter dans une étape suivante, après les essais :
   Décision d'ergonomie à poser à Benoît : ne rien inscrire dans SPEC.md sans son
   accord (ERR-08 dit aujourd'hui que rien n'est conservé après une coupure).
 - **Rafraîchissement de l'écran** : déplacé dans [EINK.md](EINK.md)
-  (INK-19 à INK-22 : usure, complet périodique, complet toutes les 24 h,
-  compteur de rafraîchissements à ajouter aux essais).
+  (INK-19 à INK-22 : usure, complet périodique, complet toutes les 24 h).
 - **Délai de démarrage** (ajustement, CST) : 3 s, jugé court pour régler
   plusieurs minutes.
 - **Premier appui perdu au réveil** (défaut) : depuis la Veille, il faut
