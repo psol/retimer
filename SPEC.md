@@ -305,7 +305,7 @@ Valeurs à placer dans les tables de constantes (GEN-06) :
 
 | Id | Constante | Valeur de départ |
 |---|---|---|
-| CST-01 | Délai de démarrage | 3 s |
+| CST-01 | Délai de démarrage | 4 s (la jauge de démarrage d'EINK.md, INK-33, compte un cran de moins que de secondes : 3 s ne donneraient que 2 crans) |
 | CST-02 | Délai d'inactivité en réglage avant la veille | 2 min |
 | CST-03 | Pas initial selon la valeur de départ | 5 s à partir de 0 ; 5 min à partir de 2 h ; paliers intermédiaires à définir |
 | CST-04 | Accélération selon la rotation continue | par exemple 5 s, 10 s, 30 s ; 5 min, 10 min |

@@ -53,13 +53,24 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
     retire ses besoins de cette dernière liste en même temps qu'elle ajoute
     leurs tests : la liste se vide au fil du plan, et un besoin oublié fait
     rougir la CI.
+  - Les besoins `INK-xx` **déjà implémentés** sont marqués comme tels : leurs
+    tests existants sont renommés ou complétés pour citer l'identifiant (par
+    exemple INK-10, INK-18, INK-20 pour la borne de 300, INK-21, INK-30,
+    INK-40, INK-41) ; ils ne figurent dans aucune liste d'exceptions.
   - Tests : le script affiche le décompte comme pour SPEC.md ; vérifier qu'un
     besoin sans test et hors liste le fait échouer.
   - Fin : la CI est verte avec la liste initiale, qui contient tous les INK
     non encore couverts.
 
-- [ ] **3. Disposition sans libellés** (INK-50, INK-51, INK-52).
-  - Retirer les libellés « TOTAL » et « AVANT DÉPART » de `render`.
+- [ ] **3. Disposition sans libellé pour la globale** (INK-50, INK-52).
+  - Retirer les libellés « TOTAL » et « AVANT DÉPART » de `render` ; les
+    libellés « RAPPEL », « FIN » et ceux de la veille restent.
+  - **Régression temporaire acceptée** : sans « AVANT DÉPART », le test de
+    DEM-02 de `test_render.c` échoue jusqu'à l'étape 6, qui rétablit un signal
+    de démarrage imminent avec la jauge. Pour que la CI reste verte, ce test
+    est ignoré explicitement (`TEST_IGNORE_MESSAGE` d'Unity, avec le numéro de
+    l'étape 6 dans le message) et réactivé à l'étape 6. C'est une exception
+    décidée par Benoît, pas un test supprimé.
   - Réserver en haut de l'écran une bande libre, à gauche pour la jauge, à
     droite pour la batterie, à la même hauteur (INK-52).
   - Tests : images de référence du rendu mises à jour et relues par Benoît.
@@ -90,13 +101,17 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
   - Tests : exemples d'INK-15 (globale `35:--` et rappel `05:2-`).
   - Carte : adapter E17 et E18.
 
-- [ ] **6. Jauge de démarrage** (INK-32 à INK-37 ; DEM-02, ETA-03).
-  - `kitchen_timer` rend le cran de la jauge (un par seconde du délai de
-    démarrage, nombre donné par CST-01), remis à zéro à chaque réglage ;
+- [ ] **6. Jauge de démarrage** (INK-32 à INK-37 ; DEM-02, ETA-03 ; CST-01).
+  - Délai de démarrage porté à 4 s (`CST_START_DELAY_MS`, CST-01 de SPEC.md) :
+    la jauge pleine compte un cran de moins que de secondes, donc 3 crans.
+  - `kitchen_timer` rend le cran de la jauge (un par seconde ; la jauge
+    pleine compte « délai en secondes − 1 » crans), remis à zéro à chaque réglage ;
     prochain réveil chaque seconde pendant le délai.
   - `render` dessine la ligne et son remplissage dans la bande libre de
     gauche ; pas de jauge pendant le décompte.
-  - Tests : 3 crans pour 3 s, 5 crans pour 5 s, vidage par un réglage.
+  - Tests : 3 crans pour 4 s, 5 crans pour 6 s, jauge qui disparaît au
+    démarrage, vidage par un réglage ; réactiver le test de DEM-02 ignoré à
+    l'étape 3.
   - Carte : traces et lisibilité ; décider si un complet est nécessaire au
     vidage ou à la fin du délai (INK-36), puis ajuster EINK.md.
   - Ensuite : retirer le clignotement devenu inutile (`CST_BLINK_PERIOD_MS`,
@@ -259,8 +274,9 @@ traiter dans une étape suivante, après les essais :
   accord (ERR-08 dit aujourd'hui que rien n'est conservé après une coupure).
 - **Rafraîchissement de l'écran** : déplacé dans [EINK.md](EINK.md)
   (INK-19 à INK-22 : usure, complet périodique, complet toutes les 24 h).
-- **Délai de démarrage** (ajustement, CST) : 3 s, jugé court pour régler
-  plusieurs minutes.
+- **Délai de démarrage** (ajustement, CST) : porté à 4 s avec la jauge
+  (étape 6) ; à réévaluer en essai, car il reste court pour régler plusieurs
+  minutes.
 - **Premier appui perdu au réveil** (défaut) : depuis la Veille, il faut
   appuyer, attendre, puis appuyer de nouveau.
 

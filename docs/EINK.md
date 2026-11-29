@@ -231,24 +231,29 @@ obtenue) par hypothèse : même fabricant, même génération.
   l'e-ink : trop lent pour se voir (soirée 2), et chaque rafraîchissement
   consomme (`CST_BLINK_PERIOD_MS` à 0).
 - ~~**INK-31.** Libellé fixe « AVANT DÉPART » à la place de « TOTAL ».~~
-  Retiré : il n'y a plus de libellé (INK-51). La jauge (INK-32 à INK-37) signale
+  Retiré : la globale n'a plus de libellé (INK-50). La jauge (INK-32 à INK-37) signale
   le démarrage imminent.
 - **INK-32. Jauge de démarrage.** À la place du clignotement, une jauge se
-  remplit au fur et à mesure du délai de démarrage. Quand elle est pleine, le
-  décompte démarre (DEM-04). Elle montre que le décompte va démarrer et dans
-  combien de temps, sans clignoter.
+  remplit au fur et à mesure du délai de démarrage. Elle montre que le décompte
+  va démarrer et dans combien de temps, sans clignoter. Elle est pleine pendant
+  la dernière seconde du délai, puis elle disparaît au moment où le décompte
+  démarre (DEM-04) : la jauge pleine et le démarrage ne se confondent pas.
 - **INK-33. Proportionnelle au délai.** La jauge est proportionnelle à la durée
   du délai de démarrage, qui est donnée par SPEC.md (CST-01) et non par ce
-  document. Elle se remplit **un cran par seconde** : un délai de 3 s la remplit
-  en 3 crans (1/3, 2/3, 3/3), un délai de 5 s en 5 crans (1/5 à 5/5). Sa longueur
-  doit permettre de lire chaque cran, quel que soit le délai. Exemple de
-  lisibilité, sans l'imposer : une jauge de 60 pixels de long se remplit par
-  crans de 20 pixels pour 3 s et de 12 pixels pour 5 s.
+  document. Elle gagne **un cran par seconde**, et sa version pleine compte
+  **un cran de moins que le nombre de secondes du délai** : le dernier cran
+  serait affiché au moment même où la jauge disparaît. Exemples, sans les
+  imposer : un délai de 4 s donne une jauge de 3 crans (1/3, 2/3, 3/3) ; un
+  délai de 6 s, une jauge de 5 crans (1/5 à 5/5). Un délai de 3 s ne donnerait
+  que 2 crans, trop peu pour être lisible : CST-01 est fixé à 4 s. La longueur
+  de la jauge doit permettre de lire chaque cran, quel que soit le délai.
+  Exemple de lisibilité : une jauge de 60 pixels de long se remplit par crans de
+  20 pixels pour 4 s et de 12 pixels pour 6 s.
 - **INK-34. Forme.** Non imposée. Piste envisagée : une ligne d'un ou deux pixels
-  d'épaisseur, d'une longueur fixe, en haut à gauche de l'écran (là où
-  s'affiche aujourd'hui « AVANT DÉPART »), qui représente la jauge vide ; le
-  remplissage est un rectangle jointif à la ligne, dont la longueur vaut 1/3,
-  2/3 puis 3/3 de la ligne.
+  d'épaisseur, d'une longueur fixe, en haut à gauche de l'écran (dans la zone
+  libre, INK-52), qui représente la jauge vide ; le remplissage est un
+  rectangle jointif à la ligne, dont la longueur vaut 1/3, 2/3 puis 3/3 de la
+  ligne pour un délai de 4 s.
 - **INK-35. Toute action vide la jauge.** Tant que l'utilisateur règle (molette ou
   bouton, DEM-03), le délai est relancé : la jauge se vide aussitôt (on ne voit
   plus que la ligne), et elle se remplit de nouveau quand le délai repart. Le
@@ -257,11 +262,12 @@ obtenue) par hypothèse : même fabricant, même génération.
   de l'écran (INK-16, INK-17 : un réveil par seconde pendant le délai). *À vérifier
   en essai :* une barre qui apparaît puis disparaît en partiel risque de laisser
   des traces ou de mal rendre ; il faudra peut-être un rafraîchissement complet
-  au vidage ou à la fin du délai. Ce document sera ajusté après l'essai
-  (INK-20, INK-21 comme points de comparaison).
-- **INK-37. Place et fin de la jauge.** La jauge occupe la zone libre en haut de
-  l'écran (INK-52). Elle est visible pendant le Réglage (ligne seule) et le
-  Démarrage imminent (INK-35). Quand le décompte démarre, elle disparaît.
+  au vidage ou à la disparition de la jauge. Ce document sera ajusté après
+  l'essai (INK-20, INK-21 comme points de comparaison).
+- **INK-37. Place et disparition de la jauge.** La jauge occupe la zone libre en
+  haut de l'écran (INK-52). Elle est visible pendant le Réglage (ligne seule) et
+  le Démarrage imminent (INK-35). Quand le décompte démarre, elle disparaît
+  entièrement, ligne comprise.
 
 ## 8. Alertes à l'écran
 
@@ -284,11 +290,13 @@ obtenue) par hypothèse : même fabricant, même génération.
 - **INK-50. Disposition.** La minuterie globale s'affiche en grand, en haut ; la
   minuterie rappel s'affiche plus petit, en dessous, séparée par une barre
   horizontale. La taille et la place suffisent à comprendre que le grand
-  chiffre est le total : aucun libellé n'est nécessaire. Chaque commande est
-  à côté de la valeur qu'elle règle (section 10).
-- **INK-51. Pas de libellé.** Les libellés « TOTAL » et « AVANT DÉPART »
-  ne servent à rien et sont retirés de l'affichage.
-- **INK-52. Zone libre.** Les libellés libèrent une bande en haut de l'écran. À
+  chiffre est le total : **la minuterie globale n'a pas de libellé**. Les
+  libellés des autres éléments restent utiles et sont conservés : « RAPPEL »
+  devant la minuterie rappel, « FIN » à l'échéance, les messages de veille.
+  Chaque commande est à côté de la valeur qu'elle règle (section 10).
+- ~~**INK-51.**~~ Retiré : retirer les libellés « TOTAL » et « AVANT DÉPART » est
+  une étape du plan (PLAN.md, étape 3), le besoin étant dans INK-50.
+- **INK-52. Zone libre.** L'absence de libellé pour la globale libère une bande en haut de l'écran. À
   gauche, la jauge de démarrage (INK-32, INK-34) ; à droite, l'indicateur de
   batterie (INK-53), à la même hauteur que la jauge.
 - **INK-53. Indicateur de batterie.** Quand l'information est disponible (CMD-08),
