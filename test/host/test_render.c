@@ -122,7 +122,8 @@ static void test_INK_01_INK_03_dash_rule(void)
 
 /*
  * INK-05 : exemples d'EINK.md, niveau et texte ensemble. La globale à 20:00
- * s'affiche « 20:0- », puis « 19:5- » ; à 2:00 elle s'affiche « 02:00 ».
+ * s'affiche « 20:-- », puis « 19:5- » (essai I1 : « 20:0- » pendant une
+ * seconde n'apportait rien) ; à 2:00 elle s'affiche « 02:00 ».
  */
 static void check_total(int64_t remaining, const char *expected)
 {
@@ -138,7 +139,8 @@ static void check_total(int64_t remaining, const char *expected)
 static void test_INK_05_threshold_examples(void)
 {
     check_total(M(20) + S(1), "20:--");
-    check_total(M(20), "20:0-");
+    check_total(M(20), "20:--");
+    check_total(M(19) + S(59) + 1, "20:--");
     check_total(M(19) + S(59), "19:5-");
     check_total(M(2) + S(1), "02:0-");
     check_total(M(2), "02:00");

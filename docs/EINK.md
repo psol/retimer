@@ -88,15 +88,19 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   avec rappel `00:5-` (dizaine). Les deux niveaux se combinent librement.
 
 - **INK-05. Seuils de niveau.** Le niveau se détermine sur la valeur précise s
-  (en secondes) : bornes incluses vers le niveau le plus fin.
+  (en secondes). Le seuil du précis appartient au précis ; le seuil de la
+  minute appartient à la minute, pour que le passage à la dizaine tombe sur un
+  changement de minute.
 
   | Minuterie | précis | dizaine | minute |
   |---|---|---|---|
-  | globale | s ≤ 2 min | 2 min < s ≤ 20 min | s > 20 min |
-  | rappel | s ≤ 20 s | 20 s < s ≤ 10 min | s > 10 min |
+  | globale | s ≤ 2 min | 2 min < s < 20 min | s ≥ 20 min |
+  | rappel | s ≤ 20 s | 20 s < s < 10 min | s ≥ 10 min |
 
-  Exemple : la globale à 20:00 s'affiche `20:0-`, puis `19:5-` ; à 2:00 elle
-  s'affiche `02:00`, donc en précis. Le seuil de 2 min de la globale est
+  Exemple : la globale s'affiche `20:--` jusqu'à 20:00 inclus, puis `19:5-` à
+  19:59 ; à 2:00 elle s'affiche `02:00`, donc en précis. Un passage à 20:00
+  vers `20:0-` ne montrait ce texte qu'une seconde, sans rien apprendre de
+  plus que `20:--` (essai I1 du 29 novembre 2026, décision de Benoît). Le seuil de 2 min de la globale est
   validé en essai ; les autres valeurs sont à valider.
   Le rappel est une tâche (retourner, arroser) qui n'a pas besoin de la même
   précision que la globale.

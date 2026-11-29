@@ -443,9 +443,10 @@ static int64_t at_remaining(int64_t deadline, int64_t remaining)
 }
 
 /*
- * INK-01, INK-05, CST-08 : niveaux de la globale, bornes incluses vers le
- * niveau le plus fin, sur la valeur précise (arrondie à la seconde
- * supérieure).
+ * INK-01, INK-05, CST-08 : niveaux de la globale, sur la valeur précise
+ * (arrondie à la seconde supérieure). Le seuil de 20 min appartient au
+ * niveau minute (« 20:-- », puis « 19:5- », essai I1 du 29 novembre 2026) ;
+ * celui de 2 min au niveau précis (« 02:00 »).
  */
 static void test_INK_01_INK_05_CST_08_total_levels(void)
 {
@@ -453,9 +454,11 @@ static void test_INK_01_INK_05_CST_08_total_levels(void)
     int64_t end = m.end_ms;
     look(at_remaining(end, M(30)));
     TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
-    look(at_remaining(end, M(20) + 1)); /* valeur précise 20:01 */
-    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
     look(at_remaining(end, M(20)));
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    look(at_remaining(end, M(19) + S(59) + 1)); /* valeur précise 20:00 */
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    look(at_remaining(end, M(19) + S(59)));
     TEST_ASSERT_EQUAL(LEVEL_TENS, view.total_level);
     look(at_remaining(end, M(2) + 1)); /* valeur précise 2:01 */
     TEST_ASSERT_EQUAL(LEVEL_TENS, view.total_level);
@@ -473,9 +476,9 @@ static void test_INK_05_CST_08_reminder_levels(void)
     look(at_remaining(deadline, M(12)));
     TEST_ASSERT_EQUAL(REMINDER_RUNNING, view.reminder);
     TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.reminder_level);
-    look(at_remaining(deadline, M(10) + 1));
-    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.reminder_level);
     look(at_remaining(deadline, M(10)));
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.reminder_level);
+    look(at_remaining(deadline, M(9) + S(59)));
     TEST_ASSERT_EQUAL(LEVEL_TENS, view.reminder_level);
     look(at_remaining(deadline, S(20) + 1));
     TEST_ASSERT_EQUAL(LEVEL_TENS, view.reminder_level);
@@ -489,8 +492,10 @@ static void test_INK_05_level_function(void)
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, ktimer_level(0, S(20), M(10)));
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, ktimer_level(S(20), S(20), M(10)));
     TEST_ASSERT_EQUAL(LEVEL_TENS, ktimer_level(S(20) + 1, S(20), M(10)));
-    TEST_ASSERT_EQUAL(LEVEL_TENS, ktimer_level(M(10), S(20), M(10)));
-    TEST_ASSERT_EQUAL(LEVEL_MINUTES, ktimer_level(M(10) + 1, S(20), M(10)));
+    TEST_ASSERT_EQUAL(LEVEL_TENS, ktimer_level(M(9) + S(59), S(20), M(10)));
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, ktimer_level(M(9) + S(59) + 1, S(20),
+                                                  M(10)));
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, ktimer_level(M(10), S(20), M(10)));
     TEST_ASSERT_EQUAL(LEVEL_MINUTES, ktimer_level(H(24), S(20), M(10)));
 }
 
@@ -668,9 +673,12 @@ static void test_GEN_05_wakeup_each_second_at_precise_level(void)
  */
 static void test_INK_17_wakeup_on_level_change(void)
 {
-    /* Reste 20:10 : « 20:-- » ; « 20:0- » à 20:00. */
+    /*
+     * Reste 20:10 : « 20:-- » jusqu'à 20:00 inclus, puis « 19:5- » à 19:59,
+     * sans « 20:0- » d'une seconde (essai I1).
+     */
     int64_t start_value = start_countdown(M(20) + S(30), 0);
-    TEST_ASSERT_EQUAL_INT64(start_value + S(30),
+    TEST_ASSERT_EQUAL_INT64(start_value + S(31),
                             ktimer_next_wakeup(&m, start_value + S(20)));
 
     /* Reste 2:09 : « 02:0- » ; « 02:00 » à 2:00, avant « 01:5- ». */

@@ -145,8 +145,9 @@ int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now);
 /*
  * INK-05 : niveau d'une minuterie à qui il reste remaining_ms, d'après ses
  * deux seuils (précis ↔ dizaine, dizaine ↔ minute), comparés à la valeur
- * précise (arrondie à la seconde supérieure), bornes incluses vers le niveau
- * le plus fin.
+ * précise (arrondie à la seconde supérieure) : précis jusqu'au premier seuil
+ * inclus, minute à partir du second inclus, dizaine entre les deux. Le
+ * second seuil doit être un nombre entier de minutes.
  */
 ktimer_level_t ktimer_level(int64_t remaining_ms, int64_t tens_above_ms,
                             int64_t minutes_above_ms);

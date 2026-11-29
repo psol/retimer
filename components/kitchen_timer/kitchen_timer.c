@@ -265,7 +265,13 @@ ktimer_level_t ktimer_level(int64_t remaining_ms, int64_t tens_above_ms,
                             int64_t minutes_above_ms)
 {
     int64_t precise_ms = precise_seconds(remaining_ms) * SECOND_MS;
-    if (precise_ms > minutes_above_ms) {
+    /*
+     * Le seuil minute appartient au niveau minute : « 20:-- » jusqu'à 20:00
+     * inclus, puis « 19:5- ». Le passage tombe sur le changement de minute,
+     * sans « 20:0- » d'une seconde (essai I1 du 29 novembre 2026). Le seuil
+     * précis appartient au niveau précis : « 02:00 ».
+     */
+    if (precise_ms >= minutes_above_ms) {
         return LEVEL_MINUTES;
     }
     if (precise_ms > tens_above_ms) {
@@ -456,21 +462,17 @@ static int64_t next_multiple(int64_t start, int64_t period,
 /*
  * INK-17 : réveils d'affichage d'une minuterie qui décompte vers deadline :
  * prochain changement du texte à son niveau, et prochain changement de
- * niveau (INK-05). Le niveau ne fait que s'affiner au fil du décompte : de
- * minute à dizaine quand la valeur précise atteint le second seuil, de
- * dizaine à précis quand elle atteint le premier, c'est-à-dire quand le
- * restant atteint le seuil (les seuils sont des secondes entières).
+ * niveau (INK-05). Le niveau ne fait que s'affiner au fil du décompte. De
+ * minute à dizaine, le passage tombe sur un changement de minute (les seuils
+ * minute sont des minutes entières, voir ktimer_level) : next_change le
+ * donne déjà. De dizaine à précis, quand le restant atteint le seuil précis.
  */
 static int64_t display_wakeup(int64_t deadline, int64_t now,
-                              ktimer_level_t level, int64_t tens_above_ms,
-                              int64_t minutes_above_ms)
+                              ktimer_level_t level, int64_t tens_above_ms)
 {
     int64_t t = next_change(deadline, now, level);
-    int64_t threshold = level == LEVEL_MINUTES ? minutes_above_ms
-                        : level == LEVEL_TENS  ? tens_above_ms
-                                               : 0;
-    if (level != LEVEL_PRECISE && deadline - threshold > now) {
-        t = min64(t, deadline - threshold);
+    if (level == LEVEL_TENS && deadline - tens_above_ms > now) {
+        t = min64(t, deadline - tens_above_ms);
     }
     return t;
 }
@@ -502,8 +504,7 @@ int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now)
     case STATE_RUNNING:
         t = m->end_ms;
         t = min64(t, display_wakeup(m->end_ms, now, view.total_level,
-                                    CST_TOTAL_TENS_ABOVE_MS,
-                                    CST_TOTAL_MINUTES_ABOVE_MS));
+                                    CST_TOTAL_TENS_ABOVE_MS));
         if (m->full_until_ms > now) {
             t = min64(t, m->full_until_ms); /* INK-13 : retour au niveau */
         }
@@ -511,8 +512,7 @@ int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now)
             t = min64(t, m->reminder_ms);
             t = min64(t, display_wakeup(m->reminder_ms, now,
                                         view.reminder_level,
-                                        CST_REMINDER_TENS_ABOVE_MS,
-                                        CST_REMINDER_MINUTES_ABOVE_MS));
+                                        CST_REMINDER_TENS_ABOVE_MS));
         }
         if (m->reminder_alert) {
             t = min64(t, next_phase(m->alert_start_ms,

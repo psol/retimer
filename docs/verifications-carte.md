@@ -144,8 +144,8 @@ le délai de démarrage, plus rien ne le signale jusqu'à la jauge de l'étape 6
 
 Chaque minuterie affiche son temps restant au niveau précis (`01:43`), dizaine
 (`05:2-`) ou minute (`32:--`), selon son propre temps restant (INK-01 à
-INK-05) : globale précise jusqu'à 2 min, dizaine jusqu'à 20 min ; rappel
-précis jusqu'à 20 s, dizaine jusqu'à 10 min. Les 15 premières secondes du
+INK-05) : globale précise jusqu'à 2 min, minute à partir de 20 min ; rappel
+précis jusqu'à 20 s, minute à partir de 10 min ; dizaine entre les deux. Les 15 premières secondes du
 décompte et les 5 s après un réglage restent en précis (INK-10, INK-13). La
 première pression sur un affichage partiel montre encore les secondes sans
 régler, dès qu'une des deux minuteries est partielle : la règle par minuterie
@@ -153,7 +153,7 @@ arrive à l'étape 5.
 
 | # | Faire | Attendu | Résultat |
 |---|---|---|---|
-| I1 | Firmware : globale 25 min, sans rappel. Regarder au départ, après 15 s, puis vers 20:00 restantes. | Précis pendant 15 s, puis « 24:-- » ; une mise à jour par minute (journal) ; à 20:00, « 20:0- », puis « 19:5- » au passage de 19:59, une mise à jour toutes les 10 s. | |
+| I1 | Firmware : globale 25 min, sans rappel. Regarder au départ, après 15 s, puis vers 20:00 restantes. | Précis pendant 15 s, puis « 24:-- » ; une mise à jour par minute (journal) ; « 20:-- » jusqu'à 20:00, puis directement « 19:5- » au passage de 19:59, et une mise à jour toutes les 10 s. | Premier essai (29/11/2026) : conforme, mais « 20:0- » pendant une seconde à 20:00 ne servait à rien ; règle d'INK-05 changée (commit suivant), à refaire. |
 | I2 | Firmware : globale 2:30, rappel 1 min. Regarder après 15 s, puis vers 2:00 restantes. | Globale « 02:1- », puis « 02:00 » pile à 2:00 et chaque seconde ensuite. Rappel « 00:4- » puis précis à partir de 00:20. | |
 | I3 | Firmware : globale 5 min, rappel 1 min ; laisser venir le rappel, l'acquitter, regarder le rappel repartir. | Rappel inversé et « 00:00 » pendant l'alerte ; après l'acquittement, le rappel repart directement en dizaine (« 01:0- », puis « 00:5- ») ; la globale garde son propre niveau (dizaine, « 03:4- » environ). Les deux minuteries changent à leur rythme, sans mise à jour inutile. | |
 | I4 | Lisibilité, à 1 m puis à 2 m : « 24:-- », « 07:4- », « 00:5- ». | Les tirets se comprennent comme des chiffres masqués, pas comme un défaut d'écran ; pas de trace après le passage d'un niveau à l'autre. | |

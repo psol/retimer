@@ -107,9 +107,10 @@ extern const size_t CST_REMINDER_INTERVAL_COUNT;
 
 /*
  * CST-08, docs/EINK.md, INK-05 : seuils des niveaux d'affichage, sur la
- * valeur précise, bornes incluses vers le niveau le plus fin. Au-dessus du
- * premier seuil, dizaine (« 05:2- ») ; au-dessus du second, minute
- * (« 32:-- »). Le seuil de 2 min de la globale est validé en essai
+ * valeur précise : précis jusqu'au premier seuil inclus, minute (« 32:-- »)
+ * à partir du second inclus, dizaine (« 05:2- ») entre les deux. Le second
+ * seuil est un nombre entier de minutes : le passage à la dizaine tombe sur
+ * un changement de minute (« 20:-- », puis « 19:5- », essai I1). Le seuil de 2 min de la globale est validé en essai
  * (soirée 2 : sous 2 min, on a besoin des secondes) ; les autres sont à
  * valider.
  */
