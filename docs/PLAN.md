@@ -14,6 +14,14 @@ une pull request. Les commits, les tests et le code citent les identifiants
 `INK-xx`, `CMD-xx`… concernés. Les étapes se font dans l'ordre : la première
 simplifie toutes les autres.
 
+**Tests automatiques, pour chaque étape** : tout changement qui peut se tester
+sur l'hôte met à jour les tests de `test/host` dans la même pull request (tests
+nouveaux ou modifiés, images de référence du rendu relues par Benoît, noms de
+tests portant l'identifiant du besoin). Le test doit échouer sans le
+changement. Seule exception prévue : le rafraîchissement toutes les 24 h
+(étape 8), qui ne se teste pas tel quel. Ce qui ne se teste que sur la carte a sa
+vérification dans `verifications-carte.md`.
+
 ## 1. Étapes d'implémentation
 
 - [ ] **1. Rendu directement dans le tampon d'affichage** (changement technique,
@@ -102,12 +110,15 @@ simplifie toutes les autres.
     à mesurer : section 3, options A à C et essais F de
     `verifications-carte.md`). Si l'arrêt ne peut pas réveiller la carte, le
     dire à Benoît avant de continuer.
-  - Décision « 24 h écoulées » dans `controller`, testée sur l'hôte.
+  - Test : un délai de 24 h ne se teste pas tel quel. Définir un test ad hoc à
+    cette étape (par exemple la décision « 24 h écoulées » avec un temps
+    simulé sur l'hôte, et une durée réduite sur la carte).
   - Carte : réveil après 24 h (ou durée réduite en essai), puis retour en
     veille.
 
 - [ ] **9. Vérification d'ensemble et mise à jour des documents.**
-  - Recette technique complète (DEVELOPMENT.md, section 1.4) sur la carte.
+  - Tous les tests de `test/host` à jour et au vert ; recette technique
+    complète (DEVELOPMENT.md, section 1.4) sur la carte.
   - `verifications-carte.md` et `docs/coreink.md` à jour ; renvois vers
     EINK.md corrects.
   - Version d'essai suivante taguée (DEVELOPMENT.md, section 4) : numéro à
