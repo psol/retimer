@@ -269,11 +269,10 @@ obtenue) par hypothèse : même fabricant, même génération.
   plus que la ligne), et elle se remplit de nouveau quand le délai repart. Le
   remplissage compte donc depuis le dernier réglage.
 - **INK-36. Rafraîchissement.** Chaque cran et chaque vidage est une mise à jour
-  de l'écran (INK-16, INK-17 : un réveil par seconde pendant le délai). *À vérifier
-  en essai :* une barre qui apparaît puis disparaît en partiel risque de laisser
-  des traces ou de mal rendre ; il faudra peut-être un rafraîchissement complet
-  au vidage ou à la disparition de la jauge. Ce document sera ajusté après
-  l'essai (INK-20, INK-21 comme points de comparaison).
+  de l'écran (INK-16, INK-17 : un réveil par seconde pendant le délai). Ces mises
+  à jour sont partielles, y compris au vidage et à la disparition de la jauge :
+  l'essai du 29 novembre 2026 (verifications-carte.md, K1 à K3) n'a montré ni
+  trace ni mauvais rendu, un rafraîchissement complet n'est pas nécessaire.
 - **INK-37. Place et disparition de la jauge.** La jauge occupe la zone libre en
   haut de l'écran (INK-52). Elle est visible pendant le Réglage (ligne seule) et
   le Démarrage imminent (INK-35). Quand le décompte démarre, elle disparaît
@@ -436,8 +435,9 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 
 ## 12. Points ouverts et à observer
 
-1. Rendu de la jauge de démarrage en essai : partiel suffisant ou complet
-   nécessaire (INK-36) ; dessin exact de l'icône de batterie (INK-53).
+1. ~~Rendu de la jauge de démarrage en essai : partiel suffisant ou complet
+   nécessaire (INK-36).~~ Partiel suffisant (essai du 29 novembre 2026).
+   Reste : dessin exact de l'icône de batterie (INK-53).
 2. ~~Recherche sur l'intervalle minimal entre mises à jour : 180 s contre 15 s.~~
    Faite le 26 novembre 2026, voir la table de la section 6 : les deux chiffres
    viennent de sources différentes (15 s : M5Stack, formule ambiguë ; 180 s :

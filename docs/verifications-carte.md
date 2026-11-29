@@ -184,11 +184,11 @@ Chaque cran est une mise à jour partielle.
 
 | # | Faire | Attendu | Résultat |
 |---|---|---|---|
-| K1 | Firmware : depuis la Veille, régler la globale à 2 min, sans rappel, puis ne plus toucher. Regarder la bande du haut. | Ligne seule, puis 1, 2, 3 crans à une seconde d'écart (journal : une mise à jour par seconde) ; à 4 s, la jauge disparaît et le décompte part de « 02:00 ». | |
-| K2 | Même réglage ; quand la jauge a 2 crans, un cran de molette ; puis laisser partir. | La jauge revient à la ligne seule au cran de molette, puis se remplit de nouveau depuis cet instant ; idem avec un appui sur le bouton (rappel). | |
-| K3 | Après K1 et K2, regarder de près la bande du haut pendant le décompte. | Aucune trace de crans ni de ligne après la disparition ; crans nets, sans grisé ni bavure. Sinon, noter à quel moment (vidage ou disparition) : il faudra un complet à ce moment-là (INK-36). | |
-| K4 | Lisibilité à 1 m puis à 2 m pendant le délai. | On voit que la jauge se remplit et on compte les crans sans effort ; le démarrage imminent se comprend sans libellé (DEM-02). | |
-| K5 | Depuis la Veille, régler seulement le rappel (globale à zéro). | Aucune jauge, pas même la ligne (INK-38). | |
+| K1 | Firmware : depuis la Veille, régler la globale à 2 min, sans rappel, puis ne plus toucher. Regarder la bande du haut. | Ligne seule, puis 1, 2, 3 crans à une seconde d'écart (journal : une mise à jour par seconde) ; à 4 s, la jauge disparaît et le décompte part de « 02:00 ». | OK (29/11/2026) : ligne seule puis 3 crans, disparition complète au départ, aucune trace. |
+| K2 | Même réglage ; quand la jauge a 2 crans, un cran de molette ; puis laisser partir. | La jauge revient à la ligne seule au cran de molette, puis se remplit de nouveau depuis cet instant ; idem avec un appui sur le bouton (rappel). | OK (29/11/2026) : vidage immédiat et net, sans trace. Pendant le décompte, une modification n'affiche pas de jauge : conforme à MOD-03 (le décompte continue), comportement gardé par Benoît. |
+| K3 | Après K1 et K2, regarder de près la bande du haut pendant le décompte. | Aucune trace de crans ni de ligne après la disparition ; crans nets, sans grisé ni bavure. Sinon, noter à quel moment (vidage ou disparition) : il faudra un complet à ce moment-là (INK-36). | OK (29/11/2026), vu pendant K1 et K2 : le partiel suffit, pas de complet nécessaire. |
+| K4 | Lisibilité à bout de bras, d'un coup d'œil, pendant le délai (on règle toujours à côté de la carte). | On voit que la jauge se remplit et on compte les crans sans effort ; le démarrage imminent se comprend sans libellé (DEM-02). | OK (29/11/2026) : lisible d'assez loin. |
+| K5 | Depuis la Veille, régler seulement le rappel (globale à zéro). | Aucune jauge, pas même la ligne (INK-38). | OK (29/11/2026). |
 
 ## Soirée suivante : alimentation et horloge BM8563 (propositions, à valider par Benoît)
 
