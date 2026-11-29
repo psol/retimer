@@ -1,7 +1,7 @@
 /*
  * Tests du composant rendu : CMD-05, DEM-02, MAT-04, ETA-07, ERR-07, et les
  * niveaux d'affichage (INK-01 à INK-05, INK-16), la jauge de démarrage
- * (INK-32 à INK-37) et les alertes à l'écran (INK-41) de docs/EINK.md.
+ * (INK-32 à INK-38) et les alertes à l'écran (INK-41) de docs/EINK.md.
  *
  * Tests d'instantané : chaque écran est écrit dans build/ecrans/ et comparé
  * à test/host/references/. Pour accepter un changement voulu :
@@ -292,6 +292,20 @@ static void test_INK_35_INK_37_gauge_emptied_then_removed(void)
     draw(start);
     TEST_ASSERT_EQUAL(STATE_RUNNING, view.state);
     TEST_ASSERT_EQUAL_INT(0, gauge_ink());
+}
+
+/*
+ * INK-38 : globale à zéro (seul le rappel est réglé) : le décompte ne
+ * démarrera pas (ERR-01), donc rien dans la bande, pas même la ligne.
+ */
+static void test_INK_38_ERR_01_no_gauge_when_total_is_zero(void)
+{
+    ktimer_set_reminder(&m, T0, M(5));
+    for (int64_t t = T0; t < T0 + S(5); t += 500) {
+        draw(t);
+        TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
+        TEST_ASSERT_EQUAL_INT(0, gauge_ink());
+    }
 }
 
 /*
@@ -707,6 +721,7 @@ int main(void)
     RUN_TEST(test_INK_33_INK_34_gauge_drawing);
     RUN_TEST(test_INK_35_INK_37_gauge_emptied_then_removed);
     RUN_TEST(test_INK_36_gauge_image_changes_only_at_wakeups);
+    RUN_TEST(test_INK_38_ERR_01_no_gauge_when_total_is_zero);
     RUN_TEST(test_INK_01_countdown_minute_level);
     RUN_TEST(test_INK_01_countdown_tens_level);
     RUN_TEST(test_INK_04_reminder_finer_than_total_on_screen);

@@ -179,7 +179,8 @@ Délai de démarrage de 4 s (CST-01). Pendant ce délai, une jauge en haut à
 gauche (dessin B de docs/EINK.md, section 7) : une ligne seule juste après
 l'action, puis un cran par seconde, pleine (3 crans) pendant la dernière
 seconde ; toute action la vide ; elle disparaît, ligne comprise, quand le
-décompte démarre (INK-32 à INK-37). Chaque cran est une mise à jour partielle.
+décompte démarre (INK-32 à INK-37) ; pas de jauge avec la globale à zéro (INK-38).
+Chaque cran est une mise à jour partielle.
 
 | # | Faire | Attendu | Résultat |
 |---|---|---|---|
@@ -187,6 +188,7 @@ décompte démarre (INK-32 à INK-37). Chaque cran est une mise à jour partiell
 | K2 | Même réglage ; quand la jauge a 2 crans, un cran de molette ; puis laisser partir. | La jauge revient à la ligne seule au cran de molette, puis se remplit de nouveau depuis cet instant ; idem avec un appui sur le bouton (rappel). | |
 | K3 | Après K1 et K2, regarder de près la bande du haut pendant le décompte. | Aucune trace de crans ni de ligne après la disparition ; crans nets, sans grisé ni bavure. Sinon, noter à quel moment (vidage ou disparition) : il faudra un complet à ce moment-là (INK-36). | |
 | K4 | Lisibilité à 1 m puis à 2 m pendant le délai. | On voit que la jauge se remplit et on compte les crans sans effort ; le démarrage imminent se comprend sans libellé (DEM-02). | |
+| K5 | Depuis la Veille, régler seulement le rappel (globale à zéro). | Aucune jauge, pas même la ligne (INK-38). | |
 
 ## Soirée suivante : alimentation et horloge BM8563 (propositions, à valider par Benoît)
 

@@ -278,6 +278,10 @@ obtenue) par hypothèse : même fabricant, même génération.
   haut de l'écran (INK-52). Elle est visible pendant le Réglage (ligne seule) et
   le Démarrage imminent (INK-35). Quand le décompte démarre, elle disparaît
   entièrement, ligne comprise.
+- **INK-38. Pas de jauge sans démarrage.** Quand la minuterie globale est à
+  zéro (par exemple quand on ne règle que le rappel), le décompte ne démarrera
+  pas (ERR-01) : aucune jauge n'est affichée, pas même la ligne. La jauge
+  n'annonce que ce qui va réellement se produire.
 
 ### Décision d'implémentation : dessin de la jauge
 

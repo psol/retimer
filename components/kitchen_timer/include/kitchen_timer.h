@@ -95,10 +95,11 @@ typedef struct {
     /* Phase d'un motif d'alerte clignotant (CST-06) : zone inversée ou non. */
     bool alert_inverted;
     /*
-     * DEM-02 : jauge de démarrage (docs/EINK.md, INK-32 à INK-37), montrée
-     * seulement en Démarrage imminent. gauge_steps : nombre de crans de la
-     * jauge pleine (délai en secondes - 1, INK-33) ; gauge_filled : crans
-     * remplis, un par seconde écoulée depuis la dernière action (INK-35).
+     * DEM-02 : jauge de démarrage (docs/EINK.md, INK-32 à INK-38), montrée
+     * seulement en Démarrage imminent, donc jamais avec la globale à zéro
+     * (INK-38). gauge_steps : nombre de crans de la jauge pleine (délai en
+     * secondes - 1, INK-33) ; gauge_filled : crans remplis, un par seconde
+     * écoulée depuis la dernière action (INK-35).
      */
     bool gauge_shown;
     int gauge_filled;

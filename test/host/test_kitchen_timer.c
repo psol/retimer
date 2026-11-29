@@ -171,10 +171,10 @@ static void test_INK_35_DEM_03_action_empties_gauge(void)
 
 /*
  * INK-37 : pas de jauge hors du Démarrage imminent ; elle disparaît quand
- * le décompte démarre. Réglage à zéro (ERR-01) : pas de démarrage, pas de
- * jauge.
+ * le décompte démarre. INK-38, ERR-01 : globale à zéro, pas de démarrage,
+ * donc pas de jauge.
  */
-static void test_INK_37_gauge_only_while_starting(void)
+static void test_INK_37_INK_38_gauge_only_while_starting(void)
 {
     look(T0);
     TEST_ASSERT_FALSE(view.gauge_shown); /* Veille */
@@ -913,7 +913,7 @@ int main(void)
     RUN_TEST(test_DEM_02_INK_32_INK_33_gauge_one_step_per_second);
     RUN_TEST(test_INK_36_gauge_wakes_up_every_second);
     RUN_TEST(test_INK_35_DEM_03_action_empties_gauge);
-    RUN_TEST(test_INK_37_gauge_only_while_starting);
+    RUN_TEST(test_INK_37_INK_38_gauge_only_while_starting);
     RUN_TEST(test_DEM_04_late_wakeup);
     RUN_TEST(test_ETA_17_ECH_02_ETA_07_end_of_countdown);
     RUN_TEST(test_ETA_18_ACQ_01_total_to_zero_stops_all);
