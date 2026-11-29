@@ -94,7 +94,7 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
     indépendance des deux minuteries (`01:59` et `00:5-`), réveils.
   - Carte : remplacer C9 et E16 de `verifications-carte.md`.
 
-- [ ] **5. Précision temporaire et première pression** (INK-10, INK-12,
+- [x] **5. Précision temporaire et première pression** (INK-10, INK-12,
   INK-14, INK-15).
   - Rémanence du réglage de 5 s et 15 s de départ : les deux minuteries en
     précis, relancées à chaque réglage.
