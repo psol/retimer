@@ -389,10 +389,39 @@ static void test_GEN_05_next_wakeup_is_earliest(void)
 {
     int64_t start = start_countdown(M(10));
     int64_t t = start + 10;
+    controller_shown(&c, t);
     int64_t timer_wakeup = ktimer_next_wakeup(&m, t);
     TEST_ASSERT_EQUAL_INT64(timer_wakeup,
-                            controller_next_wakeup(&m, t, INT64_MAX));
-    TEST_ASSERT_EQUAL_INT64(t + 5, controller_next_wakeup(&m, t, t + 5));
+                            controller_next_wakeup(&c, &m, INT64_MAX));
+    TEST_ASSERT_EQUAL_INT64(t + 5, controller_next_wakeup(&c, &m, t + 5));
+}
+
+/*
+ * GEN-05, INK-13, essai J2 du 29 novembre 2026 : la fin de la rémanence du
+ * réglage tombe pendant la mise à jour de l'écran (environ 330 ms). Le
+ * prochain réveil est compté depuis l'image affichée : il est déjà passé,
+ * et l'écran repasse tout de suite au niveau minute. Compté depuis l'heure
+ * présente, il tombait au changement de minute suivant, et l'écran restait
+ * figé sur les secondes (« 35:45 ») pendant près d'une minute.
+ */
+static void test_GEN_05_INK_13_J2_wakeup_counted_from_shown_image(void)
+{
+    int64_t start = start_countdown(M(36));
+    int64_t t = start + S(20) + 400;
+    TEST_ASSERT_EQUAL(CONTROLLER_REVEALED, press(EV_TOTAL_PLUS, 0, t).action);
+    int64_t end_of_precision = t + CST_FULL_DISPLAY_AFTER_ADJUST_MS;
+    /* Dernière image en précis, juste avant la fin de la rémanence. */
+    int64_t shown = end_of_precision - 100;
+    look(shown);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    controller_shown(&c, shown);
+    /* La mise à jour de l'écran finit 330 ms plus tard. */
+    int64_t now = shown + 330;
+    int64_t wakeup = controller_next_wakeup(&c, &m, INT64_MAX);
+    TEST_ASSERT_EQUAL_INT64(end_of_precision, wakeup);
+    TEST_ASSERT_TRUE(wakeup <= now); /* main redessine tout de suite */
+    look(now);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
 }
 
 int main(void)
@@ -419,5 +448,6 @@ int main(void)
     RUN_TEST(test_ECH_02_end_ring_wins);
     RUN_TEST(test_ERR_07_low_battery_threshold);
     RUN_TEST(test_GEN_05_next_wakeup_is_earliest);
+    RUN_TEST(test_GEN_05_INK_13_J2_wakeup_counted_from_shown_image);
     return UNITY_END();
 }

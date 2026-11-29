@@ -10,6 +10,7 @@ void controller_init(controller_t *c)
     c->revealing = false;
     c->revealed_type = EV_TOTAL_PLUS;
     c->was_inverted = false;
+    c->shown_ms = 0;
 }
 
 static bool is_adjustment(input_type_t type)
@@ -112,9 +113,14 @@ bool controller_low_battery(uint32_t battery_mv)
     return battery_mv > 0 && battery_mv < CST_LOW_BATTERY_MV;
 }
 
-int64_t controller_next_wakeup(const ktimer_t *m, int64_t now,
+void controller_shown(controller_t *c, int64_t shown_ms)
+{
+    c->shown_ms = shown_ms;
+}
+
+int64_t controller_next_wakeup(const controller_t *c, const ktimer_t *m,
                                int64_t input_wakeup)
 {
-    int64_t wakeup = ktimer_next_wakeup(m, now);
+    int64_t wakeup = ktimer_next_wakeup(m, c->shown_ms);
     return input_wakeup < wakeup ? input_wakeup : wakeup;
 }
