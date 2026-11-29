@@ -55,8 +55,11 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
     rougir la CI.
   - Les besoins `INK-xx` **déjà implémentés** sont marqués comme tels : leurs
     tests existants sont renommés ou complétés pour citer l'identifiant (par
-    exemple INK-10, INK-18, INK-20 pour la borne de 300, INK-21, INK-30,
-    INK-40, INK-41) ; ils ne figurent dans aucune liste d'exceptions.
+    exemple INK-10, INK-21, INK-30, INK-40, INK-41) ; ils ne figurent dans
+    aucune liste d'exceptions. Exception : la borne de 300 partiels (INK-20) est
+    comptée dans le pilote `eink_display`, qui n'a pas de test sur l'hôte ; INK-20
+    reste donc « pas encore implémenté » (étape 7), qui sort ce compteur du
+    pilote.
   - Tests : le script affiche le décompte comme pour SPEC.md ; vérifier qu'un
     besoin sans test et hors liste le fait échouer.
   - Fin : la CI est verte avec la liste initiale, qui contient tous les INK
@@ -118,20 +121,32 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
     phases éteintes dans `kitchen_timer` et `render`).
 
 - [ ] **7. Complet à l'allumage et à la sortie de la Veille** (INK-20).
+  - Sortir de `eink_display` le compteur de mises à jour partielles et la
+    décision « complet » (CLAUDE.md : la logique testable ne reste pas dans un
+    pilote) : `controller` décide, avec la borne `CST_DISPLAY_PARTIALS_BEFORE_FULL`
+    (300), et le pilote reçoit seulement l'ordre complet ou partiel.
   - Le premier affichage après un allumage ou un réveil de la veille profonde
-    est un rafraîchissement complet, qui remet le compteur de partiels à zéro
-    (décision dans `controller`, testée sur l'hôte).
+    est un rafraîchissement complet, qui remet le compteur de partiels à zéro.
+  - Tests sur l'hôte : le complet à la 300e mise à jour partielle (borne
+    ramenée à une petite valeur dans le test), au démarrage, à la sortie de la
+    Veille, aux entrées et sorties d'alerte ; INK-20 sort de la liste « pas
+    encore implémentés » de `coverage.py`.
   - Carte : constater le complet au réveil ; vérifier l'effet sur le « premier
     appui perdu au réveil » de la section 3.
 
 - [ ] **8. Indicateur de batterie** (CMD-08, CST-09, CST-11, ERR-07 ;
   INK-53).
-  - Constater ce que la carte fournit : la tension est mesurée ; l'état « en
-    charge » et « chargée » est-il lisible (chargeur TP4057, schéma) ? Sinon,
-    voir avec Benoît quels états on affiche (CMD-08 est conditionnelle à
-    l'information disponible).
+  - Constater ce que la carte fournit : la tension est mesurée ; les états
+    « en charge » et « chargée » (accord de Benoît) sont-ils lisibles (chargeur
+    TP4057, schéma, tension du port USB) ? Sinon, le dire à Benoît avant de
+    continuer (CMD-08 est conditionnelle à l'information disponible).
   - `controller` : niveaux de CST-11 (en charge, chargée, 66 %, 33 %, moins de
     10 %) à la place du seul seuil `CST_LOW_BATTERY_MV` ; CST-09 aligné.
+  - **Calibrage sur la carte** des seuils en millivolts pour 66 %, 33 % et 10 % :
+    mesurer la tension de la batterie LiPo de 390 mAh à ces niveaux de charge
+    (ou prendre la courbe de décharge, vérifiée par une mesure), puis inscrire
+    les valeurs dans la table de constantes (CST-11). Les niveaux « en charge »
+    et « chargée » ne dépendent pas de ces seuils.
   - `render` : icône de batterie en haut à droite, sans chiffre, hors Veille,
     mise à jour seulement au changement de niveau.
   - Retirer CMD-08 de `NOT_ON_HOST` dans `tools/coverage.py` et le tester.
