@@ -1,8 +1,9 @@
 /*
  * Commande de la minuterie : traduit les événements de saisie en appels à
  * `kitchen_timer` et `adjust`, et prend les petites décisions de `main` qui
- * ne dépendent pas du matériel (rafraîchissement complet de l'écran,
- * sonnerie, batterie faible, prochain réveil).
+ * ne dépendent pas du matériel (sonnerie, batterie faible, prochain réveil).
+ * Le choix partiel ou complet de l'écran e-ink n'est pas ici : il dépend de
+ * l'écran (eink_refresh.h, composant eink_display).
  *
  * Sorti de `main` pour être testé sur l'hôte (test/host/test_controller.c) :
  * `main` ne garde que le branchement des pilotes.
@@ -27,8 +28,6 @@ typedef struct {
      */
     bool revealing;
     input_type_t revealed_type;
-    /* Dernière image affichée en alerte inversée (rafraîchissement complet). */
-    bool was_inverted;
     /* Instant pour lequel l'image affichée a été calculée (controller_shown). */
     int64_t shown_ms;
 } controller_t;
@@ -54,14 +53,6 @@ void controller_init(controller_t *c);
 /* Applique un événement de saisie à la minuterie, à l'instant `now`. */
 controller_result_t controller_apply(controller_t *c, ktimer_t *m,
                                      const input_event_t *ev, int64_t now);
-
-/*
- * Vrai si l'image `view` demande un rafraîchissement complet : à l'entrée et
- * à la sortie d'une alerte inversée, sinon l'image précédente reste visible
- * en blanc sur noir (vérification B5 du 23 novembre 2026). Retient l'état
- * pour l'appel suivant.
- */
-bool controller_full_refresh(controller_t *c, const ktimer_view_t *view);
 
 /*
  * Sonnerie à jouer pour les signaux reçus (la fin l'emporte sur le rappel),

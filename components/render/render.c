@@ -492,6 +492,11 @@ void render_message(render_image_t *im, const char *line1,
     finish(im, options);
 }
 
+bool render_is_inverted(const ktimer_view_t *view)
+{
+    return view->alert_inverted && (view->end_alert || view->reminder_alert);
+}
+
 void render_draw(render_image_t *im, const ktimer_view_t *view,
                  const render_options_t *options)
 {

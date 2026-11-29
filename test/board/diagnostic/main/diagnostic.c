@@ -74,10 +74,16 @@ static void draw_view(const ktimer_view_t *view)
     render_draw(&negative, view, &inverted);
 }
 
-/* Affiche l'image dessinée ; full force un rafraîchissement complet. */
+/*
+ * Affiche l'image dessinée ; full force un rafraîchissement complet. Le
+ * premier affichage est complet : l'image de l'écran n'est pas connue.
+ */
 static void show(bool full)
 {
-    eink_show(image.bytes, negative.bytes, eink_choose(image.bytes, full));
+    static bool shown = false;
+    eink_show(image.bytes, negative.bytes,
+              full || !shown ? EINK_FULL : EINK_PARTIAL);
+    shown = true;
 }
 
 /* Affiche l'étape à l'écran et attend un appui sur la molette. */

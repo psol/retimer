@@ -9,7 +9,6 @@ void controller_init(controller_t *c)
 {
     c->revealing = false;
     c->revealed_type = EV_TOTAL_PLUS;
-    c->was_inverted = false;
     c->shown_ms = 0;
 }
 
@@ -82,15 +81,6 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
         break;
     }
     return r;
-}
-
-bool controller_full_refresh(controller_t *c, const ktimer_view_t *view)
-{
-    bool inverted =
-        view->alert_inverted && (view->end_alert || view->reminder_alert);
-    bool full = inverted != c->was_inverted;
-    c->was_inverted = inverted;
-    return full;
 }
 
 const cst_note_t *controller_ring(uint32_t signals, size_t *count)

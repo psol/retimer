@@ -300,61 +300,6 @@ static void test_GEN_03_acknowledge_not_swallowed(void)
                       press(EV_ACKNOWLEDGE, 0, t).action);
 }
 
-/* ---- Écran -------------------------------------------------------------- */
-
-static ktimer_view_t alert_view(bool reminder, bool end, bool inverted)
-{
-    ktimer_view_t v;
-    memset(&v, 0, sizeof v);
-    v.state = end ? STATE_FINISHED : STATE_RUNNING;
-    v.reminder_alert = reminder;
-    v.end_alert = end;
-    v.alert_inverted = inverted;
-    return v;
-}
-
-/* INK-21, soirée 1, B5 : complet à l'entrée et à la sortie d'une alerte inversée. */
-static void test_INK_21_B5_full_refresh_around_inverted_alert(void)
-{
-    ktimer_view_t normal = alert_view(false, false, false);
-    ktimer_view_t reminder = alert_view(true, false, true);
-    ktimer_view_t end = alert_view(false, true, true);
-
-    TEST_ASSERT_FALSE(controller_full_refresh(&c, &normal));
-    TEST_ASSERT_TRUE(controller_full_refresh(&c, &reminder));
-    TEST_ASSERT_FALSE(controller_full_refresh(&c, &reminder));
-    TEST_ASSERT_TRUE(controller_full_refresh(&c, &normal));
-    TEST_ASSERT_FALSE(controller_full_refresh(&c, &normal));
-    TEST_ASSERT_TRUE(controller_full_refresh(&c, &end));
-    /* Du rappel à la fin, l'écran reste inversé : partiel suffit. */
-    controller_init(&c);
-    controller_full_refresh(&c, &reminder);
-    TEST_ASSERT_FALSE(controller_full_refresh(&c, &end));
-}
-
-/* Une alerte dans sa phase non inversée (motif clignotant) compte normale. */
-static void test_INK_21_B5_non_inverted_phase_counts_as_normal(void)
-{
-    ktimer_view_t off_phase = alert_view(true, false, false);
-    TEST_ASSERT_FALSE(controller_full_refresh(&c, &off_phase));
-}
-
-/* Avec la vraie minuterie : entrée en alerte de fin, puis acquittement. */
-static void test_INK_21_B5_with_timer(void)
-{
-    int64_t start = start_countdown(S(30));
-    look(start + S(1));
-    TEST_ASSERT_FALSE(controller_full_refresh(&c, &view));
-    int64_t t = start + S(31);
-    ktimer_advance(&m, t);
-    look(t);
-    TEST_ASSERT_TRUE(view.end_alert && view.alert_inverted);
-    TEST_ASSERT_TRUE(controller_full_refresh(&c, &view));
-    press(EV_ACKNOWLEDGE, 0, t + 1);
-    look(t + 1);
-    TEST_ASSERT_TRUE(controller_full_refresh(&c, &view));
-}
-
 /* ---- Sonnerie, batterie, réveil ----------------------------------------- */
 
 /* ECH-01, ECH-02 : la sonnerie de fin l'emporte sur celle du rappel. */
@@ -442,9 +387,6 @@ int main(void)
     RUN_TEST(test_INK_15_reminder_off_adjusts_at_once);
     RUN_TEST(test_INK_12_each_press_restarts_precision);
     RUN_TEST(test_GEN_03_acknowledge_not_swallowed);
-    RUN_TEST(test_INK_21_B5_full_refresh_around_inverted_alert);
-    RUN_TEST(test_INK_21_B5_non_inverted_phase_counts_as_normal);
-    RUN_TEST(test_INK_21_B5_with_timer);
     RUN_TEST(test_ECH_02_end_ring_wins);
     RUN_TEST(test_ERR_07_low_battery_threshold);
     RUN_TEST(test_GEN_05_next_wakeup_is_earliest);

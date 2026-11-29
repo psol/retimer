@@ -107,6 +107,13 @@ void render_message(render_image_t *image, const char *line1,
 bool render_pixel(const render_image_t *image, int x, int y);
 
 /*
+ * Vrai si render_draw dessine cette vue en alerte inversée, noir et blanc
+ * échangés (INK-41) : le pilote de l'écran e-ink en tient compte pour ses
+ * rafraîchissements complets (INK-21).
+ */
+bool render_is_inverted(const ktimer_view_t *view);
+
+/*
  * Texte d'une durée tel qu'il est affiché au niveau donné (docs/EINK.md,
  * INK-01, INK-03) : précis « 12:34 », « 1:05:00 » ; dizaine « 12:3- »,
  * « 1:05:2- » ; minute « 12:-- », « 1:05:-- ». La valeur précise est

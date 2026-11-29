@@ -75,7 +75,6 @@ INK_BOARD_ONLY = {
 
 # Besoins pas encore implémentés, avec l'étape de docs/PLAN.md qui les couvre.
 INK_NOT_YET = {
-    "INK-20": "étape 7 (compteur de partiels sorti du pilote)",
     "INK-22": "étape 9 (complet toutes les 24 h)",
     "INK-53": "étape 8 (indicateur de batterie)",
 }
