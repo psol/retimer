@@ -1,4 +1,4 @@
-# Intégration continue (docs/PLAN.md, section 4.2).
+# Intégration continue (docs/DEVELOPMENT.md, section 1.2).
 # - Tests sur l'hôte sur un runner macOS arm64 : vérifie aussi GEN-07 pour la
 #   logique (clang natif Apple Silicon, sans Rosetta).
 # - Compilation du firmware dans l'image Docker officielle d'ESP-IDF.

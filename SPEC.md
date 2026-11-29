@@ -111,7 +111,7 @@ limites :
 | CMD-02 | Encodeur rotatif « minuterie rappel » | Régler et modifier la minuterie rappel. |
 | CMD-03 | Bouton d'acquittement | Acquitter l'échéance en cours. Obligatoire. |
 | CMD-04 | Capteur « mains sales » | Acquitter sans contact. Souhaitable, selon le matériel (voir ACQ-06 à ACQ-08 et MAT-06). |
-| CMD-05 | Affichage | Montrer le temps restant de la minuterie globale et de la minuterie rappel, et signaler l'imminence du démarrage. Il porte aussi le retour visuel du capteur « mains sales » (ACQ-07) et l'indicateur de batterie faible (ERR-07). Un affichage réduit est permis pour les longs décomptes (voir MAT-04). |
+| CMD-05 | Affichage | Montrer le temps restant de la minuterie globale et de la minuterie rappel, et signaler l'imminence du démarrage. Il porte aussi le retour visuel du capteur « mains sales » (ACQ-07) et l'indicateur de batterie (CMD-08, ERR-07). Un affichage moins précis est permis pour les décomptes lointains (voir MAT-04). |
 | CMD-06 | Émetteur sonore | Émettre la sonnerie : plusieurs bips brefs sur 1 à 2 s, et non une tonalité continue. |
 | CMD-07 | Indicateurs d'alerte | Signaux visuels persistants jusqu'à l'acquittement ; l'alerte de rappel et l'alerte de fin doivent être distinguables (moyen à définir, voir MAT-05). |
 | CMD-08 | Indicateur de batterie | Souhaitable, à condition que le matériel fournisse l'information et que l'écran permette de l'afficher : montrer l'état de la batterie sous la forme d'une icône classique de batterie qui se vide, sans aucun chiffre, seul le remplissage de l'icône variant. États : en charge, chargée, 66 %, 33 %, moins de 10 % (voir CST-11). Affiché seulement hors de la Veille (ETA-01). Le niveau « moins de 10 % » vaut indicateur de batterie faible (ERR-07). |
@@ -313,7 +313,7 @@ Valeurs à placer dans les tables de constantes (GEN-06) :
 | CST-06 | Motifs des alertes | un motif pour le rappel, un autre pour la fin ; période à définir |
 | CST-07 | Rafraîchissement de l'affichage en décompte | à définir selon l'écran et la consommation |
 | CST-08 | Seuils de passage entre les niveaux d'affichage (si affichage réduit) | dépend du matériel ; valeurs retenues sur le CoreInk (EINK.md, INK-05) : globale précis jusqu'à 2 min, dizaine jusqu'à 20 min, minute au-delà ; rappel précis jusqu'à 20 s, dizaine jusqu'à 10 min, minute au-delà |
-| CST-09 | Seuil de batterie faible | à définir selon l'alimentation retenue |
+| CST-09 | Seuil de batterie faible | moins de 10 % (niveau le plus bas de CST-11) ; à ajuster selon l'alimentation retenue |
 | CST-10 | Délai d'abandon de l'alerte de fin non acquittée | 1 h |
 | CST-11 | Niveaux de l'indicateur de batterie (CMD-08) | en charge, chargée, 66 %, 33 %, moins de 10 % ; seuils exacts entre les niveaux à définir selon la mesure de charge disponible (MAT-10) |
 

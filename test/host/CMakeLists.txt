@@ -1,4 +1,4 @@
-# Tests sur l'hôte (docs/PLAN.md, section 4.2).
+# Tests sur l'hôte (docs/DEVELOPMENT.md, section 1.2).
 #
 # Projet CMake indépendant d'ESP-IDF : il ne compile que les composants sans
 # dépendance au matériel, avec le compilateur de la machine (clang natif sur

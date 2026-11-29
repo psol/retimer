@@ -1,7 +1,7 @@
 # Rapport d'essai, tour N
 
 Recopier en `essai-N.md` à la fin du tour, à partir du journal
-(docs/PLAN.md, section 6.1). Claude peut le préparer, Benoît le valide.
+(docs/DEVELOPMENT.md, section 3.1). Claude peut le préparer, Benoît le valide.
 
 ## 1. Contexte
 

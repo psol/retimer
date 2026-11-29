@@ -1,7 +1,7 @@
 # Journal d'essai, tour N
 
 Une ligne par utilisation, remplie juste après (5 minutes). Recopier ce
-fichier en `journal-N.md` au début du tour (docs/PLAN.md, section 5).
+fichier en `journal-N.md` au début du tour (docs/DEVELOPMENT.md, section 2).
 
 Version essayée : `v2.x` (commit `…`), constantes inchangées / modifiées :
 …

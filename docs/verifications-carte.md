@@ -117,7 +117,7 @@ Flasher de nouveau le diagnostic, puis le firmware.
 
 Issues de la lecture du schéma du 24 novembre 2026 (`coreink.md`, sections 3,
 4 et 6). Aucune n'est faite. Elles servent à décider des options A, B et C de
-PLAN.md, section 6.3. Un montage de mesure du courant sur la batterie est
+PLAN.md, section 2. Un montage de mesure du courant sur la batterie est
 nécessaire pour F5 (multimètre en série, ou sonde de courant).
 
 | # | Faire | Attendu / à noter | Résultat |

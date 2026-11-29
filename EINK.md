@@ -309,15 +309,15 @@ obtenue) par hypothèse : même fabricant, même génération.
 - **INK-51. Pas de libellé.** Les libellés « TOTAL » et « AVANT DÉPART »
   ne servent à rien et sont retirés de l'affichage. *État : à retirer du code
   (`render.c`).*
-- **INK-52. Zone libre.** Les libellés libèrent une zone en haut de l'écran. Elle
-  est réservée à la jauge de démarrage (INK-32, INK-34). L'indicateur de
-  batterie (INK-53) peut aussi la partager, ou une autre zone : *à définir*.
+- **INK-52. Zone libre.** Les libellés libèrent une bande en haut de l'écran. À
+  gauche, la jauge de démarrage (INK-32, INK-34) ; à droite, l'indicateur de
+  batterie (INK-53), à la même hauteur que la jauge.
 - **INK-53. Indicateur de batterie.** Quand l'information est disponible (CMD-08),
-  l'écran affiche une icône classique de batterie dont seul le remplissage
-  varie, sans chiffre : en charge, chargée, 66 %, 33 %, moins de 10 %. Il n'est
+  l'écran affiche, en haut à droite comme sur un téléphone, une icône classique
+  de batterie dont seul le remplissage varie, sans chiffre : en charge, chargée, 66 %, 33 %, moins de 10 %. Il n'est
   affiché que hors de la Veille. Comme l'e-ink garde l'image, l'icône n'est mise
   à jour que lorsque le niveau change, jamais à chaque seconde. *État : à
-  définir et à implémenter ; emplacement de l'icône à définir (INK-52).*
+  implémenter.*
 
 ## 10. Interface réduite (CoreInk, option 3)
 
@@ -412,7 +412,7 @@ Décidés, non implémentés (aucun développement dans ce fil) :
 ## 13. Points ouverts et à observer
 
 1. Rendu de la jauge de démarrage en essai : partiel suffisant ou complet
-   nécessaire (INK-36) ; place de l'indicateur de batterie (INK-52, INK-53).
+   nécessaire (INK-36) ; dessin exact de l'icône de batterie (INK-53).
 2. ~~Recherche sur l'intervalle minimal entre mises à jour : 180 s contre 15 s.~~
    Faite le 26 novembre 2026, voir la table de la section 6 : les deux chiffres
    viennent de sources différentes (15 s : M5Stack, formule ambiguë ; 180 s :

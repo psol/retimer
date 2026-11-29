@@ -366,7 +366,7 @@ puce est toujours alimentée. Chaque échange I²C (quelques octets) dure de
 actuelle, réveil par l'horloge lente et les broches RTC ; (B) veille légère
 pendant les décomptes, réveil par INT sur GPIO 19 (alarme ou minuterie de la
 BM8563) ; (C) extinction complète avec alarme de la BM8563 (réserves
-ci-dessus). Voir PLAN.md, section 6.3.
+ci-dessus). Voir PLAN.md, section 2.
 
 ## 5. Buzzer
 
@@ -425,7 +425,7 @@ Ce que l'on en tire :
   « :-- » est donc modeste (remarque 8 de la soirée 2) ; ce qui coûte, c'est
   de **garder le processeur éveillé** pendant les 330 ms d'attente de l'écran,
   d'où la priorité donnée à la veille légère pendant l'attente (PLAN.md,
-  section 6.3).
+  section 2).
 - **Une alarme non acquittée coûte cher** : tant que le drapeau d'alarme du
   BM8563 n'est pas effacé, INT reste à 0 et les rappels R38 et R37 tirent
   plusieurs centaines de µA. Effacer le drapeau tout de suite après le réveil.

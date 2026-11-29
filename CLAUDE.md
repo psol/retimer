@@ -10,7 +10,8 @@ temps total, une minuterie rappel facultative sonne à intervalle régulier pend
 le décompte (retourner les légumes, arroser la viande). Le prototype de 2020
 (CircuitPython sur Adafruit PyBadge) est archivé sous le tag `v1.1`
 (`git checkout v1.1`) ; il n'est plus maintenu. Le plan de réalisation est
-dans [docs/PLAN.md](docs/PLAN.md).
+dans [docs/PLAN.md](docs/PLAN.md) (ce qui reste à faire), la méthode de test, d'essai
+et de versions dans [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 On écrit en français : documentation, messages de commit, commentaires.
 
@@ -29,8 +30,27 @@ attendu de la minuterie, indépendamment du matériel.
   Benoît.
 - **On ne modifie pas SPEC.md sans l'accord de Benoît.** La commande
   `/spec` (`.claude/commands/spec.md`) sert à le faire évoluer.
-- Les écarts imposés par le matériel du moment sont décrits ici, dans
-  CLAUDE.md, et non dans SPEC.md (voir [EINK.md](EINK.md)).
+- Les écarts imposés par le matériel du moment ne vont pas dans SPEC.md : voir
+  « Rôle d'EINK.md » ci-dessous.
+
+## Rôle d'EINK.md
+
+[EINK.md](EINK.md) décrit le comportement de l'affichage sur l'écran e-ink du
+CoreInk. La hiérarchie est la suivante :
+
+- **SPEC.md est générique** : il dit *quoi* afficher (CMD-05, MAT-04, CMD-08…)
+  sans supposer un écran. Il ne parle ni de grands et petits chiffres, ni de
+  jauge, ni de rafraîchissement partiel : une version avec un écran LCD à deux
+  lignes aurait une implémentation très différente.
+- **EINK.md est spécifique à l'écran e-ink** : il dit *comment* l'afficher
+  (disposition, niveaux de précision, jauge, rafraîchissements), avec ses
+  besoins numérotés `INK-xx`, et définit les valeurs retenues des constantes que
+  SPEC.md laisse ouvertes (CST-07, CST-08). Il ne contredit pas SPEC.md : quand
+  il précise une exigence, il la cite.
+- **Ce qui concerne tout affichage** va dans SPEC.md (avec l'accord de
+  Benoît) ; **ce qui dépend de l'écran** va dans EINK.md. Les écarts imposés
+  par le matériel du moment sont décrits dans EINK.md ou ici, pas dans SPEC.md.
+- Une autre technologie d'écran aurait son propre fichier, à côté d'EINK.md.
 
 ## Choix du matériel (provisoire) : M5Stack CoreInk
 

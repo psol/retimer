@@ -3,7 +3,7 @@
 
 Un test « couvre » une exigence quand son nom contient l'identifiant, par
 exemple test_ECH_05_ETA_16_reminder_restarts_from_ack couvre ECH-05
-(docs/PLAN.md, section 4.2).
+(docs/DEVELOPMENT.md, section 1.2).
 
 Certaines exigences ne se vérifient pas sur l'hôte (matériel, principes) :
 elles sont listées dans NOT_ON_HOST avec la raison, et vérifiées sur la carte ou
