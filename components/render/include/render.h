@@ -1,7 +1,8 @@
 /*
- * Construction de l'image à afficher (CMD-05) : temps restants, alertes
- * inversées, clignotement du démarrage imminent (DEM-02), affichage réduit
- * (MAT-04), indicateur de batterie faible (ERR-07).
+ * Construction de l'image à afficher (CMD-05) : temps restants à leur
+ * niveau d'affichage (MAT-04, docs/EINK.md, INK-01 à INK-05), alertes
+ * inversées, clignotement du démarrage imminent (DEM-02), indicateur de
+ * batterie faible (ERR-07).
  *
  * L'image est un tampon 1 bit, dessiné directement au format attendu par
  * l'écran (polarité des points, négatif), donné par les options : le pilote
@@ -92,11 +93,14 @@ void render_message(render_image_t *image, const char *line1,
 bool render_pixel(const render_image_t *image, int x, int y);
 
 /*
- * Texte d'une durée tel qu'il est affiché, par exemple « 12:34 », « 1:05:00 »
- * ou, en affichage réduit, « 12:-- ». Arrondi à la seconde (ou à la minute)
- * supérieure : « 00:01 » reste affiché jusqu'à l'échéance.
+ * Texte d'une durée tel qu'il est affiché au niveau donné (docs/EINK.md,
+ * INK-01, INK-03) : précis « 12:34 », « 1:05:00 » ; dizaine « 12:3- »,
+ * « 1:05:2- » ; minute « 12:-- », « 1:05:-- ». La valeur précise est
+ * arrondie à la seconde supérieure (« 00:01 » reste affiché jusqu'à
+ * l'échéance) ; les tirets masquent ses chiffres, sans autre arrondi.
  * Le tampon doit faire au moins 10 caractères.
  */
-void render_format_duration(int64_t duration_ms, bool reduced, char *text);
+void render_format_duration(int64_t duration_ms, ktimer_level_t level,
+                            char *text);
 
 #endif /* RENDER_H */

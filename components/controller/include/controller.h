@@ -21,7 +21,7 @@
 /* Mémoire de la commande entre deux événements (RAM ordinaire). */
 typedef struct {
     /*
-     * MAT-04 : un appui en affichage réduit montre les secondes sans régler ;
+     * Un appui sur un affichage partiel (INK-01) montre les secondes sans régler ;
      * ses répétitions, molette tenue, ne règlent pas non plus.
      */
     bool revealing;
@@ -33,7 +33,7 @@ typedef struct {
 /* Ce que `main` doit faire après un événement. */
 typedef enum {
     CONTROLLER_NONE = 0,
-    CONTROLLER_REVEALED,  /* MAT-04 : secondes montrées, rien réglé */
+    CONTROLLER_REVEALED,  /* affichage partiel : secondes montrées, rien réglé */
     CONTROLLER_ADJUSTED,  /* globale ou rappel réglé */
     CONTROLLER_ACKNOWLEDGED,
     CONTROLLER_POWER_OFF, /* bouton du rappel maintenu : éteindre */

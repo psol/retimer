@@ -196,7 +196,7 @@ static int digits_text_width(const char *text,
     return l;
 }
 
-/* Dessine « 12:34 », « 1:05:00 » ou « 12:-- » ; x est le bord gauche. */
+/* Dessine « 12:34 », « 1:05:00 », « 12:3- » ou « 12:-- » ; x est le bord gauche. */
 static void digits_text(render_image_t *im, int x, int y, const char *text,
                         const digit_size_t *t)
 {
@@ -312,7 +312,8 @@ static void text_centered(render_image_t *im, int y, const char *t, int scale)
 
 /* ---- Format des durées -------------------------------------------------- */
 
-void render_format_duration(int64_t duration_ms, bool reduced, char *out)
+void render_format_duration(int64_t duration_ms, ktimer_level_t level,
+                            char *out)
 {
     if (duration_ms < 0) {
         duration_ms = 0;
@@ -320,30 +321,33 @@ void render_format_duration(int64_t duration_ms, bool reduced, char *out)
     if (duration_ms > CST_TOTAL_MAX_MS) {
         duration_ms = CST_TOTAL_MAX_MS;
     }
-    if (reduced) {
-        /*
-         * MAT-04 : les minutes de l'affichage complet, sans les secondes.
-         * 2:59 s'affiche « 02:-- », comme « 02:59 » (soirée 2).
-         */
-        int64_t seconds = (duration_ms + SECOND_MS - 1) / SECOND_MS;
-        int minutes = (int)(seconds / 60);
-        int h = (minutes / 60) % 100;
-        int m = minutes % 60;
-        if (h > 0) {
-            snprintf(out, 10, "%d:%02d:--", h, m);
-        } else {
-            snprintf(out, 10, "%02d:--", m);
-        }
-        return;
-    }
+    /* La valeur précise, la seule arrondie (INK-03). */
     int seconds = (int)((duration_ms + SECOND_MS - 1) / SECOND_MS);
     int h = (seconds / 3600) % 100;
     int m = (seconds / 60) % 60;
     int s = seconds % 60;
+    /* INK-03 : un tiret remplace un chiffre masqué, sans arrondi. */
+    char tail[3];
+    switch (level) {
+    case LEVEL_MINUTES:
+        tail[0] = '-';
+        tail[1] = '-';
+        break;
+    case LEVEL_TENS:
+        tail[0] = (char)('0' + s / 10);
+        tail[1] = '-';
+        break;
+    case LEVEL_PRECISE:
+    default:
+        tail[0] = (char)('0' + s / 10);
+        tail[1] = (char)('0' + s % 10);
+        break;
+    }
+    tail[2] = '\0';
     if (h > 0) {
-        snprintf(out, 10, "%d:%02d:%02d", h, m, s);
+        snprintf(out, 10, "%d:%02d:%s", h, m, tail);
     } else {
-        snprintf(out, 10, "%02d:%02d", m, s);
+        snprintf(out, 10, "%02d:%s", m, tail);
     }
 }
 
@@ -385,7 +389,7 @@ static void total_zone(render_image_t *im, const ktimer_view_t *view,
         return; /* DEM-02 : phase éteinte du clignotement */
     }
     char t[10];
-    render_format_duration(view->total_ms, view->reduced, t);
+    render_format_duration(view->total_ms, view->total_level, t);
     const digit_size_t *size = size_for(
         t, TOTAL_SIZES, SIZE_COUNT(TOTAL_SIZES),
         RENDER_WIDTH - 2 * MARGIN);
@@ -426,8 +430,9 @@ static void reminder_zone(render_image_t *im, const ktimer_view_t *view,
         bool none = view->reminder == REMINDER_OFF ||
                     view->reminder == REMINDER_SPENT;
         char t[10];
-        bool reduced = view->reminder == REMINDER_RUNNING && view->reduced;
-        render_format_duration(none ? 0 : view->reminder_ms, reduced, t);
+        /* INK-06 : kitchen_timer ne donne un niveau qu'au rappel qui décompte. */
+        render_format_duration(none ? 0 : view->reminder_ms,
+                               view->reminder_level, t);
         const digit_size_t *size =
             size_for(t, REMINDER_SIZES, SIZE_COUNT(REMINDER_SIZES),
                      available_width);

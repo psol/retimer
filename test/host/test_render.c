@@ -1,6 +1,7 @@
 /*
- * Tests du composant rendu : CMD-05, DEM-02, MAT-04, ETA-07, ERR-07 et les
- * alertes à l'écran de docs/EINK.md (INK-41).
+ * Tests du composant rendu : CMD-05, DEM-02, MAT-04, ETA-07, ERR-07, et les
+ * niveaux d'affichage (INK-01 à INK-05, INK-16) et les alertes à l'écran
+ * (INK-41) de docs/EINK.md.
  *
  * Tests d'instantané : chaque écran est écrit dans build/ecrans/ et comparé
  * à test/host/references/. Pour accepter un changement voulu :
@@ -73,32 +74,75 @@ static double darkness(int y0, int y1)
 
 /* ---- Format des durées -------------------------------------------------- */
 
-static void check_format(int64_t ms, bool reduced, const char *expected)
+static void check_format(int64_t ms, ktimer_level_t level,
+                         const char *expected)
 {
     char t[10];
-    render_format_duration(ms, reduced, t);
+    render_format_duration(ms, level, t);
     TEST_ASSERT_EQUAL_STRING(expected, t);
 }
 
 /* CMD-05 : temps restant arrondi à la seconde supérieure. */
 static void test_CMD_05_duration_format(void)
 {
-    check_format(0, false, "00:00");
-    check_format(1, false, "00:01");
-    check_format(S(45), false, "00:45");
-    check_format(M(12) + S(34), false, "12:34");
-    check_format(H(1) + M(5), false, "1:05:00");
-    check_format(H(24), false, "24:00:00");
+    check_format(0, LEVEL_PRECISE, "00:00");
+    check_format(1, LEVEL_PRECISE, "00:01");
+    check_format(S(45), LEVEL_PRECISE, "00:45");
+    check_format(M(12) + S(34), LEVEL_PRECISE, "12:34");
+    check_format(H(1) + M(5), LEVEL_PRECISE, "1:05:00");
+    check_format(H(24), LEVEL_PRECISE, "24:00:00");
 }
 
-/* MAT-04 : affichage réduit « 12:-- », minutes arrondies au-dessus. */
-static void test_MAT_04_reduced_format(void)
+/*
+ * INK-01, INK-03 : trois niveaux ; un tiret remplace un chiffre de la valeur
+ * précise, sans l'arrondir. Exemples d'EINK.md.
+ */
+static void test_INK_01_INK_03_dash_rule(void)
 {
-    check_format(M(12), true, "12:--");
-    check_format(M(12) + S(59), true, "12:--");
-    check_format(M(11) + S(59) + 1, true, "12:--");
-    check_format(M(11) + S(59), true, "11:--");
-    check_format(H(2) + M(30), true, "2:30:--");
+    /* « 32:-- » : entre 32:00 et 32:59. */
+    check_format(M(32), LEVEL_MINUTES, "32:--");
+    check_format(M(32) + S(59), LEVEL_MINUTES, "32:--");
+    check_format(M(31) + S(59) + 1, LEVEL_MINUTES, "32:--"); /* 32:00 */
+    check_format(M(31) + S(59), LEVEL_MINUTES, "31:--");
+    check_format(M(59) + S(59), LEVEL_MINUTES, "59:--");
+    /* « 04:1- » : entre 4:10 et 4:19. */
+    check_format(M(4) + S(10), LEVEL_TENS, "04:1-");
+    check_format(M(4) + S(19), LEVEL_TENS, "04:1-");
+    check_format(M(4) + S(9) + 300, LEVEL_TENS, "04:1-"); /* 9,3 s → 4:10 */
+    check_format(M(4) + S(9), LEVEL_TENS, "04:0-");
+    check_format(M(5) + S(23), LEVEL_TENS, "05:2-");
+    check_format(M(12) + S(57), LEVEL_TENS, "12:5-");
+    check_format(S(54), LEVEL_TENS, "00:5-");
+    /* Au-delà d'une heure. */
+    check_format(H(1) + M(32), LEVEL_MINUTES, "1:32:--");
+    check_format(H(1) + M(32) + S(59), LEVEL_MINUTES, "1:32:--");
+    check_format(H(1) + M(5) + S(27), LEVEL_TENS, "1:05:2-");
+    check_format(H(1) + M(32) + S(7), LEVEL_PRECISE, "1:32:07");
+}
+
+/*
+ * INK-05 : exemples d'EINK.md, niveau et texte ensemble. La globale à 20:00
+ * s'affiche « 20:0- », puis « 19:5- » ; à 2:00 elle s'affiche « 02:00 ».
+ */
+static void check_total(int64_t remaining, const char *expected)
+{
+    char t[10];
+    render_format_duration(
+        remaining,
+        ktimer_level(remaining, CST_TOTAL_TENS_ABOVE_MS,
+                     CST_TOTAL_MINUTES_ABOVE_MS),
+        t);
+    TEST_ASSERT_EQUAL_STRING(expected, t);
+}
+
+static void test_INK_05_threshold_examples(void)
+{
+    check_total(M(20) + S(1), "20:--");
+    check_total(M(20), "20:0-");
+    check_total(M(19) + S(59), "19:5-");
+    check_total(M(2) + S(1), "02:0-");
+    check_total(M(2), "02:00");
+    check_total(M(1) + S(59), "01:59");
 }
 
 /* ---- Écrans ------------------------------------------------------------- */
@@ -158,22 +202,34 @@ static void test_DEM_02_blink_off_phase(void)
     TEST_ASSERT_TRUE(darkness(0, RENDER_HEIGHT - 1) > off * 2);
 }
 
-/* MAT-04 : décompte long, affichage réduit. */
-static void test_MAT_04_reduced_countdown(void)
+/* INK-01 : décompte long, globale et rappel au niveau minute. */
+static void test_INK_01_countdown_minute_level(void)
 {
-    int64_t start_value = start_countdown(H(1) + M(15), M(10));
-    draw(start_value + M(2) + S(20));
-    TEST_ASSERT_TRUE(view.reduced);
-    snapshot("04_countdown_reduced");
+    int64_t start_value = start_countdown(H(1) + M(15), M(15));
+    draw(start_value + M(2) + S(20)); /* 1:12:40 et 12:40 */
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.reminder_level);
+    snapshot("04_countdown_minutes");
 }
 
-/* CMD-05 : affichage complet sur les derniers instants (CST-08). */
-static void test_CMD_05_full_countdown(void)
+/* INK-01 : globale et rappel au niveau dizaine. */
+static void test_INK_01_countdown_tens_level(void)
 {
     int64_t start_value = start_countdown(M(10), M(3));
-    draw(start_value + M(2) + S(15));
-    TEST_ASSERT_FALSE(view.reduced);
-    snapshot("05_countdown_full");
+    draw(start_value + M(2) + S(15)); /* 7:45 et 0:45 */
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.reminder_level);
+    snapshot("05_countdown_tens");
+}
+
+/* INK-04 : globale « 01:59 » (précis) et rappel « 00:5- » (dizaine). */
+static void test_INK_04_independent_levels_on_screen(void)
+{
+    int64_t start_value = start_countdown(M(2) + S(30), S(85));
+    draw(start_value + S(31));
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.reminder_level);
+    snapshot("14_levels_independent");
 }
 
 static void test_CMD_05_countdown_over_one_hour(void)
@@ -254,6 +310,83 @@ static void test_PLG_01_24_h_fit_on_screen(void)
         TEST_ASSERT_FALSE(render_pixel(&image, 0, y));
         TEST_ASSERT_FALSE(render_pixel(&image, RENDER_WIDTH - 1, y));
     }
+}
+
+/* ---- Cadence (docs/EINK.md, section 4) ------------------------------- */
+
+/* Ce que l'écran montre, en texte : il change si et seulement si l'image change. */
+typedef struct {
+    ktimer_state_t state;
+    ktimer_reminder_t reminder;
+    bool inverted;
+    char total[10];
+    char reminder_text[10];
+} shown_t;
+
+static shown_t shown_at(int64_t t)
+{
+    shown_t v;
+    memset(&v, 0, sizeof v);
+    ktimer_view(&m, t, &view);
+    v.state = view.state;
+    v.reminder = view.reminder;
+    v.inverted = view.alert_inverted;
+    render_format_duration(view.total_ms, view.total_level, v.total);
+    render_format_duration(view.reminder_ms, view.reminder_level,
+                           v.reminder_text);
+    return v;
+}
+
+static bool same_shown(const shown_t *a, const shown_t *b)
+{
+    return a->state == b->state && a->reminder == b->reminder &&
+           a->inverted == b->inverted &&
+           strcmp(a->total, b->total) == 0 &&
+           strcmp(a->reminder_text, b->reminder_text) == 0;
+}
+
+/*
+ * INK-16, INK-17 : sur tout un décompte (globale 1:05, rappel 12 min
+ * acquitté à chaque échéance avec un retard), le texte affiché ne change
+ * jamais entre deux réveils, et chaque réveil tombe sur un changement : pas
+ * de mise à jour manquée, pas de réveil inutile (hors fins de précision
+ * temporaire, qui peuvent ne rien changer si le niveau est déjà précis).
+ */
+static void test_INK_16_INK_17_wakeups_match_text_changes(void)
+{
+    int64_t start_value = start_countdown(H(1) + M(5), M(12));
+    int64_t t = start_value;
+    int wakeups = 0;
+    while (m.state == STATE_RUNNING) {
+        ktimer_advance(&m, t);
+        if (m.reminder_alert) {
+            ktimer_acknowledge(&m, t + 700); /* retard de l'appui */
+            t += 700;
+            continue;
+        }
+        int64_t w = ktimer_next_wakeup(&m, t);
+        TEST_ASSERT_TRUE(w > t);
+        shown_t before = shown_at(t);
+        for (int64_t u = t + 100; u < w; u += 100) {
+            shown_t during = shown_at(u);
+            TEST_ASSERT_TRUE_MESSAGE(same_shown(&before, &during),
+                                     "texte changé sans réveil");
+        }
+        shown_t after = shown_at(w);
+        if (w != m.full_until_ms) {
+            TEST_ASSERT_FALSE_MESSAGE(same_shown(&before, &after),
+                                      "réveil sans changement");
+        }
+        t = w;
+        wakeups++;
+    }
+    /*
+     * Ordre de grandeur : un réveil par minute au-delà de 20 min, toutes
+     * les 10 s jusqu'à 2 min, chaque seconde ensuite, plus le rythme du
+     * rappel : bien moins qu'un réveil par seconde (3 900).
+     */
+    TEST_ASSERT_TRUE(wakeups > 300);
+    TEST_ASSERT_TRUE(wakeups < 1500);
 }
 
 /* ---- Disposition (docs/EINK.md, section 9) ----------------------------- */
@@ -431,13 +564,15 @@ int main(void)
 {
     UNITY_BEGIN();
     RUN_TEST(test_CMD_05_duration_format);
-    RUN_TEST(test_MAT_04_reduced_format);
+    RUN_TEST(test_INK_01_INK_03_dash_rule);
+    RUN_TEST(test_INK_05_threshold_examples);
     RUN_TEST(test_ETA_08_MAT_12_idle_screen);
     RUN_TEST(test_CMD_05_setting_total_and_reminder);
     RUN_TEST(test_DEM_02_starting_indicator);
     RUN_TEST(test_DEM_02_blink_off_phase);
-    RUN_TEST(test_MAT_04_reduced_countdown);
-    RUN_TEST(test_CMD_05_full_countdown);
+    RUN_TEST(test_INK_01_countdown_minute_level);
+    RUN_TEST(test_INK_01_countdown_tens_level);
+    RUN_TEST(test_INK_04_independent_levels_on_screen);
     RUN_TEST(test_CMD_05_countdown_over_one_hour);
     RUN_TEST(test_ECH_01_INK_41_reminder_alert_inverted_zone);
     RUN_TEST(test_ECH_07_spent_reminder_shows_off);
@@ -449,5 +584,6 @@ int main(void)
     RUN_TEST(test_INK_18_polarity_and_negative_are_bitwise_complements);
     RUN_TEST(test_INK_50_layout_without_total_label);
     RUN_TEST(test_INK_52_free_band_at_the_top);
+    RUN_TEST(test_INK_16_INK_17_wakeups_match_text_changes);
     return UNITY_END();
 }

@@ -105,31 +105,29 @@ extern const size_t CST_REMINDER_INTERVAL_COUNT;
 
 /* ---- Affichage (CMD-05, MAT-04, CST-07, CST-08) ------------------------- */
 
-/* MAT-04 : affichage réduit (« 12:-- ») pour les longs décomptes. */
-#define CST_REDUCED_DISPLAY true
-
 /*
- * CST-08 : à ce temps restant et en dessous, l'affichage redevient complet.
- * Soirée 2 : sous 2 min, on a besoin des secondes.
+ * CST-08, docs/EINK.md, INK-05 : seuils des niveaux d'affichage, sur la
+ * valeur précise, bornes incluses vers le niveau le plus fin. Au-dessus du
+ * premier seuil, dizaine (« 05:2- ») ; au-dessus du second, minute
+ * (« 32:-- »). Le seuil de 2 min de la globale est validé en essai
+ * (soirée 2 : sous 2 min, on a besoin des secondes) ; les autres sont à
+ * valider.
  */
-#define CST_FULL_DISPLAY_THRESHOLD_MS (2 * MINUTE_MS)
+#define CST_TOTAL_TENS_ABOVE_MS (2 * MINUTE_MS)
+#define CST_TOTAL_MINUTES_ABOVE_MS (20 * MINUTE_MS)
+#define CST_REMINDER_TENS_ABOVE_MS (20 * SECOND_MS)
+#define CST_REMINDER_MINUTES_ABOVE_MS (10 * MINUTE_MS)
 
 /*
- * MAT-04 : l'affichage réduit ne vaut que pour les longs décomptes : la
- * globale doit dépasser ce temps restant. Soirée 2 : le gain d'énergie est
- * modeste sur 20 à 30 min, pour un affichage moins pratique.
- */
-#define CST_REDUCED_ABOVE_MS (30 * MINUTE_MS)
-
-/*
- * MAT-04 : après un réglage pendant le décompte, l'affichage reste complet
- * ce temps-là, pour voir la valeur qu'on règle (soirée 2).
+ * INK-12 : après un réglage pendant le décompte, les deux minuteries restent
+ * en précis ce temps-là, pour voir la valeur qu'on règle (soirée 2).
  */
 #define CST_FULL_DISPLAY_AFTER_ADJUST_MS (5 * SECOND_MS)
 
 /*
- * MAT-04 : au départ du décompte, l'affichage reste complet ce temps-là
- * (5:00, 4:59, 4:58…), puis passe en réduit (soirée 2, demande de Benoît).
+ * INK-10 : au départ du décompte, les deux minuteries restent en précis ce
+ * temps-là (5:00, 4:59, 4:58…), puis chaque minuterie prend son niveau
+ * (soirée 2, demande de Benoît).
  */
 #define CST_FULL_DISPLAY_AT_START_MS (15 * SECOND_MS)
 

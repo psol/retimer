@@ -75,14 +75,6 @@ INK_BOARD_ONLY = {
 
 # Besoins pas encore implémentés, avec l'étape de docs/PLAN.md qui les couvre.
 INK_NOT_YET = {
-    "INK-01": "étape 4 (trois niveaux)",
-    "INK-03": "étape 4 (règle des tirets)",
-    "INK-04": "étape 4 (minuteries indépendantes)",
-    "INK-05": "étape 4 (seuils de niveau)",
-    "INK-06": "étape 4 (niveaux seulement en Décompte)",
-    "INK-13": "étape 4 (retour au niveau)",
-    "INK-16": "étape 4 (mise à jour sur changement de niveau)",
-    "INK-17": "étape 4 (prochain réveil par minuterie)",
     "INK-12": "étape 5 (rémanence du réglage)",
     "INK-14": "étape 5 (révélation selon la minuterie réglée)",
     "INK-15": "étape 5 (pendant la rémanence, tout règle)",

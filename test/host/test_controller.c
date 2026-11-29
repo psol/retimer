@@ -51,11 +51,11 @@ static int64_t start_countdown(int64_t total)
 static void test_REG_01_adjust_from_displayed_value(void)
 {
     int64_t start = start_countdown(M(10));
-    int64_t t = start + S(30);
+    int64_t t = start + S(10); /* précis au départ (INK-10) */
     controller_result_t r = press(EV_TOTAL_PLUS, 0, t);
     TEST_ASSERT_EQUAL(CONTROLLER_ADJUSTED, r.action);
-    TEST_ASSERT_EQUAL_INT64(M(9) + S(30), r.before_ms);
-    TEST_ASSERT_EQUAL_INT64(adjust_total(M(9) + S(30), ADJUST_UP, 0),
+    TEST_ASSERT_EQUAL_INT64(M(9) + S(50), r.before_ms);
+    TEST_ASSERT_EQUAL_INT64(adjust_total(M(9) + S(50), ADJUST_UP, 0),
                             r.after_ms);
     look(t);
     TEST_ASSERT_EQUAL_INT64(r.after_ms, view.total_ms);
@@ -117,21 +117,21 @@ static void test_power_off_request(void)
     TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
 }
 
-/* ---- Affichage réduit (MAT-04) ------------------------------------------ */
+/* ---- Affichage partiel (MAT-04, docs/EINK.md, INK-01) -------------------- */
 
-/* Soirée 2 : en affichage réduit, le premier cran montre les secondes. */
+/* Soirée 2 : sur un affichage partiel, le premier cran montre les secondes. */
 static void test_MAT_04_first_press_reveals(void)
 {
     int64_t start = start_countdown(M(45));
     int64_t t = start + M(1);
     look(t);
-    TEST_ASSERT_TRUE(view.reduced);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
     int64_t end = m.end_ms;
     controller_result_t r = press(EV_TOTAL_MINUS, 0, t);
     TEST_ASSERT_EQUAL(CONTROLLER_REVEALED, r.action);
     TEST_ASSERT_EQUAL_INT64(end, m.end_ms);
     look(t);
-    TEST_ASSERT_FALSE(view.reduced);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
     /* Le cran suivant règle. */
     r = press(EV_TOTAL_MINUS, 0, t + S(1));
     TEST_ASSERT_EQUAL(CONTROLLER_ADJUSTED, r.action);
@@ -167,25 +167,25 @@ static void test_MAT_04_reminder_button_reveals(void)
     TEST_ASSERT_EQUAL_INT64(interval, m.interval_ms);
 }
 
-/* L'acquittement agit toujours, même en affichage réduit (GEN-03). */
+/* L'acquittement agit toujours, même sur un affichage partiel (GEN-03). */
 static void test_MAT_04_acknowledge_not_swallowed(void)
 {
     int64_t start = start_countdown(M(45));
     int64_t t = start + M(1);
     look(t);
-    TEST_ASSERT_TRUE(view.reduced);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
     TEST_ASSERT_EQUAL(CONTROLLER_ACKNOWLEDGED,
                       press(EV_ACKNOWLEDGE, 0, t).action);
 }
 
-/* En affichage complet, le premier cran règle tout de suite. */
+/* En précis, le premier cran règle tout de suite (globale à 1:40). */
 static void test_MAT_04_full_display_adjusts_at_once(void)
 {
-    int64_t start = start_countdown(M(20));
-    look(start + M(1));
-    TEST_ASSERT_FALSE(view.reduced);
+    int64_t start = start_countdown(M(2));
+    look(start + S(20));
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
     TEST_ASSERT_EQUAL(CONTROLLER_ADJUSTED,
-                      press(EV_TOTAL_PLUS, 0, start + M(1)).action);
+                      press(EV_TOTAL_PLUS, 0, start + S(20)).action);
 }
 
 /* ---- Écran -------------------------------------------------------------- */

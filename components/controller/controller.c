@@ -26,9 +26,9 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
     ktimer_view(m, now, &view);
 
     /*
-     * MAT-04, affichage réduit : le premier cran (molette ou bouton du
-     * rappel) ne fait que montrer les secondes ; les crans suivants règlent
-     * (soirée 2). Les répétitions de ce même appui, si la molette reste
+     * Affichage partiel (une minuterie en dizaine ou en minute, INK-01) : le
+     * premier cran (molette ou bouton du rappel) ne fait que montrer les
+     * secondes ; les crans suivants règlent (soirée 2). Les répétitions de ce même appui, si la molette reste
      * tenue, ne règlent pas non plus (soirée 2, E18 : 44:02 devenait 44:00).
      */
     if (ev->repeat == 0) {
@@ -36,7 +36,9 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
     } else if (c->revealing && ev->type == c->revealed_type) {
         return r;
     }
-    if (view.reduced && ev->repeat == 0 && is_adjustment(ev->type)) {
+    bool partial = view.total_level != LEVEL_PRECISE ||
+                   view.reminder_level != LEVEL_PRECISE;
+    if (partial && ev->repeat == 0 && is_adjustment(ev->type)) {
         ktimer_reveal(m, now);
         c->revealing = true;
         c->revealed_type = ev->type;

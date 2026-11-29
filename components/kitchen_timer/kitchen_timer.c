@@ -252,21 +252,26 @@ uint32_t ktimer_acknowledge(ktimer_t *m, int64_t now)
     return signals;
 }
 
-/* MAT-04 : réduit tant que les deux minuteries actives sont loin de zéro. */
-static bool reduced_display(int64_t total_remaining, bool reminder_active,
-                            int64_t reminder_remaining)
+/* Valeur précise : le temps restant arrondi à la seconde supérieure. */
+static int64_t precise_seconds(int64_t remaining_ms)
 {
-    if (!CST_REDUCED_DISPLAY) {
-        return false;
+    if (remaining_ms <= 0) {
+        return 0;
     }
-    if (total_remaining <= CST_REDUCED_ABOVE_MS) {
-        return false;
+    return (remaining_ms + SECOND_MS - 1) / SECOND_MS;
+}
+
+ktimer_level_t ktimer_level(int64_t remaining_ms, int64_t tens_above_ms,
+                            int64_t minutes_above_ms)
+{
+    int64_t precise_ms = precise_seconds(remaining_ms) * SECOND_MS;
+    if (precise_ms > minutes_above_ms) {
+        return LEVEL_MINUTES;
     }
-    if (reminder_active &&
-        reminder_remaining <= CST_FULL_DISPLAY_THRESHOLD_MS) {
-        return false;
+    if (precise_ms > tens_above_ms) {
+        return LEVEL_TENS;
     }
-    return true;
+    return LEVEL_PRECISE;
 }
 
 /* Phase d'un motif clignotant : vrai pendant la seconde moitié. */
@@ -310,7 +315,9 @@ void ktimer_view(const ktimer_t *m, int64_t now,
     view->end_alert = m->end_alert;
     view->alert_inverted = false;
     view->blink_hidden = false;
-    view->reduced = false;
+    /* INK-06 : précis hors Décompte. */
+    view->total_level = LEVEL_PRECISE;
+    view->reminder_level = LEVEL_PRECISE;
     view->led_flash = false;
 
     switch (m->state) {
@@ -351,9 +358,22 @@ void ktimer_view(const ktimer_t *m, int64_t now,
             view->reminder_ms = reminder_remaining;
             reminder_active = true;
         }
-        view->reduced = now >= m->full_until_ms &&
-                        reduced_display(view->total_ms, reminder_active,
-                                        reminder_remaining);
+        /*
+         * INK-04, INK-05 : chaque minuterie prend son niveau d'après son
+         * propre temps restant, sauf pendant la précision temporaire du
+         * départ et des réglages (INK-10, INK-13). Un rappel sans temps
+         * restant à montrer reste en précis (INK-06).
+         */
+        if (now >= m->full_until_ms) {
+            view->total_level =
+                ktimer_level(view->total_ms, CST_TOTAL_TENS_ABOVE_MS,
+                             CST_TOTAL_MINUTES_ABOVE_MS);
+            if (reminder_active) {
+                view->reminder_level = ktimer_level(
+                    reminder_remaining, CST_REMINDER_TENS_ABOVE_MS,
+                    CST_REMINDER_MINUTES_ABOVE_MS);
+            }
+        }
         break;
     }
 
@@ -367,23 +387,38 @@ void ktimer_view(const ktimer_t *m, int64_t now,
     }
 }
 
+/* Nombre de secondes de la valeur précise que masque un niveau (INK-03). */
+static int64_t level_unit(ktimer_level_t level)
+{
+    switch (level) {
+    case LEVEL_TENS:
+        return 10;
+    case LEVEL_MINUTES:
+        return 60;
+    case LEVEL_PRECISE:
+        break;
+    }
+    return 1;
+}
+
 /*
- * Prochain changement de l'affichage. Complet : la valeur affichée est
- * s = ceil(restant / 1 s) ; elle change quand restant atteint (s - 1) s.
- * Réduit : les minutes de l'affichage complet, s / 60 ; elles changent quand
- * s passe à 60 × (s / 60) - 1 (render_format_duration).
+ * INK-16 : prochain changement du texte affiché d'une minuterie au niveau
+ * donné. La valeur précise s = ceil(restant / 1 s) change quand le restant
+ * atteint (s - 1) s. Au niveau dizaine (u = 10) ou minute (u = 60), le
+ * texte montre s / u ; il change quand s passe à u × (s / u) - 1, c'est-à-
+ * dire quand le restant atteint ce nombre de secondes (INK-03 : les tirets
+ * masquent les chiffres de la valeur précise, sans arrondi).
  */
-static int64_t next_change(int64_t deadline, int64_t now, bool reduced)
+static int64_t next_change(int64_t deadline, int64_t now,
+                           ktimer_level_t level)
 {
     int64_t remaining = deadline - now;
     if (remaining <= 0) {
         return KTIMER_NEVER;
     }
-    int64_t seconds = (remaining + SECOND_MS - 1) / SECOND_MS;
-    if (reduced) {
-        return deadline - ((seconds / 60) * 60 - 1) * SECOND_MS;
-    }
-    return deadline - (seconds - 1) * SECOND_MS;
+    int64_t unit = level_unit(level);
+    int64_t seconds = precise_seconds(remaining);
+    return deadline - ((seconds / unit) * unit - 1) * SECOND_MS;
 }
 
 /* Prochain changement de phase d'un motif de période donnée. */
@@ -418,17 +453,24 @@ static int64_t next_multiple(int64_t start, int64_t period,
     return start + (elapsed / period + 1) * period;
 }
 
-/* Réveils d'affichage d'une minuterie qui décompte vers echeance. */
+/*
+ * INK-17 : réveils d'affichage d'une minuterie qui décompte vers deadline :
+ * prochain changement du texte à son niveau, et prochain changement de
+ * niveau (INK-05). Le niveau ne fait que s'affiner au fil du décompte : de
+ * minute à dizaine quand la valeur précise atteint le second seuil, de
+ * dizaine à précis quand elle atteint le premier, c'est-à-dire quand le
+ * restant atteint le seuil (les seuils sont des secondes entières).
+ */
 static int64_t display_wakeup(int64_t deadline, int64_t now,
-                              bool reduced, int64_t threshold)
+                              ktimer_level_t level, int64_t tens_above_ms,
+                              int64_t minutes_above_ms)
 {
-    int64_t t = next_change(deadline, now, reduced);
-    if (reduced) {
-        /* Passage à l'affichage complet (CST-08, MAT-04). */
-        int64_t toggle = deadline - threshold;
-        if (toggle > now) {
-            t = min64(t, toggle);
-        }
+    int64_t t = next_change(deadline, now, level);
+    int64_t threshold = level == LEVEL_MINUTES ? minutes_above_ms
+                        : level == LEVEL_TENS  ? tens_above_ms
+                                               : 0;
+    if (level != LEVEL_PRECISE && deadline - threshold > now) {
+        t = min64(t, deadline - threshold);
     }
     return t;
 }
@@ -459,15 +501,18 @@ int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now)
 
     case STATE_RUNNING:
         t = m->end_ms;
-        t = min64(t, display_wakeup(m->end_ms, now, view.reduced,
-                                    CST_REDUCED_ABOVE_MS));
+        t = min64(t, display_wakeup(m->end_ms, now, view.total_level,
+                                    CST_TOTAL_TENS_ABOVE_MS,
+                                    CST_TOTAL_MINUTES_ABOVE_MS));
         if (m->full_until_ms > now) {
-            t = min64(t, m->full_until_ms); /* retour à l'affichage réduit */
+            t = min64(t, m->full_until_ms); /* INK-13 : retour au niveau */
         }
         if (view.reminder == REMINDER_RUNNING) {
             t = min64(t, m->reminder_ms);
-            t = min64(t, display_wakeup(m->reminder_ms, now, view.reduced,
-                                        CST_FULL_DISPLAY_THRESHOLD_MS));
+            t = min64(t, display_wakeup(m->reminder_ms, now,
+                                        view.reminder_level,
+                                        CST_REMINDER_TENS_ABOVE_MS,
+                                        CST_REMINDER_MINUTES_ABOVE_MS));
         }
         if (m->reminder_alert) {
             t = min64(t, next_phase(m->alert_start_ms,
