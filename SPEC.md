@@ -289,7 +289,7 @@ Transitions :
 | MAT-01 | Microcontrôleur et langage | Doit pouvoir s'éteindre en ne laissant qu'une minuterie matérielle active, qui le réveille (GEN-05). Python n'est pas le meilleur choix pour cela. |
 | MAT-02 | Chaîne de développement | Compilateur, outil de flashage et débogueur natifs sur Mac Apple Silicon, sans Rosetta (GEN-07). Certains outils de flashage en avaient encore besoin lors des derniers essais : à vérifier pour chaque option. |
 | MAT-03 | Affichage | Type d'écran à choisir. À capacités équivalentes, la possibilité de clignoter (démarrage imminent, éventuellement alertes) est un plus, pas une obligation. |
-| MAT-04 | Affichage réduit | Flexibilité ouverte, pas un besoin : si l'analyse montre que cela économise l'énergie sur le matériel retenu, une minuterie dont le terme est lointain peut s'afficher avec moins de précision, par niveaux : précis (« 01:43 »), dizaine (« 05:2- »), minute (« 32:-- »). Un tiret remplace un chiffre, sans arrondi (« 32:-- » : entre 32:00 et 32:59). Chaque minuterie suit sa règle indépendamment de l'autre (par exemple « 01:59 » pour la globale et « 00:5- » pour le rappel), et le matériel se réveille à la prochaine date de changement parmi les deux. Seuils et règles de détail : voir CST-08, et EINK.md pour le matériel retenu. |
+| MAT-04 | Affichage réduit | Flexibilité ouverte, pas un besoin : si l'analyse montre que cela économise l'énergie sur le matériel retenu, une minuterie dont le terme est lointain peut s'afficher avec moins de précision, par niveaux : précis (« 01:43 »), dizaine (« 05:2- »), minute (« 32:-- »). Un tiret remplace un chiffre, sans arrondi (« 32:-- » : entre 32:00 et 32:59). Chaque minuterie suit sa règle indépendamment de l'autre (par exemple « 01:59 » pour la globale et « 00:5- » pour le rappel), et le matériel se réveille à la prochaine date de changement parmi les deux. Seuils et règles de détail : voir CST-08, et docs/EINK.md pour le matériel retenu. |
 | MAT-05 | Moyen des alertes | LED ou écran, selon le matériel retenu, avec un signal distinct pour l'alerte de rappel et l'alerte de fin. En dernier recours seulement, la sonnerie rejouée à intervalle espacé, puisqu'elle est intrusive. |
 | MAT-06 | Capteur « mains sales » | Type à choisir en regardant les capteurs disponibles : un capteur de gestes semble le plus plausible ; l'audio est risqué mais pas exclu ; d'autres idées sont bienvenues. Il doit fonctionner quelle que soit la lumière, contrairement au capteur de luminosité du prototype, et permettre le retour visuel progressif à l'écran (ACQ-07). Souhaitable, non essentiel. |
 | MAT-07 | Bouton d'acquittement | Modèle, emplacement, facilité d'appui avec les mains sales. |
@@ -312,18 +312,16 @@ Valeurs à placer dans les tables de constantes (GEN-06) :
 | CST-05 | Motif de la sonnerie | plusieurs bips brefs sur 1 à 2 s |
 | CST-06 | Motifs des alertes | un motif pour le rappel, un autre pour la fin ; période à définir |
 | CST-07 | Rafraîchissement de l'affichage en décompte | à définir selon l'écran et la consommation |
-| CST-08 | Seuils de passage entre les niveaux d'affichage (si affichage réduit) | dépend du matériel ; valeurs retenues sur le CoreInk (EINK.md, INK-05) : globale précis jusqu'à 2 min, dizaine jusqu'à 20 min, minute au-delà ; rappel précis jusqu'à 20 s, dizaine jusqu'à 10 min, minute au-delà |
+| CST-08 | Seuils de passage entre les niveaux d'affichage (si affichage réduit) | dépend du matériel ; valeurs retenues sur le CoreInk (docs/EINK.md, INK-05) : globale précis jusqu'à 2 min, dizaine jusqu'à 20 min, minute au-delà ; rappel précis jusqu'à 20 s, dizaine jusqu'à 10 min, minute au-delà |
 | CST-09 | Seuil de batterie faible | moins de 10 % (niveau le plus bas de CST-11) ; à ajuster selon l'alimentation retenue |
 | CST-10 | Délai d'abandon de l'alerte de fin non acquittée | 1 h |
 | CST-11 | Niveaux de l'indicateur de batterie (CMD-08) | en charge, chargée, 66 %, 33 %, moins de 10 % ; seuils exacts entre les niveaux à définir selon la mesure de charge disponible (MAT-10) |
 
-Comportements à trancher :
+Comportements à trancher. Seules les questions à valider pendant les essais
+restent ici. Les questions de conception sont tranchées et passent en partie 1.
 
 | Id | Question |
 |---|---|
-Seules les questions à valider pendant les essais restent ici. Les questions de
-conception sont tranchées et passent en partie 1.
-
 | OUV-01 | Modifier une minuterie dont l'échéance n'est pas acquittée vaut-il acquittement ? A priori oui (ACQ-03). |
 | OUV-02 | Comment la modification de la minuterie rappel en cours de décompte se répartit-elle entre le temps restant avant la prochaine échéance et l'intervalle des échéances suivantes (MOD-02) ? |
 | OUV-03 | Quel geste retient-on pour le capteur « mains sales », et avec quels seuils de reconnaissance (distance, vitesse, durée) ? |

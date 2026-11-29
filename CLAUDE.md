@@ -35,7 +35,7 @@ attendu de la minuterie, indépendamment du matériel.
 
 ## Rôle d'EINK.md
 
-[EINK.md](EINK.md) décrit le comportement de l'affichage sur l'écran e-ink du
+[docs/EINK.md](docs/EINK.md) décrit le comportement de l'affichage sur l'écran e-ink du
 CoreInk. La hiérarchie est la suivante :
 
 - **SPEC.md est générique** : il dit *quoi* afficher (CMD-05, MAT-04, CMD-08…)
@@ -111,7 +111,7 @@ L'interface réduite du CoreInk (molette pour la globale, intervalles prédéfin
 pour le rappel, au lieu des deux encodeurs de CMD-01 et CMD-02), la logique
 d'affichage de l'écran e-ink (niveaux précis, dizaine et minute, rémanence du
 réglage, rafraîchissements, démarrage imminent, alertes à l'écran) et les
-écarts assumés sont décrits dans [EINK.md](EINK.md), avec des besoins numérotés
+écarts assumés sont décrits dans [docs/EINK.md](docs/EINK.md), avec des besoins numérotés
 `INK-xx`. Même règle que pour SPEC.md : on cite ces identifiants dans les
 commits, les tests et le code, et on ne les renumérote pas.
 
@@ -191,7 +191,7 @@ Découpage prévu (composants ESP-IDF sous `components/`) :
 | `input` (saisie) | Traduit la molette et les boutons en événements abstraits (globale +/-, rappel suivant, acquitter) : anti-rebond, répétition accélérée. | Oui (CoreInk) |
 | `eink_display` | Pilote de l'écran e-ink : envoi du tampon, mise à jour partielle, rafraîchissement complet périodique contre les traces. | Oui (CoreInk) |
 | `signals` (signaux) | Motifs de sonnerie (buzzer) et d'alerte (LED, écran). | Oui (CoreInk) |
-| `power` (veille, alimentation) | Mise en veille profonde de l'ESP32, réveil par minuterie et par broche, conservation de l'état en mémoire RTC. | Oui (ESP32) |
+| `power` (veille, alimentation) | Veille légère et veille profonde de l'ESP32, réveil par minuterie et par broche, conservation de l'état en mémoire RTC. | Oui (ESP32) |
 | `main` | Branche les pilotes : réveil, tâche de saisie, appel de `controller`, rendu, affichage, programmation du prochain réveil, mise en veille. | Oui |
 
 Points de conception :
@@ -200,16 +200,9 @@ Points de conception :
   `kitchen_timer` doit tenir dans une structure simple, copiable en mémoire RTC ;
 - le prochain réveil est calculé par `kitchen_timer` (échéance, rafraîchissement
   de l'affichage, motif d'alerte) et appliqué par `power` (GEN-05) ;
-- on commence par la veille profonde de l'ESP32 (réveil par minuterie et par
-  broche). L'extinction complète avec réveil par l'horloge BM8563 est faisable
-  matériellement d'après le schéma lu par Benoît le 24 novembre 2026 : VDD du
-  BM8563 sur SYS_BAT (l'horloge compte carte éteinte), INT reliée à PWR_TRIG,
-  qui rallume la carte. Mais seuls le bouton marche et l'alarme rallument
-  (la molette ne passe pas par PWR_TRIG), le drapeau d'alarme doit être
-  effacé avant l'extinction (sinon la carte ne s'éteint pas), l'état de la
-  minuterie doit être gardé ailleurs que dans la mémoire RTC de l'ESP32 (flash,
-  ou date de fin dans l'alarme du BM8563, qui n'a pas de mémoire libre). Le gain d'énergie est important
-  (le pont de batterie, ~170 µA, est coupé avec Q4 ; reste quelques µA) mais
-  le démarrage à froid coûte cher pour des réveils fréquents : à tester et à
-  mesurer avant de l'adopter. La broche CLKOUT de la BM8563 n'est pas connectée. Voir
-  `docs/coreink.md`, section 4, « La BM8563 ».
+- veilles (état actuel) : pendant le décompte, l'ESP32 est en veille légère
+  (RAM conservée, réveil par minuterie ou par commande) ; en Veille, il passe en
+  veille profonde, l'état tenant en mémoire RTC. L'extinction complète avec
+  réveil par l'horloge BM8563 est une piste non retenue à ce jour : elle est
+  décrite, avec ses réserves, dans [docs/PLAN.md](docs/PLAN.md), section 2, et
+  dans `docs/coreink.md`, section 4, « La BM8563 ».

@@ -5,7 +5,7 @@ README et les étapes 0 à 4 (chaîne, logique métier, pilotes CoreInk,
 assemblage) sont faits. La méthode de test, d'essai et de versions est dans
 [DEVELOPMENT.md](DEVELOPMENT.md). Les besoins sont dans [SPEC.md](../SPEC.md),
 le matériel provisoire et l'architecture dans [CLAUDE.md](../CLAUDE.md),
-l'affichage e-ink dans [EINK.md](../EINK.md).
+l'affichage e-ink dans [EINK.md](EINK.md).
 
 ## 1. Étapes restantes
 
@@ -121,7 +121,7 @@ traiter dans une étape suivante, après les essais :
   batterie que l'extinction tient (essais F1 à F5, `docs/verifications-carte.md`).
   Décision d'ergonomie à poser à Benoît : ne rien inscrire dans SPEC.md sans son
   accord (ERR-08 dit aujourd'hui que rien n'est conservé après une coupure).
-- **Rafraîchissement de l'écran** : déplacé dans [EINK.md](../EINK.md)
+- **Rafraîchissement de l'écran** : déplacé dans [EINK.md](EINK.md)
   (INK-19 à INK-22 : usure, complet périodique, complet toutes les 24 h,
   compteur de rafraîchissements à ajouter aux essais).
 - **Format de l'image** (remarque de Benoît, 24 novembre 2026) : `render`

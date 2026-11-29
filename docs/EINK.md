@@ -1,9 +1,9 @@
 # EINK.md
 
 Comportement attendu de l'affichage sur l'écran e-ink du M5Stack CoreInk. À lire
-avec [SPEC.md](SPEC.md) (besoins indépendants du matériel) et
-[CLAUDE.md](CLAUDE.md) (guide de travail). La fiche matérielle de l'écran est
-dans [docs/coreink.md](docs/coreink.md).
+avec [SPEC.md](../SPEC.md) (besoins indépendants du matériel) et
+[CLAUDE.md](../CLAUDE.md) (guide de travail). La fiche matérielle de l'écran est
+dans [coreink.md](coreink.md).
 
 ## Introduction
 

@@ -3,7 +3,7 @@
 Méthode de développement, d'essai et de versions du dépôt Retimer. Elle vaut
 au-delà d'un plan donné ; [docs/PLAN.md](PLAN.md) ne garde que ce qui reste à
 faire. À lire avec [CLAUDE.md](../CLAUDE.md), [SPEC.md](../SPEC.md) et
-[EINK.md](../EINK.md).
+[EINK.md](EINK.md).
 
 Sommaire :
 
