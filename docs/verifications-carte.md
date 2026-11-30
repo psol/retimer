@@ -269,6 +269,17 @@ essayée : `power_off` libère le GPIO 1 avant de mettre le GPIO 12 à 0.
 | N1 | Firmware corrigé, batterie chargée, USB débranché : régler une globale, maintenir 3 s le bouton sous la molette, relâcher. Attendre 1 min, puis appuyer brièvement sur la molette, puis sur le bouton marche. | « ÉTEINT » reste affiché ; la molette ne fait rien ; le bouton marche rallume la carte (écran de veille, démarrage à froid). Si la carte revient à l'écran de veille seule, la piste est fausse. | |
 | N2 | Sur USB (Mac, console ouverte) : même manœuvre. Puis débrancher l'USB, régler une globale. | Journal « toujours alimentée (USB) », retour à la Veille, la console écrit encore. Après débranchement, la carte reste allumée (maintien rétabli). | |
 
+Essai N3, après N1 (Benoît, 30/11/2026) : coupée par le firmware, la carte
+ne se rallumait plus par le bouton marche, seulement par un Reset appuyé en
+tenant le bouton marche ; coupée par Reset, elle se rallume au bouton.
+L'ESP32 restait donc bloqué. Correction : `power_off` finit, comme
+M5Stack, par une veille profonde réveillée par le bouton marche.
+
+| # | Étape | Questions | Résultat |
+|---|---|---|---|
+| N3 | Firmware corrigé (veille profonde), batterie chargée, USB débranché : régler une globale, maintenir 3 s le bouton sous la molette, relâcher. Attendre 1 min, molette haut, puis maintenir le bouton marche 2 s. Recommencer deux fois. | « ÉTEINT » reste ; la molette ne fait rien ; le bouton marche rallume la carte à chaque fois (rafraîchissement complet, Veille), sans Reset. | |
+| N4 | Sur USB : même extinction, attendre 10 s, puis appuyer sur le bouton marche. | « ÉTEINT » reste affiché tant qu'on n'appuie pas (la carte dort) ; l'appui ramène la Veille ; journal « extinction », puis « allumage ». | |
+
 Réserves : la décharge à ~120 mA est bien plus rapide que l'usage réel
 (quelques mA), ce qui abaisse un peu la courbe ; la tension au repos après
 3 s n'est pas tout à fait la tension à vide. Les seuils obtenus restent bien

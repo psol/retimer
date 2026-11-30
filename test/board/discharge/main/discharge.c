@@ -284,19 +284,12 @@ static void discharge(void)
             ESP_LOGI(TAG, "fin de la décharge : extinction");
             fflush(stdout);
             vTaskDelay(pdMS_TO_TICKS(200));
-            power_off();
-            vTaskDelay(pdMS_TO_TICKS(500));
             /*
-             * Toujours là : sur USB, ou extinction ratée sur batterie (essai
-             * du 30/11/2026, docs/mesures.md). La veille profonde, sans
-             * réveil, arrête la consommation ; brancher l'USB et ouvrir la
-             * console redémarre la carte, qui réécrit le journal.
+             * Coupure, puis veille profonde réveillée par le bouton marche
+             * (power_off ne rend pas la main) : sur USB, brancher et ouvrir
+             * la console redémarre la carte, qui réécrit le journal.
              */
-            show_message("DÉCHARGE", "FINIE : VEILLE");
-            eink_sleep();
-            ESP_LOGI(TAG, "toujours alimentée : veille profonde");
-            fflush(stdout);
-            esp_deep_sleep_start();
+            power_off();
         }
     }
 }

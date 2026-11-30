@@ -178,13 +178,17 @@ uint32_t power_battery_mv(void)
  * la puce USB CP2104 par ses protections (broche RXD), et celle-ci remonte
  * USB_5V par son régulateur. USB_5V → D19 → R51 suffit alors à faire
  * conduire Q5, qui tient PWR_TRIG bas : la carte reste allumée malgré le
- * GPIO 12 à 0 (essai M7, 30/11/2026 ; lecture Claude du schéma, à
- * confirmer par l'essai N1). En veille profonde, la broche n'est plus
- * pilotée, d'où l'extinction observée en B13. On libère donc la broche
- * avant de couper.
+ * GPIO 12 à 0 (essai M7, 30/11/2026 ; lecture Claude du schéma). On libère
+ * donc la broche avant de couper (essai N1 : la carte se coupe).
+ *
+ * Coupée ainsi pendant que l'ESP32 tourne, la carte ne se rallumait plus
+ * par le bouton marche, seulement après un Reset (essai N1) : l'ESP32
+ * restait bloqué. On termine donc, comme M5Unified et M5Core-Ink, par une
+ * veille profonde, réveillée par le bouton marche (ext1) : sur USB, ou si
+ * l'alimentation n'est pas tombée à zéro, l'appui réveille l'ESP32 par une
+ * remise à zéro propre (essai N3).
  */
 #define PIN_CONSOLE_TX 1
-#define PIN_CONSOLE_RX 3
 
 void power_off(void)
 {
@@ -194,18 +198,12 @@ void power_off(void)
     gpio_reset_pin(PIN_CONSOLE_TX);
     gpio_pullup_dis(PIN_CONSOLE_TX);
     gpio_set_direction(PIN_CONSOLE_TX, GPIO_MODE_DISABLE);
+    gpio_deep_sleep_hold_dis();
     gpio_hold_dis(PIN_HOLD);
     gpio_set_level(PIN_HOLD, 0);
-}
 
-void power_off_failed(void)
-{
-    /*
-     * Toujours alimentée (USB) : on remet le maintien, pour que la carte
-     * reste allumée si l'on débranche ensuite l'USB, et la console.
-     */
-    gpio_set_level(PIN_HOLD, 1);
-    gpio_hold_en(PIN_HOLD);
-    uart_set_pin(CONFIG_ESP_CONSOLE_UART_NUM, PIN_CONSOLE_TX, PIN_CONSOLE_RX,
-                 UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE);
+    esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_ALL);
+    esp_sleep_enable_ext1_wakeup(1ULL << PIN_REMINDER,
+                                 ESP_EXT1_WAKEUP_ALL_LOW);
+    esp_deep_sleep_start();
 }

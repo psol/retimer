@@ -77,8 +77,8 @@ static const render_polarity_t DISPLAY_POLARITY =
 
 /*
  * Bouton du rappel maintenu (c'est aussi le bouton marche, docs/EINK.md, section 10) :
- * message à l'écran, puis extinction. Sur USB, la carte reste alimentée :
- * on repart alors de la Veille, comme après une coupure (ERR-08).
+ * message à l'écran, puis extinction. Sur USB, la carte reste alimentée et
+ * dort jusqu'à un appui sur le bouton marche.
  */
 static void turn_off(void)
 {
@@ -89,24 +89,20 @@ static void turn_off(void)
     eink_show(image.bytes, negative.bytes, EINK_FULL);
     rtc.displayed = image;
     eink_sleep();
-    power_off();
     /*
      * Le bouton tenu tire lui-même PWR_TRIG vers le bas et garde la carte
-     * alimentée (docs/coreink.md, section 3) : la coupure n'a lieu qu'au
-     * relâchement. On l'attend (10 s au plus) avant de conclure qu'on est
-     * sur USB (essai M7, 30/11/2026).
+     * alimentée (docs/coreink.md, section 3), et réveillerait aussitôt la
+     * veille profonde de power_off : on attend qu'il soit relâché (10 s au
+     * plus, essai M7, 30/11/2026).
      */
     for (int i = 0; i < 1000 &&
                     (input_hw_read() & INPUT_MASK(BUTTON_REMINDER)) != 0;
          i++) {
         vTaskDelay(pdMS_TO_TICKS(10));
     }
-    vTaskDelay(pdMS_TO_TICKS(1000));
-    power_off_failed();
-    ESP_LOGI(TAG, "toujours alimentée (USB) : retour en veille");
-    ktimer_init(&rtc.timer);
-    /* Comme après une coupure : premier affichage complet (INK-20). */
-    eink_refresh_init(&refresh);
+    /* Au rallumage, on repart de la Veille, comme après une coupure (ERR-08). */
+    rtc.signature = 0;
+    power_off();
 }
 
 /* Applique un événement de saisie à la minuterie (composant controller). */

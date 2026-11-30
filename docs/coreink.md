@@ -223,9 +223,16 @@ fonctionnement décrit est une **lecture Claude**, non testée.
   Il suffit d'environ 2 V sur USB_5V pour mettre ~1 V sur la grille de Q5
   (après D19 et le pont R51/R33), et Q5 n'a qu'environ 40 µA à absorber
   (R32) pour tenir PWR_TRIG bas. Cela expliquerait l'extinction manquée en
-  fonctionnement (M6, M7) et réussie en veille profonde (B13), où la
-  broche n'est plus pilotée. `power_off` libère donc le GPIO 1 avant de
-  couper.
+  fonctionnement (M6, M7). `power_off` libère donc le GPIO 1 avant de
+  couper : la carte se coupe alors (essai N1, 30/11/2026).
+- **Rallumage après la coupure par le firmware** : coupée pendant que
+  l'ESP32 tourne, la carte ne se rallumait plus par le bouton marche,
+  seulement par un Reset appuyé en tenant le bouton marche ; coupée par
+  Reset, elle se rallume normalement (essai N1). L'ESP32 restait donc
+  bloqué, sans remise à zéro quand l'alimentation revenait (cause non
+  mesurée : le 3,3 V ne retomberait pas à zéro). `power_off` finit donc
+  par une veille profonde réveillée par le bouton marche (ext1), comme
+  M5Stack (essai N3).
 - **SY7088** (U5, élévateur, entrée BST_IN = SYS_BAT par D10 ou CHG par D9,
   EN = PS_EN rappelé à la masse par R35) : sa sortie SYS_P050 alimente le
   SY8089 (3,3 V, EN relié à son entrée, donc toujours actif). La fiche du

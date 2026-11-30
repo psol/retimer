@@ -43,12 +43,10 @@ void power_sleep(int64_t wakeup_ms, power_mode_t mode);
 uint32_t power_battery_mv(void);
 
 /*
- * Extinction complète (GPIO 12 à 0), après avoir libéré la sortie série.
- * Sur USB, la carte reste alimentée : appeler alors power_off_failed.
+ * Extinction complète (GPIO 12 à 0), sortie série libérée, puis veille
+ * profonde réveillée par le bouton marche. Ne rend pas la main. À appeler
+ * bouton relâché. Sur USB, la carte reste alimentée et dort jusqu'à l'appui.
  */
 void power_off(void);
-
-/* La carte est toujours alimentée après power_off : maintien et console rétablis. */
-void power_off_failed(void);
 
 #endif /* POWER_H */
