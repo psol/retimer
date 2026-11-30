@@ -309,7 +309,7 @@ nécessaire pour F5 (multimètre en série, ou sonde de courant).
 
 Application `test/board/rtc_alarm` (`idf.py set-target esp32`, `build flash
 monitor`). Elle écrit chaque événement, daté par le BM8563, dans un journal en
-flash (40 lignes) : un redémarrage ne le perd pas. Sur batterie, on le relit en
+flash (30 lignes) : un redémarrage ne le perd pas. Sur batterie, on le relit en
 rebranchant l'USB et en ouvrant la console (la carte redémarre et réécrit le
 journal). L'écran donne l'état principal. Choix de l'essai au démarrage :
 molette haut = F1, molette bas = F2, appui molette = G, bouton au-dessus de
