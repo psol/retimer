@@ -13,7 +13,8 @@
  *      s'arrête 3 s, la tension « au repos » est mesurée, puis la tension
  *      « en charge » ; les deux sont gardées en flash (NVS) ;
  *   4. sous ENDING_MV au repos, l'application note la fin et éteint la
- *      carte (GPIO 12 à 0), avant que la batterie ne soit trop basse ;
+ *      carte (GPIO 12 à 0), avant que la batterie ne soit trop basse ; si
+ *      la carte reste alimentée, elle passe en veille profonde ;
  *   5. le soir, rebrancher l'USB et ouvrir la console : la carte démarre et
  *      écrit le journal (CSV entre « DÉBUT DU JOURNAL » et « FIN DU
  *      JOURNAL »), puis le réécrit toutes les 30 s.
@@ -35,6 +36,7 @@
 #include "esp_event.h"
 #include "esp_log.h"
 #include "esp_netif.h"
+#include "esp_sleep.h"
 #include "esp_timer.h"
 #include "esp_wifi.h"
 #include "freertos/FreeRTOS.h"
@@ -283,8 +285,18 @@ static void discharge(void)
             fflush(stdout);
             vTaskDelay(pdMS_TO_TICKS(200));
             power_off();
-            /* Sur USB, la carte reste alimentée. */
-            return;
+            vTaskDelay(pdMS_TO_TICKS(500));
+            /*
+             * Toujours là : sur USB, ou extinction ratée sur batterie (essai
+             * du 30/11/2026, docs/mesures.md). La veille profonde, sans
+             * réveil, arrête la consommation ; brancher l'USB et ouvrir la
+             * console redémarre la carte, qui réécrit le journal.
+             */
+            show_message("DÉCHARGE", "FINIE : VEILLE");
+            eink_sleep();
+            ESP_LOGI(TAG, "toujours alimentée : veille profonde");
+            fflush(stdout);
+            esp_deep_sleep_start();
         }
     }
 }
@@ -322,8 +334,6 @@ void app_main(void)
                       "la molette pour lancer la décharge (efface le journal).",
                  battery_mv());
         wait_for_press();
-        discharge();
-        log_print();
-        show_message("DÉCHARGE", "FINIE SUR USB");
+        discharge(); /* ne revient pas */
     }
 }

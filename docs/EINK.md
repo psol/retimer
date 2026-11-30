@@ -439,7 +439,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | période du complet en Veille et à l'arrêt | 24 h | INK-22 |
 | `CST_START_DELAY_MS` | 4 s (CST-01 de SPEC.md), soit 3 crans | INK-33 |
 | `CST_ALERT_LED` | `false` | INK-40 |
-| `CST_BATTERY_66_MV`, `CST_BATTERY_33_MV`, `CST_BATTERY_10_MV` | 3 970, 3 870, 3 790 mV mesurés, **provisoires** (section 12) | INK-53, CST-09, CST-11 |
+| `CST_BATTERY_66_MV`, `CST_BATTERY_33_MV`, `CST_BATTERY_10_MV` | 4 000, 3 830, 3 750 mV mesurés, calibrés sur une décharge (docs/mesures.md) | INK-53, CST-09, CST-11 |
 | `CST_BATTERY_HYSTERESIS_MV` | 40 mV | INK-53 |
 
 ## 12. Points ouverts et à observer
@@ -461,17 +461,14 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
    (INK-43).
 5. Voir aussi CLAUDE.md, « La question ouverte : e-ink ou Sharp Memory LCD ».
 6. **Point d'attention : l'indicateur de batterie est mal testé (INK-53).**
-   Ses seuils (section 11) ne sont pas calibrés sur la carte : ils viennent
-   d'une courbe de décharge typique de LiPo, corrigée de l'écart constaté sur
-   USB (4,29 à 4,33 V lus pour 4,2 V). Une campagne de décharge réelle
-   demanderait plusieurs jours sur la carte, et n'a pas été faite. On ne sait
-   donc pas si « moins de 10 % » prévient assez tôt, ni si les paliers 66 % et
-   33 % tombent au bon moment. Seuls la logique (niveaux, hystérésis) et le
-   dessin sont testés sur l'hôte. À observer pendant les essais
-   d'utilisation : la durée passée à chaque niveau, et la tension lue
-   (journal série) quand la carte s'éteint. Une décharge accélérée, en
-   quelques heures, est préparée (`test/board/discharge`,
-   verifications-carte.md, M6).
+   Ses seuils (section 11) viennent d'une seule décharge accélérée, en 2 h 55
+   à ~120 mA (`test/board/discharge`, 30 novembre 2026, docs/mesures.md),
+   et non d'un usage réel de plusieurs jours, à quelques mA, qui demanderait
+   une campagne trop longue. La courbe à faible courant est un peu plus
+   haute : « moins de 10 % » devrait prévenir plutôt tôt que tard. Seuls la
+   logique (niveaux, hystérésis) et le dessin sont testés sur l'hôte. À
+   observer pendant les essais d'utilisation : la durée passée à chaque
+   niveau, et la tension lue (journal série) quand la carte s'éteint.
 
 ## 13. Retouches de SPEC.md appelées par ce document
 
