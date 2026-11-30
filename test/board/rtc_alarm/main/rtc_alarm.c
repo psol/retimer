@@ -6,7 +6,7 @@
  *
  * Mode d'emploi : docs/verifications-carte.md, « Étape 9 ». Au démarrage,
  * l'application lit l'heure et les drapeaux du BM8563, les note dans un
- * journal en flash (NVS, 40 lignes, le plus ancien est écrasé), l'écrit
+ * journal en flash (NVS, 30 lignes, le plus ancien est écrasé), l'écrit
  * sur la console et l'affiche. Le journal survit aux redémarrages : on le
  * relit en ouvrant la console après coup. Puis on choisit un essai :
  *
@@ -64,8 +64,8 @@ static const char *TAG = "alarme";
 #define CTRL2_AF 0x08
 #define CTRL2_AIE 0x02
 
-#define LOG_LINES 40
-#define LOG_WIDTH 56
+#define LOG_LINES 30
+#define LOG_WIDTH 112
 #define MEASURE_S 150
 
 typedef struct {
@@ -209,7 +209,7 @@ static void journal_print(void)
 static void note(const char *format, ...) __attribute__((format(printf, 1, 2)));
 static void note(const char *format, ...)
 {
-    char text[LOG_WIDTH - 12];
+    char text[LOG_WIDTH - 10];
     va_list args;
     va_start(args, format);
     vsnprintf(text, sizeof text, format, args);
