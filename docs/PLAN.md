@@ -135,7 +135,7 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
   - Carte : constater le complet au réveil ; vérifier l'effet sur le « premier
     appui perdu au réveil » de la section 3.
 
-- [ ] **8. Indicateur de batterie** (CMD-08, CST-09, CST-11, ERR-07 ;
+- [x] **8. Indicateur de batterie** (CMD-08, CST-09, CST-11, ERR-07 ;
   INK-53).
   - Constater ce que la carte fournit : la tension est mesurée ; les états
     « en charge » et « chargée » (accord de Benoît) sont-ils lisibles (chargeur
