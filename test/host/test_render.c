@@ -422,21 +422,150 @@ static void test_PLG_03_short_countdown_without_reminder(void)
     snapshot("10_short_countdown");
 }
 
-/* ERR-07 : indicateur de batterie faible. */
-static void test_ERR_07_low_battery(void)
+/* Définies plus bas, avec les tests de la bande libre (INK-52). */
+static int ink_height(int x0, int x1, int y0, int y1);
+static void assert_blank(int x0, int x1, int y0, int y1);
+
+/* Points noirs dans un rectangle (bornes comprises). */
+static int ink_count(int x0, int x1, int y0, int y1)
 {
-    int64_t start_value = start_countdown(M(30), M(5));
-    options.low_battery = true;
-    draw(start_value + M(3));
-    snapshot("11_low_battery");
-    /* L'indicateur est dans le coin haut droit. */
-    bool found = false;
-    for (int y = 0; y < 20; y++) {
-        for (int x = RENDER_WIDTH - 40; x < RENDER_WIDTH; x++) {
-            found = found || render_pixel(&image, x, y);
+    int count = 0;
+    for (int y = y0; y <= y1; y++) {
+        for (int x = x0; x <= x1; x++) {
+            count += render_pixel(&image, x, y) ? 1 : 0;
         }
     }
-    TEST_ASSERT_TRUE(found);
+    return count;
+}
+
+/* Intérieur de l'icône de batterie (contour 24 × 12 en x = 168, y = 6). */
+#define BATTERY_INSIDE_X0 (RENDER_WIDTH - 6 - 26 + 2)
+#define BATTERY_INSIDE_X1 (RENDER_WIDTH - 6 - 26 + 21)
+#define BATTERY_INSIDE_Y0 (RENDER_GAUGE_Y + 2)
+#define BATTERY_INSIDE_Y1 (RENDER_GAUGE_Y + 9)
+
+/*
+ * CMD-08, INK-53 : icône de batterie dont seul le remplissage varie, sans
+ * chiffre : trois, deux, un ou aucun segment (moins de 10 % : batterie
+ * faible, ERR-07). Le contour est le même à tous les niveaux.
+ */
+static void test_CMD_08_INK_53_ERR_07_battery_levels(void)
+{
+    static const struct {
+        battery_level_t level;
+        int segments;
+        const char *reference;
+    } cases[] = {
+        {BATTERY_FULL, 3, "16_battery_full"},
+        {BATTERY_66, 2, "17_battery_66"},
+        {BATTERY_33, 1, "18_battery_33"},
+        {BATTERY_LOW, 0, "11_low_battery"},
+    };
+    int64_t start_value = start_countdown(M(30), M(5));
+    options.battery = BATTERY_UNKNOWN;
+    draw(start_value + M(3));
+    render_image_t without = image;
+    int outline = -1;
+    for (size_t c = 0; c < sizeof cases / sizeof cases[0]; c++) {
+        options.battery = cases[c].level;
+        draw(start_value + M(3));
+        snapshot(cases[c].reference);
+        /* Segments de 4 × 4 dans l'intérieur. */
+        TEST_ASSERT_EQUAL_INT(cases[c].segments * 16,
+                              ink_count(BATTERY_INSIDE_X0, BATTERY_INSIDE_X1,
+                                        BATTERY_INSIDE_Y0, BATTERY_INSIDE_Y1));
+        /* Le reste de l'icône (contour, borne) ne change pas. */
+        int all = ink_count(RENDER_BAND_MIDDLE, RENDER_WIDTH - 1, 0,
+                            RENDER_BAND_HEIGHT - 1);
+        int rest = all - cases[c].segments * 16;
+        if (outline < 0) {
+            outline = rest;
+        }
+        TEST_ASSERT_EQUAL_INT(outline, rest);
+        /* Rien d'autre ne change à l'écran. */
+        for (int y = RENDER_BAND_HEIGHT; y < RENDER_HEIGHT; y++) {
+            for (int x = 0; x < RENDER_WIDTH; x++) {
+                TEST_ASSERT_EQUAL(render_pixel(&without, x, y),
+                                  render_pixel(&image, x, y));
+            }
+        }
+    }
+    TEST_ASSERT_TRUE(outline > 0);
+}
+
+/* CMD-08 : mesure impossible, pas d'icône. */
+static void test_CMD_08_no_icon_when_level_unknown(void)
+{
+    int64_t start_value = start_countdown(M(30), M(5));
+    options.battery = BATTERY_UNKNOWN;
+    draw(start_value + M(3));
+    assert_blank(0, RENDER_WIDTH - 1, 0, RENDER_BAND_HEIGHT - 1);
+}
+
+/* CMD-08, INK-53 : l'icône n'est jamais affichée en Veille (ETA-01). */
+static void test_CMD_08_INK_53_no_battery_in_idle(void)
+{
+    draw(T0);
+    TEST_ASSERT_EQUAL(STATE_IDLE, view.state);
+    render_image_t without = image;
+    for (int level = BATTERY_LOW; level <= BATTERY_FULL; level++) {
+        options.battery = (battery_level_t)level;
+        draw(T0);
+        TEST_ASSERT_EQUAL_MEMORY(without.bytes, image.bytes, RENDER_SIZE);
+    }
+}
+
+/*
+ * CMD-08, INK-52, INK-53 : hors Veille, l'icône est là dans chaque état
+ * (réglage, démarrage imminent avec la jauge, décompte, Terminé), à la même
+ * hauteur que la jauge.
+ */
+static void test_CMD_08_INK_52_battery_in_every_state_but_idle(void)
+{
+    options.battery = BATTERY_66;
+    ktimer_set_total(&m, T0, M(10));
+    /* Jauge pleine, pour que ses crans montent jusqu'en haut. */
+    int64_t full_gauge = T0 + CST_START_DELAY_MS - 500;
+    ktimer_advance(&m, full_gauge);
+    draw(full_gauge);
+    TEST_ASSERT_EQUAL(STATE_STARTING, view.state);
+    TEST_ASSERT_TRUE(view.gauge_shown);
+    TEST_ASSERT_EQUAL_INT(view.gauge_steps, view.gauge_filled);
+    /* Même hauteur : mêmes lignes du haut et du bas, jauge et icône. */
+    TEST_ASSERT_EQUAL_INT(ink_height(0, RENDER_BAND_MIDDLE - 1, 0,
+                                     RENDER_BAND_HEIGHT - 1),
+                          ink_height(RENDER_BAND_MIDDLE, RENDER_WIDTH - 1, 0,
+                                     RENDER_BAND_HEIGHT - 1));
+    TEST_ASSERT_TRUE(render_pixel(&image, BATTERY_INSIDE_X0 - 1,
+                                  RENDER_GAUGE_Y));
+    TEST_ASSERT_TRUE(render_pixel(&image, BATTERY_INSIDE_X0 - 1,
+                                  RENDER_GAUGE_LINE_Y +
+                                      RENDER_GAUGE_LINE_THICKNESS - 1));
+    TEST_ASSERT_FALSE(render_pixel(&image, BATTERY_INSIDE_X0 - 1,
+                                   RENDER_GAUGE_Y - 1));
+    TEST_ASSERT_FALSE(render_pixel(&image, BATTERY_INSIDE_X0 - 1,
+                                   RENDER_GAUGE_LINE_Y +
+                                       RENDER_GAUGE_LINE_THICKNESS));
+
+    int64_t start_value = T0 + CST_START_DELAY_MS;
+    ktimer_advance(&m, start_value);
+    draw(start_value + S(30));
+    TEST_ASSERT_EQUAL(STATE_RUNNING, view.state);
+    TEST_ASSERT_EQUAL_INT(2 * 16, ink_count(BATTERY_INSIDE_X0,
+                                            BATTERY_INSIDE_X1,
+                                            BATTERY_INSIDE_Y0,
+                                            BATTERY_INSIDE_Y1));
+
+    ktimer_advance(&m, start_value + M(10));
+    draw(start_value + M(10));
+    TEST_ASSERT_EQUAL(STATE_FINISHED, view.state);
+    /* Écran inversé (INK-41) : l'icône l'est aussi, deux segments blancs. */
+    TEST_ASSERT_TRUE(render_is_inverted(&view));
+    int inside = (BATTERY_INSIDE_X1 - BATTERY_INSIDE_X0 + 1) *
+                 (BATTERY_INSIDE_Y1 - BATTERY_INSIDE_Y0 + 1);
+    TEST_ASSERT_EQUAL_INT(inside - 2 * 16,
+                          ink_count(BATTERY_INSIDE_X0, BATTERY_INSIDE_X1,
+                                    BATTERY_INSIDE_Y0, BATTERY_INSIDE_Y1));
 }
 
 /* Le plus long texte possible tient dans l'écran (24:00:00). */
@@ -604,14 +733,14 @@ static void test_INK_52_free_band_at_the_top(void)
     draw(start_value + M(3));
     assert_blank(0, RENDER_WIDTH - 1, 0, RENDER_BAND_HEIGHT - 1);
 
-    options.low_battery = true;
+    options.battery = BATTERY_LOW;
     draw(start_value + M(3));
     assert_blank(0, RENDER_BAND_MIDDLE - 1, 0, RENDER_BAND_HEIGHT - 1);
     TEST_ASSERT_TRUE(ink_height(RENDER_BAND_MIDDLE, RENDER_WIDTH - 1, 0,
                                 RENDER_BAND_HEIGHT - 1) > 0);
     /* L'indicateur ne déborde pas de la bande. */
     render_image_t with_battery = image;
-    options.low_battery = false;
+    options.battery = BATTERY_UNKNOWN;
     draw(start_value + M(3));
     for (int y = RENDER_BAND_HEIGHT; y < RENDER_HEIGHT; y++) {
         for (int x = 0; x < RENDER_WIDTH; x++) {
@@ -688,10 +817,13 @@ static void test_INK_18_polarity_and_negative_are_bitwise_complements(void)
 
     ktimer_init(&m);
     int64_t start_value = start_countdown(M(30), M(5));
-    options.low_battery = true;
+    options.battery = BATTERY_LOW;
     draw(start_value + M(3)); /* décompte, batterie faible */
     check_formats(false);
-    options.low_battery = false;
+    options.battery = BATTERY_FULL;
+    draw(start_value + M(3)); /* décompte, batterie pleine */
+    check_formats(false);
+    options.battery = BATTERY_UNKNOWN;
 
     ktimer_advance(&m, start_value + M(5));
     draw(start_value + M(5) + S(20)); /* alerte de rappel */
@@ -731,7 +863,10 @@ int main(void)
     RUN_TEST(test_ECH_07_spent_reminder_shows_off);
     RUN_TEST(test_ETA_07_INK_41_end_alert_inverted_screen);
     RUN_TEST(test_PLG_03_short_countdown_without_reminder);
-    RUN_TEST(test_ERR_07_low_battery);
+    RUN_TEST(test_CMD_08_INK_53_ERR_07_battery_levels);
+    RUN_TEST(test_CMD_08_no_icon_when_level_unknown);
+    RUN_TEST(test_CMD_08_INK_53_no_battery_in_idle);
+    RUN_TEST(test_CMD_08_INK_52_battery_in_every_state_but_idle);
     RUN_TEST(test_PLG_01_24_h_fit_on_screen);
     RUN_TEST(test_power_off_screen);
     RUN_TEST(test_INK_18_polarity_and_negative_are_bitwise_complements);

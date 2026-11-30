@@ -171,8 +171,26 @@ extern const size_t CST_END_RING_NOTE_COUNT;
 #define CST_ALERT_LED_PERIOD_MS (4 * SECOND_MS)
 #define CST_ALERT_LED_FLASH_MS 30
 
-/* ---- Batterie (ERR-07, CST-09) ------------------------------------------ */
+/* ---- Batterie (CMD-08, CST-09, CST-11, ERR-07) -------------------------- */
 
-#define CST_LOW_BATTERY_MV 3500
+/*
+ * CST-11 : seuils entre les niveaux de l'indicateur, en millivolts mesurés
+ * (power_battery_mv). Le CoreInk ne lit que la tension (docs/coreink.md,
+ * section 3) : pas d'état « en charge » ni « chargée ».
+ *
+ * Calibrés sur une décharge complète de la batterie de la carte (30/11/2026,
+ * docs/mesures.md) : tension au repos au tiers, aux deux tiers et à 90 %
+ * de la durée de décharge.
+ */
+#define CST_BATTERY_66_MV 4000
+#define CST_BATTERY_33_MV 3830
+/* CST-09 : sous ce seuil, batterie faible (ERR-07). */
+#define CST_BATTERY_10_MV 3750
+/*
+ * Hystérésis : un niveau ne remonte qu'au-dessus de son seuil plus cet
+ * écart, pour que le bruit de mesure ne fasse pas changer l'icône (et
+ * rafraîchir l'écran) d'une minute à l'autre (INK-53).
+ */
+#define CST_BATTERY_HYSTERESIS_MV 40
 
 #endif /* CONSTANTS_H */

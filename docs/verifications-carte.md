@@ -218,6 +218,48 @@ quoi regarder pendant l'essai.
 | L7 | Sur USB, bouton maintenu 3 s (extinction). Regarder : « ÉTEINT », puis le message de veille. | « ÉTEINT » en complet ; sur USB, la carte reste alimentée et repart comme après une coupure : le message de veille est aussi un complet (nouveau, voulu). || OK (29/11/2026), deux fois : « ÉTEINT » en complet, « toujours alimentée (USB) : retour en veille », message de veille en complet, puis veille profonde. |
 | L8 | Facultatif, compilation temporaire non publiée : `CST_DISPLAY_PARTIALS_BEFORE_FULL` à 10 dans `constants.h`. Globale 1:30 (précis : une mise à jour par seconde). Compter dans le journal. Remettre 300 et reflasher après. | Un complet après chaque série de 10 partiels (11e mise à jour) ; pas de trace après le complet. Avec 300, ce serait toutes les 5 min environ en précis. || Non fait (facultatif). |
 
+## Étape 8 du plan : indicateur de batterie
+
+Le CoreInk ne lit que la tension de la batterie (docs/coreink.md, section 3,
+« Chargeur et état de charge ») : l'icône en haut à droite a quatre niveaux
+(trois, deux, un ou aucun segment), hors Veille seulement (INK-53). La
+tension est mesurée au plus une fois par minute ; le journal dit « batterie
+… mV, niveau N » (0 inconnu, 1 moins de 10 %, 2 33 %, 3 66 %, 4 pleine). Les
+seuils sont provisoires : leur calibrage demanderait une décharge de
+plusieurs jours, non faite (point d'attention, docs/EINK.md, section 12).
+
+Avant chaque ligne, lire les questions de la colonne « Faire » : elles disent
+quoi regarder pendant l'essai.
+
+| # | Faire | Attendu | Résultat |
+|---|---|---|---|
+| M1 | Sur USB, depuis la Veille, régler la globale (quelques crans). Regarder le coin haut droit, et le journal. L'icône est-elle nette, à la hauteur de la jauge ? | Icône pleine (trois segments), à droite de la jauge, même hauteur ; journal : « batterie 4 2xx-4 3xx mV, niveau 4 ». | OK (30/11/2026) : trois segments, nets, à la hauteur de la jauge ; dessin assez différent de la jauge pour ne pas les confondre (Benoît). Journal : « batterie 4050 mV, niveau 4 » (sur USB, batterie en charge après la décharge). |
+| M2 | Laisser finir ou ramener la globale à zéro, jusqu'au message de veille. | Pas d'icône en Veille. | OK (30/11/2026). Doublon du test sur l'hôte `test_CMD_08_INK_53_no_battery_in_idle` (remarque de Benoît). |
+| M3 | Sur USB, globale 3 min sans toucher, en regardant le journal à chaque mesure (une par minute). L'icône change-t-elle ? Y a-t-il une mise à jour de l'écran due à la seule mesure ? | Icône inchangée ; aucune mise à jour en plus de celles du décompte (une image inchangée n'est pas envoyée). | Non fait : couvert sur l'hôte (hystérésis, `test_CMD_08_INK_53_battery_level_hysteresis` ; image inchangée non envoyée, tests INK-20 de l'étape 7). |
+| M4 | Débrancher l'USB (sur batterie, la carte ne redémarre pas), régler une globale. Regarder l'icône. | Une icône est affichée (niveau selon la charge, sans doute pleine ou 66 %) ; noter le niveau. Pas de journal sur batterie. | OK (30/11/2026), batterie rechargée : trois segments. |
+| M5 | Facultatif : pendant l'alerte de fin (écran inversé), regarder l'icône. | Icône inversée avec le reste de l'écran, segments en blanc. | Non fait : couvert sur l'hôte (`test_CMD_08_INK_52_battery_in_every_state_but_idle`). |
+
+### Décharge pour calibrer les seuils (M6)
+
+Application `test/board/discharge` (mode d'emploi en tête de
+`discharge.c`) : elle consomme le plus possible (Wi-Fi qui balaie les canaux,
+deux cœurs à 240 MHz, environ 120 mA attendus), vide la batterie de 390 mAh en
+3 à 4 h, et note chaque minute la tension au repos (charge arrêtée 3 s) et en
+charge, en flash. Sous 3 300 mV au repos, elle s'éteint d'elle-même.
+
+| # | Faire | Attendu | Résultat |
+|---|---|---|---|
+| M6a | Batterie chargée (LED rouge éteinte), sur USB : `cd test/board/discharge`, `idf.py set-target esp32`, `idf.py -p … -b 115200 build flash monitor`. Regarder l'écran et la console. | Écran « JOURNAL / 0 MESURES » ; console : journal vide, puis la tension de la batterie (4 2xx-4 3xx mV sur USB). | OK (29/11/2026, 23 h) : journal vide, 4 301 mV. Un ancien lecteur de journal tenait le port série (flash en échec, « returned no data ») : l'arrêter. |
+| M6b | Fermer la console, débrancher l'USB, appuyer sur la molette. Regarder l'écran pendant 2 min. | « DÉCHARGE / EN COURS », puis chaque minute la tension au repos et la durée (« 0:01 EN COURS »). La carte tiédit un peu. | OK (29/11/2026, vers 23 h 20). |
+| M6c | Le soir : noter l'écran (dernière tension et durée, ou « FIN »), puis rebrancher l'USB et ouvrir la console, sans flasher. | Le journal CSV, entre « DÉBUT DU JOURNAL » et « FIN DU JOURNAL » (réécrit toutes les 30 s). Le copier dans `docs/mesures.md`. | Fait (30/11/2026) : 175 mesures, fin « seuil atteint » (2 h 55), copiées dans `docs/mesures.md`. **Écran le matin : « FINIE SUR USB »** : sur batterie, l'extinction par le GPIO 12 n'a pas coupé la carte, qui a continué à consommer (voir M7). |
+| M6d | Analyse (Claude) : durée totale = 100 % ; seuils de CST-11 lus au tiers (66 %), aux deux tiers (33 %) et à 90 % (10 %) de la durée, sur la tension au repos. Les inscrire dans `constants.h` et EINK.md, section 11. | Seuils calibrés ; le point d'attention de EINK.md, section 12, est mis à jour. | Fait (30/11/2026) : 4 000, 3 830, 3 750 mV (avant : 3 970, 3 870, 3 790). |
+| M7 | Extinction sur batterie, avec le firmware Retimer : batterie chargée, USB débranché, maintenir 3 s le bouton sous la molette, relâcher. Attendre 1 min, puis appuyer brièvement sur la molette. | « ÉTEINT », puis la carte est coupée : la molette ne la réveille pas, seul le bouton marche la rallume. Si la molette la réveille, l'extinction a échoué comme pendant M6 (piste : INT de la BM8563 tirant PWR_TRIG, docs/coreink.md, section 4). | **Échec** (30/11/2026), trois fois : « ÉTEINT », puis retour à l'écran de veille (chemin « toujours alimentée »), sur batterie. Pas le bouton tenu : refait en relâchant dès « ÉTEINT », après une correction qui attend le relâchement. Pas la BM8563 : diagnostic temporaire, INT inactive (GPIO 19 à 1) et registre de contrôle 2 à 0x00, GPIO 12 relu à 0. Piste restante, matérielle : l'élévateur SY7088, désactivé par PS_EN, laisserait passer la batterie vers le 5 V et donc vers le 3,3 V de l'ESP32 (à vérifier). Défaut hors de l'étape 8, suivi à part. |
+
+Réserves : la décharge à ~120 mA est bien plus rapide que l'usage réel
+(quelques mA), ce qui abaisse un peu la courbe ; la tension au repos après
+3 s n'est pas tout à fait la tension à vide. Les seuils obtenus restent bien
+meilleurs que la courbe typique.
+
 ## Soirée suivante : alimentation et horloge BM8563 (propositions, à valider par Benoît)
 
 Issues de la lecture du schéma du 24 novembre 2026 (`coreink.md`, sections 3,

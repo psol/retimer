@@ -354,9 +354,16 @@ forme).
   batterie (INK-53), à la même hauteur que la jauge.
 - **INK-53. Indicateur de batterie.** Quand l'information est disponible (CMD-08),
   l'écran affiche, en haut à droite comme sur un téléphone, une icône classique
-  de batterie dont seul le remplissage varie, sans chiffre : en charge, chargée, 66 %, 33 %, moins de 10 %. Il n'est
-  affiché que hors de la Veille. Comme l'e-ink garde l'image, l'icône n'est mise
-  à jour que lorsque le niveau change, jamais à chaque seconde.
+  de batterie dont seul le remplissage varie, sans chiffre. Le CoreInk ne lit
+  que la tension de la batterie, pas l'état du chargeur (docs/coreink.md,
+  section 3) : l'icône a donc quatre niveaux, tirés de la tension (pleine,
+  66 %, 33 %, moins de 10 %), et pas les niveaux « en charge » et « chargée »
+  de CMD-08. Sur USB, la tension lue est celle de la charge : l'icône se
+  remplit à mesure. Le niveau « moins de 10 % » est l'icône vide (batterie
+  faible, ERR-07). L'icône n'est affichée que hors de la Veille. Comme l'e-ink
+  garde l'image, elle n'est mise à jour que lorsque le niveau change, jamais à
+  chaque seconde ; une hystérésis sur les seuils évite qu'une mesure qui
+  oscille autour d'un seuil la fasse changer d'une minute à l'autre.
 
 ## 10. Interface réduite (CoreInk, option 3)
 
@@ -432,12 +439,15 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | période du complet en Veille et à l'arrêt | 24 h | INK-22 |
 | `CST_START_DELAY_MS` | 4 s (CST-01 de SPEC.md), soit 3 crans | INK-33 |
 | `CST_ALERT_LED` | `false` | INK-40 |
+| `CST_BATTERY_66_MV`, `CST_BATTERY_33_MV`, `CST_BATTERY_10_MV` | 4 000, 3 830, 3 750 mV mesurés, calibrés sur une décharge (docs/mesures.md) | INK-53, CST-09, CST-11 |
+| `CST_BATTERY_HYSTERESIS_MV` | 40 mV | INK-53 |
 
 ## 12. Points ouverts et à observer
 
 1. ~~Rendu de la jauge de démarrage en essai : partiel suffisant ou complet
    nécessaire (INK-36).~~ Partiel suffisant (essai du 29 novembre 2026).
-   Reste : dessin exact de l'icône de batterie (INK-53).
+   ~~Reste : dessin exact de l'icône de batterie (INK-53).~~ Contour de
+   24 × 12 points et borne, trois segments de 4 × 4 (étape 8 du plan).
 2. ~~Recherche sur l'intervalle minimal entre mises à jour : 180 s contre 15 s.~~
    Faite le 26 novembre 2026, voir la table de la section 6 : les deux chiffres
    viennent de sources différentes (15 s : M5Stack, formule ambiguë ; 180 s :
@@ -450,6 +460,15 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
    (INK-19), lisibilité des niveaux dizaine et minute, rendu de l'inversion
    (INK-43).
 5. Voir aussi CLAUDE.md, « La question ouverte : e-ink ou Sharp Memory LCD ».
+6. **Point d'attention : l'indicateur de batterie est mal testé (INK-53).**
+   Ses seuils (section 11) viennent d'une seule décharge accélérée, en 2 h 55
+   à ~120 mA (`test/board/discharge`, 30 novembre 2026, docs/mesures.md),
+   et non d'un usage réel de plusieurs jours, à quelques mA, qui demanderait
+   une campagne trop longue. La courbe à faible courant est un peu plus
+   haute : « moins de 10 % » devrait prévenir plutôt tôt que tard. Seuls la
+   logique (niveaux, hystérésis) et le dessin sont testés sur l'hôte. À
+   observer pendant les essais d'utilisation : la durée passée à chaque
+   niveau, et la tension lue (journal série) quand la carte s'éteint.
 
 ## 13. Retouches de SPEC.md appelées par ce document
 

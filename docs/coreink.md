@@ -185,8 +185,8 @@ Benoît, 29/11/2026).
 - Sur USB, la mesure de la batterie donne 4,29 à 4,33 V (carte, 23/11/2026).
 - **Mesure de la batterie** : ADC1 canal 7 (GPIO 35), atténuation 11 dB,
   V_bat = V_adc × 25,1 / 5,1 (code M5Unified, cohérent avec R41 et R42 du
-  schéma). Seuil de batterie faible (CST-09) : à fixer, valeur de départ
-  3,5 V. Schéma lu par Benoît le 24/11/2026 : **R41 (20 kΩ)** de la sortie de Q4 (donc carte allumée seulement) à
+  schéma). Seuils de l'indicateur (CST-09, CST-11) : provisoires, non
+  calibrés, voir docs/EINK.md, sections 11 et 12. Schéma lu par Benoît le 24/11/2026 : **R41 (20 kΩ)** de la sortie de Q4 (donc carte allumée seulement) à
   GPIO 35, **R42 (5,1 kΩ)** de GPIO 35 à la masse, **C30 (1 µF)** en
   parallèle. Le pont est derrière Q4 : sous tension seulement carte allumée (voir 6 pour son coût).
 
@@ -210,9 +210,30 @@ fonctionnement décrit est une **lecture Claude**, non testée.
 - Explique B13 : en veille profonde sans `gpio_hold`, GPIO 12 retombe, R33
   ouvre Q5 et la carte s'éteint. Cohérent avec la correction du maintien
   (carte, B13 résolu).
-- **Branche USB non comprise** : une branche **USB_5V → D19 → R51 (5,1 kΩ)**
-  figure près de la grille de Q5. Son rôle probable est de garder ou d'allumer
-  la carte quand l'USB est branché ; **à vérifier**.
+- **Branche USB** : **USB_5V → D19 → R51 (5,1 kΩ)** va sur la grille de Q5
+  (schéma, lecture Claude du 29/11/2026). Avec R33, elle fait conduire Q5 tant
+  que l'USB est branché : c'est ce qui garde la carte allumée sur USB. Aucun
+  GPIO ne la lit : le GPIO 12 est derrière la diode D14.
+
+### Chargeur et état de charge (page « CHARGER » du schéma)
+
+Lu par Claude sur le schéma fourni par Benoît le 29/11/2026 :
+
+- Le chargeur est **U6, `TP40P57`** (TP4057). Son entrée VCC est le réseau
+  **CHG** : USB_5V à travers la diode D8 et le fusible réarmable FU1 (page
+  « PMU »). Sa sortie BAT est SYS_BAT ; R45 (5,1 kΩ) fixe le courant de charge.
+- **CHRG** (broche 1) n'allume que la LED rouge LED1, à travers R34
+  (2,2 kΩ) : aucun GPIO n'y est relié.
+- **STDBY** (broche 5) n'est pas connectée.
+- **Conséquence pour CMD-08** : la carte ne fournit ni l'état « en charge »,
+  ni l'état « chargée », ni la présence de l'USB. Seule la tension de la
+  batterie (GPIO 35) est lisible. Même constat dans M5Unified, la
+  bibliothèque sur laquelle repose UIFlow 2 : pour le CoreInk, `isCharging()`
+  et la tension USB ne sont pas pris en charge ; son niveau en pourcentage
+  est linéaire entre 3,3 et 4,15 V. L'indicateur de Retimer a donc quatre
+  niveaux tirés de la tension (docs/EINK.md, INK-53).
+- Deviner la charge par la tension ne marche pas : sur USB, on lit la
+  tension de la batterie, qui peut être basse pendant la charge.
 
 ## 4. Veille et réveil
 
