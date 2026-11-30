@@ -177,8 +177,8 @@ uint32_t power_battery_mv(void)
  * Sur batterie, le GPIO 12 à 0 ne coupe pas la carte tant que l'ESP32
  * tourne : une broche encore pilotée la tient sous tension (piste : la
  * CP2104 alimentée par ses broches, qui remonte USB_5V et fait conduire Q5,
- * docs/coreink.md, section 3). L'ESP32 restait ensuite bloqué (essais M7 et
- * N1, 30/11/2026). On termine donc, comme M5Unified et M5Core-Ink, par une
+ * docs/coreink.md, section 3). La carte repartait (M7), ou l'ESP32 restait
+ * bloqué une fois la sortie série libérée (N1), 30/11/2026. On termine donc, comme M5Unified et M5Core-Ink, par une
  * veille profonde, broches libérées : la carte se coupe (3,3 V à 0, essai
  * N3), et le bouton marche la rallume. Sur USB, la carte reste alimentée et
  * le bouton marche (ext1) la réveille. La sortie série est libérée d'abord,

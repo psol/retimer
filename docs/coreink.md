@@ -256,7 +256,7 @@ fonctionnement décrit est une **lecture Claude**, non testée.
   6. Vérifier une coupure sans démonter : tension entre la broche 6 (3V3)
      et la broche 1 (GND) du bus à 16 broches à l'arrière ; BAT en broche 2.
      Un Reset coupe aussi la carte sur batterie (3,3 V à 0).
-- **Extinction par le logiciel, sur batterie** (essais M7 et N1 à N3,
+- **Extinction par le logiciel, sur batterie** (essais M7 et N1 à N4,
   30/11/2026, mesures de Benoît sur la broche 3V3 du bus arrière) :
   - mettre le GPIO 12 à 0 pendant que l'ESP32 tourne **ne coupe pas** la
     carte : le 3,3 V reste à 3,3 V. Libérer aussi la sortie série (GPIO 1)

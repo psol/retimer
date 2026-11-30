@@ -13,8 +13,9 @@
  *      s'arrête 3 s, la tension « au repos » est mesurée, puis la tension
  *      « en charge » ; les deux sont gardées en flash (NVS) ;
  *   4. sous ENDING_MV au repos, l'application note la fin et éteint la
- *      carte (GPIO 12 à 0), avant que la batterie ne soit trop basse ; si
- *      la carte reste alimentée, elle passe en veille profonde ;
+ *      carte par power_off (GPIO 12 à 0, puis veille profonde réveillée par
+ *      le bouton marche), avant que la batterie ne soit trop basse : sur
+ *      batterie, le 3,3 V tombe à 0 ; sur USB, la carte dort ;
  *   5. le soir, rebrancher l'USB et ouvrir la console : la carte démarre et
  *      écrit le journal (CSV entre « DÉBUT DU JOURNAL » et « FIN DU
  *      JOURNAL »), puis le réécrit toutes les 30 s.
