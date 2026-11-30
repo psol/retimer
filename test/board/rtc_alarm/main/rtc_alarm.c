@@ -209,7 +209,7 @@ static void journal_print(void)
 static void note(const char *format, ...) __attribute__((format(printf, 1, 2)));
 static void note(const char *format, ...)
 {
-    char text[LOG_WIDTH - 10];
+    char text[LOG_WIDTH - 24];
     va_list args;
     va_start(args, format);
     vsnprintf(text, sizeof text, format, args);
