@@ -305,6 +305,31 @@ nécessaire pour F5 (multimètre en série, ou sonde de courant).
 | F7 | Rôle de la branche USB_5V → D19 → R51 : brancher l'USB carte éteinte. | La carte s'allume-t-elle seule ? | |
 | F8 | Compter les rafraîchissements de l'écran (complets et partiels) pendant plusieurs jours, et photographier le contraste (blanc, puis noir) avant et après plusieurs heures de décompte. | Compteur affiché au diagnostic ; traces ou perte de contraste. | |
 
+### Étape 9 : essais de l'alarme du BM8563 (F1, F2, G, V)
+
+Application `test/board/rtc_alarm` (`idf.py set-target esp32`, `build flash
+monitor`). Elle écrit chaque événement, daté par le BM8563, dans un journal en
+flash (40 lignes) : un redémarrage ne le perd pas. Sur batterie, on le relit en
+rebranchant l'USB et en ouvrant la console (la carte redémarre et réécrit le
+journal). L'écran donne l'état principal. Choix de l'essai au démarrage :
+molette haut = F1, molette bas = F2, appui molette = G, bouton au-dessus de
+l'écran = V. L'alarme se déclenche à la minute suivante.
+
+Faire F1, F2 et G **sur batterie, USB débranché** (sur USB, `power_off` ne coupe
+rien), puis G de nouveau sur USB. Mesurer à chaque fois le 3,3 V (broche 6 du
+bus arrière) quand la carte devrait être éteinte.
+
+| # | Faire | Attendu / à noter | Résultat |
+|---|---|---|---|
+| F1 | Lancer F1, débrancher l'USB si besoin, attendre 1 à 2 min. | Écran : « F1 ALARME ». Le 3,3 V tombe à 0, puis la carte se rallume seule à la minute (écran « ALARME RECUE »). Noter le délai et la ligne « DÉMARRAGE cause=… AF=… » du journal. | |
+| F2 | Lancer F2, attendre l'alarme (écran « F2 ETEINT »). | Hypothèse : INT tient PWR_TRIG bas, la carte **ne s'éteint pas** (3,3 V reste à 3,3 V). Noter 3,3 V à 1 puis 5 min, et si un bouton ou le reset la rend. | |
+| G | Lancer G (compteur de 150 s, alarme à +1 min) : la carte est allumée quand l'alarme sonne. | Le compteur continue-t-il, ou la carte redémarre-t-elle (le journal montre alors un deuxième « DÉMARRAGE », et le compteur repart de zéro) ? Noter INT et le drapeau, avant et après. Refaire sur USB. | |
+| V | Lancer V, attendre 2 min, puis réveiller par la molette haut. | La carte reste endormie (GPIO 19 n'est pas RTC) ; au réveil, le journal montre AF=1, donc INT est resté à 0 : le coût est celui de R37/R38 (coreink.md, section 6). | |
+
+Si G montre un redémarrage, une alarme quotidienne interromprait une mesure :
+la conception de l'étape 9 doit alors en tenir compte (l'alarme ne doit pas
+être armée tant qu'une cuisson peut tourner).
+
 ## Ce que les résultats changent
 
 | Si… | Alors… |
