@@ -255,6 +255,20 @@ charge, en flash. Sous 3 300 mV au repos, elle s'éteint d'elle-même.
 | M6d | Analyse (Claude) : durée totale = 100 % ; seuils de CST-11 lus au tiers (66 %), aux deux tiers (33 %) et à 90 % (10 %) de la durée, sur la tension au repos. Les inscrire dans `constants.h` et EINK.md, section 11. | Seuils calibrés ; le point d'attention de EINK.md, section 12, est mis à jour. | Fait (30/11/2026) : 4 000, 3 830, 3 750 mV (avant : 3 970, 3 870, 3 790). |
 | M7 | Extinction sur batterie, avec le firmware Retimer : batterie chargée, USB débranché, maintenir 3 s le bouton sous la molette, relâcher. Attendre 1 min, puis appuyer brièvement sur la molette. | « ÉTEINT », puis la carte est coupée : la molette ne la réveille pas, seul le bouton marche la rallume. Si la molette la réveille, l'extinction a échoué comme pendant M6 (piste : INT de la BM8563 tirant PWR_TRIG, docs/coreink.md, section 4). | **Échec** (30/11/2026), trois fois : « ÉTEINT », puis retour à l'écran de veille (chemin « toujours alimentée »), sur batterie. Pas le bouton tenu : refait en relâchant dès « ÉTEINT », après une correction qui attend le relâchement. Pas la BM8563 : diagnostic temporaire, INT inactive (GPIO 19 à 1) et registre de contrôle 2 à 0x00, GPIO 12 relu à 0. Piste restante, matérielle : l'élévateur SY7088, désactivé par PS_EN, laisserait passer la batterie vers le 5 V et donc vers le 3,3 V de l'ESP32 (à vérifier). Défaut hors de l'étape 8, suivi à part. |
 
+### Extinction sur batterie (N)
+
+Suite de M7. Piste (lecture Claude du schéma, 30/11/2026, docs/coreink.md,
+section 3) : la sortie série de l'ESP32 (GPIO 1, au repos à 1) alimente la
+puce USB CP2104 par sa broche RXD ; la CP2104 remonte USB_5V, qui fait
+conduire Q5 par D19 et R51 et tient la carte allumée. L'élévateur SY7088 est
+écarté : sa fiche annonce une déconnexion de la sortie à l'arrêt. Correction
+essayée : `power_off` libère le GPIO 1 avant de mettre le GPIO 12 à 0.
+
+| # | Étape | Questions | Résultat |
+|---|---|---|---|
+| N1 | Firmware corrigé, batterie chargée, USB débranché : régler une globale, maintenir 3 s le bouton sous la molette, relâcher. Attendre 1 min, puis appuyer brièvement sur la molette, puis sur le bouton marche. | « ÉTEINT » reste affiché ; la molette ne fait rien ; le bouton marche rallume la carte (écran de veille, démarrage à froid). Si la carte revient à l'écran de veille seule, la piste est fausse. | |
+| N2 | Sur USB (Mac, console ouverte) : même manœuvre. Puis débrancher l'USB, régler une globale. | Journal « toujours alimentée (USB) », retour à la Veille, la console écrit encore. Après débranchement, la carte reste allumée (maintien rétabli). | |
+
 Réserves : la décharge à ~120 mA est bien plus rapide que l'usage réel
 (quelques mA), ce qui abaisse un peu la courbe ; la tension au repos après
 3 s n'est pas tout à fait la tension à vide. Les seuils obtenus restent bien

@@ -214,6 +214,30 @@ fonctionnement décrit est une **lecture Claude**, non testée.
   (schéma, lecture Claude du 29/11/2026). Avec R33, elle fait conduire Q5 tant
   que l'USB est branché : c'est ce qui garde la carte allumée sur USB. Aucun
   GPIO ne la lit : le GPIO 12 est derrière la diode D14.
+- **Alimentation fantôme de USB_5V** (lecture Claude du 30/11/2026, à
+  confirmer par l'essai N1 de docs/verifications-carte.md) : la CP2104 (U2)
+  est alimentée par USB_5V seulement (VBUS et REGIN sur USB_5V, VDD et VIO
+  sur son régulateur interne). Sur batterie, la sortie série de l'ESP32
+  (GPIO 1, au repos à 1, par R22) entre dans sa broche RXD et peut
+  l'alimenter par ses protections, puis remonter USB_5V par son régulateur.
+  Il suffit d'environ 2 V sur USB_5V pour mettre ~1 V sur la grille de Q5
+  (après D19 et le pont R51/R33), et Q5 n'a qu'environ 40 µA à absorber
+  (R32) pour tenir PWR_TRIG bas. Cela expliquerait l'extinction manquée en
+  fonctionnement (M6, M7) et réussie en veille profonde (B13), où la
+  broche n'est plus pilotée. `power_off` libère donc le GPIO 1 avant de
+  couper.
+- **SY7088** (U5, élévateur, entrée BST_IN = SYS_BAT par D10 ou CHG par D9,
+  EN = PS_EN rappelé à la masse par R35) : sa sortie SYS_P050 alimente le
+  SY8089 (3,3 V, EN relié à son entrée, donc toujours actif). La fiche du
+  SY7088 annonce « Load disconnect during shutdown » : à l'arrêt, la sortie
+  est déconnectée de l'entrée. La piste d'un passage de la batterie par
+  l'élévateur arrêté est donc écartée.
+- **M5Stack** : M5Unified (base d'UIFlow 2) éteint le CoreInk par cinq
+  impulsions du GPIO 12 (0 puis 1), puis une **veille profonde** sans
+  réveil ; l'ancienne bibliothèque M5Core-Ink appelle la veille profonde
+  avant même de mettre le GPIO 12 à 0. Dans les deux cas, la coupure a
+  lieu pendant la veille profonde, broches libérées : ils ne rencontrent
+  pas le défaut, ou le masquent (une carte restée alimentée dort).
 
 ### Chargeur et état de charge (page « CHARGER » du schéma)
 

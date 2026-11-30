@@ -102,6 +102,7 @@ static void turn_off(void)
         vTaskDelay(pdMS_TO_TICKS(10));
     }
     vTaskDelay(pdMS_TO_TICKS(1000));
+    power_off_failed();
     ESP_LOGI(TAG, "toujours alimentée (USB) : retour en veille");
     ktimer_init(&rtc.timer);
     /* Comme après une coupure : premier affichage complet (INK-20). */
