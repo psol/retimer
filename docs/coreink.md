@@ -214,25 +214,23 @@ fonctionnement décrit est une **lecture Claude**, non testée.
   (schéma, lecture Claude du 29/11/2026). Avec R33, elle fait conduire Q5 tant
   que l'USB est branché : c'est ce qui garde la carte allumée sur USB. Aucun
   GPIO ne la lit : le GPIO 12 est derrière la diode D14.
-- **Alimentation fantôme de USB_5V** (lecture Claude du 30/11/2026, à
-  confirmer par l'essai N1 de docs/verifications-carte.md) : la CP2104 (U2)
-  est alimentée par USB_5V seulement (VBUS et REGIN sur USB_5V, VDD et VIO
-  sur son régulateur interne). Sur batterie, la sortie série de l'ESP32
-  (GPIO 1, au repos à 1, par R22) entre dans sa broche RXD et peut
-  l'alimenter par ses protections, puis remonter USB_5V par son régulateur.
-  Il suffit d'environ 2 V sur USB_5V pour mettre ~1 V sur la grille de Q5
-  (après D19 et le pont R51/R33), et Q5 n'a qu'environ 40 µA à absorber
-  (R32) pour tenir PWR_TRIG bas. Cela expliquerait l'extinction manquée en
-  fonctionnement (M6, M7). `power_off` libère donc le GPIO 1 avant de
-  couper : la carte se coupe alors (essai N1, 30/11/2026).
-- **Rallumage après la coupure par le firmware** : coupée pendant que
-  l'ESP32 tourne, la carte ne se rallumait plus par le bouton marche,
-  seulement par un Reset appuyé en tenant le bouton marche ; coupée par
-  Reset, elle se rallume normalement (essai N1). L'ESP32 restait donc
-  bloqué, sans remise à zéro quand l'alimentation revenait (cause non
-  mesurée : le 3,3 V ne retomberait pas à zéro). `power_off` finit donc
-  par une veille profonde réveillée par le bouton marche (ext1), comme
-  M5Stack (essai N3).
+- **Extinction par le logiciel, sur batterie** (essais M7 et N1 à N3,
+  30/11/2026, mesures de Benoît sur la broche 3V3 du bus arrière) :
+  - mettre le GPIO 12 à 0 pendant que l'ESP32 tourne **ne coupe pas** la
+    carte : le 3,3 V reste à 3,3 V. Libérer aussi la sortie série (GPIO 1)
+    n'y change rien, et l'ESP32 reste alors bloqué : le bouton marche ne le
+    relance plus, seul un Reset le fait ;
+  - un Reset coupe la carte (3,3 V à 0) : l'ESP32 en réinitialisation ne
+    pilote plus aucune broche ;
+  - mettre le GPIO 12 à 0 puis entrer en **veille profonde** coupe la carte
+    (3,3 V à 0), et le bouton marche la rallume (N3).
+  - Conclusion : une broche encore pilotée par l'ESP32 en marche tient la
+    carte sous tension, par un chemin non identifié. Lecture Claude du
+    schéma, non vérifiée : la puce USB CP2104 (U2), alimentée seulement
+    par USB_5V, serait alimentée par ses broches reliées à l'ESP32 (RXD,
+    DTR, RTS) et remonterait USB_5V, qui fait conduire Q5 par D19 et R51.
+    `power_off` finit donc par une veille profonde, réveillée par le
+    bouton marche (ext1), comme M5Stack.
 - **SY7088** (U5, élévateur, entrée BST_IN = SYS_BAT par D10 ou CHG par D9,
   EN = PS_EN rappelé à la masse par R35) : sa sortie SYS_P050 alimente le
   SY8089 (3,3 V, EN relié à son entrée, donc toujours actif). La fiche du
@@ -243,8 +241,8 @@ fonctionnement décrit est une **lecture Claude**, non testée.
   impulsions du GPIO 12 (0 puis 1), puis une **veille profonde** sans
   réveil ; l'ancienne bibliothèque M5Core-Ink appelle la veille profonde
   avant même de mettre le GPIO 12 à 0. Dans les deux cas, la coupure a
-  lieu pendant la veille profonde, broches libérées : ils ne rencontrent
-  pas le défaut, ou le masquent (une carte restée alimentée dort).
+  lieu pendant la veille profonde, broches libérées : c'est ce qui la
+  rend effective (N3).
 
 ### Chargeur et état de charge (page « CHARGER » du schéma)
 
