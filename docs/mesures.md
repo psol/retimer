@@ -17,7 +17,7 @@ Sert à calibrer les seuils de l'indicateur de batterie (CST-11,
 | Cadence | 1 mesure par minute (60 s) |
 | Mesure au repos | charge coupée (Wi-Fi arrêté), 3 s d'attente, puis moyenne de 16 lectures espacées de 5 ms |
 | Mesure en charge | charge reprise, 2 s d'attente, puis moyenne de 16 lectures espacées de 5 ms |
-| Fin | tension au repos < 3300 mV (extinction par GPIO 12), ou 720 mesures (12 h) |
+| Fin | tension au repos < 3300 mV (extinction par GPIO 12 seul à l'époque, inefficace : voir Observations), ou 720 mesures (12 h) |
 | Stockage | journal en flash (NVS), réécrit à chaque mesure |
 | Résultat | 175 mesures, fin « seuil atteint » : environ 2 h 55 de décharge |
 | Relevé | USB, 115200 bauds, 70 s d'enregistrement (le journal y figure deux fois, identique) |
@@ -34,10 +34,11 @@ par ESP-IDF), qui lit environ 2,5 % trop haut (4,30 V sur USB pour 4,2 V).
   « DÉCHARGE / FINIE SUR USB », message dessiné seulement quand la carte est
   encore alimentée après l'extinction. Elle a donc continué à consommer
   (processeur à 240 MHz en attente), et la batterie est sans doute descendue
-  jusqu'à la coupure de sa protection. Cause non trouvée (piste : la ligne
-  INT de la BM8563, qui tient aussi l'alimentation ; voir
-  `docs/coreink.md`, section 4). L'application passe désormais en veille
-  profonde si l'extinction échoue.
+  jusqu'à la coupure de sa protection. Cause établie depuis (essais M7, N1
+  à N4, `docs/coreink.md`, section 3, « À retenir pour l'extinction ») : le
+  GPIO 12 à 0 ne coupe pas la carte tant que l'ESP32 tourne ; la BM8563 est
+  hors de cause. L'application éteint désormais par `power_off` (GPIO 12 à
+  0, puis veille profonde), qui coupe la carte sur batterie.
 - **Fin de courbe.** La tension tombe vite sous 3,7 V : 3 737 mV à la
   160e minute, 3 230 mV à la 175e.
 

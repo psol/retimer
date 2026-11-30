@@ -173,9 +173,33 @@ uint32_t power_battery_mv(void)
     return (uint32_t)((int64_t)mv * 251 / 51);
 }
 
+/*
+ * Sur batterie, le GPIO 12 à 0 ne coupe pas la carte tant que l'ESP32
+ * tourne : une broche encore pilotée la tient sous tension (piste : la
+ * puce USB alimentée par ses broches, qui remonte USB_5V et fait conduire Q5,
+ * docs/coreink.md, section 3). La carte repartait (M7), ou l'ESP32 restait
+ * bloqué une fois la sortie série libérée (N1), 30/11/2026. On termine donc, comme M5Unified et M5Core-Ink, par une
+ * veille profonde, broches libérées : la carte se coupe (3,3 V à 0, essai
+ * N3), et le bouton marche la rallume. Sur USB, la carte reste alimentée et
+ * le bouton marche (ext1) la réveille. La sortie série est libérée d'abord,
+ * par précaution.
+ */
+#define PIN_CONSOLE_TX 1
+
 void power_off(void)
 {
     ESP_LOGI(TAG, "extinction");
+    fflush(stdout);
+    uart_wait_tx_idle_polling(CONFIG_ESP_CONSOLE_UART_NUM);
+    gpio_reset_pin(PIN_CONSOLE_TX);
+    gpio_pullup_dis(PIN_CONSOLE_TX);
+    gpio_set_direction(PIN_CONSOLE_TX, GPIO_MODE_DISABLE);
+    gpio_deep_sleep_hold_dis();
     gpio_hold_dis(PIN_HOLD);
     gpio_set_level(PIN_HOLD, 0);
+
+    esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_ALL);
+    esp_sleep_enable_ext1_wakeup(1ULL << PIN_REMINDER,
+                                 ESP_EXT1_WAKEUP_ALL_LOW);
+    esp_deep_sleep_start();
 }

@@ -13,7 +13,8 @@
 typedef enum {
     /* Toutes les commandes réveillent ; RAM conservée. */
     POWER_LIGHT_SLEEP,
-    /* Seules la molette haut et bas réveillent ; seule la mémoire RTC reste. */
+    /* Seuls la molette haut et le bouton du rappel réveillent ; seule la
+     * mémoire RTC reste. */
     POWER_DEEP_SLEEP,
 } power_mode_t;
 
@@ -42,7 +43,11 @@ void power_sleep(int64_t wakeup_ms, power_mode_t mode);
 /* Tension de la batterie en millivolts (ERR-07). */
 uint32_t power_battery_mv(void);
 
-/* Extinction complète (GPIO 12 à 0). Sur USB, la carte reste alimentée. */
+/*
+ * Extinction complète (GPIO 12 à 0), sortie série libérée, puis veille
+ * profonde réveillée par le bouton marche. Ne rend pas la main. À appeler
+ * bouton relâché. Sur USB, la carte reste alimentée et dort jusqu'à l'appui.
+ */
 void power_off(void);
 
 #endif /* POWER_H */

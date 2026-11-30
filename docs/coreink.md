@@ -2,9 +2,10 @@
 
 Fiche rédigée le 23 novembre 2026, sans la carte, à partir de la documentation
 de M5Stack et du code de ses bibliothèques, puis corrigée d'après les
-vérifications sur la carte des 23 et 24 novembre 2026 (soirées 1 et 2). Elle sert d'entrée aux pilotes
-(`input`, `eink_display`, `signals`, `power`). Chaque information porte son
-degré de certitude :
+vérifications sur la carte des 23 et 24 novembre 2026 (soirées 1 et 2), puis
+complétée au fil des étapes jusqu'au 30 novembre 2026 (voir « Historique »
+ci-dessous). Elle sert d'entrée aux pilotes (`input`, `eink_display`,
+`signals`, `power`). Chaque information porte son degré de certitude :
 
 - **doc** : écrit dans la documentation officielle ;
 - **code** : déduit du code des bibliothèques de M5Stack, qui fonctionne sur
@@ -18,11 +19,28 @@ degré de certitude :
   24 novembre 2026 ;
 - **général** : connaissance générale des composants, non relue dans une
   source (à confirmer) ;
-- **carte** : mesuré ou observé sur la carte de Benoît (soirées 1 et 2) ;
+- **carte** : mesuré ou observé sur la carte de Benoît (soirées 1 et 2,
+  puis essais des étapes suivantes, datés) ;
 - **à vérifier** : hypothèse, à confirmer sur la carte (voir
   [verifications-carte.md](verifications-carte.md)).
 
 Sources en fin de fiche.
+
+### Historique
+
+- 23/11/2026 : première version, sans la carte ; corrections après la
+  soirée 1 (boutons, LED, dérive de l'horloge).
+- 24/11/2026 : soirée 2 (maintien du GPIO 12 en veille profonde, B13) ;
+  schéma des pages RTC et alimentation lu par Benoît, consommation
+  calculée, écran (durée de vie, températures) ; la BM8563 n'est pas une
+  mémoire.
+- 29/11/2026 : liens vers EINK.md (logique d'affichage, INK-xx) ; chargeur
+  et état de charge lus sur le schéma.
+- 30/11/2026 : indicateur de batterie et seuils calibrés sur une décharge
+  (étape 8) ; **extinction** : le GPIO 12 à 0 seul ne coupe pas la carte en
+  marche, il faut finir par une veille profonde (section 3, « À retenir
+  pour l'extinction », essais M7 et N1 à N4) ; pratique de M5Stack ; SY7088
+  écarté.
 
 ## 1. Brochage
 
@@ -33,7 +51,7 @@ Sources en fin de fiche.
 | 39 | Molette bas (bouton C) | entrée, actif bas | doc, code | Idem. |
 | 5 | Bouton utilisateur (« EXT », « top button » dans M5Unified), **au-dessus de l'écran** | entrée, actif bas | carte (23/11/2026) | **Pas un GPIO RTC** : ne peut pas réveiller de la veille profonde (voir 4). Inutilisé par Retimer. |
 | 27 | Bouton marche (« PWR »), **sous la molette** | entrée, actif bas | carte (23/11/2026) | GPIO RTC. Le même bouton allume la carte par le circuit d'alimentation (schéma : S1, D5, D6). Retimer s'en sert aussi pour le rappel (CLAUDE.md). |
-| 12 | Maintien de l'alimentation (« HOLD ») | sortie | doc, code, schéma (Benoît) | À mettre à 1 dès le démarrage, sinon la carte s'éteint quand on relâche le bouton marche. À 0 : extinction complète (sur batterie). Commande la grille de Q5 par la diode D14 (voir 3, « Circuit d'alimentation »). Broche de configuration (MTDI) de l'ESP32 : la diode D14 l'isole du circuit (lecture Claude) ; le réveil marche depuis la correction du maintien (carte, B13 résolu). |
+| 12 | Maintien de l'alimentation (« HOLD ») | sortie | doc, code, schéma (Benoît) | À mettre à 1 dès le démarrage, sinon la carte s'éteint quand on relâche le bouton marche. À 0 puis veille profonde : extinction complète sur batterie ; à 0 seul, la carte reste alimentée (voir 3, « À retenir pour l'extinction »). Commande la grille de Q5 par la diode D14 (voir 3, « Circuit d'alimentation »). Broche de configuration (MTDI) de l'ESP32 : la diode D14 l'isole du circuit (lecture Claude) ; le réveil marche depuis la correction du maintien (carte, B13 résolu). |
 | 2 | Buzzer | sortie MLI | doc, code | Piloté par un transistor S8050 (Q1, schéma). M5Stack le commande par une fréquence (LEDC), donc buzzer **passif** : à vérifier. |
 | 10 | LED verte | sortie | doc, code | Active à l'état bas (vérifié, B7). Emplacement sur le boîtier peu visible (CLAUDE.md). |
 | 35 | Mesure de la batterie | entrée analogique (ADC1, canal 7) | code, schéma (Benoît) | Pont diviseur 20 kΩ / 5,1 kΩ (R41, R42) : V_bat = V_adc × 25,1 / 5,1. Le pont est alimenté **derrière Q4** (schéma, Benoît) : il consomme environ 170 µA seulement carte allumée, veille profonde comprise, et rien carte éteinte (voir 6). |
@@ -180,8 +198,11 @@ Benoît, 29/11/2026).
 - Allumage : appui long sur le bouton marche latéral (doc). Le logiciel doit
   alors mettre le GPIO 12 à 1 pour garder l'alimentation.
 - Extinction : bouton de réinitialisation à l'arrière, ou par logiciel en
-  mettant le GPIO 12 à 0 (doc). Sur USB, la carte reste alimentée. Retimer
-  s'éteint quand on maintient le bouton marche (`POWER_OFF_HOLD_MS`, 3 s).
+  mettant le GPIO 12 à 0 (doc). **Sur la carte, le GPIO 12 à 0 seul ne
+  suffit pas** : il faut ensuite entrer en veille profonde (essais du
+  30/11/2026, voir plus bas « À retenir pour l'extinction »). Sur USB, la
+  carte reste alimentée. Retimer s'éteint quand on maintient le bouton
+  marche (`POWER_OFF_HOLD_MS`, 3 s).
 - Sur USB, la mesure de la batterie donne 4,29 à 4,33 V (carte, 23/11/2026).
 - **Mesure de la batterie** : ADC1 canal 7 (GPIO 35), atténuation 11 dB,
   V_bat = V_adc × 25,1 / 5,1 (code M5Unified, cohérent avec R41 et R42 du
@@ -214,6 +235,64 @@ fonctionnement décrit est une **lecture Claude**, non testée.
   (schéma, lecture Claude du 29/11/2026). Avec R33, elle fait conduire Q5 tant
   que l'USB est branché : c'est ce qui garde la carte allumée sur USB. Aucun
   GPIO ne la lit : le GPIO 12 est derrière la diode D14.
+- **À retenir pour l'extinction** (établi sur la carte le 30/11/2026,
+  essais M7 et N1 à N4 de docs/verifications-carte.md ; ne pas refaire) :
+  1. Séquence qui marche (`power_off`, components/power/power.c) : bouton
+     relâché, écran mis en sommeil, GPIO 12 à 0 (maintien `gpio_hold`
+     désactivé), puis **veille profonde** réveillée par le bouton marche
+     (ext1, GPIO 27). Sur batterie, le 3,3 V tombe à 0 ; le bouton marche
+     rallume la carte (démarrage à froid).
+  2. À ne pas faire : couper par le GPIO 12 et continuer à tourner. La carte
+     reste alimentée (3,3 V), et selon le firmware elle repart (M7) ou
+     l'ESP32 se bloque, au point que le bouton marche ne le relance plus
+     (N1). Seul un Reset en sort.
+  3. Le bouton marche doit être relâché avant la veille profonde : tenu, il
+     tient lui-même PWR_TRIG bas, et réveillerait aussitôt la veille.
+  4. Sur USB, la carte reste alimentée : elle dort (écran « ÉTEINT ») et le
+     bouton marche la réveille. Aucun GPIO ne sait si l'USB est branché.
+  5. Pistes écartées : élévateur SY7088 (déconnexion à l'arrêt, fiche
+     technique), ligne INT de la BM8563 (inactive, registre de contrôle 2 à
+     0x00), bouton tenu (attente du relâchement sans effet).
+  6. Vérifier une coupure sans démonter : tension entre la broche 6 (3V3)
+     et la broche 1 (GND) du bus à 16 broches à l'arrière ; BAT en broche 2.
+     Un Reset coupe aussi la carte sur batterie (3,3 V à 0). Coupée par
+     Reset pendant une mesure, l'écran a montré un texte noir qui « grise »
+     (pixels en partie changés) : l'écran perd son alimentation sans avoir
+     été mis en sommeil (observation de Benoît, 30/11/2026, sans
+     conséquence).
+- **Extinction par le logiciel, sur batterie** (essais M7 et N1 à N4,
+  30/11/2026, mesures de Benoît sur la broche 3V3 du bus arrière) :
+  - mettre le GPIO 12 à 0 pendant que l'ESP32 tourne **ne coupe pas** la
+    carte : le 3,3 V reste à 3,3 V. Libérer aussi la sortie série (GPIO 1)
+    n'y change rien, et l'ESP32 reste alors bloqué : le bouton marche ne le
+    relance plus, seul un Reset le fait ;
+  - un Reset coupe la carte (3,3 V à 0) : l'ESP32 en réinitialisation ne
+    pilote plus aucune broche ;
+  - mettre le GPIO 12 à 0 puis entrer en **veille profonde** coupe la carte
+    (3,3 V à 0), et le bouton marche la rallume (N3).
+  - Conclusion : une broche encore pilotée par l'ESP32 en marche tient la
+    carte sous tension, par un chemin non identifié. Lecture Claude du
+    schéma, non vérifiée : la puce USB (CP2104, U2, sur le schéma ; WCH
+    CH9102 sur la carte de Benoît, dont le schéma n'est pas connu),
+    alimentée seulement par USB_5V, serait alimentée par ses broches
+    reliées à l'ESP32 (RXD, DTR, RTS) et remonterait USB_5V, qui fait
+    conduire Q5 par D19 et R51. Sous la forme « GPIO 1 seul », la piste est
+    infirmée par N1. `power_off` finit donc par une veille profonde, comme
+    M5Stack. Sur batterie, c'est le circuit d'alimentation (bouton marche →
+    PWR_TRIG) qui rallume la carte coupée ; le réveil ext1 par le bouton
+    marche ne sert que si la carte est restée alimentée (USB).
+- **SY7088** (U5, élévateur, entrée BST_IN = SYS_BAT par D10 ou CHG par D9,
+  EN = PS_EN rappelé à la masse par R35) : sa sortie SYS_P050 alimente le
+  SY8089 (3,3 V, EN relié à son entrée, donc toujours actif). La fiche du
+  SY7088 annonce « Load disconnect during shutdown » : à l'arrêt, la sortie
+  est déconnectée de l'entrée. La piste d'un passage de la batterie par
+  l'élévateur arrêté est donc écartée.
+- **M5Stack** : M5Unified (base d'UIFlow 2) éteint le CoreInk par cinq
+  impulsions du GPIO 12 (0 puis 1), puis une **veille profonde** sans
+  réveil ; l'ancienne bibliothèque M5Core-Ink appelle la veille profonde
+  avant même de mettre le GPIO 12 à 0. Dans les deux cas, la coupure a
+  lieu pendant la veille profonde, broches libérées : c'est ce qui la
+  rend effective (N3).
 
 ### Chargeur et état de charge (page « CHARGER » du schéma)
 
@@ -245,7 +324,7 @@ C'est le point le plus délicat, et la documentation n'en dit presque rien.
 |---|---|---|---|
 | Veille légère | ~0,8 mA | minuterie, **n'importe quel GPIO** (niveau) | conservée |
 | Veille profonde | ~10 µA | minuterie, GPIO RTC seulement (`ext0` : une broche ; `ext1` : plusieurs broches, réveil si **toutes** à 0 ou si une à 1) | perdue, sauf la mémoire RTC (8 Ko) |
-| Extinction (GPIO 12 à 0) | 0 pour l'ESP32 (la BM8563 reste alimentée par SYS_BAT) | bouton marche ; alarme de la BM8563 par `PWR_TRIG` (schéma, **à tester**) | perdue |
+| Extinction (GPIO 12 à 0, puis veille profonde : section 3) | 0 pour l'ESP32 (la BM8563 reste alimentée par SYS_BAT) | bouton marche ; alarme de la BM8563 par `PWR_TRIG` (schéma, **à tester**) | perdue |
 
 La consommation du reste de la carte (régulateur, pont diviseur de la batterie,
 tirages) s'ajoute et pèse plus que celle de l'ESP32 en veille profonde : voir 6.
@@ -274,8 +353,10 @@ Stratégie retenue pour le premier jet (`power`) :
   rappel doit marcher) : veille légère entre deux réveils programmés ;
 - en **Veille** (aucun décompte) : veille profonde, réveil par la molette haut
   ou le bouton du rappel ; l'état tient dans la mémoire RTC ;
-- l'extinction complète, avec réveil par la BM8563, viendra après mesure
-  (CLAUDE.md ; options et réserves ci-dessous, « La BM8563 »).
+- l'extinction complète par le bouton marche maintenu 3 s finit par une
+  veille profonde (section 3, « À retenir pour l'extinction ») ; le réveil
+  périodique par la BM8563 depuis l'extinction est une piste non retenue à
+  ce jour (CLAUDE.md ; options et réserves ci-dessous, « La BM8563 »).
 
 Si la veille légère consomme trop pendant les décomptes, deux pistes : lire le
 bouton du rappel uniquement aux réveils programmés (appui long nécessaire), ou
@@ -357,7 +438,8 @@ lue**) :
    I²C.
 3. **Réveil depuis l'extinction complète** : INT à 0 → D13 → PWR_TRIG bas →
    Q4 conduit → les convertisseurs démarrent (voir 3). **Faisable sur le
-   papier ; jamais testé.**
+   papier ; jamais testé.** L'extinction elle-même doit finir par une veille
+   profonde (section 3, « À retenir pour l'extinction »).
 
 Le mode « CLKOUT + interruption » n'existe pas sur cette carte.
 
