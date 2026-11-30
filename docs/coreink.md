@@ -255,7 +255,11 @@ fonctionnement décrit est une **lecture Claude**, non testée.
      0x00), bouton tenu (attente du relâchement sans effet).
   6. Vérifier une coupure sans démonter : tension entre la broche 6 (3V3)
      et la broche 1 (GND) du bus à 16 broches à l'arrière ; BAT en broche 2.
-     Un Reset coupe aussi la carte sur batterie (3,3 V à 0).
+     Un Reset coupe aussi la carte sur batterie (3,3 V à 0). Coupée par
+     Reset pendant une mesure, l'écran a montré un texte noir qui « grise »
+     (pixels en partie changés) : l'écran perd son alimentation sans avoir
+     été mis en sommeil (observation de Benoît, 30/11/2026, sans
+     conséquence).
 - **Extinction par le logiciel, sur batterie** (essais M7 et N1 à N4,
   30/11/2026, mesures de Benoît sur la broche 3V3 du bus arrière) :
   - mettre le GPIO 12 à 0 pendant que l'ESP32 tourne **ne coupe pas** la
@@ -268,11 +272,15 @@ fonctionnement décrit est une **lecture Claude**, non testée.
     (3,3 V à 0), et le bouton marche la rallume (N3).
   - Conclusion : une broche encore pilotée par l'ESP32 en marche tient la
     carte sous tension, par un chemin non identifié. Lecture Claude du
-    schéma, non vérifiée : la puce USB CP2104 (U2), alimentée seulement
-    par USB_5V, serait alimentée par ses broches reliées à l'ESP32 (RXD,
-    DTR, RTS) et remonterait USB_5V, qui fait conduire Q5 par D19 et R51.
-    `power_off` finit donc par une veille profonde, réveillée par le
-    bouton marche (ext1), comme M5Stack.
+    schéma, non vérifiée : la puce USB (CP2104, U2, sur le schéma ; WCH
+    CH9102 sur la carte de Benoît, dont le schéma n'est pas connu),
+    alimentée seulement par USB_5V, serait alimentée par ses broches
+    reliées à l'ESP32 (RXD, DTR, RTS) et remonterait USB_5V, qui fait
+    conduire Q5 par D19 et R51. Sous la forme « GPIO 1 seul », la piste est
+    infirmée par N1. `power_off` finit donc par une veille profonde, comme
+    M5Stack. Sur batterie, c'est le circuit d'alimentation (bouton marche →
+    PWR_TRIG) qui rallume la carte coupée ; le réveil ext1 par le bouton
+    marche ne sert que si la carte est restée alimentée (USB).
 - **SY7088** (U5, élévateur, entrée BST_IN = SYS_BAT par D10 ou CHG par D9,
   EN = PS_EN rappelé à la masse par R35) : sa sortie SYS_P050 alimente le
   SY8089 (3,3 V, EN relié à son entrée, donc toujours actif). La fiche du
@@ -345,8 +353,10 @@ Stratégie retenue pour le premier jet (`power`) :
   rappel doit marcher) : veille légère entre deux réveils programmés ;
 - en **Veille** (aucun décompte) : veille profonde, réveil par la molette haut
   ou le bouton du rappel ; l'état tient dans la mémoire RTC ;
-- l'extinction complète, avec réveil par la BM8563, viendra après mesure
-  (CLAUDE.md ; options et réserves ci-dessous, « La BM8563 »).
+- l'extinction complète par le bouton marche maintenu 3 s finit par une
+  veille profonde (section 3, « À retenir pour l'extinction ») ; le réveil
+  périodique par la BM8563 depuis l'extinction est une piste non retenue à
+  ce jour (CLAUDE.md ; options et réserves ci-dessous, « La BM8563 »).
 
 Si la veille légère consomme trop pendant les décomptes, deux pistes : lire le
 bouton du rappel uniquement aux réveils programmés (appui long nécessaire), ou

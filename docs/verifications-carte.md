@@ -259,10 +259,12 @@ charge, en flash. Sous 3 300 mV au repos, elle s'éteint d'elle-même.
 
 Suite de M7. Piste (lecture Claude du schéma, 30/11/2026, docs/coreink.md,
 section 3) : la sortie série de l'ESP32 (GPIO 1, au repos à 1) alimente la
-puce USB CP2104 par sa broche RXD ; la CP2104 remonte USB_5V, qui fait
+puce USB (CP2104 sur le schéma, CH9102 sur la carte de Benoît) par sa
+broche RXD ; la puce remonte USB_5V, qui fait
 conduire Q5 par D19 et R51 et tient la carte allumée. L'élévateur SY7088 est
 écarté : sa fiche annonce une déconnexion de la sortie à l'arrêt. Correction
 essayée : `power_off` libère le GPIO 1 avant de mettre le GPIO 12 à 0.
+Infirmée par N1 (la carte reste alimentée) ; correction retenue : N3.
 
 | # | Étape | Questions | Résultat |
 |---|---|---|---|

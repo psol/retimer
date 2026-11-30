@@ -13,7 +13,8 @@
 typedef enum {
     /* Toutes les commandes réveillent ; RAM conservée. */
     POWER_LIGHT_SLEEP,
-    /* Seules la molette haut et bas réveillent ; seule la mémoire RTC reste. */
+    /* Seuls la molette haut et le bouton du rappel réveillent ; seule la
+     * mémoire RTC reste. */
     POWER_DEEP_SLEEP,
 } power_mode_t;
 
