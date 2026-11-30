@@ -2,9 +2,10 @@
 
 Fiche rédigée le 23 novembre 2026, sans la carte, à partir de la documentation
 de M5Stack et du code de ses bibliothèques, puis corrigée d'après les
-vérifications sur la carte des 23 et 24 novembre 2026 (soirées 1 et 2). Elle sert d'entrée aux pilotes
-(`input`, `eink_display`, `signals`, `power`). Chaque information porte son
-degré de certitude :
+vérifications sur la carte des 23 et 24 novembre 2026 (soirées 1 et 2), puis
+complétée au fil des étapes jusqu'au 30 novembre 2026 (voir « Historique »
+ci-dessous). Elle sert d'entrée aux pilotes (`input`, `eink_display`,
+`signals`, `power`). Chaque information porte son degré de certitude :
 
 - **doc** : écrit dans la documentation officielle ;
 - **code** : déduit du code des bibliothèques de M5Stack, qui fonctionne sur
@@ -18,11 +19,28 @@ degré de certitude :
   24 novembre 2026 ;
 - **général** : connaissance générale des composants, non relue dans une
   source (à confirmer) ;
-- **carte** : mesuré ou observé sur la carte de Benoît (soirées 1 et 2) ;
+- **carte** : mesuré ou observé sur la carte de Benoît (soirées 1 et 2,
+  puis essais des étapes suivantes, datés) ;
 - **à vérifier** : hypothèse, à confirmer sur la carte (voir
   [verifications-carte.md](verifications-carte.md)).
 
 Sources en fin de fiche.
+
+### Historique
+
+- 23/11/2026 : première version, sans la carte ; corrections après la
+  soirée 1 (boutons, LED, dérive de l'horloge).
+- 24/11/2026 : soirée 2 (maintien du GPIO 12 en veille profonde, B13) ;
+  schéma des pages RTC et alimentation lu par Benoît, consommation
+  calculée, écran (durée de vie, températures) ; la BM8563 n'est pas une
+  mémoire.
+- 29/11/2026 : liens vers EINK.md (logique d'affichage, INK-xx) ; chargeur
+  et état de charge lus sur le schéma.
+- 30/11/2026 : indicateur de batterie et seuils calibrés sur une décharge
+  (étape 8) ; **extinction** : le GPIO 12 à 0 seul ne coupe pas la carte en
+  marche, il faut finir par une veille profonde (section 3, « À retenir
+  pour l'extinction », essais M7 et N1 à N4) ; pratique de M5Stack ; SY7088
+  écarté.
 
 ## 1. Brochage
 
@@ -33,7 +51,7 @@ Sources en fin de fiche.
 | 39 | Molette bas (bouton C) | entrée, actif bas | doc, code | Idem. |
 | 5 | Bouton utilisateur (« EXT », « top button » dans M5Unified), **au-dessus de l'écran** | entrée, actif bas | carte (23/11/2026) | **Pas un GPIO RTC** : ne peut pas réveiller de la veille profonde (voir 4). Inutilisé par Retimer. |
 | 27 | Bouton marche (« PWR »), **sous la molette** | entrée, actif bas | carte (23/11/2026) | GPIO RTC. Le même bouton allume la carte par le circuit d'alimentation (schéma : S1, D5, D6). Retimer s'en sert aussi pour le rappel (CLAUDE.md). |
-| 12 | Maintien de l'alimentation (« HOLD ») | sortie | doc, code, schéma (Benoît) | À mettre à 1 dès le démarrage, sinon la carte s'éteint quand on relâche le bouton marche. À 0 : extinction complète (sur batterie). Commande la grille de Q5 par la diode D14 (voir 3, « Circuit d'alimentation »). Broche de configuration (MTDI) de l'ESP32 : la diode D14 l'isole du circuit (lecture Claude) ; le réveil marche depuis la correction du maintien (carte, B13 résolu). |
+| 12 | Maintien de l'alimentation (« HOLD ») | sortie | doc, code, schéma (Benoît) | À mettre à 1 dès le démarrage, sinon la carte s'éteint quand on relâche le bouton marche. À 0 puis veille profonde : extinction complète sur batterie ; à 0 seul, la carte reste alimentée (voir 3, « À retenir pour l'extinction »). Commande la grille de Q5 par la diode D14 (voir 3, « Circuit d'alimentation »). Broche de configuration (MTDI) de l'ESP32 : la diode D14 l'isole du circuit (lecture Claude) ; le réveil marche depuis la correction du maintien (carte, B13 résolu). |
 | 2 | Buzzer | sortie MLI | doc, code | Piloté par un transistor S8050 (Q1, schéma). M5Stack le commande par une fréquence (LEDC), donc buzzer **passif** : à vérifier. |
 | 10 | LED verte | sortie | doc, code | Active à l'état bas (vérifié, B7). Emplacement sur le boîtier peu visible (CLAUDE.md). |
 | 35 | Mesure de la batterie | entrée analogique (ADC1, canal 7) | code, schéma (Benoît) | Pont diviseur 20 kΩ / 5,1 kΩ (R41, R42) : V_bat = V_adc × 25,1 / 5,1. Le pont est alimenté **derrière Q4** (schéma, Benoît) : il consomme environ 170 µA seulement carte allumée, veille profonde comprise, et rien carte éteinte (voir 6). |
