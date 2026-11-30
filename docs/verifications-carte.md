@@ -233,11 +233,11 @@ quoi regarder pendant l'essai.
 
 | # | Faire | Attendu | Résultat |
 |---|---|---|---|
-| M1 | Sur USB, depuis la Veille, régler la globale (quelques crans). Regarder le coin haut droit, et le journal. L'icône est-elle nette, à la hauteur de la jauge ? | Icône pleine (trois segments), à droite de la jauge, même hauteur ; journal : « batterie 4 2xx-4 3xx mV, niveau 4 ». | |
-| M2 | Laisser finir ou ramener la globale à zéro, jusqu'au message de veille. | Pas d'icône en Veille. | |
-| M3 | Sur USB, globale 3 min sans toucher, en regardant le journal à chaque mesure (une par minute). L'icône change-t-elle ? Y a-t-il une mise à jour de l'écran due à la seule mesure ? | Icône inchangée ; aucune mise à jour en plus de celles du décompte (une image inchangée n'est pas envoyée). | |
+| M1 | Sur USB, depuis la Veille, régler la globale (quelques crans). Regarder le coin haut droit, et le journal. L'icône est-elle nette, à la hauteur de la jauge ? | Icône pleine (trois segments), à droite de la jauge, même hauteur ; journal : « batterie 4 2xx-4 3xx mV, niveau 4 ». | OK (30/11/2026) : trois segments, nets, à la hauteur de la jauge ; dessin assez différent de la jauge pour ne pas les confondre (Benoît). Journal : « batterie 4050 mV, niveau 4 » (sur USB, batterie en charge après la décharge). |
+| M2 | Laisser finir ou ramener la globale à zéro, jusqu'au message de veille. | Pas d'icône en Veille. | OK (30/11/2026). Doublon du test sur l'hôte `test_CMD_08_INK_53_no_battery_in_idle` (remarque de Benoît). |
+| M3 | Sur USB, globale 3 min sans toucher, en regardant le journal à chaque mesure (une par minute). L'icône change-t-elle ? Y a-t-il une mise à jour de l'écran due à la seule mesure ? | Icône inchangée ; aucune mise à jour en plus de celles du décompte (une image inchangée n'est pas envoyée). | Non fait : couvert sur l'hôte (hystérésis, `test_CMD_08_INK_53_battery_level_hysteresis` ; image inchangée non envoyée, tests INK-20 de l'étape 7). |
 | M4 | Débrancher l'USB (sur batterie, la carte ne redémarre pas), régler une globale. Regarder l'icône. | Une icône est affichée (niveau selon la charge, sans doute pleine ou 66 %) ; noter le niveau. Pas de journal sur batterie. | |
-| M5 | Facultatif : pendant l'alerte de fin (écran inversé), regarder l'icône. | Icône inversée avec le reste de l'écran, segments en blanc. | |
+| M5 | Facultatif : pendant l'alerte de fin (écran inversé), regarder l'icône. | Icône inversée avec le reste de l'écran, segments en blanc. | Non fait : couvert sur l'hôte (`test_CMD_08_INK_52_battery_in_every_state_but_idle`). |
 
 ### Décharge pour calibrer les seuils (M6)
 

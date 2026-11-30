@@ -90,6 +90,17 @@ static void turn_off(void)
     rtc.displayed = image;
     eink_sleep();
     power_off();
+    /*
+     * Le bouton tenu tire lui-même PWR_TRIG vers le bas et garde la carte
+     * alimentée (docs/coreink.md, section 3) : la coupure n'a lieu qu'au
+     * relâchement. On l'attend (10 s au plus) avant de conclure qu'on est
+     * sur USB (essai M7, 30/11/2026).
+     */
+    for (int i = 0; i < 1000 &&
+                    (input_hw_read() & INPUT_MASK(BUTTON_REMINDER)) != 0;
+         i++) {
+        vTaskDelay(pdMS_TO_TICKS(10));
+    }
     vTaskDelay(pdMS_TO_TICKS(1000));
     ESP_LOGI(TAG, "toujours alimentée (USB) : retour en veille");
     ktimer_init(&rtc.timer);
