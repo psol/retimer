@@ -180,8 +180,11 @@ Benoît, 29/11/2026).
 - Allumage : appui long sur le bouton marche latéral (doc). Le logiciel doit
   alors mettre le GPIO 12 à 1 pour garder l'alimentation.
 - Extinction : bouton de réinitialisation à l'arrière, ou par logiciel en
-  mettant le GPIO 12 à 0 (doc). Sur USB, la carte reste alimentée. Retimer
-  s'éteint quand on maintient le bouton marche (`POWER_OFF_HOLD_MS`, 3 s).
+  mettant le GPIO 12 à 0 (doc). **Sur la carte, le GPIO 12 à 0 seul ne
+  suffit pas** : il faut ensuite entrer en veille profonde (essais du
+  30/11/2026, voir plus bas « À retenir pour l'extinction »). Sur USB, la
+  carte reste alimentée. Retimer s'éteint quand on maintient le bouton
+  marche (`POWER_OFF_HOLD_MS`, 3 s).
 - Sur USB, la mesure de la batterie donne 4,29 à 4,33 V (carte, 23/11/2026).
 - **Mesure de la batterie** : ADC1 canal 7 (GPIO 35), atténuation 11 dB,
   V_bat = V_adc × 25,1 / 5,1 (code M5Unified, cohérent avec R41 et R42 du
@@ -214,6 +217,27 @@ fonctionnement décrit est une **lecture Claude**, non testée.
   (schéma, lecture Claude du 29/11/2026). Avec R33, elle fait conduire Q5 tant
   que l'USB est branché : c'est ce qui garde la carte allumée sur USB. Aucun
   GPIO ne la lit : le GPIO 12 est derrière la diode D14.
+- **À retenir pour l'extinction** (établi sur la carte le 30/11/2026,
+  essais M7 et N1 à N4 de docs/verifications-carte.md ; ne pas refaire) :
+  1. Séquence qui marche (`power_off`, components/power/power.c) : bouton
+     relâché, écran mis en sommeil, GPIO 12 à 0 (maintien `gpio_hold`
+     désactivé), puis **veille profonde** réveillée par le bouton marche
+     (ext1, GPIO 27). Sur batterie, le 3,3 V tombe à 0 ; le bouton marche
+     rallume la carte (démarrage à froid).
+  2. À ne pas faire : couper par le GPIO 12 et continuer à tourner. La carte
+     reste alimentée (3,3 V), et selon le firmware elle repart (M7) ou
+     l'ESP32 se bloque, au point que le bouton marche ne le relance plus
+     (N1). Seul un Reset en sort.
+  3. Le bouton marche doit être relâché avant la veille profonde : tenu, il
+     tient lui-même PWR_TRIG bas, et réveillerait aussitôt la veille.
+  4. Sur USB, la carte reste alimentée : elle dort (écran « ÉTEINT ») et le
+     bouton marche la réveille. Aucun GPIO ne sait si l'USB est branché.
+  5. Pistes écartées : élévateur SY7088 (déconnexion à l'arrêt, fiche
+     technique), ligne INT de la BM8563 (inactive, registre de contrôle 2 à
+     0x00), bouton tenu (attente du relâchement sans effet).
+  6. Vérifier une coupure sans démonter : tension entre la broche 6 (3V3)
+     et la broche 1 (GND) du bus à 16 broches à l'arrière ; BAT en broche 2.
+     Un Reset coupe aussi la carte sur batterie (3,3 V à 0).
 - **Extinction par le logiciel, sur batterie** (essais M7 et N1 à N3,
   30/11/2026, mesures de Benoît sur la broche 3V3 du bus arrière) :
   - mettre le GPIO 12 à 0 pendant que l'ESP32 tourne **ne coupe pas** la
@@ -274,7 +298,7 @@ C'est le point le plus délicat, et la documentation n'en dit presque rien.
 |---|---|---|---|
 | Veille légère | ~0,8 mA | minuterie, **n'importe quel GPIO** (niveau) | conservée |
 | Veille profonde | ~10 µA | minuterie, GPIO RTC seulement (`ext0` : une broche ; `ext1` : plusieurs broches, réveil si **toutes** à 0 ou si une à 1) | perdue, sauf la mémoire RTC (8 Ko) |
-| Extinction (GPIO 12 à 0) | 0 pour l'ESP32 (la BM8563 reste alimentée par SYS_BAT) | bouton marche ; alarme de la BM8563 par `PWR_TRIG` (schéma, **à tester**) | perdue |
+| Extinction (GPIO 12 à 0, puis veille profonde : section 3) | 0 pour l'ESP32 (la BM8563 reste alimentée par SYS_BAT) | bouton marche ; alarme de la BM8563 par `PWR_TRIG` (schéma, **à tester**) | perdue |
 
 La consommation du reste de la carte (régulateur, pont diviseur de la batterie,
 tirages) s'ajoute et pèse plus que celle de l'ESP32 en veille profonde : voir 6.
@@ -386,7 +410,8 @@ lue**) :
    I²C.
 3. **Réveil depuis l'extinction complète** : INT à 0 → D13 → PWR_TRIG bas →
    Q4 conduit → les convertisseurs démarrent (voir 3). **Faisable sur le
-   papier ; jamais testé.**
+   papier ; jamais testé.** L'extinction elle-même doit finir par une veille
+   profonde (section 3, « À retenir pour l'extinction »).
 
 Le mode « CLKOUT + interruption » n'existe pas sur cette carte.
 
