@@ -266,8 +266,8 @@ essayée : `power_off` libère le GPIO 1 avant de mettre le GPIO 12 à 0.
 
 | # | Étape | Questions | Résultat |
 |---|---|---|---|
-| N1 | Firmware corrigé, batterie chargée, USB débranché : régler une globale, maintenir 3 s le bouton sous la molette, relâcher. Attendre 1 min, puis appuyer brièvement sur la molette, puis sur le bouton marche. | « ÉTEINT » reste affiché ; la molette ne fait rien ; le bouton marche rallume la carte (écran de veille, démarrage à froid). Si la carte revient à l'écran de veille seule, la piste est fausse. | |
-| N2 | Sur USB (Mac, console ouverte) : même manœuvre. Puis débrancher l'USB, régler une globale. | Journal « toujours alimentée (USB) », retour à la Veille, la console écrit encore. Après débranchement, la carte reste allumée (maintien rétabli). | |
+| N1 | Firmware corrigé, batterie chargée, USB débranché : régler une globale, maintenir 3 s le bouton sous la molette, relâcher. Attendre 1 min, puis appuyer brièvement sur la molette, puis sur le bouton marche. | « ÉTEINT » reste affiché ; la molette ne fait rien ; le bouton marche rallume la carte (écran de veille, démarrage à froid). Si la carte revient à l'écran de veille seule, la piste est fausse. | Extinction réussie en apparence, rallumage échoué (30/11/2026, firmware d2c74bd, GPIO 1 libéré) : « ÉTEINT » reste affiché plus d'une minute, la carte ne revient pas seule à la Veille, la molette haut ne fait rien. Mais le bouton marche ne la rallume pas (appui court puis maintenu), Reset seul non plus ; Reset appuyé en tenant le bouton marche ramène la Veille. Mesure de Benoît : le 3,3 V (broche 6 du bus arrière) **reste à 3,3 V** : la carte n'était pas coupée, l'ESP32 était bloqué. Coupure par Reset : 3,3 V à 0. BAT : 4,3 V. |
+| N2 | Sur USB (Mac, console ouverte) : même manœuvre. Puis débrancher l'USB, régler une globale. | Journal « toujours alimentée (USB) », retour à la Veille, la console écrit encore. Après débranchement, la carte reste allumée (maintien rétabli). | OK (30/11/2026, firmware d2c74bd) : sur USB, « ÉTEINT », journal « extinction » puis « toujours alimentée (USB) : retour en veille », retour à la Veille, la console écrit encore. Sur batterie ensuite, la carte reste allumée et décompte. |
 
 Essai N3, après N1 (Benoît, 30/11/2026) : coupée par le firmware, la carte
 ne se rallumait plus par le bouton marche, seulement par un Reset appuyé en
@@ -277,8 +277,8 @@ M5Stack, par une veille profonde réveillée par le bouton marche.
 
 | # | Étape | Questions | Résultat |
 |---|---|---|---|
-| N3 | Firmware corrigé (veille profonde), batterie chargée, USB débranché : régler une globale, maintenir 3 s le bouton sous la molette, relâcher. Attendre 1 min, molette haut, puis maintenir le bouton marche 2 s. Recommencer deux fois. | « ÉTEINT » reste ; la molette ne fait rien ; le bouton marche rallume la carte à chaque fois (rafraîchissement complet, Veille), sans Reset. | |
-| N4 | Sur USB : même extinction, attendre 10 s, puis appuyer sur le bouton marche. | « ÉTEINT » reste affiché tant qu'on n'appuie pas (la carte dort) ; l'appui ramène la Veille ; journal « extinction », puis « allumage ». | |
+| N3 | Firmware corrigé (veille profonde), batterie chargée, USB débranché : régler une globale, maintenir 3 s le bouton sous la molette, relâcher. Attendre 1 min, molette haut, puis maintenir le bouton marche 2 s. Recommencer deux fois. | « ÉTEINT » reste ; la molette ne fait rien ; le bouton marche rallume la carte à chaque fois (rafraîchissement complet, Veille), sans Reset. | OK (30/11/2026, firmware 25f2fa1), 3 essais sur 3 sur batterie : « ÉTEINT » affiché, le 3,3 V tombe à 0, la molette haut ne fait rien, le bouton marche rallume la carte (3,3 V de retour, Veille) sans Reset. |
+| N4 | Sur USB : même extinction, attendre 10 s, puis appuyer sur le bouton marche. | « ÉTEINT » reste affiché tant qu'on n'appuie pas (la carte dort) ; l'appui ramène la Veille ; journal « extinction », puis « allumage ». | OK (30/11/2026) : sur USB, « ÉTEINT » reste affiché (la carte dort), le bouton marche ramène la Veille. Journal : « extinction » à 18:39:20, réveil par le bouton à 18:39:32, puis « allumage ». Le 3,3 V reste à 3,3 V : l'USB alimente, attendu. |
 
 Réserves : la décharge à ~120 mA est bien plus rapide que l'usage réel
 (quelques mA), ce qui abaisse un peu la courbe ; la tension au repos après
