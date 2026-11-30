@@ -287,8 +287,9 @@ static void discharge(void)
             vTaskDelay(pdMS_TO_TICKS(200));
             /*
              * Coupure, puis veille profonde réveillée par le bouton marche
-             * (power_off ne rend pas la main) : sur USB, brancher et ouvrir
-             * la console redémarre la carte, qui réécrit le journal.
+             * (power_off ne rend pas la main). Sur batterie, la carte est
+             * coupée : rebrancher l'USB et ouvrir la console la redémarre,
+             * et elle réécrit le journal.
              */
             power_off();
         }
