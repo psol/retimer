@@ -339,6 +339,18 @@ INT=0 sans alarme armée (non expliqué ; hypothèse : registres d'alarme à leu
 valeur d'origine). Par précaution, la mise en œuvre future réécrit les
 registres d'alarme à chaque démarrage.
 
+**Relire le journal** (`rtc_alarm`) : il est en flash, donc rien ne se perd
+quand la carte s'éteint, mais **flasher le remet à zéro** : le relire avant de
+reflasher. Sur batterie, rebrancher l'USB puis ouvrir la console série ; avec
+pyserial, l'ouverture du port ne redémarre pas toujours la carte, il faut une
+impulsion sur RTS (le script de la session Mac le fait). Chaque relecture ajoute
+une entrée « DÉMARRAGE » parasite, à ignorer. **Heure du BM8563** : si elle est
+non fiable (bit VL), l'application la règle à 20:00:00 (30/11/2026), pas à
+l'heure de compilation : elle n'a donc aucun rapport avec l'heure de
+Bruxelles ou UTC, seule compte sa progression. Les lignes de F2 et G sont
+celles de tes observations ; les entrées du journal restent à relire pour les
+archiver.
+
 Si G avait montré un redémarrage, une alarme quotidienne aurait pu interrompre
 une mesure ; ce n'est pas le cas, mais l'alarme ne sera de toute façon armée
 qu'à l'extinction.
