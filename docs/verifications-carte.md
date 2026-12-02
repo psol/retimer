@@ -168,7 +168,7 @@ regarde le rappel (INK-14). Les deux minuteries passent alors en précis pendant
 
 | # | Faire | Attendu | Résultat |
 |---|---|---|---|
-| J1 | Firmware : globale 36 min, rappel 10 min (la liste n'a pas 6 min). Après 15 s (« 35:-- », « 09:4- »), un cran de molette, puis dans la foulée un appui sur le bouton. | Le cran de molette montre les secondes des deux minuteries sans rien changer ; l'appui sur le bouton change le rappel tout de suite. 5 s après le dernier appui, retour aux niveaux. | OK (29/11/2026) : révélation, puis rappel 10 → 15 min tout de suite, retour aux niveaux 5 s après le dernier appui (journal). Pendant la rémanence, une mise à jour toutes les 0,5 s (rappel décalé sur la grille de la globale, PLAN.md, section 3), sans clignotement visible. |
+| J1 | Firmware : globale 36 min, rappel 10 min (la liste n'a pas 6 min). Après 15 s (« 35:-- », « 09:4- »), un cran de molette, puis dans la foulée un appui sur le bouton. | Le cran de molette montre les secondes des deux minuteries sans rien changer ; l'appui sur le bouton change le rappel tout de suite. 5 s après le dernier appui, retour aux niveaux. | OK (29/11/2026) : révélation, puis rappel 10 → 15 min tout de suite, retour aux niveaux 5 s après le dernier appui (journal). Pendant la rémanence, une mise à jour toutes les 0,5 s (rappel décalé sur la grille de la globale, `coreink.md`, section 6, « Pistes d'optimisation de la consommation », point 6), sans clignotement visible. |
 | J2 | Molette tenue en haut après le cran de révélation (globale en « mm:-- »), puis relâchée. | Rien ne change tant que la molette reste tenue ; 5 s après le cran, retour à « mm:-- » ; un nouvel appui règle (E18). | Premier essai (29/11/2026) : rien ne change pendant le maintien (OK), mais l'écran reste figé sur « 35:45 » jusqu'au changement de minute : la fin de la rémanence tombait pendant la mise à jour de l'écran et le réveil, compté depuis l'heure présente, la sautait. Corrigé (prochain réveil compté depuis l'image affichée, test GEN_05_INK_13_J2). Refait (29/11/2026) : OK. |
 | J3 | Firmware : globale 36 min, sans rappel. Après 15 s, un appui sur le bouton. | Le rappel passe à 01:00 au premier appui, sans révélation. | OK (29/11/2026). |
 | J4 | Firmware : globale 1:30, rappel 1 min. Après 15 s (globale précise « 01:1x », donc rappel précis aussi, INK-04), un cran de molette, puis un appui sur le bouton. | Le cran de molette règle la globale tout de suite et l'appui sur le bouton règle le rappel tout de suite : aucune révélation quand la globale est précise. | OK (29/11/2026). |
@@ -291,7 +291,7 @@ meilleurs que la courbe typique.
 
 Issues de la lecture du schéma du 24 novembre 2026 (`coreink.md`, sections 3,
 4 et 6). Aucune n'est faite. Elles servent à décider des options A, B et C de
-PLAN.md, section 3. Un montage de mesure du courant sur la batterie est
+`coreink.md`, section 4, « La BM8563 ». Un montage de mesure du courant sur la batterie est
 nécessaire pour F5 (multimètre en série, ou sonde de courant).
 
 | # | Faire | Attendu / à noter | Résultat |

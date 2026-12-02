@@ -202,5 +202,5 @@ Points de conception :
   (RAM conservée, réveil par minuterie ou par commande) ; en Veille, il passe en
   veille profonde, l'état tenant en mémoire RTC. L'extinction complète avec
   réveil par l'horloge BM8563 est une piste non retenue à ce jour : elle est
-  décrite, avec ses réserves, dans [docs/PLAN.md](docs/PLAN.md), section 3, et
-  dans `docs/coreink.md`, section 4, « La BM8563 ».
+  décrite, avec ses réserves, dans `docs/coreink.md`, section 4, « La BM8563 »
+  et « Extinction automatique en Veille ».

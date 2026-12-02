@@ -479,7 +479,8 @@ puce est toujours alimentée. Chaque échange I²C (quelques octets) dure de
 actuelle, réveil par l'horloge lente et les broches RTC ; (B) veille légère
 pendant les décomptes, réveil par INT sur GPIO 19 (alarme ou minuterie de la
 BM8563) ; (C) extinction complète avec alarme de la BM8563 (réserves
-ci-dessus). Voir PLAN.md, section 3.
+ci-dessus). Mesures : F1 à F8 de [verifications-carte.md](verifications-carte.md).
+Voir aussi « Extinction automatique en Veille » ci-dessous.
 
 ### Essais de l'alarme du 2 décembre 2026 (F1, F2, G)
 
@@ -525,6 +526,39 @@ daté par la BM8563, gardé en flash (NVS) par l'application d'essai.
   (24 h plus tard ou aussitôt ?) ; le réveil à l'heure et à la minute
   (alarme quotidienne) ; l'allumage de la carte par l'alarme quand l'USB est
   branché.
+
+### Extinction automatique en Veille (évolution envisagée)
+
+Idée de Benoît (24 novembre 2026), affinée le 2 décembre 2026. **Aucun
+développement pour l'instant.** Une minuterie de cuisine sert une fois par
+jour, voire une fois tous les deux jours.
+
+- **Logique envisagée** : en dehors d'un décompte, veille de 30 à 60 min (à
+  régler à l'usage), puis extinction ; la minuterie reste prête tant qu'on
+  cuisine (lancer une cuisson, la finir, préparer la suite) et s'endort quand
+  on ne l'utilise plus, jusqu'à la cuisson du lendemain ou du surlendemain.
+  À l'extinction, l'écran affiche « RETIMER ÉTEINT » avec le bouton qui
+  rallume (l'écran garde le message sans alimentation) et la carte est coupée
+  (GPIO 12 à 0, puis veille profonde : section 3, « À retenir pour
+  l'extinction »), au lieu de la veille profonde sans limite d'aujourd'hui.
+- **Gain estimé** (non mesuré, section 6) : veille profonde ~230 µA, soit
+  ~5,5 mAh par jour ; éteinte, quelques µA, soit ~0,1 mAh par jour ; pour une
+  heure de décompte tous les deux jours, ~65 jours d'autonomie contre
+  plusieurs mois (limite : l'auto-décharge de la batterie, état de la batterie
+  de 2023 inconnu). Le pont de mesure de la batterie, alimenté derrière Q4,
+  fait de la veille profonde un mode « gourmand » : ~170 µA sur ~230 µA.
+- **À étudier** : délai d'inactivité ; seul le bouton marche rallume (la
+  molette non) ; rien à conserver en Veille ; démarrage à froid plus long
+  qu'un réveil de veille profonde ; effacer le drapeau d'alarme avant
+  d'éteindre ; vérifier sur batterie que l'extinction tient (essais F1 à F5,
+  `verifications-carte.md`).
+- **Le seul rallumage automatique** serait le rafraîchissement de l'écran
+  toutes les 24 h (INK-22), par l'alarme de la BM8563 : voir la section
+  suivante. Un rafraîchissement en Veille n'a pas de sens, puisqu'elle dure
+  moins d'une heure.
+- **Décision d'ergonomie** à poser à Benoît : ne rien inscrire dans SPEC.md
+  sans son accord (ERR-08 dit aujourd'hui que rien n'est conservé après une
+  coupure ; ETA-08 et MAT-12 décrivent l'écran en Veille).
 
 ### Mise en œuvre future du complet de 24 h (INK-22) : décrite, non implémentée
 
@@ -769,11 +803,54 @@ Ce que l'on en tire :
 - **Une alarme non acquittée coûte cher** : tant que le drapeau d'alarme du
   BM8563 n'est pas effacé, INT reste à 0 et les rappels R38 et R37 tirent
   plusieurs centaines de µA. Effacer le drapeau tout de suite après le réveil.
-- Pistes déjà identifiées (audit du 24/11) : veille légère pendant l'attente de
-  l'écran et entre deux événements, éteindre le contrôleur d'écran entre deux
-  mises à jour, couper les journaux série hors développement, CPU à 80 MHz.
-  « Couper la sortie 32 kHz de la BM8563 » ne fait rien gagner : CLKOUT n'est
-  pas connectée.
+- Pistes d'optimisation : voir « Pistes d'optimisation de la consommation »
+  ci-dessous.
+
+### Pistes d'optimisation de la consommation
+
+Demande de Benoît (24 novembre 2026), par ordre de gain estimé, **non
+mesuré**. La mise en œuvre est notée dans PLAN.md (ajustements) ; la mesure
+d'autonomie sur batterie est la première chose à faire : courant total sur
+batterie en veille profonde et éteint, avant toute optimisation du logiciel.
+
+1. **Veille légère de l'ESP32 pendant que l'écran se met à jour** (environ
+   330 ms par mise à jour, aujourd'hui passées éveillé à 160 MHz à attendre la
+   broche BUSY). L'attente est dans `wait_ready()` (`eink_display.c`), une
+   boucle sur BUSY avec `vTaskDelay(2 ms)` ; sans gestion d'énergie
+   (`CONFIG_PM_ENABLE=n`), le cœur s'arrête entre deux tics mais la PLL et les
+   périphériques restent alimentés. Remplacer par un réveil sur BUSY à 1 et
+   `esp_light_sleep_start()`.
+2. **Éteindre le contrôleur de l'écran** après chaque mise à jour pendant le
+   décompte (il n'est éteint qu'avant la veille profonde).
+3. **Journaux série coupés** dans la version d'essai (y compris ceux du
+   démarrage à chaque réveil de veille profonde), gardés dans une version de
+   développement.
+4. **Fréquence du CPU à 80 MHz** au lieu de 160 MHz.
+5. ~~Couper la sortie 32 kHz de la BM8563 par I²C au démarrage~~ : abandonné le
+   24 novembre 2026, la broche CLKOUT n'est pas connectée (schéma lu par
+   Benoît) : rien à gagner côté carte.
+6. **Aligner le rappel sur la seconde de la globale** (remarque de Benoît du 29
+   novembre 2026) : après un acquittement, le rappel repart de l'instant de
+   l'appui (ECH-05), décalé de quelques centaines de millisecondes sur la
+   grille des secondes de la globale. Les deux minuteries changent alors
+   d'affichage à des instants différents (INK-17) : jusqu'à deux mises à jour
+   de l'écran (et deux réveils) par seconde au lieu d'une. Caler les échéances
+   du rappel sur la grille de la globale.
+
+**Décision d'implémentation (Benoît, 24 novembre 2026), obligatoire** : toute
+mise en veille passe par `power`, qui reste le seul module à appeler les
+fonctions de veille d'ESP-IDF. `power` offre un service unique
+`power_wait_until(broche, niveau, délai max)` qui met en veille légère jusqu'au
+changement de la broche ou au délai. Le pilote d'écran ne connaît pas `power` :
+il reçoit une fonction d'attente à l'initialisation (`eink_config_t`), qu'il
+appelle à la place de sa boucle `vTaskDelay`. `main` fait le branchement. Même
+mécanisme pour les notes du buzzer (`signals`).
+
+Déjà en place : WiFi et Bluetooth jamais démarrés, veille légère entre deux
+changements d'affichage avec réveil par les boutons, veille profonde en Veille,
+écran jamais redessiné à l'identique. Les chiffres du pont de batterie, de R32
+et des planchers de veille sont dans le tableau ci-dessus ; le courant de repos
+des convertisseurs et les fuites du chargeur sont inconnus.
 
 ## 7. Processeur et fréquence
 
