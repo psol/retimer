@@ -348,8 +348,9 @@ une entrée « DÉMARRAGE » parasite, à ignorer. **Heure du BM8563** : si elle
 non fiable (bit VL), l'application la règle à 20:00:00 (30/11/2026), pas à
 l'heure de compilation : elle n'a donc aucun rapport avec l'heure de
 Bruxelles ou UTC, seule compte sa progression. Les lignes de F2 et G sont
-celles de tes observations ; les entrées du journal restent à relire pour les
-archiver.
+celles des observations de Benoît ; les entrées du journal restent à relire pour
+les archiver. **G reste à refaire sur USB** (essai de la carte allumée sur USB, où
+l'alarme ne devrait rien changer non plus).
 
 Si G avait montré un redémarrage, une alarme quotidienne aurait pu interrompre
 une mesure ; ce n'est pas le cas, mais l'alarme ne sera de toute façon armée

@@ -361,7 +361,9 @@ Stratégie retenue pour le premier jet (`power`) :
 - l'extinction complète par le bouton marche maintenu 3 s finit par une
   veille profonde (section 3, « À retenir pour l'extinction ») ; le réveil
   périodique par la BM8563 depuis l'extinction est une piste non retenue à
-  ce jour (CLAUDE.md ; options et réserves ci-dessous, « La BM8563 »).
+  ce jour (CLAUDE.md ; options et réserves ci-dessous, « La BM8563 ») ; sa
+  faisabilité est vérifiée (essai F1) et sa mise en œuvre future est décrite
+  plus bas (« Mise en œuvre future du complet de 24 h »).
 
 Si la veille légère consomme trop pendant les décomptes, deux pistes : lire le
 bouton du rappel uniquement aux réveils programmés (appui long nécessaire), ou
@@ -564,7 +566,12 @@ seul mécanisme, donc : **l'alarme quotidienne de la BM8563**.
    l'événement dans le journal, réarme l'alarme et se rééteint.
 4. **Aucun son, aucune LED** : l'alarme de la BM8563 n'est jamais celle de la
    minuterie. Le réveil de 24 h ne démarre aucun décompte et ne touche à aucun
-   état (ERR-08 : rien n'est conservé après une coupure).
+   état (ERR-08 : rien n'est conservé après une coupure). Règle de
+   vocabulaire et de comportement (Benoît, 2 décembre 2026) : la minuterie
+   **ne sonne jamais** à cause d'une alarme de la BM8563 quand aucun décompte
+   n'est en cours ; un allumage silencieux de nuit pour un rafraîchissement
+   n'est pas un problème. Les échéances d'une cuisson (fin, rappel) restent
+   gérées par la minuterie de l'ESP32 et ne passent jamais par la BM8563.
 
 **Registres de la BM8563** (adresse 0x51, I²C sur GPIO 21 et 22 ; famille
 PCF8563, confirmé par F1, F2 et G) :
@@ -588,15 +595,38 @@ injecté, pour la tester sur l'hôte, voir plus bas) :
   et que le GPIO 19 est à 1. Ainsi **aucune alarme n'est armée pendant la Veille,
   un décompte ou une alerte** : l'alarme de 24 h ne peut pas gêner, et le
   drapeau levé au premier démarrage après flashage est remis à zéro.
-- **Cause du démarrage** : « réveil par l'alarme » si l'allumage (et non un
-  réveil de veille profonde) a levé AF et que le bouton marche n'est pas
-  tenu ; sinon, démarrage normal (bouton, USB, reset). Un appui sur le bouton
-  marche pendant le réveil de 24 h le fait passer en démarrage normal (la
-  carte n'est pas éteinte de force).
-- **Réveil par l'alarme** : lire la tension de la batterie ; afficher
-  l'image « RETIMER ÉTEINT » en **complet** (INK-20 le fait déjà au premier
-  affichage après un démarrage à froid) ; écrire une entrée de journal ; puis
-  la séquence d'extinction.
+- **Motif d'extinction** : à l'extinction, la carte écrit en NVS (qui survit
+  à la coupure, contrairement à la mémoire RTC de l'ESP32) un motif « éteinte
+  pour rafraîchissement » et la date d'échéance. Le désarmement des
+  démarrages normaux l'efface.
+- **Cause du démarrage** : l'état d'AF est lu **avant tout autre traitement**
+  (le cause du reset est « allumage » dans tous les cas : seul AF distingue le
+  réveil par l'alarme, essai F1). Le bouton marche (GPIO 27) a la priorité : s'il
+  est bas, démarrage normal, quoi qu'il en soit d'AF. Sinon :
+
+  | AF lu | Motif NVS | Conclusion | Action |
+  |---|---|---|---|
+  | 1 | « éteinte pour rafraîchissement » | réveil par l'alarme | mode silencieux (ci-dessous) |
+  | 0 | quelconque | bouton marche ou USB | démarrage normal ; désarmer l'alarme, effacer le motif |
+  | 1 | aucun | alarme égarée (reste d'un essai, premier démarrage après un flashage, heure déréglée) | effacer AF, désarmer, démarrage normal, anomalie au journal |
+
+  Sur USB, l'alarme levée pendant que la carte dort donne AF=1 avec le motif
+  au prochain appui : le bouton marche, tenu, a la priorité et la carte démarre
+  normalement. Le premier appui ne doit pas être perdu (PLAN.md, « Premier
+  appui perdu au réveil »).
+- **Réveil par l'alarme (mode silencieux)** : un `silent_refresh()` dédié,
+  appelé tôt dans `app_main`, **n'initialise ni le buzzer, ni la LED, ni la
+  molette, ni la machine à états**. Il lit la tension de la batterie ;
+  initialise l'écran ; affiche l'image « RETIMER ÉTEINT » en **complet**
+  (INK-20 le force au premier affichage après un démarrage à froid) ; met
+  l'écran en veille ; écrit une entrée de journal ; réarme l'alarme (séquence
+  d'extinction) ; puis `power_off`. En cas d'erreur de l'écran ou de l'I²C,
+  on rééteint quand même : un rafraîchissement raté ne doit pas laisser la
+  carte allumée.
+- **Durée du réveil** : au journal de l'essai F1 (160 MHz), l'écran est
+  initialisé environ 0,45 s après le début de `app_main` et le complet se
+  termine vers 1,4 s : compter environ 2 s au total, bootloader compris. À
+  mesurer en courant (F5) ; seules ces 2 s toutes les 24 h comptent.
 - **Extinction** (dans `power`, avant la coupure) : écrire l'alarme ;
   écrire contrôle 2 avec AIE à 1 et AF à 0 ; **relire** et vérifier que
   AF vaut 0 et que le GPIO 19 est à 1. Si la relecture échoue après trois
@@ -611,8 +641,15 @@ injecté, pour la tester sur l'hôte, voir plus bas) :
 - **Sur USB**, `power_off` ne coupe rien (section 3) et le GPIO 19 n'est pas
   un GPIO RTC : l'alarme ne réveille pas l'ESP32 en veille profonde. La
   séquence est **la même** (on arme quand même, pour n'avoir qu'un chemin) mais
-  **rien ne se rafraîchit** : à écrire dans EINK.md. Le drapeau levé reste tel
-  quel jusqu'à l'appui suivant, qui le remet à zéro au démarrage.
+  **rien ne se rafraîchit**. Le drapeau levé reste tel quel jusqu'à l'appui
+  suivant, qui le remet à zéro au démarrage.
+- **Alarme manquée** (carte alimentée par l'USB au moment de l'échéance) : au
+  démarrage suivant, la date d'échéance du motif NVS est dépassée ; on
+  démarre normalement, sans mode silencieux.
+- **Heure invalide** (bit VL levé : batterie retirée ou vidée) : on règle une
+  heure arbitraire avant d'armer, car seule compte l'heure relative à la
+  BM8563, et on note l'anomalie au journal. Variante plus prudente, à
+  trancher à l'implémentation : ne pas armer, et accepter que l'écran vieillisse.
 
 **Journal des rafraîchissements** (INK-23, demande de Benoît du 30
 novembre 2026). Pratique : NVS d'Espressif répartit déjà l'usure des
