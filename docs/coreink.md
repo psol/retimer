@@ -3,7 +3,7 @@
 Fiche rédigée le 23 novembre 2026, sans la carte, à partir de la documentation
 de M5Stack et du code de ses bibliothèques, puis corrigée d'après les
 vérifications sur la carte des 23 et 24 novembre 2026 (soirées 1 et 2), puis
-complétée au fil des étapes jusqu'au 30 novembre 2026 (voir « Historique »
+complétée au fil des étapes jusqu'au 2 décembre 2026 (voir « Historique »
 ci-dessous). Elle sert d'entrée aux pilotes (`input`, `eink_display`,
 `signals`, `power`). Chaque information porte son degré de certitude :
 
@@ -41,6 +41,11 @@ Sources en fin de fiche.
   marche, il faut finir par une veille profonde (section 3, « À retenir
   pour l'extinction », essais M7 et N1 à N4) ; pratique de M5Stack ; SY7088
   écarté.
+- 02/12/2026 : étape 9 (rafraîchissement de 24 h, INK-22), préparation sans
+  implémentation : essais F1, F2 et G de l'alarme de la BM8563 sur batterie
+  (section 4, « Essais de l'alarme du 2 décembre 2026 ») ; description
+  détaillée de la mise en œuvre future (section 4, « Mise en œuvre future du
+  complet de 24 h »).
 
 ## 1. Brochage
 
@@ -437,16 +442,17 @@ lue**) :
    impulsions répétées. INT reste bas tant que le drapeau n'est pas effacé par
    I²C.
 3. **Réveil depuis l'extinction complète** : INT à 0 → D13 → PWR_TRIG bas →
-   Q4 conduit → les convertisseurs démarrent (voir 3). **Faisable sur le
-   papier ; jamais testé.** L'extinction elle-même doit finir par une veille
-   profonde (section 3, « À retenir pour l'extinction »).
+   Q4 conduit → les convertisseurs démarrent (voir 3). **Vérifié sur la
+   carte le 2 décembre 2026 (F1)**, voir plus bas. L'extinction elle-même doit
+   finir par une veille profonde (section 3, « À retenir pour l'extinction »).
 
 Le mode « CLKOUT + interruption » n'existe pas sur cette carte.
 
-**Réserves pour l'extinction complète** (lecture Claude, à tester) :
+**Réserves pour l'extinction complète** (lecture Claude ; la première est
+confirmée par l'essai F2, les autres restent à tester) :
 
 - **effacer le drapeau d'alarme avant d'éteindre** : sinon INT maintient
-  PWR_TRIG bas et la carte **ne s'éteint pas** ;
+  PWR_TRIG bas et la carte **ne s'éteint pas** (confirmé, F2) ;
 - **seuls le bouton marche (GPIO 27) et l'alarme rallument** : la molette
   (GPIO 37, 38, 39) ne passe pas par PWR_TRIG ;
 - **l'état de la minuterie est perdu** (mémoire RTC de l'ESP32 coupée) : il
@@ -470,6 +476,188 @@ actuelle, réveil par l'horloge lente et les broches RTC ; (B) veille légère
 pendant les décomptes, réveil par INT sur GPIO 19 (alarme ou minuterie de la
 BM8563) ; (C) extinction complète avec alarme de la BM8563 (réserves
 ci-dessus). Voir PLAN.md, section 3.
+
+### Essais de l'alarme du 2 décembre 2026 (F1, F2, G)
+
+Application `test/board/rtc_alarm` (PR #14), carte sur **batterie**, USB
+débranché ; 3,3 V mesuré par Benoît à la broche 6 du bus arrière. L'alarme
+compare la **minute seule** (heure, jour et jour de semaine désactivés par le
+bit AE de leurs registres) et la carte l'arme à la minute suivante. Journal
+daté par la BM8563, gardé en flash (NVS) par l'application d'essai.
+
+| Essai | Faire | Observé |
+|---|---|---|
+| **F1** | Alarme armée, drapeau effacé, `power_off` | L'écran se fige au moment de l'extinction ; le 3,3 V tombe à 0 ; la carte **se rallume seule** à la minute de l'alarme. Journal : extinction à 06:55:32, démarrage « cause=allumage » à **06:56:00**, soit 28 s plus tard, à la seconde pile de l'alarme : le **démarrage à froid prend moins d'une seconde** avant la première lecture de l'heure. Au démarrage, AF=1 et INT=0 (ctrl2=0x0a). |
+| **F2** | Alarme armée, on attend qu'elle sonne **carte allumée** (AF=1), puis `power_off` sans effacer le drapeau | La carte **ne s'éteint pas** : 3,3 V maintenu à 1 min et à 5 min. Il a fallu plusieurs appuis sur Reset pour la relancer. Confirme la déduction du schéma : INT tient PWR_TRIG bas. |
+| **G** | Alarme armée, la carte « mesure » pendant 150 s (compteur) | AF=1 s'affiche à 60 s (« l'alarme sonne », sans aucun son : l'application n'a pas de buzzer) ; le compteur **continue sans redémarrer** ; « G FINI SANS REDEMARRAGE », 3,3 V maintenu. Une alarme qui lève son drapeau alors que la carte est **déjà allumée** est inoffensive : rien ne se passe, sauf que INT reste à 0 (consommation de R37 et R38, section 6) tant que le drapeau n'est pas effacé. |
+
+À retenir :
+
+- **Le réveil de la carte éteinte par la BM8563 fonctionne**, avec l'ESP32
+  complètement hors tension : la BM8563 reste alimentée par SYS_BAT (batterie).
+- **Le drapeau doit être effacé avant `power_off`** et l'effacement vérifié
+  (F2).
+- **L'alarme levée pendant que la carte tourne ne la redémarre pas** (G) : la
+  crainte d'un redémarrage pendant une mesure ne se vérifie pas. Mais on ne
+  compte pas dessus : la conception ci-dessous n'arme l'alarme qu'à
+  l'extinction.
+- **L'horloge de la BM8563 est restée juste** : réglée à 20:00:00 le 30
+  novembre vers 20:38 (heure de Bruxelles), elle lisait 06:54 le 2 décembre à
+  07:32, soit 34 h 54 min écoulées de part et d'autre, sans écart visible à la
+  minute (carte restée sur batterie entre-temps, USB débranché une partie du
+  temps). Une seule mesure, à température ambiante.
+- **Au premier démarrage après flashage, le drapeau d'alarme était déjà levé**
+  (AF=1, INT=0, ctrl2=0x0a) alors qu'aucune alarme n'avait été armée par
+  l'utilisateur. **Non expliqué.** Hypothèse à vérifier : des registres
+  d'alarme à leur valeur d'origine (zéro, donc actifs) et qui finissent par
+  correspondre à l'heure. D'où la règle ci-dessous : au démarrage, on écrit
+  explicitement les quatre registres d'alarme (désactivés) et on efface le
+  drapeau, au lieu de supposer un état initial.
+- **Pas encore testé** : l'essai V (alarme pendant une veille profonde, 3,3 V
+  maintenu : seul le coût de INT à 0 serait à mesurer) ; l'alarme avec
+  l'interruption d'alarme désactivée (AIE à 0) et le drapeau levé : la carte
+  devrait alors s'éteindre, à vérifier (sert de secours si l'effacement du
+  drapeau échoue) ; l'alarme armée dans la minute même qui porte son heure
+  (24 h plus tard ou aussitôt ?) ; le réveil à l'heure et à la minute
+  (alarme quotidienne) ; l'allumage de la carte par l'alarme quand l'USB est
+  branché.
+
+### Mise en œuvre future du complet de 24 h (INK-22) : décrite, non implémentée
+
+**Décision (Benoît, 2 décembre 2026).** On n'implémente pas maintenant. Les
+essais F1, F2 et G montrent que c'est faisable, ce qui nourrit la réflexion sur
+l'endormissement (Veille puis extinction, voir ci-dessous). L'étape 9 est à
+réaliser **après** la mise en place d'une logique d'extinction. Cette section
+décrit ce qui serait fait, pour pouvoir le faire sans reprendre l'analyse.
+
+**Pourquoi un seul mécanisme.** La première proposition choisissait entre la
+minuterie de l'ESP32 (Veille) et l'alarme de la BM8563 (arrêt) selon l'état de
+la carte. Écartée (Benoît) : un rafraîchissement toutes les 24 h est rare, on ne
+teste pas deux chemins de façon exhaustive, et en cas de problème à l'usage on
+ne saurait pas quel chemin a été pris. Le changement d'évolution de la Veille
+la supprime : si la Veille dure moins d'une heure (30 à 60 min) avant
+l'extinction, **seule la carte éteinte** est concernée. Pour elle, **seule la
+BM8563 peut réveiller** : l'ESP32 est hors tension et sa minuterie avec lui. Un
+seul mécanisme, donc : **l'alarme quotidienne de la BM8563**.
+
+**Principe.**
+
+1. Juste avant l'extinction, la carte arme une alarme de la BM8563 qui
+   revient **chaque jour à l'heure et à la minute de l'extinction**, soit
+   exactement 24 h après le dernier complet (l'image « RETIMER ÉTEINT »). Elle
+   ne dépend pas de la date, ni de l'exactitude de l'horloge : seule l'horloge
+   de la BM8563 compte, et elle sert de référence à elle-même.
+2. Le jour suivant, INT tire PWR_TRIG : la carte démarre à froid (F1).
+3. Elle reconnaît ce démarrage (drapeau d'alarme levé, allumage et non
+   réveil de veille profonde, bouton marche non tenu), refait un
+   **rafraîchissement complet silencieux** de l'image d'extinction, note
+   l'événement dans le journal, réarme l'alarme et se rééteint.
+4. **Aucun son, aucune LED** : l'alarme de la BM8563 n'est jamais celle de la
+   minuterie. Le réveil de 24 h ne démarre aucun décompte et ne touche à aucun
+   état (ERR-08 : rien n'est conservé après une coupure).
+
+**Registres de la BM8563** (adresse 0x51, I²C sur GPIO 21 et 22 ; famille
+PCF8563, confirmé par F1, F2 et G) :
+
+| Registre | Adresse | Contenu |
+|---|---|---|
+| Contrôle 2 | 0x01 | bit 3 AF (drapeau d'alarme, à effacer par écriture), bit 1 AIE (INT sur alarme) |
+| Secondes | 0x02 | bit 7 VL (heure non fiable) |
+| Alarme minute, heure, jour, jour de semaine | 0x09 à 0x0C | BCD ; le bit 7 AE à 1 désactive la comparaison de ce champ |
+
+Alarme quotidienne : minute et heure de l'extinction (AE à 0), jour et jour
+de semaine désactivés (AE à 1). Si VL est levé (batterie retirée), on règle
+d'abord une heure arbitraire : seule compte l'heure relative.
+
+**Séquences** (chacune dans un composant sans matériel, avec le bus I²C
+injecté, pour la tester sur l'hôte, voir plus bas) :
+
+- **À chaque démarrage, avant tout** : lire contrôle 2 et VL ; noter si AF
+  était levé ; **écrire les quatre registres d'alarme avec AE à 1** (alarme
+  désactivée), mettre AIE à 0, effacer AF ; relire pour vérifier que AF vaut 0
+  et que le GPIO 19 est à 1. Ainsi **aucune alarme n'est armée pendant la Veille,
+  un décompte ou une alerte** : l'alarme de 24 h ne peut pas gêner, et le
+  drapeau levé au premier démarrage après flashage est remis à zéro.
+- **Cause du démarrage** : « réveil par l'alarme » si l'allumage (et non un
+  réveil de veille profonde) a levé AF et que le bouton marche n'est pas
+  tenu ; sinon, démarrage normal (bouton, USB, reset). Un appui sur le bouton
+  marche pendant le réveil de 24 h le fait passer en démarrage normal (la
+  carte n'est pas éteinte de force).
+- **Réveil par l'alarme** : lire la tension de la batterie ; afficher
+  l'image « RETIMER ÉTEINT » en **complet** (INK-20 le fait déjà au premier
+  affichage après un démarrage à froid) ; écrire une entrée de journal ; puis
+  la séquence d'extinction.
+- **Extinction** (dans `power`, avant la coupure) : écrire l'alarme ;
+  écrire contrôle 2 avec AIE à 1 et AF à 0 ; **relire** et vérifier que
+  AF vaut 0 et que le GPIO 19 est à 1. Si la relecture échoue après trois
+  tentatives, on n'arme pas l'alarme (AIE à 0, drapeau effacé s'il le peut),
+  on note l'anomalie au journal et on éteint quand même : sans alarme, la
+  carte s'éteint comme aujourd'hui, simplement sans rafraîchissement de 24 h.
+  **Jamais d'extinction avec le drapeau levé et AIE à 1** (F2).
+- **Batterie faible** : si la tension à l'allumage est sous un seuil à fixer
+  (par exemple `CST_BATTERY_10_MV`), pas de rafraîchissement et pas de
+  réarmement ; la carte s'éteint, l'entrée de journal le dit. Évite de
+  décharger complètement une batterie pour un rafraîchissement.
+- **Sur USB**, `power_off` ne coupe rien (section 3) et le GPIO 19 n'est pas
+  un GPIO RTC : l'alarme ne réveille pas l'ESP32 en veille profonde. La
+  séquence est **la même** (on arme quand même, pour n'avoir qu'un chemin) mais
+  **rien ne se rafraîchit** : à écrire dans EINK.md. Le drapeau levé reste tel
+  quel jusqu'à l'appui suivant, qui le remet à zéro au démarrage.
+
+**Journal des rafraîchissements** (INK-23, demande de Benoît du 30
+novembre 2026). Pratique : NVS d'Espressif répartit déjà l'usure des
+secteurs ; la documentation Espressif cite une endurance typique de 100 000
+cycles d'effacement par secteur, et l'exemple de sa FAQ (4 octets par minute
+pendant 10 ans) reste dans cette limite : **un événement par jour ne
+pose pas de problème d'usure**. Un tampon circulaire de 50 entrées couvre
+environ 50 jours (deux entrées par jour : extinction puis réveil) :
+
+- espace de noms NVS `refresh`, clés `r00` à `r49` (une entrée de 16 octets
+  par clé), clé `next` (indice de la prochaine entrée) ; l'entrée la plus
+  ancienne est écrasée ;
+- une entrée : numéro de séquence (4 octets), date et heure de la BM8563
+  (6 octets : année à secondes en BCD), nature (alarme armée à l'extinction,
+  réveil par l'alarme, anomalie), tension de la batterie en mV (2 octets),
+  drapeaux (AF au démarrage, VL, vérification de l'armement, alarme non
+  armée) ;
+- **on journalise** les armements à l'extinction, les réveils par l'alarme
+  et les anomalies (VL levé, AF levé hors de tout réveil attendu, écriture
+  d'alarme échouée, batterie faible) ; **pas** les complets des alertes ni
+  les allumages ordinaires, trop fréquents ;
+- **affichage** : à chaque démarrage, le journal complet est écrit sur la
+  console série (comme `rtc_alarm` et l'application de décharge). Sur ta
+  carte, l'ouverture du port par le Mac la redémarre : il suffit d'ouvrir
+  `idf.py monitor` pour le lire. Pas de commande console : elle n'apporte rien
+  de plus et alourdit la carte ;
+- coût : quelques millisecondes d'écriture NVS, deux fois par jour.
+
+**Tests.**
+
+- *Hôte* : un composant sans matériel (`rtc_alarm`, interface I²C courte)
+  avec une BM8563 simulée qui reproduit les trois comportements observés
+  (F1 : INT à 0 et AF levé à l'échéance ; F2 : drapeau levé et AIE à 1 : la
+  carte reste alimentée ; G : pas d'effet sur une carte allumée). Il couvre :
+  la classification de la cause du démarrage, le calcul de l'alarme à partir
+  de l'heure, la séquence d'armement et de vérification (y compris les échecs
+  d'écriture), le passage de 24 h simulé (le temps vient de la BM8563 simulée),
+  l'indice et le bouclage du tampon circulaire. Le test doit échouer sans la
+  logique correspondante (CLAUDE.md).
+- *Carte* : vérifications F1, F2, G et V de `verifications-carte.md`
+  (étape 9) ; avec une période d'alarme réduite à une minute pour l'essai ; une
+  vérification de nuit (24 h réelles) à ajouter avec l'implémentation.
+
+**Risques et points à vérifier à l'implémentation.** Alarme armée dans la
+minute même de son heure (24 h plus tard, ou aussitôt ?) ; alarme avec
+AIE à 0 (secours) ; heure invalide (VL) au réveil ; consommation d'un réveil
+quotidien (~2 s à ~40 mA à 160 MHz, soit de l'ordre de 0,03 mAh par jour, à
+mesurer, essai F5) ; comportement si l'USB est branché pendant que la carte est
+éteinte (F7) ; plusieurs appuis sur Reset nécessaires après F2 : sans
+conséquence si le drapeau est toujours effacé avant l'extinction.
+
+**Prérequis, dans l'ordre.** (1) La logique d'extinction (Veille 30 à
+60 min, puis extinction complète) : sans elle, la Veille actuelle dure
+indéfiniment en veille profonde, où la BM8563 ne réveille pas l'ESP32. (2) Les
+écrans et transitions revus (Benoît). (3) Cette mise en œuvre.
 
 ## 5. Buzzer
 

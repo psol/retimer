@@ -296,8 +296,8 @@ nécessaire pour F5 (multimètre en série, ou sonde de courant).
 
 | # | Faire | Attendu / à noter | Résultat |
 |---|---|---|---|
-| F1 | Lire l'heure et le drapeau d'alarme du BM8563 par I²C (adresse 0x51), programmer une alarme à 1 minute, **effacer le drapeau**, puis éteindre par `power_off` (GPIO 12 à 0, puis veille profonde ; docs/coreink.md, section 3, « À retenir pour l'extinction »). | La carte se rallume-t-elle à la minute ? Durée du redémarrage à froid ? | |
-| F2 | Comme F1, **sans effacer le drapeau** avant l'extinction. | Déduction du schéma : INT maintient PWR_TRIG bas et la carte ne s'éteint pas. Confirmé ou non ? | |
+| F1 | Lire l'heure et le drapeau d'alarme du BM8563 par I²C (adresse 0x51), programmer une alarme à 1 minute, **effacer le drapeau**, puis éteindre par `power_off` (GPIO 12 à 0, puis veille profonde ; docs/coreink.md, section 3, « À retenir pour l'extinction »). | La carte se rallume-t-elle à la minute ? Durée du redémarrage à froid ? | **OK** (2/12/2026, `rtc_alarm`, batterie, USB débranché) : la carte éteinte (3,3 V à 0) se rallume seule à 06:56:00, à la seconde de l'alarme, 28 s après l'extinction. Démarrage à froid : moins d'une seconde avant la première lecture de l'heure. Au démarrage, AF=1 et INT=0. |
+| F2 | Comme F1, **sans effacer le drapeau** avant l'extinction. | Déduction du schéma : INT maintient PWR_TRIG bas et la carte ne s'éteint pas. Confirmé ou non ? | **Confirmé** (2/12/2026) : drapeau levé, le 3,3 V reste à 3,3 V à 1 et à 5 min : la carte ne s'éteint pas. Plusieurs appuis sur Reset pour la relancer. Le firmware doit donc effacer le drapeau (et le vérifier) avant chaque extinction. |
 | F3 | Carte éteinte complètement, tourner la molette haut, puis bas. | Pas de réveil attendu : seuls le bouton marche et l'alarme rallument. | |
 | F4 | Alarme ou minuterie du BM8563, ESP32 en veille légère, écoute de GPIO 19. | Réveil à l'échéance ? Durée mesurée. En veille profonde, pas de réveil attendu (GPIO 19 n'est pas RTC). | |
 | F5 | Mesurer le courant sur batterie : veille profonde, veille légère, décompte actif, extinction complète avec alarme programmée. | Tableau en µA. Comparer à ~230 µA (veille profonde) et quelques µA (extinction) calculés ; vérifier le pont de batterie (coupé carte éteinte ?), le chargeur et le courant de repos des convertisseurs. | |
@@ -326,9 +326,22 @@ bus arrière) quand la carte devrait être éteinte.
 | G | Lancer G (compteur de 150 s, alarme à +1 min) : la carte est allumée quand l'alarme sonne. | Le compteur continue-t-il, ou la carte redémarre-t-elle (le journal montre alors un deuxième « DÉMARRAGE », et le compteur repart de zéro) ? Noter INT et le drapeau, avant et après. Refaire sur USB. | |
 | V | Lancer V, attendre 2 min, puis réveiller par la molette haut. | La carte reste endormie (GPIO 19 n'est pas RTC) ; au réveil, le journal montre AF=1, donc INT est resté à 0 : le coût est celui de R37/R38 (coreink.md, section 6). | |
 
-Si G montre un redémarrage, une alarme quotidienne interromprait une mesure :
-la conception de l'étape 9 doit alors en tenir compte (l'alarme ne doit pas
-être armée tant qu'une cuisson peut tourner).
+Résultats du 2 décembre 2026 (batterie, USB débranché ; carte flashée avec le
+commit 7ce963b) : **F1 OK, F2 confirmé, G OK** (tableau de F1 et F2 ci-dessus).
+**G** : l'alarme lève AF à 60 s pendant la « mesure » de 150 s ; le compteur
+continue sans redémarrer, le 3,3 V reste à 3,3 V, l'écran finit sur « G FINI SANS
+REDEMARRAGE ». Aucun son : l'application n'a pas de buzzer, « sonner » veut
+dire que le drapeau se lève. **V non fait** : avec une alarme armée seulement
+à l'extinction (docs/coreink.md, section 4), la Veille n'est jamais concernée ;
+à faire si l'on veut chiffrer la consommation d'INT à 0 en veille profonde
+(F5). Observation hors essai : au premier démarrage après flashage, AF=1 et
+INT=0 sans alarme armée (non expliqué ; hypothèse : registres d'alarme à leur
+valeur d'origine). Par précaution, la mise en œuvre future réécrit les
+registres d'alarme à chaque démarrage.
+
+Si G avait montré un redémarrage, une alarme quotidienne aurait pu interrompre
+une mesure ; ce n'est pas le cas, mais l'alarme ne sera de toute façon armée
+qu'à l'extinction.
 
 ## Ce que les résultats changent
 

@@ -164,6 +164,11 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
     simulé sur l'hôte, et une durée réduite sur la carte).
   - Carte : réveil après 24 h (ou durée réduite en essai), puis retour en
     veille.
+  - **Report (2 décembre 2026).** Cette étape n'est pas implémentée maintenant :
+    elle sera faite **après la mise en place d'une logique d'extinction**
+    (Veille de 30 à 60 min, puis extinction complète). La préparation est
+    faite (essais F1, F2, G ; mise en œuvre décrite dans `docs/coreink.md`,
+    section 4 ; INK-22 et INK-23 dans EINK.md).
 
 - [ ] **10. Vérification d'ensemble et mise à jour des documents.**
   - Tous les tests de `test/host` à jour et au vert ; recette technique
@@ -296,6 +301,13 @@ traiter dans une étape suivante, après les essais :
   batterie que l'extinction tient (essais F1 à F5, `docs/verifications-carte.md`).
   Décision d'ergonomie à poser à Benoît : ne rien inscrire dans SPEC.md sans son
   accord (ERR-08 dit aujourd'hui que rien n'est conservé après une coupure).
+  **Version affinée (Benoît, 2 décembre 2026)** : en dehors d'un décompte, veille
+  de 30 à 60 min (selon les essais d'usage), puis extinction ; la minuterie reste
+  prête tant qu'on cuisine (lancer une cuisson, la finir, préparer la suite),
+  et s'endort quand on ne l'utilise plus, jusqu'à la cuisson du lendemain ou du
+  surlendemain. Le seul rallumage automatique serait alors le rafraîchissement de
+  24 h de l'écran (INK-22), par l'alarme de la BM8563 (essais F1, F2, G du
+  2 décembre 2026, mise en œuvre décrite dans `docs/coreink.md`, section 4).
 - **Rafraîchissement de l'écran** : déplacé dans [EINK.md](EINK.md)
   (INK-19 à INK-22 : usure, complet périodique, complet toutes les 24 h).
 - **Délai de démarrage** (ajustement, CST) : porté à 4 s avec la jauge
