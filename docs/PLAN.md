@@ -156,8 +156,9 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
   - Carte : branché, chargé, sur batterie.
 
 - [ ] **10. Vérification d'ensemble et mise à jour des documents.**
-  - Tous les tests de `test/host` à jour et au vert ; recette technique
-    complète (DEVELOPMENT.md, section 1.4) sur la carte.
+  - Tous les tests de `test/host` à jour et au vert. Recette technique
+    (DEVELOPMENT.md, section 1.4) : faite au fil des étapes (décision de
+    Benoît, 2 décembre 2026), pas de passage complet supplémentaire.
   - `verifications-carte.md` et `docs/coreink.md` à jour ; renvois vers
     EINK.md corrects.
   - Version d'essai suivante taguée (DEVELOPMENT.md, section 4) : numéro à
