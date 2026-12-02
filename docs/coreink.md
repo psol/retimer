@@ -600,7 +600,7 @@ injecté, pour la tester sur l'hôte, voir plus bas) :
   pour rafraîchissement » et la date d'échéance. Le désarmement des
   démarrages normaux l'efface.
 - **Cause du démarrage** : l'état d'AF est lu **avant tout autre traitement**
-  (le cause du reset est « allumage » dans tous les cas : seul AF distingue le
+  (la cause du reset est « allumage » dans tous les cas : seul AF distingue le
   réveil par l'alarme, essai F1). Le bouton marche (GPIO 27) a la priorité : s'il
   est bas, démarrage normal, quoi qu'il en soit d'AF. Sinon :
 
