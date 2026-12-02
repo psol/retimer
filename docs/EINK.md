@@ -464,13 +464,10 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
    Good Display et Waveshare, pour le complet). Le manuel Waveshare 1,54" n'a pas
    pu être lu. Les deux sont dépassés par notre rythme en précis, sans
    rémanence constatée.
-3. Complet de 24 h (INK-22) : mécanisme validé aux essais F1, F2 et G du
-   2 décembre 2026, décrit dans [coreink.md](coreink.md), section 4. Il
-   suppose une logique d'extinction qui n'existe pas encore (évolution
-   envisagée par Benoît : en dehors d'un décompte, veille de 30 à 60 min, puis
-   extinction ; rien à rafraîchir en Veille). **À décider** : écran
-   d'extinction « RETIMER ÉTEINT » ou écran blanc, que la fiche recommande pour
-   le stockage ; seuil de batterie sous lequel on ne rafraîchit pas.
+3. Complet de 24 h (INK-22) : à décider, l'écran à laisser à l'arrêt (message
+   « RETIMER ÉTEINT » ou écran blanc, que la fiche du fabricant recommande pour
+   le stockage) et le seuil de batterie sous lequel on ne rafraîchit pas. La
+   solution est dans [coreink.md](coreink.md), section 4.
 4. À observer en essai : traces après des heures de mises à jour fréquentes
    (INK-19), lisibilité des niveaux dizaine et minute, rendu de l'inversion
    (INK-43).
