@@ -43,8 +43,14 @@ Un fait n'est écrit qu'à **un seul** endroit ; les autres fichiers y renvoient
 | [docs/EINK.md](docs/EINK.md) | Les besoins de **l'écran e-ink et de ses commandes** (molette, boutons) : disposition, niveaux de précision, jauge, rafraîchissements, interprétation des commandes (interface réduite), numérotés `INK-xx` ; les valeurs retenues des constantes que SPEC.md laisse ouvertes (CST-07, CST-08). Il ne contredit pas SPEC.md et le cite. Le nom est historique : il ne se limite pas à l'affichage. | La solution technique (composant, registre, GPIO, mécanisme), l'avancement, les essais. |
 | [docs/coreink.md](docs/coreink.md) | Les **capacités de la carte** (brochage, alimentation, horloge, consommation) et les **décisions de solution** : mécanismes, séquences, cas limites, conception future, avec leur degré de certitude et la date des essais. | Un besoin : on y renvoie à son identifiant. |
 
-Autour : PLAN.md (ce qui reste à faire), `docs/verifications-carte.md` (essais
-et résultats datés), `tools/coverage.py` (quels besoins sont implémentés).
+Autour : `docs/verifications-carte.md` (essais et résultats datés),
+`tools/coverage.py` (quels besoins sont implémentés), et [docs/PLAN.md](docs/PLAN.md),
+le planning : **que du temporaire**, ce qui est fait et ce qui reste à faire
+dans l'itération en cours. Son contenu est effacé quand les étapes sont
+réalisées, pour accueillir un nouveau plan : on n'y met donc **aucune
+connaissance durable** (elle va dans `coreink.md`, EINK.md ou
+`verifications-carte.md`), et on n'y reporte pas les découvertes, qui
+reflètent la compréhension au moment de la planification.
 
 Un besoin (SPEC.md, EINK.md) ne change pas quand on l'implémente : ni
 « nouveau », ni « à étudier », ni « vérifié », ni date, ni mécanisme, ni
