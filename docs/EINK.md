@@ -208,29 +208,20 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   éviter la rémanence vue à l'essai B5
   (`eink_refresh_choose`). Validé en essai.
 
-- **INK-22. Complet toutes les 24 h.** Besoin nouveau. Quand la carte est
-  éteinte (sur batterie), l'écran est rafraîchi (complet) au moins toutes les
-  24 h, sinon rémanence (« ghosting » ou « image collée », fiche du
-  GDEY0154D67, section 16). Cela concerne l'image laissée affichée des jours
-  (ETA-08, MAT-12). Le rafraîchissement est **silencieux** : la carte se
-  rallume seule, rafraîchit l'écran et se rééteint, sans son ni LED, sans
-  démarrer de décompte ; qu'elle se rallume la nuit n'est pas un problème. Le
-  mécanisme est l'alarme quotidienne de l'horloge BM8563, qui seule peut
-  réveiller une carte éteinte (essais F1, F2 et G du 2 décembre 2026 ;
-  description détaillée dans [coreink.md](coreink.md), section 4, « Mise en
-  œuvre future du complet de 24 h »). Hors périmètre : la **Veille**, qui dure
-  moins d'une heure avant l'extinction dans l'évolution envisagée (point ouvert 3) ;
-  l'**USB**, où la carte reste alimentée et où rien ne la réveille. **Non
-  implémenté** : l'étape 9 attend la logique d'extinction.
+- **INK-22. Complet toutes les 24 h.** Une image qui reste affichée sans
+  changement est rafraîchie (complet) au moins toutes les 24 h, sinon
+  rémanence (« ghosting » ou « image collée », fiche du GDEY0154D67,
+  section 16). Cela concerne l'image laissée affichée des jours (ETA-08,
+  MAT-12). Ce rafraîchissement est silencieux : ni son, ni alerte, ni
+  décompte démarré ; qu'il ait lieu la nuit n'est pas un problème. Le
+  mécanisme est décrit dans [coreink.md](coreink.md), section 4.
 
-- **INK-23. Journal des rafraîchissements de 24 h.** Besoin nouveau. Chaque
-  armement de l'alarme à l'extinction, chaque réveil par l'alarme et chaque
-  anomalie (heure invalide, alarme non armée, batterie faible) est noté en flash
-  (50 dernières entrées, tampon circulaire : le plus ancien est écrasé), avec la
-  date et l'heure de l'horloge, la tension de la batterie et la nature de
-  l'événement, pour comprendre après coup ce qui s'est passé à l'usage. Il
-  s'écrit sur la console série à chaque démarrage. Les complets d'alerte
-  (INK-21) et les allumages ordinaires n'y sont pas. Non implémenté.
+- **INK-23. Journal des rafraîchissements de 24 h.** Les rafraîchissements de
+  INK-22, et les anomalies qui les concernent, sont journalisés : les 50
+  derniers sont gardés hors tension (le plus ancien est écrasé) avec leur date,
+  l'état de la batterie et leur nature, et peuvent être relus par la
+  liaison USB, pour comprendre après coup ce qui s'est passé à l'usage. Les
+  complets d'alerte (INK-21) n'y figurent pas.
 
 ## 6. Recommandations du fabricant et écarts
 
@@ -247,7 +238,7 @@ obtenue) par hypothèse : même fabricant, même génération.
 | Un complet après 5 partiels consécutifs, contre l'accumulation de rémanence | guide (« Partial Update ») ; fiche, section 7-2 | **Écart assumé** : 300 partiels (INK-20), validé en essai. |
 | Au moins 180 s d'intervalle « après une série de mises à jour » | guide Good Display (« Update Intervals ») ; absent de la fiche. Même chiffre dans la [FAQ Waveshare 1,54"](https://docs.waveshare.com/1.54inch_e-Paper_E/FAQ), qui le limite au rafraîchissement complet (« sauf les produits qui gèrent le partiel ») | **Écart assumé**, surtout pour le complet : on met à jour chaque seconde en précis (INK-19). |
 | « Intervalle recommandé : (15s / time) » ; « éviter les rafraîchissements fréquents prolongés » | [documentation M5Stack CoreInk](https://docs.m5stack.com/en/core/coreink), Tutorial > Notes. Formule ambiguë (nous la lisons « une mise à jour toutes les 15 s »), sans distinction complet / partiel, sans raison chiffrée | **Écart assumé** (INK-19). C'est l'origine du « 15 s » de `docs/coreink.md`. |
-| Rafraîchir au moins toutes les 24 h | fiche, section 16, point 5 (lue le 2 décembre 2026, en anglais) : « If the EPD Panel / Module is not refreshed every 24 hours, a phenomena known as "Ghosting" or "Image Sticking" may occur. » et « It is recommended to refreshed the ESL / EPD Tag every 24 hours in use case. » ; le guide la limite aux écrans couleur | **Suivi**, à l'arrêt seulement : INK-22 (non implémenté). La fiche ne distingue pas écran alimenté et écran stocké, et recommande de stocker l'écran avec une image entièrement blanche. Le texte parle d'étiquettes (« ESL / EPD Tag ») : il ressemble à un passage repris d'une autre gamme. Observation de Benoît (2 décembre 2026) : la carte est restée plusieurs années coupée avec une image affichée sans qu'elle s'incruste, et 3 à 4 rafraîchissements complets l'ont nettoyée : le risque est plutôt théorique sur cet écran neuf ; il peut augmenter avec l'âge. |
+| Rafraîchir au moins toutes les 24 h | fiche, section 16, point 5 (lue le 2 décembre 2026, en anglais) : « If the EPD Panel / Module is not refreshed every 24 hours, a phenomena known as "Ghosting" or "Image Sticking" may occur. » et « It is recommended to refreshed the ESL / EPD Tag every 24 hours in use case. » ; le guide la limite aux écrans couleur | **Suivi** : INK-22. La fiche ne distingue pas écran alimenté et écran stocké, et recommande de stocker l'écran avec une image entièrement blanche. Le texte parle d'étiquettes (« ESL / EPD Tag ») : il ressemble à un passage repris d'une autre gamme. Observation de Benoît (2 décembre 2026) : la carte est restée plusieurs années coupée avec une image affichée sans qu'elle s'incruste, et 3 à 4 rafraîchissements complets l'ont nettoyée : le risque est plutôt théorique sur cet écran neuf ; il peut augmenter avec l'âge. |
 | Veille profonde de l'écran entre deux mises à jour espacées | guide (« Deep Sleep Mode ») | Appliqué en pratique entre les mises à jour. |
 | 0 à 50 °C en fonctionnement | fiche, section 7-1 | Une cuisine convient, pas un four ouvert. |
 | Durée de vie : 1 000 000 de cycles ou 5 ans | fiche, section 8.1 | Non mesurée chez nous (INK-19). |
@@ -473,23 +464,13 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
    Good Display et Waveshare, pour le complet). Le manuel Waveshare 1,54" n'a pas
    pu être lu. Les deux sont dépassés par notre rythme en précis, sans
    rémanence constatée.
-3. Complet de 24 h (INK-22) : **mécanisme validé aux essais, implémentation
-   reportée.** Essais F1, F2 et G du 2 décembre 2026 : l'alarme de la BM8563
-   rallume la carte éteinte, le drapeau doit être effacé avant l'extinction (sinon
-   la carte reste alimentée), et une alarme qui sonne pendant que la carte
-   tourne ne la redémarre pas. Mise en œuvre détaillée dans
-   [coreink.md](coreink.md), section 4. Elle suppose une logique d'extinction
-   qui n'existe pas encore : aujourd'hui, la Veille est une veille profonde
-   sans limite de durée, que l'alarme de l'horloge ne réveille pas. Évolution
-   envisagée (Benoît, 2 décembre 2026) : en dehors d'un décompte, veille de
-   30 à 60 min (à régler à l'usage), puis extinction ; la minuterie reste prête
-   tant qu'on cuisine, et s'endort quand on n'en a plus besoin ; la carte
-   n'a alors à se rallumer que pour le rafraîchissement de 24 h. Aucun
-   rafraîchissement n'est utile en Veille, qui dure moins d'une heure.
-   **À décider** : écran d'extinction « RETIMER ÉTEINT » ou écran blanc, que la
-   fiche recommande pour le stockage ; ce que montre la carte quand l'alarme
-   la rallume (aucun son, aucune LED) ; seuil de batterie sous lequel on ne
-   rafraîchit pas.
+3. Complet de 24 h (INK-22) : mécanisme validé aux essais F1, F2 et G du
+   2 décembre 2026, décrit dans [coreink.md](coreink.md), section 4. Il
+   suppose une logique d'extinction qui n'existe pas encore (évolution
+   envisagée par Benoît : en dehors d'un décompte, veille de 30 à 60 min, puis
+   extinction ; rien à rafraîchir en Veille). **À décider** : écran
+   d'extinction « RETIMER ÉTEINT » ou écran blanc, que la fiche recommande pour
+   le stockage ; seuil de batterie sous lequel on ne rafraîchit pas.
 4. À observer en essai : traces après des heures de mises à jour fréquentes
    (INK-19), lisibilité des niveaux dizaine et minute, rendu de l'inversion
    (INK-43).
