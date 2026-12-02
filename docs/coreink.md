@@ -158,10 +158,10 @@ Certitude : principe général (général) ; durées (carte).
   Waveshare donnent 180 s, pour le rafraîchissement complet (voir EINK.md,
   section 6). Une minuterie qui affiche les
   secondes rafraîchit chaque seconde : c'est exactement le point 1 des essais
-  de CLAUDE.md. Les niveaux dizaine et minute de l'affichage (« 05:2- », « 12:-- », MAT-04, EINK.md) ramènent le rythme à une
+  de DEVELOPMENT.md, section 2.1. Les niveaux dizaine et minute de l'affichage (« 05:2- », « 12:-- », MAT-04, EINK.md) ramènent le rythme à une
   fois par minute pendant l'essentiel du décompte.
 - Un rafraîchissement complet périodique efface les traces : sa période est une
-  constante (`CST_ECRAN_RAFRAICHISSEMENT_COMPLET`), à régler en essai.
+  constante (`CST_DISPLAY_PARTIALS_BEFORE_FULL`, nombre de partiels avant un complet ; valeur retenue : EINK.md, INK-20).
 - Éviter l'exposition prolongée aux UV (doc).
 - L'image reste affichée hors tension (doc) : utile pour l'écran de veille
   (MAT-12) et pour les alertes persistantes.

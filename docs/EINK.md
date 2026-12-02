@@ -106,8 +106,8 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   Exemple : la globale s'affiche `20:--` jusqu'à 20:00 inclus, puis `19:5-` à
   19:59 ; à 2:00 elle s'affiche `02:00`, donc en précis. Un passage à 20:00
   vers `20:0-` ne montrait ce texte qu'une seconde, sans rien apprendre de
-  plus que `20:--` (essai I1 du 29 novembre 2026, décision de Benoît). Le seuil de 2 min de la globale est
-  validé en essai ; les autres valeurs sont à valider.
+  plus que `20:--` (décision de Benoît, 29 novembre 2026). Les seuils sont à valider en
+  essai d'utilisation.
   Le rappel est une tâche (retourner, arroser) qui n'a pas besoin de la même
   précision que la globale.
   Valeurs retenues pour CST-08 (section 11).
@@ -153,7 +153,7 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
 
   **Molette tenue.** Les répétitions du même appui, tant qu'il est tenu, ne
   règlent pas non plus après une révélation (essai E18 : `44:02` devenait
-  `44:00`). Validé en essai.
+  `44:00`).
 
   **Rappel à l'arrêt.** Le premier cran de bouton sur un rappel à l'arrêt
   (INK-06) règle tout de suite, même si la globale est en niveau partiel.
@@ -198,15 +198,14 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
 - **INK-20. Complet périodique.** Le nombre de mises à jour partielles
   consécutives est borné : un rafraîchissement complet est fait au plus tard
   après `CST_DISPLAY_PARTIALS_BEFORE_FULL` mises à jour partielles (300
-  aujourd'hui). Valeur validée en essai : à ce rythme, aucune rémanence de
-  l'image n'est apparue. Un rafraîchissement complet est aussi fait au
+  aujourd'hui) : à ce rythme, aucune rémanence de l'image n'est apparue
+  à l'essai. Un rafraîchissement complet est aussi fait au
   démarrage, à la sortie de la Veille et à l'allumage : il remet le compteur à
   zéro, quel que soit le mode de veille traversé.
 
 - **INK-21. Complet aux alertes.** Un rafraîchissement complet est fait à
   l'entrée et à la sortie d'une alerte inversée (noir et blanc inversés), pour
-  éviter la rémanence vue à l'essai B5
-  (`eink_refresh_choose`). Validé en essai.
+  éviter la rémanence vue à l'essai B5.
 
 - **INK-22. Complet toutes les 24 h.** Une image qui reste affichée sans
   changement est rafraîchie (complet) au moins toutes les 24 h, sinon
@@ -248,7 +247,7 @@ obtenue) par hypothèse : même fabricant, même génération.
 
 - **INK-30. Pas de clignotement.** Le clignotement (DEM-02) n'est pas retenu sur
   l'e-ink : trop lent pour se voir (soirée 2), et chaque rafraîchissement
-  consomme. Le clignotement a été retiré du code à l'étape 6 de PLAN.md.
+  consomme.
 - ~~**INK-31.** Libellé fixe « AVANT DÉPART » à la place de « TOTAL ».~~
   Retiré : la globale n'a plus de libellé (INK-50). La jauge (INK-32 à INK-37) signale
   le démarrage imminent.
@@ -294,8 +293,7 @@ obtenue) par hypothèse : même fabricant, même génération.
 ### Décision d'implémentation : dessin de la jauge
 
 *Ce n'est pas un besoin : c'est le dessin retenu pour INK-34, choisi par
-Benoît le 29 novembre 2026 sur les planches ci-dessous (étape 6 de
-[PLAN.md](PLAN.md)). Un autre dessin qui respecte INK-32 à INK-37 resterait
+Benoît le 29 novembre 2026 sur les planches ci-dessous. Un autre dessin qui respecte INK-32 à INK-37 resterait
 conforme.*
 
 Trois variantes ont été dessinées sur les écrans de référence, avec les mêmes
@@ -334,7 +332,7 @@ forme).
 ## 8. Alertes à l'écran
 
 - **INK-40. Pas de LED.** La LED du CoreInk est trop petite pour être vue
-  (vérifié sur la carte) : elle n'est pas utilisée (`CST_ALERT_LED` à `false`,
+  : elle n'est pas utilisée (`CST_ALERT_LED` à `false`,
   CMD-07, MAT-05).
 - **INK-41. Inversion.** Le signal passe par l'écran, en inversant le noir et le
   blanc :
@@ -356,8 +354,8 @@ forme).
   libellés des autres éléments restent utiles et sont conservés : « RAPPEL »
   devant la minuterie rappel, « FIN » à l'échéance, les messages de veille.
   Chaque commande est à côté de la valeur qu'elle règle (section 10).
-- ~~**INK-51.**~~ Retiré : retirer les libellés « TOTAL » et « AVANT DÉPART » est
-  une étape du plan (PLAN.md, étape 3), le besoin étant dans INK-50.
+- ~~**INK-51.**~~ Retiré : le besoin est dans INK-50 (la globale n'a pas de
+  libellé).
 - **INK-52. Zone libre.** L'absence de libellé pour la globale libère une bande en haut de l'écran. À
   gauche, la jauge de démarrage (INK-32, INK-34) ; à droite, l'indicateur de
   batterie (INK-53), à la même hauteur que la jauge.
@@ -383,8 +381,7 @@ Le CoreInk n'a pas les deux encodeurs prévus par CMD-01 et CMD-02. Ses
 commandes sont une molette à trois positions (haut, appui, bas), le bouton
 marche situé sous la molette (GPIO 27), un bouton au-dessus de l'écran (GPIO 5,
 inutilisé : il ne réveille pas de la veille profonde) et un bouton de
-réinitialisation (vérifié sur la carte le 23 novembre 2026). L'interface
-retenue pour cette étape est « molette pour la globale, intervalles prédéfinis
+réinitialisation. L'interface retenue est « molette pour la globale, intervalles prédéfinis
 pour le rappel ».
 
 La disposition physique guide l'écran : la molette est au-dessus du bouton, donc
@@ -425,7 +422,7 @@ Ce qui reste conforme à SPEC.md :
   d'une rotation continue ;
 - pas de clignotement pendant le délai de démarrage (DEM-02) : voir INK-30 ;
 - les alertes ne reposent pas sur la seule LED : voir INK-40 ;
-- pas de capteur « mains sales » dans cette étape (CMD-04 est souhaitable) ; un
+- pas de capteur « mains sales » avec cette interface (CMD-04 est souhaitable) ; un
   capteur pourra être branché plus tard sur le port Grove.
 
 Cette interface permet de commencer les essais d'utilisation tout de suite, en
@@ -457,7 +454,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 1. ~~Rendu de la jauge de démarrage en essai : partiel suffisant ou complet
    nécessaire (INK-36).~~ Partiel suffisant (essai du 29 novembre 2026).
    ~~Reste : dessin exact de l'icône de batterie (INK-53).~~ Contour de
-   24 × 12 points et borne, trois segments de 4 × 4 (étape 8 du plan).
+   24 × 12 points et borne, trois segments de 4 × 4.
 2. ~~Recherche sur l'intervalle minimal entre mises à jour : 180 s contre 15 s.~~
    Faite le 26 novembre 2026, voir la table de la section 6 : les deux chiffres
    viennent de sources différentes (15 s : M5Stack, formule ambiguë ; 180 s :

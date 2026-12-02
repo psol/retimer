@@ -12,10 +12,10 @@ en essai.
 
 Pour docs/EINK.md, les besoins sont les lignes « - **INK-xx.** » (les besoins
 barrés, « - ~~**INK-xx.**~~ », sont ignorés). Un besoin sans test doit figurer
-dans l'une des trois listes d'exceptions ci-dessous (docs/PLAN.md, étape 2),
-avec sa raison. La liste INK_NOT_YET se vide au fil du plan : chaque étape en
-retire ses besoins en même temps qu'elle ajoute leurs tests, et un besoin
-encore listé alors qu'un test le cite fait échouer le script.
+dans l'une des trois listes d'exceptions ci-dessous, avec sa raison. La liste
+INK_NOT_YET se vide à mesure qu'on implémente : on y retire un besoin en même
+temps qu'on ajoute son test, et un besoin encore listé alors qu'un test le
+cite fait échouer le script.
 
     python3 tools/coverage.py          code de sortie 1 si une exigence manque
     python3 tools/coverage.py --eink F lit F au lieu de docs/EINK.md (essai
@@ -40,13 +40,13 @@ NOT_ON_HOST = {
     "GEN-04": "principe, vérifié par ECH-01 et ECH-02",
     "GEN-06": "vérifié par la structure du composant constantes",
     "GEN-07": "vérifié par la CI sur macOS arm64 et sur le Mac",
-    "CMD-04": "capteur « mains sales » absent de cette étape (CLAUDE.md)",
+    "CMD-04": "capteur « mains sales » absent du matériel actuel (CLAUDE.md)",
     "CMD-07": "indicateurs d'alerte : vérifiés sur la carte",
-    "ACQ-06": "capteur « mains sales » absent de cette étape",
-    "ACQ-07": "capteur « mains sales » absent de cette étape",
-    "ACQ-08": "capteur « mains sales » absent de cette étape",
-    "ACQ-09": "capteur « mains sales » absent de cette étape",
-    "ERR-05": "capteur « mains sales » absent de cette étape",
+    "ACQ-06": "capteur « mains sales » absent du matériel actuel",
+    "ACQ-07": "capteur « mains sales » absent du matériel actuel",
+    "ACQ-08": "capteur « mains sales » absent du matériel actuel",
+    "ACQ-09": "capteur « mains sales » absent du matériel actuel",
+    "ERR-05": "capteur « mains sales » absent du matériel actuel",
     "ETA-02": "état sans transition propre, couvert par ETA-10 à ETA-13",
     "ETA-03": "couvert par DEM-01 à DEM-04",
     "ETA-04": "couvert par ECH et MOD",
@@ -72,7 +72,7 @@ INK_BOARD_ONLY = {
               "(verifications-carte.md, E7 et G4)",
 }
 
-# Besoins pas encore implémentés, avec l'étape de docs/PLAN.md qui les couvre.
+# Besoins pas encore implémentés, avec ce qui les attend (docs/PLAN.md).
 INK_NOT_YET = {
     "INK-22": "étape 9 (complet toutes les 24 h), reportée après la logique d'extinction",
     "INK-23": "étape 9 (journal des rafraîchissements de 24 h), reportée avec INK-22",

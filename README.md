@@ -93,12 +93,13 @@ The method is meant to keep the human in control:
 
 | Path | Content |
 |---|---|
-| `components/constants`, `adjust`, `kitchen_timer`, `render` | Timer logic and screen rendering. Plain C11, no hardware dependency, unit-tested on the development machine. |
-| `components/input`, `eink_display`, `signals`, `power` | CoreInk drivers: buttons, e-ink display, buzzer and LED, sleep and power. |
+| `components/constants`, `adjust`, `kitchen_timer`, `controller`, `render` | Timer logic, input handling and screen rendering. Plain C11, no hardware dependency, unit-tested on the development machine. |
+| `components/input`, `eink_display`, `signals`, `power` | CoreInk drivers: buttons, e-ink display, buzzer, sleep and power. The display's choice between partial and full refresh (`eink_refresh`) has no hardware dependency and is unit-tested on the host. |
 | `main/` | Firmware entry point: wires the components together. |
 | `test/host/` | Host unit tests (Unity, CMake), with reference screen images. |
 | `test/board/diagnostic/` | On-board diagnostic app, one step per driver. |
 | `test/board/discharge/` | Battery discharge app: drains the battery in a few hours and logs its voltage every minute, to calibrate the battery indicator thresholds. |
+| `test/board/rtc_alarm/` | Trial app for the BM8563 clock alarm (wake-up from power-off), used for the planned 24-hour full refresh. |
 | `docs/` | Plan, hardware notes, on-board checklist, field-trial templates. |
 
 ## Building

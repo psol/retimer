@@ -1,8 +1,10 @@
 # Retimer : plan de réalisation
 
-Ce plan ne garde que ce qui reste à faire. L'archivage du prototype de 2020, le
-README et les étapes 0 à 4 (chaîne, logique métier, pilotes CoreInk,
-assemblage) sont faits. La méthode de test, d'essai et de versions est dans
+Ce plan est temporaire : il est effacé quand toutes ses étapes sont réalisées
+(CLAUDE.md, « Où va chaque information »). L'archivage du prototype de 2020, le
+README et les étapes 0 à 4 de l'itération précédente (chaîne, logique métier,
+pilotes CoreInk, assemblage) sont faits ; les étapes 1 à 8 ci-dessous aussi (cases
+cochées, en attendant l'effacement). La méthode de test, d'essai et de versions est dans
 [DEVELOPMENT.md](DEVELOPMENT.md). Les besoins sont dans [SPEC.md](../SPEC.md),
 le matériel provisoire et l'architecture dans [CLAUDE.md](../CLAUDE.md),
 l'affichage e-ink et les commandes dans [EINK.md](EINK.md).

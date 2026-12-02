@@ -290,7 +290,8 @@ meilleurs que la courbe typique.
 ## Soirée suivante : alimentation et horloge BM8563 (propositions, à valider par Benoît)
 
 Issues de la lecture du schéma du 24 novembre 2026 (`coreink.md`, sections 3,
-4 et 6). Aucune n'est faite. Elles servent à décider des options A, B et C de
+4 et 6). F1 et F2 sont faites (voir l'étape 9 ci-dessous) ; les autres restent à
+valider. Elles servent à décider des options A, B et C de
 `coreink.md`, section 4, « La BM8563 ». Un montage de mesure du courant sur la batterie est
 nécessaire pour F5 (multimètre en série, ou sonde de courant).
 
@@ -318,6 +319,9 @@ l'écran = V. L'alarme se déclenche à la minute suivante.
 Faire F1, F2 et G **sur batterie, USB débranché** (sur USB, `power_off` ne coupe
 rien), puis G de nouveau sur USB. Mesurer à chaque fois le 3,3 V (broche 6 du
 bus arrière) quand la carte devrait être éteinte.
+
+Les lignes F1 et F2 du tableau suivant sont le mode d'emploi des essais F1 et F2
+de la section précédente, dont les résultats sont inscrits là-haut.
 
 | # | Faire | Attendu / à noter | Résultat |
 |---|---|---|---|
