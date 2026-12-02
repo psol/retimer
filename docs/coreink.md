@@ -5,7 +5,9 @@ de M5Stack et du code de ses bibliothèques, puis corrigée d'après les
 vérifications sur la carte des 23 et 24 novembre 2026 (soirées 1 et 2), puis
 complétée au fil des étapes jusqu'au 2 décembre 2026 (voir « Historique »
 ci-dessous). Elle sert d'entrée aux pilotes (`input`, `eink_display`,
-`signals`, `power`). Chaque information porte son degré de certitude :
+`signals`, `power`). Son rôle : les **capacités de la carte** et les **décisions de
+solution** ; les besoins sont dans [SPEC.md](../SPEC.md) et
+[EINK.md](EINK.md) (CLAUDE.md, « Où va chaque information »). Chaque information porte son degré de certitude :
 
 - **doc** : écrit dans la documentation officielle ;
 - **code** : déduit du code des bibliothèques de M5Stack, qui fonctionne sur
