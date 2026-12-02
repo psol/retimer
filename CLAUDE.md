@@ -154,7 +154,7 @@ Pour vérifier qu'un outil est natif : `file $(which <outil>)` doit indiquer
 
 ## Architecture logicielle
 
-Le matériel de cette étape est provisoire. Le code est donc **modulaire** : chaque
+Le matériel actuel est provisoire. Le code est donc **modulaire** : chaque
 composant doit pouvoir être extrait et réutilisé sur une autre architecture
 (nRF52840 avec écran Sharp, par exemple) sans emporter les autres.
 

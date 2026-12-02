@@ -31,10 +31,10 @@ touche au matériel.
 
 | Niveau | Quoi | Où | Quand |
 |---|---|---|---|
-| Tests unitaires sur l'hôte | `constants`, `adjust`, `kitchen_timer`, `render` | Mac et CI | À chaque modification ; avant chaque commit. |
+| Tests unitaires sur l'hôte | `constants`, `adjust`, `kitchen_timer`, `controller`, `render`, `input`, `eink_refresh` (la part sans matériel de `eink_display`) | Mac et CI | À chaque modification ; avant chaque commit. |
 | Tests de scénario sur l'hôte | Séquences d'événements complètes (régler, démarrer, rappels, fin) avec une horloge simulée | Mac et CI | Idem. |
 | Compilation du firmware | Projet ESP-IDF complet | CI | À chaque poussée. |
-| Tests sur la carte | Pilotes `eink_display`, `input`, `signals`, `power` | CoreInk, console série | À chaque modification d'un pilote. |
+| Tests sur la carte | Pilotes `eink_display` (`coreink/`), `input`, `signals`, `power` | CoreInk, console série | À chaque modification d'un pilote. |
 | Recette technique | Version complète, liste de contrôle | CoreInk | Avant chaque version d'essai. |
 
 ### 1.2 Tests sur l'hôte
@@ -50,7 +50,7 @@ touche au matériel.
   test peut donc faire avancer le temps de 24 h en une microseconde et vérifier
   chaque échéance au milliseconde près (PLG-01, ECH-05, ECH-07, ERR-03).
 - **Traçabilité** : chaque test porte dans son nom l'exigence qu'il vérifie,
-  par exemple `test_ECH_05_rappel_repart_de_l_acquittement`. Le script
+  par exemple `test_ECH_05_ETA_16_reminder_restarts_from_ack`. Le script
   `tools/coverage.py` liste les identifiants de la partie 1 de SPEC.md et
   les besoins `INK-xx` de [EINK.md](EINK.md) sans test (CI) ; un besoin INK
   sans test doit figurer dans l'une de ses listes d'exceptions (description,
@@ -76,7 +76,7 @@ l'oreille quand l'automatisme n'est pas possible :
 - `eink_display` : mise à jour partielle chaque seconde pendant une heure, puis
   observation des traces ; rafraîchissement complet ; inversion d'une zone ;
 - `input` : anti-rebond, répétition accélérée au maintien de la molette ;
-- `signals` : motifs de sonnerie (CST-05) et LED ;
+- `signals` : motifs de sonnerie (CST-05) ;
 - `power` : réveil par minuterie et par chacune des commandes, conservation
   de l'état en mémoire RTC, et **mesure de la consommation** en veille et
   éveillé (multimètre ou wattmètre USB), pour estimer l'autonomie.
@@ -107,8 +107,8 @@ Pendant les essais, on observe en particulier (voir aussi [EINK.md](EINK.md)) :
 2. rendu de la jauge de démarrage imminent (EINK.md, INK-36) ;
 3. intérêt des niveaux d'affichage dizaine et minute (MAT-04, EINK.md) ;
 4. réveil par la molette et le bouton depuis la veille (non documenté par
-   M5Stack ; vérifié depuis le 24 novembre 2026) et réveil par l'alarme du
-   BM8563 depuis l'extinction complète (à tester) ;
+   M5Stack) et réveil par l'alarme du BM8563 depuis l'extinction complète
+   (essais F1, F2 et G de `verifications-carte.md`) ;
 5. audibilité du buzzer en cuisine ;
 6. autonomie réelle de la batterie : courant total sur batterie dans chaque
    mode (veille profonde, veille légère, extinction). Le pont de mesure de la

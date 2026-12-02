@@ -33,7 +33,7 @@
 /*
  * Bande libre en haut de l'écran (docs/EINK.md, INK-52), de la ligne 0 à
  * RENDER_BAND_HEIGHT - 1 : la globale n'a pas de libellé (INK-50). À gauche,
- * la place de la jauge de démarrage (INK-32, étape 6 du plan) ; à droite,
+ * la place de la jauge de démarrage (INK-32) ; à droite,
  * l'indicateur de batterie (INK-53), à la même hauteur. Rien d'autre n'y
  * est dessiné.
  */

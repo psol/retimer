@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Essai de tools/coverage.py (docs/PLAN.md, étape 2).
+"""Essai de tools/coverage.py (CI).
 
 Vérifie que le contrôle de couverture des besoins INK-xx passe sur le dépôt,
 échoue quand un besoin n'a ni test ni exception, et ignore un besoin barré.
