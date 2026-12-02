@@ -25,17 +25,9 @@ vérification dans `verifications-carte.md`. Chaque étape retire aussi de
 
 ## 1. Étapes d'implémentation
 
-Les étapes 1 à 8 sont réalisées et effacées (historique : `git log`).
-
-- [x] **10. Vérification d'ensemble et mise à jour des documents.**
-  - Tous les tests de `test/host` à jour et au vert. Recette technique
-    (DEVELOPMENT.md, section 1.4) : faite au fil des étapes (décision de
-    Benoît, 2 décembre 2026), pas de passage complet supplémentaire.
-  - `verifications-carte.md` et `docs/coreink.md` à jour ; renvois vers
-    EINK.md corrects.
-  - Première version d'essai taguée `v2.0` (DEVELOPMENT.md, section 4) sur le
-    commit de fusion de cette étape, par Benoît (une session cloud ne pousse
-    pas de tag).
+Aucune étape en cours : la précédente itération (étapes 1 à 8 et 10) est
+réalisée et effacée (historique : `git log`). L'étape 9 est reportée en
+section 2.
 
 ## 2. Étapes suivantes
 
