@@ -4,7 +4,7 @@ Ce plan est temporaire : il est effacé quand toutes ses étapes sont réalisée
 (CLAUDE.md, « Où va chaque information »). L'archivage du prototype de 2020, le
 README et les étapes 0 à 4 de l'itération précédente (chaîne, logique métier,
 pilotes CoreInk, assemblage) sont faits ; les étapes 1 à 8 ci-dessous aussi (cases
-cochées, en attendant l'effacement). La méthode de test, d'essai et de versions est dans
+cochées, à effacer avant le commit final de l'étape 10). La méthode de test, d'essai et de versions est dans
 [DEVELOPMENT.md](DEVELOPMENT.md). Les besoins sont dans [SPEC.md](../SPEC.md),
 le matériel provisoire et l'architecture dans [CLAUDE.md](../CLAUDE.md),
 l'affichage e-ink et les commandes dans [EINK.md](EINK.md).
@@ -155,6 +155,16 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
   - Retirer CMD-08 de `NOT_ON_HOST` dans `tools/coverage.py` et le tester.
   - Carte : branché, chargé, sur batterie.
 
+- [ ] **10. Vérification d'ensemble et mise à jour des documents.**
+  - Tous les tests de `test/host` à jour et au vert ; recette technique
+    complète (DEVELOPMENT.md, section 1.4) sur la carte.
+  - `verifications-carte.md` et `docs/coreink.md` à jour ; renvois vers
+    EINK.md corrects.
+  - Version d'essai suivante taguée (DEVELOPMENT.md, section 4) : numéro à
+    décider avec Benoît.
+
+## 2. Étapes suivantes
+
 - [ ] **9. Rafraîchissement complet toutes les 24 h** (INK-22).
   - Choisir le mécanisme, d'abord en Veille (réveil de la veille profonde par
     la minuterie de l'ESP32) puis à l'arrêt (réveil par l'alarme du BM8563,
@@ -171,16 +181,6 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
     (Veille de 30 à 60 min, puis extinction complète). La préparation est
     faite (essais F1, F2, G ; mise en œuvre décrite dans `docs/coreink.md`,
     section 4 ; INK-22 et INK-23 dans EINK.md).
-
-- [ ] **10. Vérification d'ensemble et mise à jour des documents.**
-  - Tous les tests de `test/host` à jour et au vert ; recette technique
-    complète (DEVELOPMENT.md, section 1.4) sur la carte.
-  - `verifications-carte.md` et `docs/coreink.md` à jour ; renvois vers
-    EINK.md corrects.
-  - Version d'essai suivante taguée (DEVELOPMENT.md, section 4) : numéro à
-    décider avec Benoît.
-
-## 2. Étapes suivantes
 
 - [ ] **11. Essais d'utilisation, tour suivant.** Quelques jours en cuisine
   (DEVELOPMENT.md, section 2). Livrable : rapport d'essai.

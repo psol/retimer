@@ -88,8 +88,7 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   propre temps restant (INK-05), avec une exception : quand la globale est en
   précis, le rappel l'est aussi. L'écran se met alors à jour chaque seconde de
   toute façon ; un rappel en dizaine à côté d'une globale qui défile à la
-  seconde n'économise rien et déroute (essai I2 du 29 novembre 2026, décision
-  de Benoît). L'inverse ne vaut pas : un rappel en précis laisse la globale à
+  seconde n'économise rien et déroute (essai I2, décision de Benoît). L'inverse ne vaut pas : un rappel en précis laisse la globale à
   son niveau. Exemples : globale `05:4-` (dizaine) avec rappel `00:12`
   (précis) ; globale `01:59` avec rappel `00:54`, et non `00:5-`.
 
@@ -106,7 +105,7 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   Exemple : la globale s'affiche `20:--` jusqu'à 20:00 inclus, puis `19:5-` à
   19:59 ; à 2:00 elle s'affiche `02:00`, donc en précis. Un passage à 20:00
   vers `20:0-` ne montrait ce texte qu'une seconde, sans rien apprendre de
-  plus que `20:--` (décision de Benoît, 29 novembre 2026). Les seuils sont à valider en
+  plus que `20:--` (décision de Benoît). Les seuils sont à valider en
   essai d'utilisation.
   Le rappel est une tâche (retourner, arroser) qui n'a pas besoin de la même
   précision que la globale.
@@ -279,7 +278,7 @@ obtenue) par hypothèse : même fabricant, même génération.
 - **INK-36. Rafraîchissement.** Chaque cran et chaque vidage est une mise à jour
   de l'écran (INK-16, INK-17 : un réveil par seconde pendant le délai). Ces mises
   à jour sont partielles, y compris au vidage et à la disparition de la jauge :
-  l'essai du 29 novembre 2026 (verifications-carte.md, K1 à K3) n'a montré ni
+  les essais K1 à K3 (verifications-carte.md) n'a montré ni
   trace ni mauvais rendu, un rafraîchissement complet n'est pas nécessaire.
 - **INK-37. Place et disparition de la jauge.** La jauge occupe la zone libre en
   haut de l'écran (INK-52). Elle est visible pendant le Réglage (ligne seule) et
@@ -293,7 +292,7 @@ obtenue) par hypothèse : même fabricant, même génération.
 ### Décision d'implémentation : dessin de la jauge
 
 *Ce n'est pas un besoin : c'est le dessin retenu pour INK-34, choisi par
-Benoît le 29 novembre 2026 sur les planches ci-dessous. Un autre dessin qui respecte INK-32 à INK-37 resterait
+Benoît sur les planches ci-dessous. Un autre dessin qui respecte INK-32 à INK-37 resterait
 conforme.*
 
 Trois variantes ont été dessinées sur les écrans de référence, avec les mêmes
@@ -452,11 +451,11 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 ## 12. Points ouverts et à observer
 
 1. ~~Rendu de la jauge de démarrage en essai : partiel suffisant ou complet
-   nécessaire (INK-36).~~ Partiel suffisant (essai du 29 novembre 2026).
+   nécessaire (INK-36).~~ Partiel suffisant (essais K1 à K3).
    ~~Reste : dessin exact de l'icône de batterie (INK-53).~~ Contour de
    24 × 12 points et borne, trois segments de 4 × 4.
 2. ~~Recherche sur l'intervalle minimal entre mises à jour : 180 s contre 15 s.~~
-   Faite le 26 novembre 2026, voir la table de la section 6 : les deux chiffres
+   Faite, voir la table de la section 6 : les deux chiffres
    viennent de sources différentes (15 s : M5Stack, formule ambiguë ; 180 s :
    Good Display et Waveshare, pour le complet). Le manuel Waveshare 1,54" n'a pas
    pu être lu. Les deux sont dépassés par notre rythme en précis, sans
@@ -471,7 +470,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 5. Voir aussi CLAUDE.md, « La question ouverte : e-ink ou Sharp Memory LCD ».
 6. **Point d'attention : l'indicateur de batterie est mal testé (INK-53).**
    Ses seuils (section 11) viennent d'une seule décharge accélérée, en 2 h 55
-   à ~120 mA (`test/board/discharge`, 30 novembre 2026, docs/mesures.md),
+   à ~120 mA (`test/board/discharge`, docs/mesures.md),
    et non d'un usage réel de plusieurs jours, à quelques mA, qui demanderait
    une campagne trop longue. La courbe à faible courant est un peu plus
    haute : « moins de 10 % » devrait prévenir plutôt tôt que tard. Seuls la
@@ -481,7 +480,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 
 ## 13. Retouches de SPEC.md appelées par ce document
 
-Faites avec l'accord de Benoît (26 et 29 novembre 2026) :
+Faites avec l'accord de Benoît :
 
 - **DEM-02** : le signal de démarrage imminent n'est plus forcément un
   clignotement, selon l'écran (INK-30 à INK-37) ;
