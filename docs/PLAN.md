@@ -164,6 +164,11 @@ retire aussi de `tools/coverage.py` les besoins `INK-xx` qu'elle implémente.
     simulé sur l'hôte, et une durée réduite sur la carte).
   - Carte : réveil après 24 h (ou durée réduite en essai), puis retour en
     veille.
+  - **Report (2 décembre 2026).** Cette étape n'est pas implémentée maintenant :
+    elle sera faite **après la mise en place d'une logique d'extinction**
+    (Veille de 30 à 60 min, puis extinction complète). La préparation est
+    faite (essais F1, F2, G ; mise en œuvre décrite dans `docs/coreink.md`,
+    section 4 ; INK-22 et INK-23 dans EINK.md).
 
 - [ ] **10. Vérification d'ensemble et mise à jour des documents.**
   - Tous les tests de `test/host` à jour et au vert ; recette technique

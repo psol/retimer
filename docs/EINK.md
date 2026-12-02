@@ -208,11 +208,20 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   éviter la rémanence vue à l'essai B5
   (`eink_refresh_choose`). Validé en essai.
 
-- **INK-22. Complet toutes les 24 h.** Besoin nouveau. En Veille et à
-  l'arrêt, l'écran doit être rafraîchi (complet) au moins toutes les 24 h, sinon
+- **INK-22. Complet toutes les 24 h.** Une image qui reste affichée sans
+  changement est rafraîchie (complet) au moins toutes les 24 h, sinon
   rémanence (« ghosting » ou « image collée », fiche du GDEY0154D67,
-  section 16). Cela concerne l'image laissée affichée une nuit (ETA-08, MAT-12).
-  Ce document ne dit pas comment le garantir.
+  section 16). Cela concerne l'image laissée affichée des jours (ETA-08,
+  MAT-12). Ce rafraîchissement est silencieux : ni son, ni alerte, ni
+  décompte démarré ; qu'il ait lieu la nuit n'est pas un problème. Le
+  mécanisme est décrit dans [coreink.md](coreink.md), section 4.
+
+- **INK-23. Journal des rafraîchissements de 24 h.** Les rafraîchissements de
+  INK-22, et les anomalies qui les concernent, sont journalisés : les 50
+  derniers sont gardés hors tension (le plus ancien est écrasé) avec leur date,
+  l'état de la batterie et leur nature, et peuvent être relus par la
+  liaison USB, pour comprendre après coup ce qui s'est passé à l'usage. Les
+  complets d'alerte (INK-21) n'y figurent pas.
 
 ## 6. Recommandations du fabricant et écarts
 
@@ -229,7 +238,7 @@ obtenue) par hypothèse : même fabricant, même génération.
 | Un complet après 5 partiels consécutifs, contre l'accumulation de rémanence | guide (« Partial Update ») ; fiche, section 7-2 | **Écart assumé** : 300 partiels (INK-20), validé en essai. |
 | Au moins 180 s d'intervalle « après une série de mises à jour » | guide Good Display (« Update Intervals ») ; absent de la fiche. Même chiffre dans la [FAQ Waveshare 1,54"](https://docs.waveshare.com/1.54inch_e-Paper_E/FAQ), qui le limite au rafraîchissement complet (« sauf les produits qui gèrent le partiel ») | **Écart assumé**, surtout pour le complet : on met à jour chaque seconde en précis (INK-19). |
 | « Intervalle recommandé : (15s / time) » ; « éviter les rafraîchissements fréquents prolongés » | [documentation M5Stack CoreInk](https://docs.m5stack.com/en/core/coreink), Tutorial > Notes. Formule ambiguë (nous la lisons « une mise à jour toutes les 15 s »), sans distinction complet / partiel, sans raison chiffrée | **Écart assumé** (INK-19). C'est l'origine du « 15 s » de `docs/coreink.md`. |
-| Rafraîchir au moins toutes les 24 h | fiche, section 16, point 5 ; le guide la limite aux écrans couleur | À suivre : INK-22. |
+| Rafraîchir au moins toutes les 24 h | fiche, section 16, point 5 (lue le 2 décembre 2026, en anglais) : « If the EPD Panel / Module is not refreshed every 24 hours, a phenomena known as "Ghosting" or "Image Sticking" may occur. » et « It is recommended to refreshed the ESL / EPD Tag every 24 hours in use case. » ; le guide la limite aux écrans couleur | **Suivi** : INK-22. La fiche ne distingue pas écran alimenté et écran stocké, et recommande de stocker l'écran avec une image entièrement blanche. Le texte parle d'étiquettes (« ESL / EPD Tag ») : il ressemble à un passage repris d'une autre gamme. Observation de Benoît (2 décembre 2026) : la carte est restée plusieurs années coupée avec une image affichée sans qu'elle s'incruste, et 3 à 4 rafraîchissements complets l'ont nettoyée : le risque est plutôt théorique sur cet écran neuf ; il peut augmenter avec l'âge. |
 | Veille profonde de l'écran entre deux mises à jour espacées | guide (« Deep Sleep Mode ») | Appliqué en pratique entre les mises à jour. |
 | 0 à 50 °C en fonctionnement | fiche, section 7-1 | Une cuisine convient, pas un four ouvert. |
 | Durée de vie : 1 000 000 de cycles ou 5 ans | fiche, section 8.1 | Non mesurée chez nous (INK-19). |
@@ -436,7 +445,8 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | `CST_FULL_DISPLAY_AT_START_MS` | 15 s | INK-10 |
 | `CST_FULL_DISPLAY_AFTER_ADJUST_MS` | 5 s | INK-12 |
 | `CST_DISPLAY_PARTIALS_BEFORE_FULL` | 300 | INK-20 |
-| période du complet en Veille et à l'arrêt | 24 h | INK-22 |
+| période du complet à l'arrêt (alarme de l'horloge, carte éteinte sur batterie) | 24 h | INK-22 |
+| entrées du journal des rafraîchissements | 50 | INK-23 |
 | `CST_START_DELAY_MS` | 4 s (CST-01 de SPEC.md), soit 3 crans | INK-33 |
 | `CST_ALERT_LED` | `false` | INK-40 |
 | `CST_BATTERY_66_MV`, `CST_BATTERY_33_MV`, `CST_BATTERY_10_MV` | 4 000, 3 830, 3 750 mV mesurés, calibrés sur une décharge (docs/mesures.md) | INK-53, CST-09, CST-11 |
@@ -454,8 +464,10 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
    Good Display et Waveshare, pour le complet). Le manuel Waveshare 1,54" n'a pas
    pu être lu. Les deux sont dépassés par notre rythme en précis, sans
    rémanence constatée.
-3. Mécanisme du complet de 24 h (INK-22) : piste de l'horloge RTC, à étudier
-   hors de ce document.
+3. Complet de 24 h (INK-22) : à décider, l'écran à laisser à l'arrêt (message
+   « RETIMER ÉTEINT » ou écran blanc, que la fiche du fabricant recommande pour
+   le stockage) et le seuil de batterie sous lequel on ne rafraîchit pas. La
+   solution est dans [coreink.md](coreink.md), section 4.
 4. À observer en essai : traces après des heures de mises à jour fréquentes
    (INK-19), lisibilité des niveaux dizaine et minute, rendu de l'inversion
    (INK-43).

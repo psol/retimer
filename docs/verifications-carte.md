@@ -296,14 +296,65 @@ nécessaire pour F5 (multimètre en série, ou sonde de courant).
 
 | # | Faire | Attendu / à noter | Résultat |
 |---|---|---|---|
-| F1 | Lire l'heure et le drapeau d'alarme du BM8563 par I²C (adresse 0x51), programmer une alarme à 1 minute, **effacer le drapeau**, puis éteindre par `power_off` (GPIO 12 à 0, puis veille profonde ; docs/coreink.md, section 3, « À retenir pour l'extinction »). | La carte se rallume-t-elle à la minute ? Durée du redémarrage à froid ? | |
-| F2 | Comme F1, **sans effacer le drapeau** avant l'extinction. | Déduction du schéma : INT maintient PWR_TRIG bas et la carte ne s'éteint pas. Confirmé ou non ? | |
+| F1 | Lire l'heure et le drapeau d'alarme du BM8563 par I²C (adresse 0x51), programmer une alarme à 1 minute, **effacer le drapeau**, puis éteindre par `power_off` (GPIO 12 à 0, puis veille profonde ; docs/coreink.md, section 3, « À retenir pour l'extinction »). | La carte se rallume-t-elle à la minute ? Durée du redémarrage à froid ? | **OK** (2/12/2026, `rtc_alarm`, batterie, USB débranché) : la carte éteinte (3,3 V à 0) se rallume seule à 06:56:00, à la seconde de l'alarme, 28 s après l'extinction. Démarrage à froid : moins d'une seconde avant la première lecture de l'heure. Au démarrage, AF=1 et INT=0. |
+| F2 | Comme F1, **sans effacer le drapeau** avant l'extinction. | Déduction du schéma : INT maintient PWR_TRIG bas et la carte ne s'éteint pas. Confirmé ou non ? | **Confirmé** (2/12/2026) : drapeau levé, le 3,3 V reste à 3,3 V à 1 et à 5 min : la carte ne s'éteint pas. Plusieurs appuis sur Reset pour la relancer. Le firmware doit donc effacer le drapeau (et le vérifier) avant chaque extinction. |
 | F3 | Carte éteinte complètement, tourner la molette haut, puis bas. | Pas de réveil attendu : seuls le bouton marche et l'alarme rallument. | |
 | F4 | Alarme ou minuterie du BM8563, ESP32 en veille légère, écoute de GPIO 19. | Réveil à l'échéance ? Durée mesurée. En veille profonde, pas de réveil attendu (GPIO 19 n'est pas RTC). | |
 | F5 | Mesurer le courant sur batterie : veille profonde, veille légère, décompte actif, extinction complète avec alarme programmée. | Tableau en µA. Comparer à ~230 µA (veille profonde) et quelques µA (extinction) calculés ; vérifier le pont de batterie (coupé carte éteinte ?), le chargeur et le courant de repos des convertisseurs. | |
 | F6 | Mesurer la dérive de l'horloge lente 8MD256 sur 30 minutes, à température ambiante puis dans un endroit plus chaud (hors UV, jamais près d'une flamme). | Écart en secondes, par température. | |
 | F7 | Rôle de la branche USB_5V → D19 → R51 : brancher l'USB carte éteinte. | La carte s'allume-t-elle seule ? | |
 | F8 | Compter les rafraîchissements de l'écran (complets et partiels) pendant plusieurs jours, et photographier le contraste (blanc, puis noir) avant et après plusieurs heures de décompte. | Compteur affiché au diagnostic ; traces ou perte de contraste. | |
+
+### Étape 9 : essais de l'alarme du BM8563 (F1, F2, G, V)
+
+Application `test/board/rtc_alarm` (`idf.py set-target esp32`, `build flash
+monitor`). Elle écrit chaque événement, daté par le BM8563, dans un journal en
+flash (30 lignes) : un redémarrage ne le perd pas. Sur batterie, on le relit en
+rebranchant l'USB et en ouvrant la console (la carte redémarre et réécrit le
+journal). L'écran donne l'état principal. Choix de l'essai au démarrage :
+molette haut = F1, molette bas = F2, appui molette = G, bouton au-dessus de
+l'écran = V. L'alarme se déclenche à la minute suivante.
+
+Faire F1, F2 et G **sur batterie, USB débranché** (sur USB, `power_off` ne coupe
+rien), puis G de nouveau sur USB. Mesurer à chaque fois le 3,3 V (broche 6 du
+bus arrière) quand la carte devrait être éteinte.
+
+| # | Faire | Attendu / à noter | Résultat |
+|---|---|---|---|
+| F1 | Lancer F1, débrancher l'USB si besoin, attendre 1 à 2 min. | Écran : « F1 ALARME ». Le 3,3 V tombe à 0, puis la carte se rallume seule à la minute (écran « ALARME RECUE »). Noter le délai et la ligne « DÉMARRAGE cause=… AF=… » du journal. | |
+| F2 | Lancer F2, attendre l'alarme (écran « F2 ETEINT »). | Hypothèse : INT tient PWR_TRIG bas, la carte **ne s'éteint pas** (3,3 V reste à 3,3 V). Noter 3,3 V à 1 puis 5 min, et si un bouton ou le reset la rend. | |
+| G | Lancer G (compteur de 150 s, alarme à +1 min) : la carte est allumée quand l'alarme sonne. | Le compteur continue-t-il, ou la carte redémarre-t-elle (le journal montre alors un deuxième « DÉMARRAGE », et le compteur repart de zéro) ? Noter INT et le drapeau, avant et après. Refaire sur USB. | |
+| V | Lancer V, attendre 2 min, puis réveiller par la molette haut. | La carte reste endormie (GPIO 19 n'est pas RTC) ; au réveil, le journal montre AF=1, donc INT est resté à 0 : le coût est celui de R37/R38 (coreink.md, section 6). | |
+
+Résultats du 2 décembre 2026 (batterie, USB débranché ; carte flashée avec le
+commit 7ce963b) : **F1 OK, F2 confirmé, G OK** (tableau de F1 et F2 ci-dessus).
+**G** : l'alarme lève AF à 60 s pendant la « mesure » de 150 s ; le compteur
+continue sans redémarrer, le 3,3 V reste à 3,3 V, l'écran finit sur « G FINI SANS
+REDEMARRAGE ». Aucun son : l'application n'a pas de buzzer, « sonner » veut
+dire que le drapeau se lève. **V non fait** : avec une alarme armée seulement
+à l'extinction (docs/coreink.md, section 4), la Veille n'est jamais concernée ;
+à faire si l'on veut chiffrer la consommation d'INT à 0 en veille profonde
+(F5). Observation hors essai : au premier démarrage après flashage, AF=1 et
+INT=0 sans alarme armée (non expliqué ; hypothèse : registres d'alarme à leur
+valeur d'origine). Par précaution, la mise en œuvre future réécrit les
+registres d'alarme à chaque démarrage.
+
+**Relire le journal** (`rtc_alarm`) : il est en flash, donc rien ne se perd
+quand la carte s'éteint, mais **flasher le remet à zéro** : le relire avant de
+reflasher. Sur batterie, rebrancher l'USB puis ouvrir la console série ; avec
+pyserial, l'ouverture du port ne redémarre pas toujours la carte, il faut une
+impulsion sur RTS (le script de la session Mac le fait). Chaque relecture ajoute
+une entrée « DÉMARRAGE » parasite, à ignorer. **Heure du BM8563** : si elle est
+non fiable (bit VL), l'application la règle à 20:00:00 (30/11/2026), pas à
+l'heure de compilation : elle n'a donc aucun rapport avec l'heure de
+Bruxelles ou UTC, seule compte sa progression. Les lignes de F2 et G sont
+celles des observations de Benoît ; les entrées du journal restent à relire pour
+les archiver. **G reste à refaire sur USB** (essai de la carte allumée sur USB, où
+l'alarme ne devrait rien changer non plus).
+
+Si G avait montré un redémarrage, une alarme quotidienne aurait pu interrompre
+une mesure ; ce n'est pas le cas, mais l'alarme ne sera de toute façon armée
+qu'à l'extinction.
 
 ## Ce que les résultats changent
 

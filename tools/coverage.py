@@ -74,7 +74,8 @@ INK_BOARD_ONLY = {
 
 # Besoins pas encore implémentés, avec l'étape de docs/PLAN.md qui les couvre.
 INK_NOT_YET = {
-    "INK-22": "étape 9 (complet toutes les 24 h)",
+    "INK-22": "étape 9 (complet toutes les 24 h), reportée après la logique d'extinction",
+    "INK-23": "étape 9 (journal des rafraîchissements de 24 h), reportée avec INK-22",
 }
 
 PREFIXES = "GEN|CMD|PLG|REG|DEM|ECH|MOD|ACQ|ETA|ERR|HP"

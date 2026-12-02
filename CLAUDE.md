@@ -31,27 +31,36 @@ attendu de la minuterie, indépendamment du matériel.
 - **On ne modifie pas SPEC.md sans l'accord de Benoît.** La commande
   `/spec` (`.claude/commands/spec.md`) sert à le faire évoluer.
 - Les écarts imposés par le matériel du moment ne vont pas dans SPEC.md : voir
-  « Rôle d'EINK.md » ci-dessous.
+  « Où va chaque information » ci-dessous.
 
-## Rôle d'EINK.md
+## Où va chaque information
 
-[docs/EINK.md](docs/EINK.md) décrit le comportement de l'écran e-ink du CoreInk et de
-ses commandes : l'affichage, et la logique de la molette et des boutons
-(interface réduite). La hiérarchie est la suivante :
+Un fait n'est écrit qu'à **un seul** endroit ; les autres fichiers y renvoient.
 
-- **SPEC.md est générique** : il dit *quoi* afficher (CMD-05, MAT-04, CMD-08…)
-  sans supposer un écran. Il ne parle ni de grands et petits chiffres, ni de
-  jauge, ni de rafraîchissement partiel : une version avec un écran LCD à deux
-  lignes aurait une implémentation très différente.
-- **EINK.md est spécifique à l'écran e-ink** : il dit *comment* l'afficher
-  (disposition, niveaux de précision, jauge, rafraîchissements) et comment la
-  molette et les boutons sont interprétés, avec ses besoins numérotés `INK-xx`, et définit les valeurs retenues des constantes que
-  SPEC.md laisse ouvertes (CST-07, CST-08). Il ne contredit pas SPEC.md : quand
-  il précise une exigence, il la cite.
-- **Ce qui concerne tout affichage** va dans SPEC.md (avec l'accord de
-  Benoît) ; **ce qui dépend de l'écran** va dans EINK.md. Les écarts imposés
-  par le matériel du moment sont décrits dans EINK.md ou ici, pas dans SPEC.md.
-- Une autre technologie d'écran aurait son propre fichier, à côté d'EINK.md.
+| Fichier | Contient | Ne contient pas |
+|---|---|---|
+| [SPEC.md](SPEC.md) | Les besoins de la minuterie, vrais avec **n'importe quel matériel** (sans écran ni carte supposés : un LCD à deux lignes aurait une autre implémentation). | Écran, carte, mécanisme. |
+| [docs/EINK.md](docs/EINK.md) | Les besoins de **l'écran e-ink et de ses commandes** (molette, boutons) : disposition, niveaux de précision, jauge, rafraîchissements, interprétation des commandes (interface réduite), numérotés `INK-xx` ; les valeurs retenues des constantes que SPEC.md laisse ouvertes (CST-07, CST-08). Il ne contredit pas SPEC.md et le cite. Le nom est historique : il ne se limite pas à l'affichage. | La solution technique (composant, registre, GPIO, mécanisme), l'avancement, les essais. |
+| [docs/coreink.md](docs/coreink.md) | Les **capacités de la carte** (brochage, alimentation, horloge, consommation) et les **décisions de solution** : mécanismes, séquences, cas limites, conception future, avec leur degré de certitude et la date des essais. | Un besoin : on y renvoie à son identifiant. |
+
+Autour : `docs/verifications-carte.md` (essais et résultats datés),
+`tools/coverage.py` (quels besoins sont implémentés), et [docs/PLAN.md](docs/PLAN.md),
+le planning : **que du temporaire**, ce qui est fait et ce qui reste à faire
+dans l'itération en cours. Son contenu est effacé quand les étapes sont
+réalisées, pour accueillir un nouveau plan : on n'y met donc **aucune
+connaissance durable** (elle va dans `coreink.md`, EINK.md ou
+`verifications-carte.md`), et on n'y reporte pas les découvertes, qui
+reflètent la compréhension au moment de la planification.
+
+Un besoin (SPEC.md, EINK.md) ne change pas quand on l'implémente : ni
+« nouveau », ni « à étudier », ni « vérifié », ni date, ni mécanisme, ni
+périmètre technique (USB, Veille), ni avancement. **Test** : si on change de
+solution sans changer de besoin, le texte reste-t-il vrai ? Sinon, c'est de la
+solution : `docs/coreink.md`. Ce qui concerne tout affichage va dans SPEC.md
+(avec l'accord de Benoît) ; ce qui dépend de l'écran va dans EINK.md ; les écarts
+imposés par le matériel du moment sont dans EINK.md ou ici, pas dans SPEC.md.
+Une autre technologie d'écran aurait son propre fichier, à côté d'EINK.md. En
+cas de doute sur le fichier, on demande à Benoît.
 
 ## Choix du matériel (provisoire) : M5Stack CoreInk
 
