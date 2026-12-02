@@ -530,6 +530,16 @@ l'endormissement (Veille puis extinction, voir ci-dessous). L'étape 9 est à
 réaliser **après** la mise en place d'une logique d'extinction. Cette section
 décrit ce qui serait fait, pour pouvoir le faire sans reprendre l'analyse.
 
+**En bref.** Quand la carte s'éteint, elle arme une alarme quotidienne de la
+BM8563 (même heure et même minute que l'extinction). Le lendemain, l'alarme
+rallume la carte seule ; elle rafraîchit l'écran en complet, sans son ni LED ni
+décompte, le note au journal, réarme l'alarme et se rééteint. Le drapeau
+d'alarme est toujours effacé avant l'extinction (sinon la carte reste
+alimentée) et à chaque démarrage (aucune alarme armée pendant la Veille ou un
+décompte). **Périmètre** : la carte éteinte sur batterie ; pas la Veille (elle
+durera moins d'une heure avant l'extinction, évolution envisagée), pas
+l'USB (la carte y reste alimentée et rien ne la réveille).
+
 **Pourquoi un seul mécanisme.** La première proposition choisissait entre la
 minuterie de l'ESP32 (Veille) et l'alarme de la BM8563 (arrêt) selon l'état de
 la carte. Écartée (Benoît) : un rafraîchissement toutes les 24 h est rare, on ne
