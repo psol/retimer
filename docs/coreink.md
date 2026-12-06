@@ -604,8 +604,8 @@ une fois tous les deux jours.
 
 **Décision (Benoît, 2 décembre 2026).** On n'implémente pas maintenant. Les
 essais F1, F2 et G montrent que c'est faisable, ce qui nourrit la réflexion sur
-l'endormissement (Veille puis extinction, voir ci-dessous). L'étape 9 est à
-réaliser **après** la mise en place d'une logique d'extinction. Cette section
+l'endormissement (Veille puis extinction, voir ci-dessous). Le complet de 24 h est
+à réaliser **après** la mise en place d'une logique d'extinction. Cette section
 décrit ce qui serait fait, pour pouvoir le faire sans reprendre l'analyse.
 
 **En bref.** Quand la carte s'éteint, elle arme une alarme quotidienne de la
