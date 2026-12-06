@@ -136,7 +136,7 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   quand on règle, on voit la valeur précise, sinon certains changements
   seraient invisibles (un pas de 10 s sur `12:5-`).
 
-- **INK-13. Retour au niveau.** À la fin du délai, chaque minuterie reprend son
+- **INK-13. Retour au niveau.** À la fin du temps précis (INK-65), chaque minuterie reprend son
   niveau selon INK-05, sans autre action de l'utilisateur.
 
 ## 3. Premier cran : la révélation
@@ -202,8 +202,8 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   consécutives est borné : un rafraîchissement complet est fait au plus tard
   après `CST_DISPLAY_PARTIALS_BEFORE_FULL` mises à jour partielles (300
   aujourd'hui) : à ce rythme, aucune rémanence de l'image n'est apparue
-  à l'essai. Un rafraîchissement complet est aussi fait au
-  démarrage, à la sortie de la Veille et à l'allumage : il remet le compteur à
+  à l'essai. Un rafraîchissement complet est aussi fait à la
+  mise sous tension, à la sortie de la Veille et à l'allumage : il remet le compteur à
   zéro, quel que soit le mode de veille traversé.
 
 - **INK-21. Complet aux alertes.** Un rafraîchissement complet est fait à
@@ -281,10 +281,10 @@ obtenue) par hypothèse : même fabricant, même génération.
   remplissage compte donc depuis le dernier réglage.~~ Remplacé par INK-62
   (6 décembre 2026) : la jauge est masquée tant qu'un bouton est tenu et part
   au relâchement.
-- **INK-36. Rafraîchissement.** Chaque cran et chaque vidage est une mise à jour
+- **INK-36. Rafraîchissement.** Chaque cran, l'apparition et la disparition de la jauge sont une mise à jour
   de l'écran (INK-16, INK-17 : un réveil par seconde pendant le délai). Ces mises
-  à jour sont partielles, y compris au vidage et à la disparition de la jauge :
-  les essais K1 à K3 (verifications-carte.md) n'a montré ni
+  à jour sont partielles, y compris à la disparition de la jauge :
+  les essais K1 à K3 (verifications-carte.md) n'ont montré ni
   trace ni mauvais rendu, un rafraîchissement complet n'est pas nécessaire.
 - ~~**INK-37. Place et disparition de la jauge.** La jauge occupe la zone libre en
   haut de l'écran (INK-52). Elle est visible pendant le Réglage (ligne seule) et
@@ -299,13 +299,13 @@ obtenue) par hypothèse : même fabricant, même génération.
 ### Décision d'implémentation : dessin de la jauge
 
 *Ce n'est pas un besoin : c'est le dessin retenu pour INK-34, choisi par
-Benoît sur les planches ci-dessous. Un autre dessin qui respecte INK-32 à INK-37 resterait
+Benoît sur les planches ci-dessous. Un autre dessin qui respecte INK-32 à INK-34, INK-36, INK-38 et INK-62 resterait
 conforme.*
 
 Trois variantes ont été dessinées sur les écrans de référence, avec les mêmes
 points communs : 90 px de long, en haut à gauche de la bande libre (x = 6),
-entre y = 6 et y = 17, sur la même ligne que l'icône de pile ; vide pendant le
-réglage, vidée par toute action, effacée au démarrage. Repère de taille : 1 px
+entre y = 6 et y = 17, sur la même ligne que l'icône de pile ; masquée tant qu'un
+bouton est tenu, vide au relâchement, effacée au départ du décompte (INK-62). Repère de taille : 1 px
 mesure environ 0,14 mm, la jauge environ 12,5 × 1,7 mm.
 
 - **A. Ligne et barre jointive** (la piste d'INK-34) : ligne de 2 px, barre de
@@ -418,10 +418,11 @@ Ce qui reste conforme à SPEC.md :
 
 - pas de modes (GEN-03) : chaque commande garde toujours la même fonction ;
 - démarrage automatique après le délai de démarrage, relancé par toute action
-  de réglage (DEM-01 à DEM-04) ;
+  de réglage, compté depuis la fin de l'action et terminant tout réglage
+  (DEM-01 à DEM-06) ;
 - ramener la globale à zéro arrête le décompte et acquitte tout (ACQ-01) ;
   choisir « arrêt » dans la liste du rappel vaut ACQ-02 ;
-- modification pendant le décompte (MOD-01, MOD-02, MOD-05), les règles
+- modification pendant le décompte (MOD-01, MOD-05, MOD-06), les règles
   d'échéance (ECH), les états (ETA) et les erreurs (ERR) sont suivis ;
   l'enchaînement des écrans qui les réalise est la machine à états de la
   section 14.
@@ -430,6 +431,8 @@ Ce qui reste conforme à SPEC.md :
 
 - le rappel se règle par valeurs discrètes et non en continu (PLG-02, REG-01 à
   REG-03 pour le rappel) ; pour diminuer, il faut faire le tour de la liste ;
+  chaque appui part de l'intervalle réglé, non du temps restant affiché
+  (REG-01, INK-64) ;
 - depuis 00:00, le bouton du rappel règle aussi la globale (réglage lié,
   INK-63) ;
 - en veille profonde, le premier appui réveille seulement (INK-68) ;
@@ -462,7 +465,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | durée de la Veille avant l'arrêt | 30 min (CST-12 de SPEC.md) | INK-71 |
 | seuil de batterie sous lequel la RTC n'est plus réarmée | 3 750 mV (niveau « moins de 10 % ») | INK-22 |
 | `CST_DISPLAY_PARTIALS_BEFORE_FULL` | 300 | INK-20 |
-| période du complet à l'arrêt (alarme de l'horloge, carte éteinte sur batterie) | 24 h | INK-22 |
+| période du complet à l'arrêt (réveil par la RTC, carte éteinte sur batterie) | 24 h | INK-22 |
 | entrées du journal des rafraîchissements | 50 | INK-23 |
 | `CST_START_DELAY_MS` | 4 s (CST-01 de SPEC.md), soit 3 crans | INK-33 |
 | `CST_ALERT_LED` | `false` | INK-40 |
@@ -536,6 +539,17 @@ Faites le 6 décembre 2026, avec la machine à états (section 14) :
 - **CST-05** (motif de la sonnerie, retenu tel quel) ; **CMD-08** (batterie en
   Veille selon l'écran).
 
+Faites le 6 décembre 2026, après la relecture de la machine à états :
+
+- **MOD-02** remplacé par **MOD-06** (OUV-02 tranché : la modification du
+  rappel vaut pour le temps restant et les échéances suivantes) ;
+- **ERR-10** retiré : laisser la fin sans acquittement est l'usage normal,
+  pas une erreur (ECH-09, ETA-28) ;
+- **ETA-32** aligné sur la section 14 ; **DEM-07** : sans programme
+  mémorisé, la commande ramène les minuteries à zéro ;
+- **CST-10** reformulé (durée du dépassement) ; renvois des OUV barrés
+  corrigés.
+
 ## 14. Machine à états des écrans
 
 *Section ajoutée le 6 décembre 2026, mise au point avec Benoît du 4 au
@@ -558,7 +572,8 @@ matériel aurait sa propre machine.*
 
 ### Besoins
 
-- **INK-60. Une machine explicite.** L'enchaînement des écrans suit une
+- **INK-60. Une machine explicite** (exigence non fonctionnelle, assumée :
+  lisibilité et maintenance). L'enchaînement des écrans suit une
   machine à états unique, dont tous les états et toutes les transitions sont
   écrits ci-dessous, sans sous-machine cachée (drapeau, boucle implicite) :
   un geste dans un état a toujours le même effet, et un état sans case pour
@@ -585,33 +600,38 @@ matériel aurait sa propre machine.*
   s'arrête aux intervalles inférieurs à la globale (PLG-04) : une erreur sur le
   rappel ne touche jamais la globale. Quand la globale descend au niveau du
   rappel, le rappel prend la plus grande valeur de la liste encore inférieure
-  à la globale, ou l'arrêt (REG-05). La logique qui lie les deux valeurs
-  (INK-63, INK-64, PLG-02, PLG-04, REG-05) est isolée et testée seule : à
-  partir de l'état, de l'action et des deux valeurs, elle rend les deux
-  valeurs corrigées.
+  à la globale, ou l'arrêt (REG-05). Le bouton R passe à l'intervalle qui
+  suit, dans la liste, l'intervalle réglé (et non le temps restant affiché).
+  Pendant un décompte, la nouvelle valeur vaut pour le temps restant et pour
+  les échéances suivantes, qui repartent de la reprise du décompte (MOD-06).
 - **INK-65. Temps précis : 15 s.** Après un départ, une reprise (INK-10) ou une
   révélation (INK-14), les deux minuteries restent en précis pendant 15 s
-  (DÉCOMPTE PRÉCIS), puis chacune reprend son niveau (INK-13). Une seule durée,
+  (DÉCOMPTE PRÉCIS, RAPPEL PRÉCIS), puis chacune reprend son niveau (INK-13). Une seule durée,
   par simplicité : ces gestes sont rares, l'effet sur l'écran et la batterie est
   négligeable. Remplace INK-12.
 - **INK-66. Zone du rappel multifonction.** Sous la globale, la zone du rappel
   montre, selon l'état : le rappel (« RAPPEL » et son temps restant, INK-50) ;
   en DÉPASSEMENT, une **cloche** et le chronomètre (INK-67) ; en VEILLE, un
-  **croissant de lune** à la place de la cloche (INK-68) ; à l'arrêt, une
+  **croissant de lune** (INK-68) ; à l'arrêt, une
   flèche vers le bouton marche et le symbole de veille (INK-69). La globale
   reste toujours en haut.
 - **INK-67. Dépassement.** À l'échéance de la globale, avec la sonnerie de
   fin (CST-05), tout l'écran passe en B/N (INK-41) : la globale affiche
   `00:00`, la zone du rappel une cloche et le chronomètre de dépassement
-  (ECH-09). Le chronomètre suit la règle des tirets (INK-03) : précis sous
-  1 min, dizaine de 1 à 5 min, minute de 5 à 10 min (seuils à essayer), puis
-  `>10:00` au bout de CST-10, et la minuterie passe en VEILLE. La cloche
+  (ECH-09). Le chronomètre suit la règle des tirets (INK-03), appliquée au
+  temps écoulé arrondi à la seconde **inférieure** (59,7 s écoulées
+  s'affichent `00:59`, jamais `01:00` avant la minute pleine). Niveaux, seuils
+  à essayer : précis sous 1 min, dizaine de 1 min à 5 min, minute de 5 min à
+  10 min ; chaque seuil appartient au niveau qui commence (à 1:00 pile,
+  `01:0-`). Puis `>10:00` au bout de CST-10, et la minuterie passe en VEILLE. La cloche
   (IEC 60417-5013, « Bell ») est plus parlante que le mot « FIN » quand des
   chiffres défilent à côté ; aucun symbole normalisé ne veut dire « temps
   écoulé ».
-- **INK-68. Veille assumée.** En VEILLE (veille profonde), rien n'est redessiné
-  : le dernier affichage reste, sauf la cloche, remplacée par un croissant de
-  lune plein (symbole de sommeil d'IEEE 1621, Unicode U+23FE). La lune dit que
+- **INK-68. Veille assumée.** En VEILLE (veille profonde), le dernier affichage
+  reste ; seul s'y ajoute un croissant de lune plein
+  (symbole de sommeil d'IEEE 1621, Unicode U+23FE) apparaît à gauche de la
+  zone du rappel, à la place de la cloche après un DÉPASSEMENT, et à la place
+  du libellé « RAPPEL » après ZÉRO. La lune dit que
   la carte dort : **le premier appui la réveille seulement** et ramène à ZÉRO,
   sans rien régler ; le geste suivant agit normalement (P compris). Seuls la
   molette haut et le bouton R réveillent la carte de la veille profonde ; la
@@ -626,22 +646,27 @@ matériel aurait sa propre machine.*
   pour le complet de 24 h (INK-22), et le bouton ne sert qu'à rallumer. Le
   symbole ne change pas sur USB. Cet écran est celui que rafraîchit INK-22.
 - **INK-70. Batterie par état.** L'icône de batterie (INK-53) est affichée en
-  ZÉRO, RÉGLAGE, DÉMARRAGE, DÉCOMPTE, RAPPEL et DÉPASSEMENT (en B/N avec
-  l'écran) ; figée en VEILLE (INK-68) ; absente à l'arrêt (INK-69).
+  ZÉRO, RÉGLAGE, DÉMARRAGE, RÉGLAGE LIÉ, DÉMARRAGE LIÉ, DÉCOMPTE PRÉCIS,
+  DÉCOMPTE, RAPPEL, RAPPEL PRÉCIS et DÉPASSEMENT (en B/N avec l'écran) ; figée en VEILLE (INK-68) ; absente à l'arrêt (INK-69).
 - **INK-71. Pas d'extinction manuelle.** Maintenir le bouton marche n'éteint
   plus la carte : en cuisine, une fois la cuisson finie, on sert le plat, on
   n'éteint pas la minuterie. L'arrêt est automatique, après CST-12 en VEILLE
   (ETA-29). Les durées de veille seront revues pour l'autonomie.
 - **INK-72. Dernier programme (P).** Le bouton au-dessus de l'écran recharge
   le dernier programme (DEM-07) en ZÉRO, en DÉMARRAGE et en DÉMARRAGE LIÉ
-  avant tout départ, et en DÉPASSEMENT ; puis la jauge démarre au relâchement
-  (INK-62). Ailleurs, P n'a pas d'effet. En VEILLE, il faut d'abord réveiller
+  avant tout départ, et en DÉPASSEMENT ; sans programme mémorisé, il ramène
+  les deux minuteries à `00:00` / `00:00` (DEM-07). Au relâchement, la jauge
+  démarre (INK-62), ou l'on revient à ZÉRO si la globale est nulle. Ailleurs,
+  P n'a pas d'effet. En VEILLE, il faut d'abord réveiller
   la carte (INK-68).
-- **INK-73. Révélation sans suspension.** En DÉCOMPTE, le premier appui sur
-  une minuterie en niveau partiel la révèle (INK-14) **sans régler et sans
-  suspendre le décompte** ; le réglage, et donc la suspension (MOD-05),
-  commencent à l'appui suivant. Sur une minuterie déjà en précis, ou sur un
-  rappel à l'arrêt (INK-15), le premier appui suspend et règle. Un seul geste
+- **INK-73. Révélation sans suspension.** En DÉCOMPTE et en RAPPEL, le
+  premier appui sur une minuterie en niveau partiel la révèle (INK-14) **sans
+  régler, sans suspendre le décompte et sans acquitter** ; le réglage, et donc
+  la suspension (MOD-05) et l'acquittement (ACQ-03), commencent à l'appui
+  suivant. Sur une minuterie déjà en précis, ou sur un rappel sans temps
+  restant (INK-15), le premier appui suspend et règle. Un rappel est sans
+  temps restant quand il est à l'arrêt, en alerte, ou quand sa prochaine
+  échéance tomberait après la fin (ECH-07) : il s'affiche alors `00:00`. Un seul geste
   sert ainsi deux besoins : voir les secondes, ou préparer un réglage. Le
   niveau qui décide est celui de la minuterie visée (G+ et G− : la globale ;
   R : le rappel), INK-04 restant tel quel.
@@ -664,9 +689,11 @@ stateDiagram-v2
     state "DÉCOMPTE PRÉCIS" as DPREC
     state "DÉCOMPTE" as DECOMPTE
     state "RAPPEL" as RAPPEL
+    state "RAPPEL PRÉCIS" as RPREC
     state "DÉPASSEMENT" as DEPASS
     state "VEILLE" as VEILLE
 
+    [*] --> ZERO : mise sous tension
     ETEINT --> ZERO : bouton marche
     ETEINT --> REVEIL : RTC (24 h)
     REVEIL --> ETEINT : complet, RTC réarmée
@@ -687,9 +714,14 @@ stateDiagram-v2
     DECOMPTE --> REGLAGE : G+ G− R, minuterie visée en précis
     DECOMPTE --> DPREC : G+ G− R, minuterie visée en partiel
     DECOMPTE --> RAPPEL : échéance du rappel
-    DPREC --> RAPPEL : échéance du rappel
+    DPREC --> RPREC : échéance du rappel
     RAPPEL --> DECOMPTE : A
-    RAPPEL --> REGLAGE : G+ G− R
+    RAPPEL --> REGLAGE : G+ G− globale en précis, R
+    RAPPEL --> RPREC : G+ G− globale en partiel
+    RPREC --> REGLAGE : G+ G− R
+    RPREC --> DPREC : A
+    RPREC --> RAPPEL : fin des 15 s
+    RPREC --> DEPASS : échéance de la globale
     DECOMPTE --> DEPASS : échéance de la globale
     DPREC --> DEPASS : échéance de la globale
     RAPPEL --> DEPASS : échéance de la globale
@@ -704,7 +736,7 @@ stateDiagram-v2
 
 | État | Écran | Jauge | Batterie | Carte |
 |---|---|---|---|---|
-| ÉTEINT | Écran d'arrêt, N/B (INK-69) | Masquée | Non | Coupée, RTC armée |
+| ÉTEINT | Écran d'arrêt, N/B (INK-69) | Masquée | Non | Coupée ; RTC armée si la batterie dépassait le seuil (section 11). Sur USB, la carte ne peut pas être coupée : elle dort, et le bouton marche la réveille (coreink.md, section 3) |
 | RÉVEIL RTC | Écran d'arrêt, redessiné en complet (INK-22) | Masquée | Non (mesurée) | Allumée quelques secondes, sans son |
 | ZÉRO | `00:00` / `00:00`, N/B | Masquée (INK-38) | Oui | Veille légère |
 | RÉGLAGE | Un bouton est tenu : valeurs en précis, N/B ; décompte suspendu s'il y en avait un | Masquée | Oui | Éveillée |
@@ -714,8 +746,9 @@ stateDiagram-v2
 | DÉCOMPTE PRÉCIS | Le décompte tourne, les deux minuteries en précis (15 s) | Masquée | Oui | Veille légère |
 | DÉCOMPTE | Chaque minuterie à son niveau (INK-04, INK-05), N/B | Masquée | Oui | Veille légère |
 | RAPPEL | Comme DÉCOMPTE, zone du rappel en B/N | Masquée | Oui | Veille légère |
+| RAPPEL PRÉCIS | Comme RAPPEL, les deux minuteries en précis (15 s) | Masquée | Oui | Veille légère |
 | DÉPASSEMENT | Tout l'écran en B/N : `00:00`, cloche et chronomètre (INK-67) | Masquée | Oui, en B/N | Veille légère |
-| VEILLE | Dernier affichage figé, lune à la place de la cloche (INK-68) | Telle qu'elle était | Figée | Veille profonde |
+| VEILLE | Dernier affichage figé, lune à gauche de la zone du rappel (INK-68) | Masquée | Figée | Veille profonde |
 
 RÉGLAGE LIÉ et DÉMARRAGE LIÉ s'affichent comme RÉGLAGE et DÉMARRAGE, mais
 leurs transitions diffèrent (bouton R, sortie par G±, P ou le départ).
@@ -724,40 +757,46 @@ leurs transitions diffèrent (bouton R, sortie par G±, P ou le départ).
 
 | Depuis | Événement | Effet | Vers |
 |---|---|---|---|
+| Mise sous tension | Reset, coupure, branchement de l'USB, flashage | Minuteries à zéro ; seul le dernier programme est conservé (ERR-09) | ZÉRO |
 | ÉTEINT | Bouton marche | Désarme la RTC ; l'appui ne règle rien | ZÉRO |
 | ÉTEINT | RTC (24 h) | — | RÉVEIL RTC |
 | RÉVEIL RTC | Fin | Efface le drapeau de la RTC. Batterie au-dessus du seuil (section 11) : complet de l'écran d'arrêt et RTC réarmée pour 24 h ; sinon, pas de nouvelle RTC | ÉTEINT |
 | ZÉRO | G+ | Règle la globale | RÉGLAGE |
 | ZÉRO | R | Rappel 1:00, globale 2:00 (INK-63) | RÉGLAGE LIÉ |
-| ZÉRO | P | Charge le dernier programme (INK-72) | RÉGLAGE |
+| ZÉRO | P | Charge le dernier programme; sans programme mémorisé, `00:00` / `00:00` (INK-72) | RÉGLAGE |
 | ZÉRO | G−, A | Aucun effet | ZÉRO |
 | ZÉRO | 2 min sans action (CST-02) | — | VEILLE |
 | RÉGLAGE | Répétition (molette tenue) | Règle | RÉGLAGE |
 | RÉGLAGE | Relâché, globale non nulle | Jauge vide | DÉMARRAGE |
 | RÉGLAGE | Relâché, globale nulle | Arrêt du décompte s'il y en avait un (ACQ-01) ; rappel à l'arrêt | ZÉRO |
 | DÉMARRAGE | G+, G−, R | Règle ; jauge masquée | RÉGLAGE |
-| DÉMARRAGE | P, aucun décompte suspendu | Charge le dernier programme | RÉGLAGE |
+| DÉMARRAGE | P, aucun décompte suspendu | Charge le dernier programme; sans programme mémorisé, `00:00` / `00:00` (INK-72) | RÉGLAGE |
 | DÉMARRAGE | 4 s après le relâchement (CST-01) | Le décompte part, ou reprend s'il était suspendu ; au premier départ, le programme est mémorisé (DEM-07) | DÉCOMPTE PRÉCIS |
 | RÉGLAGE LIÉ | Relâché | Jauge vide | DÉMARRAGE LIÉ |
 | DÉMARRAGE LIÉ | R | Rappel suivant, globale à deux fois le rappel | RÉGLAGE LIÉ |
 | DÉMARRAGE LIÉ | R après 60 min | Rappel et globale à 00:00 | ZÉRO |
 | DÉMARRAGE LIÉ | G+, G− | Règle, règle normale (INK-64) | RÉGLAGE |
-| DÉMARRAGE LIÉ | P | Charge le dernier programme | RÉGLAGE |
+| DÉMARRAGE LIÉ | P | Charge le dernier programme; sans programme mémorisé, `00:00` / `00:00` (INK-72) | RÉGLAGE |
 | DÉMARRAGE LIÉ | 4 s après le relâchement | Le décompte part ; programme mémorisé | DÉCOMPTE PRÉCIS |
 | DÉCOMPTE PRÉCIS | G+, G−, R | Suspend le décompte et règle | RÉGLAGE |
 | DÉCOMPTE PRÉCIS | 15 s après le départ, la reprise ou le relâchement de la révélation (INK-65) | Chaque minuterie reprend son niveau | DÉCOMPTE |
-| DÉCOMPTE | G+ ou G−, globale en précis ; R, rappel en précis ou à l'arrêt | Suspend le décompte et règle (INK-73) | RÉGLAGE |
+| DÉCOMPTE | G+ ou G−, globale en précis ; R, rappel en précis ou sans temps restant (`00:00`, INK-73) | Suspend le décompte et règle (INK-73) | RÉGLAGE |
 | DÉCOMPTE | G+ ou G−, globale en partiel ; R, rappel en partiel | Révélation : montre les secondes sans régler ni suspendre ; les répétitions du même appui ne règlent pas (INK-14, INK-15, INK-73) | DÉCOMPTE PRÉCIS |
-| DÉCOMPTE, DÉCOMPTE PRÉCIS | Échéance du rappel | Sonnerie de rappel, zone du rappel en B/N | RAPPEL |
+| DÉCOMPTE | Échéance du rappel | Sonnerie de rappel, zone du rappel en B/N | RAPPEL |
+| DÉCOMPTE PRÉCIS | Échéance du rappel | Sonnerie de rappel, zone du rappel en B/N ; le temps précis continue jusqu'au même instant | RAPPEL PRÉCIS |
 | RAPPEL | A | Le rappel repart de l'appui (ECH-05) | DÉCOMPTE |
-| RAPPEL | G+, G−, R | Acquitte le rappel (ACQ-03), suspend et règle | RÉGLAGE |
-| DÉCOMPTE, DÉCOMPTE PRÉCIS, RAPPEL | Échéance de la globale | Sonnerie de fin ; le rappel s'arrête (ECH-04) ; le chronomètre part de zéro | DÉPASSEMENT |
+| RAPPEL | G+ ou G−, globale en précis ; R (rappel sans temps restant) | Acquitte le rappel (ACQ-03) ; suspend le décompte, rappel compris (MOD-05), et règle ; le rappel repartira de la reprise (ECH-05) | RÉGLAGE |
+| RAPPEL | G+ ou G−, globale en partiel | Révélation : montre les secondes sans régler, sans suspendre et sans acquitter (INK-73) | RAPPEL PRÉCIS |
+| RAPPEL PRÉCIS | G+, G−, R | Comme RAPPEL en précis : acquitte, suspend et règle | RÉGLAGE |
+| RAPPEL PRÉCIS | A | Le rappel repart de l'appui (ECH-05) ; le temps précis continue jusqu'au même instant | DÉCOMPTE PRÉCIS |
+| RAPPEL PRÉCIS | 15 s après le relâchement de la révélation ou le départ (INK-65) | Chaque minuterie reprend son niveau | RAPPEL |
+| DÉCOMPTE, DÉCOMPTE PRÉCIS, RAPPEL, RAPPEL PRÉCIS | Échéance de la globale | Sonnerie de fin ; le rappel s'arrête (ECH-04) ; le chronomètre part de zéro | DÉPASSEMENT |
 | DÉPASSEMENT | A, G+, G−, R | Arrête le chronomètre, sans régler (ACQ-10, ETA-27) | ZÉRO |
-| DÉPASSEMENT | P | Arrête le chronomètre, charge le dernier programme | RÉGLAGE |
+| DÉPASSEMENT | P | Arrête le chronomètre, charge le dernier programme; sans programme mémorisé, `00:00` / `00:00` (INK-72) | RÉGLAGE |
 | DÉPASSEMENT | 10 min (CST-10) | Affiche `>10:00` | VEILLE |
 | VEILLE | Molette haut ou bouton R | Réveille seulement (INK-68) | ZÉRO |
-| VEILLE | 30 min (CST-12) | Écran d'arrêt, RTC armée pour 24 h | ÉTEINT |
-| Tout état | A hors RAPPEL et DÉPASSEMENT | Aucun effet (ACQ-05) | — |
+| VEILLE | 30 min (CST-12) | Écran d'arrêt ; RTC armée pour 24 h si la batterie est au-dessus du seuil (section 11) | ÉTEINT |
+| Tout état | A hors RAPPEL, RAPPEL PRÉCIS et DÉPASSEMENT | Aucun effet (ACQ-05) | — |
 | Tout état | P hors des cas ci-dessus | Aucun effet | — |
 | Tout état allumé | Bouton marche maintenu | Aucun effet (INK-71) | — |
 
@@ -766,6 +805,7 @@ toujours par la jauge, ou par le retour à zéro.
 
 Correspondance avec SPEC.md : ZÉRO, RÉGLAGE et les deux états LIÉ réalisent le
 Réglage (ETA-02) ; DÉMARRAGE et DÉMARRAGE LIÉ le Démarrage imminent (ETA-03) ;
-DÉCOMPTE PRÉCIS, DÉCOMPTE et RAPPEL le Décompte (ETA-04, ETA-06) ;
+DÉCOMPTE PRÉCIS, DÉCOMPTE, RAPPEL et RAPPEL PRÉCIS le Décompte (ETA-04,
+ETA-06) ;
 DÉPASSEMENT le Dépassement (ETA-22) ; VEILLE la Veille (ETA-01) ; ÉTEINT et
 RÉVEIL RTC l'Arrêt (ETA-23).

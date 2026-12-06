@@ -176,7 +176,8 @@ limites :
   suspendu (réglage avant le départ, minuteries à zéro, ou dépassement), la
   commande « dernier programme » (CMD-09) recharge la minuterie globale et la minuterie rappel
   du dernier décompte, puis le délai de démarrage s'applique comme après un
-  réglage. Le dernier programme est mémorisé au départ de chaque décompte et
+  réglage. Si aucun programme n'est mémorisé, elle ramène les deux minuteries
+  à zéro. Le dernier programme est mémorisé au départ de chaque décompte et
   survit à l'Arrêt et aux coupures d'alimentation (ERR-09). Usage type : la
   gaufre suivante, en un seul geste.
 
@@ -209,8 +210,10 @@ limites :
   affichée à zéro. L'alerte de fin et le chronomètre durent jusqu'à
   l'acquittement, qui les arrête, ou au plus CST-10 : le chronomètre s'arrête
   alors en indiquant qu'au moins CST-10 s'est écoulé, et la minuterie passe en
-  Veille (ERR-10). Inutile de le faire tourner des heures : il sert à savoir
-  si l'on a été distrait, et depuis combien de temps.
+  Veille (ETA-28), pour préserver les piles. C'est l'usage normal : à la fin
+  d'une cuisson, on n'acquitte pas, on sert le plat ; la fois suivante, on
+  retrouve la minuterie en Veille. Inutile de faire tourner le chronomètre des
+  heures : il sert à savoir si l'on a été distrait, et depuis combien de temps.
 
 ## 7. Modification en cours de décompte
 
@@ -218,9 +221,10 @@ Les minuteries restent modifiables pendant le décompte : en fin de cuisson, on
 doit souvent allonger ou raccourcir les temps.
 
 - **MOD-01.** L'encodeur « minuterie globale » modifie le temps restant.
-- **MOD-02.** L'encodeur « minuterie rappel » modifie le temps restant avant la
+- ~~**MOD-02.** L'encodeur « minuterie rappel » modifie le temps restant avant la
   prochaine échéance de rappel, et l'intervalle utilisé ensuite. Le comportement
-  exact est à fixer lors des essais (voir OUV-02).
+  exact est à fixer lors des essais (voir OUV-02).~~ Remplacé par MOD-06
+  (6 décembre 2026).
 - ~~**MOD-03.** Le décompte continue pendant qu'on tourne.~~ Remplacé par
   MOD-05 (6 décembre 2026).
 - **MOD-04.** Après ACQ-02, on peut réactiver la minuterie rappel en la
@@ -233,6 +237,10 @@ doit souvent allonger ou raccourcir les temps.
   traduit une évolution de la cuisson : quelques secondes de jauge ne
   changent rien à une cuisson qu'on allonge de 5 min, et le comportement
   reste toujours le même.
+- **MOD-06.** **Modifier la minuterie rappel pendant un décompte** remplace
+  à la fois le temps restant avant la prochaine échéance de rappel et
+  l'intervalle des échéances suivantes. Le décompte étant suspendu (MOD-05),
+  la prochaine échéance tombe un intervalle après la reprise.
 
 ## 8. Arrêt et acquittement
 
@@ -314,11 +322,11 @@ Transitions :
 | ETA-25 | Décompte | Minuterie globale ramenée à zéro (ACQ-01) | Réglage, minuteries à zéro ; puis Veille après le délai d'inactivité (ERR-01) |
 | ETA-26 | Dépassement | Acquittement de l'alerte de fin | Réglage, minuteries à zéro (ACQ-10) |
 | ETA-27 | Dépassement | Rotation d'un encodeur | Réglage, minuteries à zéro : la rotation arrête le chronomètre et ne règle rien |
-| ETA-28 | Dépassement | Aucun acquittement pendant CST-10 | Veille (le chronomètre s'arrête, ERR-10) |
+| ETA-28 | Dépassement | Aucun acquittement pendant CST-10 (l'usage normal, ECH-09) | Veille (le chronomètre s'arrête en indiquant qu'au moins CST-10 s'est écoulé) |
 | ETA-29 | Veille | Aucune action pendant le délai avant l'arrêt (CST-12) | Arrêt |
 | ETA-30 | Arrêt | Commande de mise en marche | Réglage, minuteries à zéro |
 | ETA-31 | Décompte | Rotation d'un encodeur | Réglage, décompte suspendu (MOD-05) ; il reprend après le délai de démarrage (ETA-11, ETA-14) |
-| ETA-32 | Dépassement, ou Réglage et Démarrage imminent sans décompte suspendu | Commande « dernier programme » (DEM-07) | Démarrage imminent |
+| ETA-32 | Dépassement, ou Réglage et Démarrage imminent sans décompte suspendu | Commande « dernier programme » (DEM-07) | Réglage, dernier programme chargé (minuteries à zéro s'il n'y en a pas) ; puis, à la fin de l'action, Démarrage imminent (ETA-11), ou Veille après le délai d'inactivité si la globale est nulle (ETA-12) |
 
 ## 10. Comportement en cas d'erreur
 
@@ -326,14 +334,14 @@ Transitions :
 |---|---|---|
 | ERR-01 | Minuterie globale nulle à la fin du réglage | Le décompte ne démarre pas ; retour en veille après le délai d'inactivité. |
 | ERR-02 | Échéance de rappel jamais acquittée | Pas de nouvelle sonnerie de rappel ; l'alerte de rappel continue jusqu'à son acquittement ou jusqu'à la fin du décompte (ECH-04). |
-| ~~ERR-03~~ | ~~Fin du décompte jamais acquittée~~ | Remplacé par ERR-10 (6 décembre 2026). |
+| ~~ERR-03~~ | ~~Fin du décompte jamais acquittée~~ | Remplacé par ERR-10 (6 décembre 2026), lui-même retiré : voir ECH-09 et ETA-28. |
 | ERR-04 | Appui sur le bouton d'acquittement sans échéance en attente | Aucun effet. |
 | ERR-05 | Geste incomplet ou mal reconnu | Aucun acquittement ; le retour visuel disparaît. |
 | ERR-06 | Rotation au-delà des plages | La valeur reste bloquée au minimum ou au maximum. |
 | ERR-07 | Batterie faible | Un indicateur s'affiche (le niveau « moins de 10 % » de CMD-08) ; la minuterie n'interrompt jamais un décompte en cours tant que la batterie le permet (seuil : voir CST-09). |
 | ~~ERR-08~~ | ~~Coupure d'alimentation pendant un décompte~~ | Remplacé par ERR-09 (6 décembre 2026, dernier programme). |
 | ERR-09 | Coupure d'alimentation pendant un décompte, ou Arrêt | Seul le dernier programme (DEM-07) est conservé : au retour du courant, la minuterie redémarre comme à l'allumage de l'appareil, minuteries à zéro. |
-| ERR-10 | Fin du décompte jamais acquittée | Le chronomètre de dépassement compte jusqu'à CST-10, puis s'arrête en indiquant qu'au moins CST-10 s'est écoulé, et la minuterie passe en Veille, pour préserver les piles. |
+| ~~ERR-10~~ | ~~Fin du décompte jamais acquittée~~ | Retiré (6 décembre 2026) : ne pas acquitter la fin n'est pas une erreur mais l'usage normal (on sert le plat), décrit par ECH-09 et ETA-28. |
 
 ## 11. Hors périmètre de cette version
 
@@ -377,7 +385,7 @@ Valeurs à placer dans les tables de constantes (GEN-06) :
 | CST-07 | Rafraîchissement de l'affichage en décompte | à définir selon l'écran et la consommation |
 | CST-08 | Seuils de passage entre les niveaux d'affichage (si affichage réduit) | dépend du matériel ; valeurs retenues sur le CoreInk (docs/EINK.md, INK-05) : globale précis jusqu'à 2 min, dizaine jusqu'à 20 min, minute au-delà ; rappel précis jusqu'à 20 s, dizaine jusqu'à 10 min, minute au-delà |
 | CST-09 | Seuil de batterie faible | moins de 10 % (niveau le plus bas de CST-11) ; à ajuster selon l'alimentation retenue |
-| CST-10 | Durée du chronomètre de dépassement (abandon de l'alerte de fin non acquittée, ECH-09, ERR-10) | 10 min (1 h jusqu'au 6 décembre 2026) |
+| CST-10 | Durée du dépassement : chronomètre et alerte de fin avant le passage en Veille (ECH-09, ETA-28) | 10 min (1 h jusqu'au 6 décembre 2026) |
 | CST-11 | Niveaux de l'indicateur de batterie (CMD-08) | en charge, chargée, 66 %, 33 %, moins de 10 % ; seuils exacts entre les niveaux à définir selon la mesure de charge disponible (MAT-10) |
 | CST-12 | Délai de Veille avant l'Arrêt (ETA-29) | 30 min, à revoir pour l'autonomie |
 
@@ -387,11 +395,11 @@ restent ici. Les questions de conception sont tranchées et passent en partie 1.
 | Id | Question |
 |---|---|
 | OUV-01 | Modifier une minuterie dont l'échéance n'est pas acquittée vaut-il acquittement ? A priori oui (ACQ-03). |
-| OUV-02 | Comment la modification de la minuterie rappel en cours de décompte se répartit-elle entre le temps restant avant la prochaine échéance et l'intervalle des échéances suivantes (MOD-02) ? |
+| ~~OUV-02~~ | ~~Comment la modification de la minuterie rappel en cours de décompte se répartit-elle entre le temps restant avant la prochaine échéance et l'intervalle des échéances suivantes (MOD-02) ?~~ Tranché, voir MOD-06. |
 | OUV-03 | Quel geste retient-on pour le capteur « mains sales », et avec quels seuils de reconnaissance (distance, vitesse, durée) ? |
-| ~~OUV-04~~ | ~~Faut-il limiter la durée de l'alerte de fin non acquittée ?~~ Tranché, voir ERR-03, ETA-21 et CST-10. |
-| ~~OUV-05~~ | ~~Faut-il reprendre un décompte interrompu par une coupure d'alimentation ?~~ Tranché, voir ERR-08. |
-| ~~OUV-06~~ | ~~Que montre l'affichage en Veille et en Terminé ?~~ Tranché, voir ETA-07, ETA-08 et MAT-12. |
+| ~~OUV-04~~ | ~~Faut-il limiter la durée de l'alerte de fin non acquittée ?~~ Tranché, voir ECH-09, ETA-28 et CST-10. |
+| ~~OUV-05~~ | ~~Faut-il reprendre un décompte interrompu par une coupure d'alimentation ?~~ Tranché, voir ERR-09. |
+| ~~OUV-06~~ | ~~Que montre l'affichage en Veille et en Terminé ?~~ Tranché, voir ETA-08, ETA-09 et MAT-12. |
 | ~~OUV-07~~ | ~~En Terminé, tourner un encodeur acquitte-t-il et commence-t-il un nouveau réglage (ETA-20) ?~~ Tranché, voir ETA-27 : la rotation arrête le chronomètre et ramène à zéro, sans régler. |
 | OUV-08 | Après ACQ-02, peut-on réactiver la minuterie rappel pendant le même décompte (MOD-04) ? A priori oui. |
 | ~~OUV-09~~ | ~~Le capteur « mains sales » est-il actif hors alerte ?~~ Tranché, voir ACQ-09. |

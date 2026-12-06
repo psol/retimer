@@ -48,6 +48,11 @@ Sources en fin de fiche.
   (section 4, « Essais de l'alarme du 2 décembre 2026 ») ; description
   détaillée de la mise en œuvre future (section 4, « Mise en œuvre future du
   complet de 24 h »).
+- 06/12/2026 : machine à états des écrans (EINK.md, section 14) : extinction
+  automatique après 30 min de Veille, plus d'extinction manuelle, premier
+  appui au réveil qui réveille seulement, dernier programme en NVS (bouton
+  GPIO 5) ; on reste sur le CoreInk (CLAUDE.md) ; correction de la piste du
+  réveil par INT sur USB (GPIO 19 n'est pas un GPIO RTC).
 
 ## 1. Brochage
 
@@ -214,8 +219,8 @@ Benoît, 29/11/2026).
 - Sur USB, la mesure de la batterie donne 4,29 à 4,33 V (carte, 23/11/2026).
 - **Mesure de la batterie** : ADC1 canal 7 (GPIO 35), atténuation 11 dB,
   V_bat = V_adc × 25,1 / 5,1 (code M5Unified, cohérent avec R41 et R42 du
-  schéma). Seuils de l'indicateur (CST-09, CST-11) : provisoires, non
-  calibrés, voir docs/EINK.md, sections 11 et 12. Schéma lu par Benoît le 24/11/2026 : **R41 (20 kΩ)** de la sortie de Q4 (donc carte allumée seulement) à
+  schéma). Seuils de l'indicateur (CST-09, CST-11) : calibrés sur une seule
+  décharge accélérée (docs/mesures.md), voir docs/EINK.md, sections 11 et 12. Schéma lu par Benoît le 24/11/2026 : **R41 (20 kΩ)** de la sortie de Q4 (donc carte allumée seulement) à
   GPIO 35, **R42 (5,1 kΩ)** de GPIO 35 à la masse, **C30 (1 µF)** en
   parallèle. Le pont est derrière Q4 : sous tension seulement carte allumée (voir 6 pour son coût).
 
@@ -256,7 +261,7 @@ fonctionnement décrit est une **lecture Claude**, non testée.
      (N1). Seul un Reset en sort.
   3. Le bouton marche doit être relâché avant la veille profonde : tenu, il
      tient lui-même PWR_TRIG bas, et réveillerait aussitôt la veille.
-  4. Sur USB, la carte reste alimentée : elle dort (écran « ÉTEINT ») et le
+  4. Sur USB, la carte reste alimentée : elle dort (écran d'arrêt, EINK.md, INK-69) et le
      bouton marche la réveille. Aucun GPIO ne sait si l'USB est branché.
   5. Pistes écartées : élévateur SY7088 (déconnexion à l'arrêt, fiche
      technique), ligne INT de la BM8563 (inactive, registre de contrôle 2 à
@@ -332,7 +337,7 @@ C'est le point le plus délicat, et la documentation n'en dit presque rien.
 |---|---|---|---|
 | Veille légère | ~0,8 mA | minuterie, **n'importe quel GPIO** (niveau) | conservée |
 | Veille profonde | ~10 µA | minuterie, GPIO RTC seulement (`ext0` : une broche ; `ext1` : plusieurs broches, réveil si **toutes** à 0 ou si une à 1) | perdue, sauf la mémoire RTC (8 Ko) |
-| Extinction (GPIO 12 à 0, puis veille profonde : section 3) | 0 pour l'ESP32 (la BM8563 reste alimentée par SYS_BAT) | bouton marche ; alarme de la BM8563 par `PWR_TRIG` (schéma, **à tester**) | perdue |
+| Extinction (GPIO 12 à 0, puis veille profonde : section 3) | 0 pour l'ESP32 (la BM8563 reste alimentée par SYS_BAT) | bouton marche ; alarme de la BM8563 par `PWR_TRIG` (vérifié, essai F1) | perdue |
 
 La consommation du reste de la carte (régulateur, pont diviseur de la batterie,
 tirages) s'ajoute et pèse plus que celle de l'ESP32 en veille profonde : voir 6.
@@ -349,7 +354,8 @@ C'est la mesure du point 6 des essais.
   ne sert à rien en Veille : la globale y est à zéro.
 - Le **bouton au-dessus de l'écran (GPIO 5) ne peut pas réveiller de la veille
   profonde.** Le coprocesseur ULP ne peut pas non plus le lire (ce n'est pas un
-  GPIO RTC). Retimer ne l'utilise pas.
+  GPIO RTC). Il sert au dernier programme (P, EINK.md, INK-72), lu seulement
+  hors de la veille profonde (en veille légère, il réveille).
 - Vérifié sur la carte le 23 novembre 2026 : en veille légère, le GPIO 5 et la
   molette réveillent (cause 7) ; en veille profonde, la molette haut réveille
   (`ext0`).
@@ -560,8 +566,8 @@ machine à états le 6 décembre 2026 (SPEC.md, ETA-29 et CST-12 : 30 min ;
 EINK.md, section 14). Une minuterie de cuisine sert une fois par jour, voire
 une fois tous les deux jours.
 
-- **Logique envisagée** : en dehors d'un décompte, veille de 30 à 60 min (à
-  régler à l'usage), puis extinction ; la minuterie reste prête tant qu'on
+- **Logique retenue** : en dehors d'un décompte, 30 min de Veille (CST-12, à
+  revoir à l'usage), puis extinction ; la minuterie reste prête tant qu'on
   cuisine (lancer une cuisson, la finir, préparer la suite) et s'endort quand
   on ne l'utilise plus, jusqu'à la cuisson du lendemain ou du surlendemain.
   À l'extinction, l'écran affiche l'écran d'arrêt (EINK.md, INK-69 : flèche
@@ -575,11 +581,11 @@ une fois tous les deux jours.
   plusieurs mois (limite : l'auto-décharge de la batterie, état de la batterie
   de 2023 inconnu). Le pont de mesure de la batterie, alimenté derrière Q4,
   fait de la veille profonde un mode « gourmand » : ~170 µA sur ~230 µA.
-- **À étudier** : délai d'inactivité ; seul le bouton marche rallume (la
-  molette non) ; rien à conserver en Veille ; démarrage à froid plus long
-  qu'un réveil de veille profonde ; effacer le drapeau d'alarme avant
-  d'éteindre ; vérifier sur batterie que l'extinction tient (essais F1 à F5,
-  `verifications-carte.md`).
+- **Points de mise en œuvre** : seul le bouton marche rallume (la molette
+  non) ; seul le dernier programme est conservé, en NVS (section suivante) ;
+  démarrage à froid plus long qu'un réveil de veille profonde ; effacer le
+  drapeau d'alarme avant d'éteindre ; vérifier sur batterie que l'extinction
+  tient (essais F1 à F5, `verifications-carte.md`).
 - **Le seul rallumage automatique** serait le rafraîchissement de l'écran
   toutes les 24 h (INK-22), par l'alarme de la BM8563 : voir la section
   suivante. Un rafraîchissement en Veille n'a pas de sens, puisqu'elle dure
@@ -688,8 +694,8 @@ injecté, pour la tester sur l'hôte, voir plus bas) :
 
   Sur USB, l'alarme levée pendant que la carte dort donne AF=1 avec le motif
   au prochain appui : le bouton marche, tenu, a la priorité et la carte démarre
-  normalement. Le premier appui ne doit pas être perdu (PLAN.md, « Premier
-  appui perdu au réveil »).
+  normalement ; cet appui d'allumage ne règle rien (EINK.md, section 14,
+  ÉTEINT → ZÉRO).
 - **Réveil par l'alarme (mode silencieux)** : un `silent_refresh()` dédié,
   appelé tôt dans `app_main`, **n'initialise ni le buzzer, ni la LED, ni la
   molette, ni la machine à états**. Il lit la tension de la batterie ;
@@ -710,8 +716,8 @@ injecté, pour la tester sur l'hôte, voir plus bas) :
   on note l'anomalie au journal et on éteint quand même : sans alarme, la
   carte s'éteint comme aujourd'hui, simplement sans rafraîchissement de 24 h.
   **Jamais d'extinction avec le drapeau levé et AIE à 1** (F2).
-- **Batterie faible** : si la tension à l'allumage est sous un seuil à fixer
-  (par exemple `CST_BATTERY_10_MV`), pas de rafraîchissement et pas de
+- **Batterie faible** : si la tension à l'allumage est sous le seuil de
+  3 750 mV (`CST_BATTERY_10_MV`, EINK.md, section 11), pas de rafraîchissement et pas de
   réarmement ; la carte s'éteint, l'entrée de journal le dit. Évite de
   décharger complètement une batterie pour un rafraîchissement.
 - **Sur USB**, `power_off` ne coupe rien (section 3) et le GPIO 19 n'est pas
@@ -766,7 +772,7 @@ environ 50 jours (deux entrées par jour : extinction puis réveil) :
   l'indice et le bouclage du tampon circulaire. Le test doit échouer sans la
   logique correspondante (CLAUDE.md).
 - *Carte* : vérifications F1, F2, G et V de `verifications-carte.md`
-  (étape 9) ; avec une période d'alarme réduite à une minute pour l'essai ; une
+  (étape 9 de l'itération précédente) ; avec une période d'alarme réduite à une minute pour l'essai ; une
   vérification de nuit (24 h réelles) à ajouter avec l'implémentation.
 
 **Risques et points à vérifier à l'implémentation.** Alarme armée dans la
@@ -794,9 +800,11 @@ connaître la cause du démarrage, puis on l'efface, quelle que soit la cause.
 - *Alarme pendant l'extinction sur USB.* La carte n'étant pas coupée, l'alarme
   ne la « rallume » pas ; si rien ne réveille l'ESP32 (seul le bouton marche
   le fait aujourd'hui), AF reste levé et, au débranchement, la carte ne
-  pourrait pas se couper (F2) et consommerait. Piste : réveiller aussi cette
-  veille profonde par INT (GPIO 19, par `ext0`, libre dans cet état), effacer
-  AF, réarmer et se rendormir. À vérifier.
+  pourrait pas se couper (F2) et consommerait. INT ne peut pas réveiller
+  cette veille profonde : le GPIO 19 n'est pas un GPIO RTC, et `ext0` n'accepte
+  que ceux-là (correction du 6 décembre 2026 d'une piste antérieure). Piste :
+  réveiller aussi cette veille profonde par la minuterie de l'ESP32, une fois
+  par 24 h, pour lire AF, l'effacer, réarmer et se rendormir. À vérifier.
 
 **Prérequis, dans l'ordre.** (1) La logique d'extinction (Veille de 30 min,
 puis extinction complète) : sans elle, la Veille actuelle dure
