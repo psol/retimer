@@ -8,7 +8,10 @@ exemple test_ECH_05_ETA_16_reminder_restarts_from_ack couvre ECH-05
 
 Certaines exigences ne se vérifient pas sur l'hôte (matériel, principes) :
 elles sont listées dans NOT_ON_HOST avec la raison, et vérifiées sur la carte ou
-en essai.
+en essai. Les exigences barrées (« ~~**MOD-03.**~~ », « | ~~ETA-17~~ | ») sont
+ignorées. Une exigence pas encore implémentée figure dans SPEC_NOT_YET avec
+l'étape de docs/PLAN.md qui l'attend ; comme pour INK_NOT_YET, une exigence
+encore listée alors qu'un test la cite fait échouer le script.
 
 Pour docs/EINK.md, les besoins sont les lignes « - **INK-xx.** » (les besoins
 barrés, « - ~~**INK-xx.**~~ », sont ignorés). Un besoin sans test doit figurer
@@ -50,11 +53,37 @@ NOT_ON_HOST = {
     "ETA-02": "état sans transition propre, couvert par ETA-10 à ETA-13",
     "ETA-03": "couvert par DEM-01 à DEM-04",
     "ETA-04": "couvert par ECH et MOD",
-    "ETA-05": "couvert par ETA-17 à ETA-21",
     "ETA-06": "couvert par ECH-04",
     "HP-01": "hors périmètre",
     "HP-02": "hors périmètre",
     "HP-03": "hors périmètre",
+}
+
+# Exigences pas encore implémentées, avec l'étape qui les attend (docs/PLAN.md).
+SPEC_NOT_YET = {
+    "PLG-04": "étape 14 (filtre de cohérence)",
+    "REG-05": "étape 14 (filtre de cohérence)",
+    "DEM-05": "étape 16 (machine : réglage et décompte)",
+    "DEM-06": "étape 16 (machine : réglage et décompte)",
+    "MOD-05": "étape 16 (décompte suspendu pendant un réglage)",
+    "ETA-31": "étape 16 (machine : réglage et décompte)",
+    "ECH-09": "étape 17 (chronomètre de dépassement)",
+    "ACQ-10": "étape 17 (dépassement)",
+    "ETA-09": "étape 17 (dépassement)",
+    "ETA-22": "étape 17 (dépassement)",
+    "ETA-24": "étape 17 (dépassement)",
+    "ETA-25": "étape 17 (dépassement)",
+    "ETA-26": "étape 17 (dépassement)",
+    "ETA-27": "étape 17 (dépassement)",
+    "ETA-28": "étape 17 (dépassement)",
+    "ERR-10": "étape 17 (dépassement)",
+    "DEM-07": "étape 19 (dernier programme)",
+    "CMD-09": "étape 19 (dernier programme)",
+    "ERR-09": "étape 19 (dernier programme)",
+    "ETA-32": "étape 19 (dernier programme)",
+    "ETA-23": "étape 20 (extinction automatique)",
+    "ETA-29": "étape 20 (extinction automatique)",
+    "ETA-30": "étape 20 (extinction automatique)",
 }
 
 # ---- Exceptions de docs/EINK.md ------------------------------------------
@@ -76,6 +105,20 @@ INK_BOARD_ONLY = {
 INK_NOT_YET = {
     "INK-22": "étape 9 (complet toutes les 24 h), reportée après la logique d'extinction",
     "INK-23": "étape 9 (journal des rafraîchissements de 24 h), reportée avec INK-22",
+    "INK-60": "étape 16 (machine à états explicite)",
+    "INK-61": "étape 15 (action à l'appui, délais au relâchement)",
+    "INK-62": "étape 16 (jauge au relâchement)",
+    "INK-63": "étape 14 (réglage lié)",
+    "INK-64": "étape 14 (règle normale du rappel)",
+    "INK-65": "étape 16 (temps précis 15 s)",
+    "INK-66": "étapes 17 et 18 (zone du rappel multifonction)",
+    "INK-67": "étape 17 (dépassement)",
+    "INK-68": "étape 18 (veille assumée)",
+    "INK-69": "étape 20 (écran d'arrêt)",
+    "INK-70": "étape 18 (batterie par état)",
+    "INK-71": "étape 15 (pas d'extinction manuelle)",
+    "INK-72": "étape 19 (dernier programme)",
+    "INK-73": "étape 16 (révélation sans suspension)",
 }
 
 PREFIXES = "GEN|CMD|PLG|REG|DEM|ECH|MOD|ACQ|ETA|ERR|HP"
@@ -83,7 +126,7 @@ PREFIXES = "GEN|CMD|PLG|REG|DEM|ECH|MOD|ACQ|ETA|ERR|HP"
 spec = (root / "SPEC.md").read_text(encoding="utf-8")
 part1 = spec.split("# Partie 2")[0]
 # Identifiants définis : en gras, ou en première colonne d'un tableau.
-ids = set(re.findall(r"\*\*((?:%s)-\d\d)\b" % PREFIXES, part1))
+ids = set(re.findall(r"(?<!~~)\*\*((?:%s)-\d\d)\b" % PREFIXES, part1))
 ids |= set(re.findall(r"^\|\s*((?:%s)-\d\d)\s*\|" % PREFIXES, part1, re.M))
 
 tests = ""
@@ -93,15 +136,28 @@ covered = {m.replace("_", "-")
         for m in re.findall(r"(?<![A-Z])(?:%s)_\d\d(?!\d)" % PREFIXES, tests)}
 
 elsewhere = {i for i in ids if i in NOT_ON_HOST}
-missing = sorted(i for i in ids if i not in covered and i not in NOT_ON_HOST)
+missing = sorted(i for i in ids if i not in covered and i not in NOT_ON_HOST
+                 and i not in SPEC_NOT_YET)
+spec_stale = sorted(i for i in SPEC_NOT_YET if i in covered)
+spec_unknown = sorted(i for i in {**NOT_ON_HOST, **SPEC_NOT_YET}
+                      if i not in ids)
 print(f"{len(ids)} exigences en partie 1 : {len(ids & covered)} testées sur "
-      f"l'hôte, {len(elsewhere - covered)} vérifiées ailleurs.")
+      f"l'hôte, {len(elsewhere - covered)} vérifiées ailleurs, "
+      f"{len((ids & SPEC_NOT_YET.keys()) - covered)} pas encore implémentées.")
 failed = False
 if missing:
     print("Sans test :", ", ".join(missing))
     failed = True
-else:
-    print("Toutes les exigences applicables ont au moins un test.")
+if spec_stale:
+    print("Testées mais encore dans SPEC_NOT_YET (à retirer) :",
+          ", ".join(spec_stale))
+    failed = True
+if spec_unknown:
+    print("Exceptions qui ne sont pas des exigences de la partie 1 :",
+          ", ".join(spec_unknown))
+    failed = True
+if not (missing or spec_stale or spec_unknown):
+    print("Toutes les exigences applicables ont un test ou une exception.")
 
 # ---- docs/EINK.md -------------------------------------------------------
 

@@ -114,9 +114,11 @@ réglage, rafraîchissements, démarrage imminent, alertes à l'écran) et les
 commits, les tests et le code, et on ne les renumérote pas.
 
 Commandes, en résumé : molette haut / bas pour la globale, bouton sous la
-molette (appui court) pour le rappel suivant, appui sur la molette pour
-acquitter, bouton maintenu 3 s pour éteindre. La minuterie globale s'affiche
-en haut, le rappel en dessous.
+molette pour le rappel suivant (depuis 00:00, il règle aussi la globale),
+appui sur la molette pour acquitter, bouton au-dessus de l'écran pour le
+dernier programme ; pas d'extinction manuelle, l'arrêt est automatique. La
+minuterie globale s'affiche en haut, le rappel en dessous. L'enchaînement des
+écrans est la machine à états de [docs/EINK.md](docs/EINK.md), section 14.
 
 ## Chaîne de développement
 
@@ -182,7 +184,7 @@ Découpage prévu (composants ESP-IDF sous `components/`) :
 | Composant | Rôle | Dépend du matériel |
 |---|---|---|
 | `kitchen_timer` (minuterie) | États ETA, échéances ECH, acquittements ACQ, modifications MOD. Reçoit des événements et l'heure, rend l'état à afficher et la date du prochain réveil nécessaire. | Non |
-| `adjust` (réglage) | Pas de réglage selon la valeur de départ et l'accélération (REG, CST-03, CST-04), liste des intervalles de rappel. | Non |
+| `adjust` (réglage) | Pas de réglage selon la valeur de départ et l'accélération (REG, CST-03, CST-04), liste des intervalles de rappel, filtre de cohérence entre le rappel et la globale (PLG-04, REG-05, INK-63, INK-64 : fonction pure, testée seule). | Non |
 | `constants` | Tables de constantes (GEN-06, CST). | Non |
 | `render` (rendu) | Construit l'image à afficher (temps restants et leurs niveaux de précision, jauge de démarrage, alertes) dans un tampon, sans connaître l'écran. | Non |
 | `controller` (commande) | Applique les événements de saisie à la minuterie (réglage, première pression sur un affichage partiel, acquittement, extinction) et prend les petites décisions de `main` : sonnerie, batterie faible, prochain réveil. | Non |

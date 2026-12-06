@@ -48,7 +48,7 @@ touche au matériel.
   preuve qu'ils restent portables.
 - **Temps simulé** : `kitchen_timer` reçoit l'heure de l'extérieur (CLAUDE.md). Un
   test peut donc faire avancer le temps de 24 h en une microseconde et vérifier
-  chaque échéance au milliseconde près (PLG-01, ECH-05, ECH-07, ERR-03).
+  chaque échéance au milliseconde près (PLG-01, ECH-05, ECH-07, ERR-10).
 - **Traçabilité** : chaque test porte dans son nom l'exigence qu'il vérifie,
   par exemple `test_ECH_05_ETA_16_reminder_restarts_from_ack`. Le script
   `tools/coverage.py` liste les identifiants de la partie 1 de SPEC.md et
@@ -88,8 +88,8 @@ multiplient.
 ### 1.4 Recette technique
 
 Liste de contrôle passée sur le CoreInk avant de remettre une version à
-l'essai : chaque transition du tableau ETA (ETA-10 à ETA-21), les cas d'erreur
-(ERR-01 à ERR-08), un décompte court (PLG-03), un décompte long avec rappels,
+l'essai : chaque transition du tableau ETA (ETA-10 à ETA-32), les cas d'erreur
+(ERR-01 à ERR-10), un décompte court (PLG-03), un décompte long avec rappels,
 et une nuit en veille. Le résultat est noté dans la pull request de la version.
 
 ## 2. Tests d'usage (essais d'utilisation)
