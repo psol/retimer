@@ -61,11 +61,6 @@ NOT_ON_HOST = {
 
 # Exigences pas encore implémentées, avec l'étape qui les attend (docs/PLAN.md).
 SPEC_NOT_YET = {
-    "DEM-05": "étape 3 (machine : réglage et décompte)",
-    "DEM-06": "étape 3 (machine : réglage et décompte)",
-    "MOD-05": "étape 3 (décompte suspendu pendant un réglage)",
-    "MOD-06": "étape 3 (rappel modifié pendant la suspension)",
-    "ETA-31": "étape 3 (machine : réglage et décompte)",
     "ECH-09": "étape 4 (chronomètre de dépassement)",
     "ACQ-10": "étape 4 (dépassement)",
     "ETA-09": "étape 4 (dépassement)",
@@ -103,16 +98,12 @@ INK_BOARD_ONLY = {
 INK_NOT_YET = {
     "INK-22": "étape 8 (complet toutes les 24 h)",
     "INK-23": "étape 8 (journal des rafraîchissements de 24 h)",
-    "INK-60": "étape 3 (machine à états explicite)",
-    "INK-62": "étape 3 (jauge au relâchement)",
-    "INK-65": "étape 3 (temps précis 15 s)",
     "INK-66": "étapes 4 et 5 (zone du rappel multifonction)",
     "INK-67": "étape 4 (dépassement)",
     "INK-68": "étape 5 (veille assumée)",
     "INK-69": "étape 7 (écran d'arrêt)",
     "INK-70": "étape 5 (batterie par état)",
     "INK-72": "étape 6 (dernier programme)",
-    "INK-73": "étape 3 (révélation sans suspension)",
 }
 
 PREFIXES = "GEN|CMD|PLG|REG|DEM|ECH|MOD|ACQ|ETA|ERR|HP"

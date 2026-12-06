@@ -17,14 +17,47 @@
 
 #define KTIMER_NEVER INT64_MAX
 
-/* ETA-01 à ETA-05. */
+/*
+ * États de la machine (docs/EINK.md, section 14). RÉGLAGE LIÉ et DÉMARRAGE
+ * LIÉ s'affichent comme RÉGLAGE et DÉMARRAGE, mais leurs transitions
+ * diffèrent (INK-63).
+ */
 typedef enum {
-    STATE_IDLE = 0,
-    STATE_SETTING,
-    STATE_STARTING,
-    STATE_RUNNING,
+    STATE_ZERO = 0,        /* ZÉRO : 00:00 / 00:00 */
+    STATE_SETTING,         /* RÉGLAGE : un bouton est tenu */
+    STATE_STARTING,        /* DÉMARRAGE : relâché, jauge */
+    STATE_LINKED_SETTING,  /* RÉGLAGE LIÉ */
+    STATE_LINKED_STARTING, /* DÉMARRAGE LIÉ */
+    STATE_COUNTDOWN_PRECISE, /* DÉCOMPTE PRÉCIS */
+    STATE_COUNTDOWN,       /* DÉCOMPTE */
+    STATE_REMINDER,        /* RAPPEL */
+    STATE_REMINDER_PRECISE, /* RAPPEL PRÉCIS */
+    /* Provisoires : remplacés aux étapes 4 (DÉPASSEMENT) et 5 (VEILLE). */
     STATE_FINISHED,
+    STATE_IDLE,            /* Veille */
+    STATE_COUNT
 } ktimer_state_t;
+
+/*
+ * Événements de la machine : les actions abstraites (G+, G−, R, A, P) et le
+ * relâchement viennent de la saisie (INK-61) ; les échéances sont internes,
+ * `ktimer_advance` les produit au fil du temps.
+ */
+typedef enum {
+    KEV_TOTAL_UP = 0, /* G+ */
+    KEV_TOTAL_DOWN,   /* G− */
+    KEV_REMINDER,     /* R */
+    KEV_ACKNOWLEDGE,  /* A */
+    KEV_PROGRAM,      /* P (étape 6 : sans effet pour l'instant) */
+    KEV_RELEASED,     /* plus aucun bouton enfoncé */
+    KEV_INPUT_COUNT,
+    /* Échéances internes. */
+    KEV_LIMIT = KEV_INPUT_COUNT, /* fin du délai de l'état (limit_ms) */
+    KEV_TOTAL_DUE,    /* échéance de la globale */
+    KEV_REMINDER_DUE, /* échéance du rappel */
+    KEV_PRECISE_END,  /* fin du temps précis */
+    KEV_COUNT
+} ktimer_event_t;
 
 /* Signaux à émettre, combinables. */
 enum {
@@ -33,33 +66,44 @@ enum {
     SIGNAL_END_RING = 1u << 1,      /* ECH-02 */
 };
 
+/*
+ * L'état de la machine : une structure simple, copiable en mémoire RTC
+ * pendant la veille profonde (CLAUDE.md, « Points de conception »).
+ */
 typedef struct {
     ktimer_state_t state;
-    /* Réglage, Démarrage : valeur réglée de la globale. */
+    /*
+     * États de réglage : valeur réglée de la globale. Un réglage pendant un
+     * décompte part du temps restant (REG-01).
+     */
     int64_t total_ms;
+    /* Intervalle de la minuterie rappel, réglé ; 0 = arrêt. */
+    int64_t interval_ms;
     /* Décompte : instant de l'échéance de la globale. */
     int64_t end_ms;
-    /* Intervalle de la minuterie rappel ; 0 = arrêt. */
-    int64_t interval_ms;
-    /* Décompte : instant de la prochaine échéance de rappel. */
+    /* Décompte : instant de la prochaine échéance de rappel, ou JAMAIS. */
     int64_t reminder_ms;
-    bool reminder_alert;
+    /*
+     * Un décompte est suspendu par le réglage en cours (MOD-05) : le
+     * relâchement, la jauge puis la reprise remplacent le départ.
+     */
+    bool suspended;
     bool end_alert;
     /* Instant de début de l'alerte en cours (motifs d'alerte). */
     int64_t alert_start_ms;
     /*
-     * Réglage : fin du délai d'inactivité (CST-02).
-     * Démarrage : fin du délai de démarrage (CST-01).
+     * ZÉRO : fin du délai d'inactivité (CST-02).
+     * DÉMARRAGE, DÉMARRAGE LIÉ : fin du délai de démarrage (CST-01).
      * Terminé : fin du délai d'abandon de l'alerte de fin (CST-10).
      */
     int64_t limit_ms;
-    /* Démarrage : instant de la dernière action (remplissage de la jauge). */
+    /* Démarrage : instant du relâchement (remplissage de la jauge). */
     int64_t last_action_ms;
     /*
-     * Décompte : les deux minuteries restent en précis jusqu'à cet instant,
-     * au départ (INK-10) et après un réglage (CST_FULL_DISPLAY_AFTER_ADJUST_MS).
+     * DÉCOMPTE PRÉCIS, RAPPEL PRÉCIS : fin du temps précis (INK-65) ; JAMAIS
+     * tant que le bouton de la révélation est tenu (INK-61).
      */
-    int64_t full_until_ms;
+    int64_t precise_until_ms;
 } ktimer_t;
 
 /*
@@ -79,7 +123,6 @@ typedef enum {
     REMINDER_SET,     /* hors décompte : intervalle réglé */
     REMINDER_RUNNING, /* décompte : temps restant avant l'échéance */
     REMINDER_ALERT,   /* échéance non acquittée (ECH-01, ECH-06) */
-    REMINDER_SPENT,   /* prochaine échéance après la fin (ECH-07) */
 } ktimer_reminder_t;
 
 /* État à afficher, calculé pour un instant donné. */
@@ -114,33 +157,29 @@ typedef struct {
     bool led_flash;
 } ktimer_view_t;
 
-/* État initial : Veille. ERR-08 : c'est aussi l'état après une coupure. */
+/* ZÉRO, sans délai d'inactivité (tests, reprise). Voir ktimer_power_on. */
 void ktimer_init(ktimer_t *m);
 
-/* Traite les échéances jusqu'à maintenant. Rend les signaux à émettre. */
+/*
+ * Mise sous tension ou coupure (ERR-08) : ZÉRO, dont le délai d'inactivité
+ * (CST-02) court depuis maintenant.
+ */
+void ktimer_power_on(ktimer_t *m, int64_t now);
+
+/*
+ * Traite les échéances jusqu'à maintenant (INK-60 : chacune est une ligne de
+ * la table des transitions). Rend les signaux à émettre.
+ */
 uint32_t ktimer_advance(ktimer_t *m, int64_t now);
 
 /*
- * Nouvelle valeur de la minuterie globale, calculée par l'appelant à partir
- * de ktimer_view().total_ms (REG-01). 0 arrête tout (ACQ-01).
+ * Applique une action de la saisie (KEV_TOTAL_UP … KEV_RELEASED) à l'instant
+ * donné, après les échéances passées. `repeat` : répétition de la molette
+ * (REG-03), 0 au premier cran d'un appui. Un état sans ligne pour l'événement
+ * l'ignore (INK-60). Rend les signaux à émettre.
  */
-uint32_t ktimer_set_total(ktimer_t *m, int64_t now,
-                          int64_t new_total_ms);
-
-/*
- * Pendant le décompte, met les deux minuteries en précis pour
- * CST_FULL_DISPLAY_AFTER_ADJUST_MS, sans rien régler (révélation). Sur le
- * CoreInk, le premier cran donné sur un affichage partiel ne fait que
- * montrer les secondes.
- */
-void ktimer_reveal(ktimer_t *m, int64_t now);
-
-/* Nouvel intervalle de la minuterie rappel ; 0 la désactive (ACQ-02). */
-uint32_t ktimer_set_reminder(ktimer_t *m, int64_t now,
-                             int64_t new_interval_ms);
-
-/* Bouton d'acquittement (ACQ-04, ACQ-05). */
-uint32_t ktimer_acknowledge(ktimer_t *m, int64_t now);
+uint32_t ktimer_event(ktimer_t *m, int64_t now, ktimer_event_t event,
+                      uint32_t repeat);
 
 /* État à afficher à l'instant donné (ne modifie pas la minuterie). */
 void ktimer_view(const ktimer_t *m, int64_t now,

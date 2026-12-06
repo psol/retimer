@@ -85,20 +85,8 @@ static uint32_t apply(const input_event_t *ev, int64_t now)
         ESP_LOGI(TAG, "relâché");
     }
     controller_result_t r = controller_apply(&controller, &rtc.timer, ev, now);
-    switch (r.action) {
-    case CONTROLLER_REVEALED:
-        ESP_LOGI(TAG, "affichage complet, sans réglage");
-        break;
-    case CONTROLLER_ADJUSTED:
-        ESP_LOGI(TAG, "%s %lld -> %lld ms",
-                 ev->type == EV_NEXT_REMINDER ? "rappel" : "globale",
-                 (long long)r.before_ms, (long long)r.after_ms);
-        break;
-    case CONTROLLER_ACKNOWLEDGED:
-        ESP_LOGI(TAG, "acquitter");
-        break;
-    case CONTROLLER_NONE:
-        break;
+    if (r.before != r.after) {
+        ESP_LOGI(TAG, "état %d -> %d", (int)r.before, (int)r.after);
     }
     return r.signals;
 }
@@ -195,10 +183,10 @@ void app_main(void)
     bool resumed = power_woke_from_deep_sleep() &&
                    rtc.signature == SIGNATURE;
     if (!resumed) {
-        /* ERR-08 : allumage ou coupure, on repart de la Veille. */
+        /* ERR-08, ERR-09 : allumage ou coupure, on repart de ZÉRO. */
         memset(&rtc, 0, sizeof rtc);
         rtc.signature = SIGNATURE;
-        ktimer_init(&rtc.timer);
+        ktimer_power_on(&rtc.timer, power_now_ms());
         ESP_LOGI(TAG, "Retimer : allumage");
     } else {
         ESP_LOGI(TAG, "Retimer : réveil de veille profonde");
@@ -277,7 +265,7 @@ void app_main(void)
             continue;
         }
         /*
-         * Décompte, Terminé, Réglage : veille légère, pour que toutes les
+         * Tous les états sauf la Veille : veille légère, pour que toutes les
          * commandes réveillent, molette bas et appui compris
          * (docs/coreink.md, section 4).
          */

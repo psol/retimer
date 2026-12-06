@@ -1,256 +1,21 @@
-/* Logique de la minuterie. Voir kitchen_timer.h et SPEC.md, sections 5 à 10. */
+/*
+ * Logique de la minuterie : la machine à états des écrans de docs/EINK.md,
+ * section 14 (INK-60), qui réalise les états (ETA), le démarrage (DEM), les
+ * échéances (ECH), les modifications (MOD) et les acquittements (ACQ) de
+ * SPEC.md. Voir kitchen_timer.h.
+ *
+ * Une seule table de données : état × événement → garde, effet, état suivant.
+ * Un état sans ligne pour un événement l'ignore. Les événements sont les
+ * actions de la saisie et les échéances que `ktimer_advance` produit.
+ */
 #include "kitchen_timer.h"
 
+#include "adjust.h"
 #include "constants.h"
 
 static int64_t min64(int64_t a, int64_t b) { return a < b ? a : b; }
 
-/* ETA-01. */
-static void to_idle(ktimer_t *m)
-{
-    ktimer_init(m);
-}
-
-/* Après une action de réglage hors décompte : ETA-10, ETA-11, ETA-13. */
-static void after_adjust_action(ktimer_t *m, int64_t now)
-{
-    m->last_action_ms = now;
-    if (m->total_ms > 0) {
-        /* DEM-01, DEM-03 : le délai de démarrage (re)commence. */
-        m->state = STATE_STARTING;
-        m->limit_ms = now + CST_START_DELAY_MS;
-    } else {
-        /* ERR-01 : pas de démarrage ; veille après le délai d'inactivité. */
-        m->state = STATE_SETTING;
-        m->limit_ms = now + CST_INACTIVITY_DELAY_MS;
-    }
-}
-
-/* DEM-04, ETA-14 : le décompte part de la fin du délai, pas du réveil. */
-static void start_countdown(ktimer_t *m, int64_t start_value)
-{
-    m->state = STATE_RUNNING;
-    m->end_ms = start_value + m->total_ms;
-    m->reminder_ms = (m->interval_ms > 0) ? start_value + m->interval_ms
-                                          : KTIMER_NEVER;
-    m->full_until_ms = start_value + CST_FULL_DISPLAY_AT_START_MS;
-    m->reminder_alert = false;
-    m->end_alert = false;
-    m->limit_ms = KTIMER_NEVER;
-}
-
-/* ECH-02, ECH-04, ETA-17. */
-static void finish(ktimer_t *m)
-{
-    m->state = STATE_FINISHED;
-    m->reminder_alert = false;
-    m->reminder_ms = KTIMER_NEVER;
-    m->end_alert = true;
-    m->alert_start_ms = m->end_ms;
-    /* CST-10, ERR-03, ETA-21. */
-    m->limit_ms = m->end_ms + CST_END_GIVE_UP_DELAY_MS;
-}
-
-/* ECH-05 : la minuterie rappel repart de l'acquittement. */
-static void restart_reminder(ktimer_t *m, int64_t now)
-{
-    m->reminder_alert = false;
-    m->reminder_ms = (m->interval_ms > 0) ? now + m->interval_ms
-                                          : KTIMER_NEVER;
-}
-
-void ktimer_init(ktimer_t *m)
-{
-    m->state = STATE_IDLE;
-    m->total_ms = 0;
-    m->end_ms = KTIMER_NEVER;
-    m->interval_ms = 0;
-    m->reminder_ms = KTIMER_NEVER;
-    m->reminder_alert = false;
-    m->end_alert = false;
-    m->alert_start_ms = 0;
-    m->limit_ms = KTIMER_NEVER;
-    m->last_action_ms = 0;
-    m->full_until_ms = 0;
-}
-
-uint32_t ktimer_advance(ktimer_t *m, int64_t now)
-{
-    uint32_t signals = SIGNAL_NONE;
-
-    /* Une boucle, car un réveil tardif peut franchir plusieurs échéances. */
-    for (;;) {
-        switch (m->state) {
-        case STATE_IDLE:
-            return signals;
-
-        case STATE_SETTING:
-            if (now >= m->limit_ms) { /* ETA-12, ERR-01 */
-                to_idle(m);
-                continue;
-            }
-            return signals;
-
-        case STATE_STARTING:
-            if (now >= m->limit_ms) { /* DEM-04, ETA-14 */
-                start_countdown(m, m->limit_ms);
-                continue;
-            }
-            return signals;
-
-        case STATE_RUNNING:
-            /*
-             * La globale d'abord : ECH-08 (échéances simultanées : seule la
-             * globale sonne) et ECH-03 (la fin sonne même si une alerte de
-             * rappel attend).
-             */
-            if (now >= m->end_ms) {
-                finish(m);
-                signals = (signals & ~SIGNAL_REMINDER_RING) |
-                          SIGNAL_END_RING;
-                continue;
-            }
-            /*
-             * ECH-01. ECH-06 : pendant une alerte, reminder_ms vaut JAMAIS.
-             * ECH-07 : une échéance de rappel après la fin ne sonne pas, ce
-             * qu'assure le test précédent.
-             */
-            if (now >= m->reminder_ms) {
-                m->reminder_alert = true;
-                m->alert_start_ms = m->reminder_ms;
-                m->reminder_ms = KTIMER_NEVER;
-                signals |= SIGNAL_REMINDER_RING;
-                continue;
-            }
-            return signals;
-
-        case STATE_FINISHED:
-            if (now >= m->limit_ms) { /* ETA-21, ERR-03 */
-                to_idle(m);
-                continue;
-            }
-            return signals;
-        }
-        return signals;
-    }
-}
-
-uint32_t ktimer_set_total(ktimer_t *m, int64_t now,
-                          int64_t new_total_ms)
-{
-    uint32_t signals = ktimer_advance(m, now);
-    if (new_total_ms < 0) {
-        new_total_ms = 0;
-    }
-    if (new_total_ms > CST_TOTAL_MAX_MS) { /* ERR-06 */
-        new_total_ms = CST_TOTAL_MAX_MS;
-    }
-
-    switch (m->state) {
-    case STATE_FINISHED:
-        if (!CST_OUV07_ADJUST_WHEN_FINISHED) {
-            return signals;
-        }
-        /* ETA-20 : acquitte l'alerte de fin, nouveau réglage. */
-        to_idle(m);
-        /* fallthrough */
-    case STATE_IDLE: /* ETA-10 */
-    case STATE_SETTING:
-    case STATE_STARTING: /* ETA-13, DEM-03 */
-        m->total_ms = new_total_ms;
-        after_adjust_action(m, now);
-        return signals;
-
-    case STATE_RUNNING:
-        if (new_total_ms == 0) { /* ACQ-01, ETA-18 */
-            to_idle(m);
-            return signals;
-        }
-        /* MOD-01, MOD-03 : le décompte continue depuis la nouvelle valeur. */
-        m->end_ms = now + new_total_ms;
-        m->full_until_ms = now + CST_FULL_DISPLAY_AFTER_ADJUST_MS;
-        return signals;
-    }
-    return signals;
-}
-
-void ktimer_reveal(ktimer_t *m, int64_t now)
-{
-    if (m->state == STATE_RUNNING) {
-        m->full_until_ms = now + CST_FULL_DISPLAY_AFTER_ADJUST_MS;
-    }
-}
-
-uint32_t ktimer_set_reminder(ktimer_t *m, int64_t now,
-                             int64_t new_interval_ms)
-{
-    uint32_t signals = ktimer_advance(m, now);
-    if (new_interval_ms < 0) {
-        new_interval_ms = 0;
-    }
-    if (new_interval_ms > CST_REMINDER_MAX_MS) { /* PLG-02, ERR-06 */
-        new_interval_ms = CST_REMINDER_MAX_MS;
-    }
-
-    switch (m->state) {
-    case STATE_FINISHED:
-        if (!CST_OUV07_ADJUST_WHEN_FINISHED) {
-            return signals;
-        }
-        /* ETA-20 : acquitte l'alerte de fin, nouveau réglage. */
-        to_idle(m);
-        /* fallthrough */
-    case STATE_IDLE: /* ETA-10 */
-    case STATE_SETTING:
-    case STATE_STARTING: /* DEM-03 */
-        m->interval_ms = new_interval_ms;
-        after_adjust_action(m, now);
-        return signals;
-
-    case STATE_RUNNING:
-        m->interval_ms = new_interval_ms;
-        m->full_until_ms = now + CST_FULL_DISPLAY_AFTER_ADJUST_MS;
-        if (new_interval_ms == 0) {
-            /* ACQ-02 : acquitte et désactive pour la suite du décompte. */
-            m->reminder_alert = false;
-            m->reminder_ms = KTIMER_NEVER;
-            return signals;
-        }
-        if (m->reminder_alert && !CST_OUV01_CHANGE_ACKNOWLEDGES) {
-            /* L'alerte attend ; le nouvel intervalle servira à la relance. */
-            return signals;
-        }
-        /*
-         * MOD-02 (lecture retenue pour OUV-02) : le nouvel intervalle vaut
-         * pour le temps restant et pour les échéances suivantes ; la
-         * prochaine échéance tombe un intervalle après la modification.
-         * ACQ-03 / OUV-01 : si une alerte de rappel attendait, elle est
-         * acquittée. MOD-04 / OUV-08 : réactive le rappel après ACQ-02.
-         */
-        restart_reminder(m, now);
-        return signals;
-    }
-    return signals;
-}
-
-uint32_t ktimer_acknowledge(ktimer_t *m, int64_t now)
-{
-    uint32_t signals = ktimer_advance(m, now);
-    switch (m->state) {
-    case STATE_FINISHED: /* ACQ-04, ETA-19 */
-        to_idle(m);
-        break;
-    case STATE_RUNNING:
-        if (m->reminder_alert) { /* ACQ-04, ETA-16, ECH-05 */
-            restart_reminder(m, now);
-        }
-        /* ACQ-05, ERR-04 : sans échéance en attente, aucun effet. */
-        break;
-    default: /* ACQ-05, ERR-04 */
-        break;
-    }
-    return signals;
-}
+/* ---- Niveaux d'affichage (INK-04, INK-05) ------------------------------- */
 
 /* Valeur précise : le temps restant arrondi à la seconde supérieure. */
 static int64_t precise_seconds(int64_t remaining_ms)
@@ -330,6 +95,530 @@ static bool is_led_flash(int64_t start, int64_t now)
     return (elapsed % CST_ALERT_LED_PERIOD_MS) < CST_ALERT_LED_FLASH_MS;
 }
 
+
+/*
+ * Niveaux de chaque minuterie d'après le temps restant (INK-04, INK-05). Le
+ * temps précis (INK-65) les met tous deux en précis ; un rappel sans temps
+ * restant à montrer reste en précis (INK-06). Le rappel n'est jamais moins
+ * précis que la globale : globale précise, rappel précis (essai I2).
+ */
+static void levels(const ktimer_t *m, int64_t now, ktimer_level_t *total,
+                   ktimer_level_t *reminder)
+{
+    *total = LEVEL_PRECISE;
+    *reminder = LEVEL_PRECISE;
+    if (m->state != STATE_COUNTDOWN && m->state != STATE_REMINDER) {
+        return;
+    }
+    *total = ktimer_level(m->end_ms - now, CST_TOTAL_TENS_ABOVE_MS,
+                          CST_TOTAL_MINUTES_ABOVE_MS);
+    if (m->state == STATE_COUNTDOWN && m->interval_ms > 0 &&
+        m->reminder_ms != KTIMER_NEVER && *total != LEVEL_PRECISE) {
+        *reminder = ktimer_level(m->reminder_ms - now,
+                                 CST_REMINDER_TENS_ABOVE_MS,
+                                 CST_REMINDER_MINUTES_ABOVE_MS);
+    }
+}
+
+/* ---- Effets des transitions --------------------------------------------- */
+
+typedef struct {
+    ktimer_event_t event;
+    int64_t at;       /* instant de l'événement (l'échéance, pour une échéance) */
+    uint32_t repeat;
+} fx_ctx_t;
+
+/* ZÉRO : les deux minuteries à zéro, rien en cours. */
+static void clear_all(ktimer_t *m)
+{
+    m->total_ms = 0;
+    m->interval_ms = 0;
+    m->end_ms = KTIMER_NEVER;
+    m->reminder_ms = KTIMER_NEVER;
+    m->suspended = false;
+    m->end_alert = false;
+    m->limit_ms = KTIMER_NEVER;
+    m->precise_until_ms = 0;
+}
+
+static bool is_countdown(ktimer_state_t s)
+{
+    return s == STATE_COUNTDOWN_PRECISE || s == STATE_COUNTDOWN ||
+           s == STATE_REMINDER || s == STATE_REMINDER_PRECISE;
+}
+
+/*
+ * MOD-05 : un réglage pendant un décompte le suspend. Le temps restant
+ * devient la valeur réglée (REG-01) ; le rappel est acquitté (ACQ-03) et
+ * repartira de la reprise (MOD-06, ECH-05).
+ */
+static void suspend(ktimer_t *m, int64_t at)
+{
+    int64_t remaining = m->end_ms - at;
+    m->total_ms = remaining > 0 ? remaining : 0;
+    m->suspended = true;
+    m->end_ms = KTIMER_NEVER;
+    m->reminder_ms = KTIMER_NEVER;
+    m->precise_until_ms = 0;
+}
+
+/* Avant un réglage : repart de zéro, ou suspend le décompte en cours. */
+static void prepare_adjust(ktimer_t *m, int64_t at)
+{
+    if (is_countdown(m->state)) {
+        suspend(m, at);
+    } else if (m->state == STATE_ZERO || m->state == STATE_IDLE ||
+               m->state == STATE_FINISHED) {
+        clear_all(m);
+    }
+    m->limit_ms = KTIMER_NEVER;
+}
+
+static uint32_t fx_adjust_total(ktimer_t *m, const fx_ctx_t *c)
+{
+    prepare_adjust(m, c->at);
+    adjust_values_t in = {m->total_ms, m->interval_ms, false};
+    adjust_values_t out = adjust_apply(
+        in, c->event == KEV_TOTAL_UP ? ADJUST_TOTAL_UP : ADJUST_TOTAL_DOWN,
+        c->repeat);
+    m->total_ms = out.total_ms;
+    m->interval_ms = out.reminder_ms;
+    return SIGNAL_NONE;
+}
+
+/* INK-64 : règle normale ; jamais de réglage lié (INK-63). */
+static uint32_t fx_adjust_reminder(ktimer_t *m, const fx_ctx_t *c)
+{
+    prepare_adjust(m, c->at);
+    /* PLG-04 : pas de rappel sous une globale nulle. */
+    if (m->total_ms > 0) {
+        m->interval_ms = adjust_next_reminder(m->interval_ms, m->total_ms);
+    }
+    return SIGNAL_NONE;
+}
+
+/* INK-63 : de ZÉRO seulement ; rappel 1:00, globale 2:00. */
+static uint32_t fx_link_enter(ktimer_t *m, const fx_ctx_t *c)
+{
+    prepare_adjust(m, c->at);
+    adjust_values_t in = {0, 0, false};
+    adjust_values_t out = adjust_apply(in, ADJUST_REMINDER, 0);
+    m->total_ms = out.total_ms;
+    m->interval_ms = out.reminder_ms;
+    return SIGNAL_NONE;
+}
+
+static uint32_t fx_link_next(ktimer_t *m, const fx_ctx_t *c)
+{
+    (void)c;
+    adjust_values_t in = {m->total_ms, m->interval_ms, true};
+    adjust_values_t out = adjust_apply(in, ADJUST_REMINDER, 0);
+    m->total_ms = out.total_ms;
+    m->interval_ms = out.reminder_ms;
+    m->limit_ms = KTIMER_NEVER;
+    return SIGNAL_NONE;
+}
+
+/* Vers ZÉRO : ACQ-01 (décompte arrêté), rappel à l'arrêt, ETA-12. */
+static uint32_t fx_to_zero(ktimer_t *m, const fx_ctx_t *c)
+{
+    clear_all(m);
+    m->limit_ms = c->at + CST_INACTIVITY_DELAY_MS;
+    return SIGNAL_NONE;
+}
+
+/* ZÉRO, FINISHED sans action : Veille provisoire (étape 5). */
+static uint32_t fx_to_idle(ktimer_t *m, const fx_ctx_t *c)
+{
+    (void)c;
+    clear_all(m);
+    return SIGNAL_NONE;
+}
+
+/* DEM-01, DEM-05 : le délai de démarrage compte depuis le relâchement. */
+static uint32_t fx_arm_start(ktimer_t *m, const fx_ctx_t *c)
+{
+    m->last_action_ms = c->at;
+    m->limit_ms = c->at + CST_START_DELAY_MS;
+    return SIGNAL_NONE;
+}
+
+/* ECH-05, MOD-06 : le rappel repart de `at`. ECH-07 : sinon, à zéro. */
+static void restart_reminder(ktimer_t *m, int64_t at)
+{
+    if (m->interval_ms > 0 && at + m->interval_ms >= m->end_ms) {
+        m->interval_ms = 0; /* ECH-07, comme ACQ-02 */
+    }
+    m->reminder_ms = m->interval_ms > 0 ? at + m->interval_ms : KTIMER_NEVER;
+}
+
+/*
+ * DEM-04, ETA-14 : départ ou reprise à la fin du délai, non au réveil.
+ * Le rappel repart du départ (MOD-06).
+ */
+static uint32_t fx_start(ktimer_t *m, const fx_ctx_t *c)
+{
+    m->end_ms = c->at + m->total_ms;
+    restart_reminder(m, c->at);
+    m->suspended = false;
+    m->end_alert = false;
+    m->limit_ms = KTIMER_NEVER;
+    m->precise_until_ms = c->at + CST_PRECISE_DISPLAY_MS; /* INK-10, INK-65 */
+    return SIGNAL_NONE;
+}
+
+/* INK-14, INK-73 : montre les secondes, sans régler ni suspendre. */
+static uint32_t fx_reveal(ktimer_t *m, const fx_ctx_t *c)
+{
+    (void)c;
+    m->precise_until_ms = KTIMER_NEVER; /* tenu : compte au relâchement */
+    return SIGNAL_NONE;
+}
+
+/* INK-61, INK-65 : le temps précis compte depuis le relâchement. */
+static uint32_t fx_precise_release(ktimer_t *m, const fx_ctx_t *c)
+{
+    m->precise_until_ms = c->at + CST_PRECISE_DISPLAY_MS;
+    return SIGNAL_NONE;
+}
+
+static uint32_t fx_precise_end(ktimer_t *m, const fx_ctx_t *c)
+{
+    (void)c;
+    m->precise_until_ms = 0;
+    return SIGNAL_NONE;
+}
+
+/* ECH-01. ECH-06 : pendant l'alerte, pas d'échéance de rappel. */
+static uint32_t fx_reminder_due(ktimer_t *m, const fx_ctx_t *c)
+{
+    m->alert_start_ms = c->at;
+    m->reminder_ms = KTIMER_NEVER;
+    return SIGNAL_REMINDER_RING;
+}
+
+/* ACQ-04, ECH-05 : le rappel repart de l'appui. */
+static uint32_t fx_acknowledge(ktimer_t *m, const fx_ctx_t *c)
+{
+    restart_reminder(m, c->at);
+    return SIGNAL_NONE;
+}
+
+/* ECH-02, ECH-04 : la fin sonne ; le rappel s'arrête (provisoire, étape 4). */
+static uint32_t fx_finish(ktimer_t *m, const fx_ctx_t *c)
+{
+    m->end_alert = true;
+    m->alert_start_ms = c->at;
+    m->reminder_ms = KTIMER_NEVER;
+    m->limit_ms = c->at + CST_END_GIVE_UP_DELAY_MS; /* CST-10 */
+    return SIGNAL_END_RING;
+}
+
+/* ---- Gardes ------------------------------------------------------------- */
+
+typedef struct {
+    const ktimer_t *m;
+    int64_t now;
+    uint32_t repeat;
+} guard_ctx_t;
+
+static bool g_total_positive(const guard_ctx_t *g)
+{
+    return g->m->total_ms > 0;
+}
+
+static bool g_total_zero(const guard_ctx_t *g)
+{
+    return g->m->total_ms == 0;
+}
+
+/* INK-63 : après le dernier intervalle de la liste, retour à ZÉRO. */
+static bool g_linked_end(const guard_ctx_t *g)
+{
+    return adjust_next_reminder(g->m->interval_ms, 0) == 0;
+}
+
+static bool g_linked_continues(const guard_ctx_t *g)
+{
+    return !g_linked_end(g);
+}
+
+/* INK-73 : la globale visée est en précis, ou en partiel. */
+static bool g_total_precise(const guard_ctx_t *g)
+{
+    ktimer_level_t total, reminder;
+    levels(g->m, g->now, &total, &reminder);
+    return total == LEVEL_PRECISE;
+}
+
+static bool g_total_partial(const guard_ctx_t *g)
+{
+    return !g_total_precise(g);
+}
+
+static bool g_reminder_partial(const guard_ctx_t *g)
+{
+    ktimer_level_t total, reminder;
+    levels(g->m, g->now, &total, &reminder);
+    return reminder != LEVEL_PRECISE;
+}
+
+static bool g_reminder_precise(const guard_ctx_t *g)
+{
+    return !g_reminder_partial(g);
+}
+
+/*
+ * INK-15 : les répétitions de l'appui d'une révélation, tenu, ne règlent pas
+ * (soirée 2, E18 : 44:02 devenait 44:00).
+ */
+static bool g_held_repeat(const guard_ctx_t *g)
+{
+    return g->m->precise_until_ms == KTIMER_NEVER && g->repeat > 0;
+}
+
+static bool g_precise_held(const guard_ctx_t *g)
+{
+    return g->m->precise_until_ms == KTIMER_NEVER;
+}
+
+/* OUV-07 (provisoire, étape 4). */
+static bool g_adjust_when_finished(const guard_ctx_t *g)
+{
+    (void)g;
+    return CST_OUV07_ADJUST_WHEN_FINISHED;
+}
+
+/* ---- La table ----------------------------------------------------------- */
+
+typedef bool (*guard_fn)(const guard_ctx_t *);
+typedef uint32_t (*effect_fn)(ktimer_t *, const fx_ctx_t *);
+
+typedef struct {
+    ktimer_state_t from;
+    ktimer_event_t event;
+    guard_fn guard;    /* NULL : toujours */
+    effect_fn effect;  /* NULL : aucun effet */
+    ktimer_state_t to;
+} transition_t;
+
+#define Z STATE_ZERO
+#define SET STATE_SETTING
+#define ST STATE_STARTING
+#define LSET STATE_LINKED_SETTING
+#define LST STATE_LINKED_STARTING
+#define DP STATE_COUNTDOWN_PRECISE
+#define D STATE_COUNTDOWN
+#define R STATE_REMINDER
+#define RP STATE_REMINDER_PRECISE
+#define FIN STATE_FINISHED
+#define IDL STATE_IDLE
+
+/* La première ligne qui convient l'emporte. Table d'EINK.md, section 14. */
+static const transition_t TABLE[] = {
+    /* ZÉRO (la Veille provisoire se comporte de même, voir find_row) */
+    {Z, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
+    {Z, KEV_REMINDER, NULL, fx_link_enter, LSET},
+    {Z, KEV_LIMIT, NULL, fx_to_idle, IDL},
+
+    /* RÉGLAGE */
+    {SET, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
+    {SET, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
+    {SET, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
+    {SET, KEV_RELEASED, g_total_positive, fx_arm_start, ST},
+    {SET, KEV_RELEASED, g_total_zero, fx_to_zero, Z},
+
+    /* DÉMARRAGE */
+    {ST, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
+    {ST, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
+    {ST, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
+    {ST, KEV_LIMIT, NULL, fx_start, DP},
+
+    /* RÉGLAGE LIÉ */
+    {LSET, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
+    {LSET, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
+    {LSET, KEV_RELEASED, NULL, fx_arm_start, LST},
+
+    /* DÉMARRAGE LIÉ */
+    {LST, KEV_REMINDER, g_linked_end, fx_to_zero, Z},
+    {LST, KEV_REMINDER, g_linked_continues, fx_link_next, LSET},
+    {LST, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
+    {LST, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
+    {LST, KEV_LIMIT, NULL, fx_start, DP},
+
+    /* DÉCOMPTE PRÉCIS */
+    {DP, KEV_TOTAL_UP, g_held_repeat, NULL, DP},
+    {DP, KEV_TOTAL_DOWN, g_held_repeat, NULL, DP},
+    {DP, KEV_REMINDER, g_held_repeat, NULL, DP},
+    {DP, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
+    {DP, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
+    {DP, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
+    {DP, KEV_RELEASED, g_precise_held, fx_precise_release, DP},
+    {DP, KEV_PRECISE_END, NULL, fx_precise_end, D},
+    {DP, KEV_REMINDER_DUE, NULL, fx_reminder_due, RP},
+    {DP, KEV_TOTAL_DUE, NULL, fx_finish, FIN},
+
+    /* DÉCOMPTE */
+    {D, KEV_TOTAL_UP, g_total_precise, fx_adjust_total, SET},
+    {D, KEV_TOTAL_UP, g_total_partial, fx_reveal, DP},
+    {D, KEV_TOTAL_DOWN, g_total_precise, fx_adjust_total, SET},
+    {D, KEV_TOTAL_DOWN, g_total_partial, fx_reveal, DP},
+    {D, KEV_REMINDER, g_reminder_precise, fx_adjust_reminder, SET},
+    {D, KEV_REMINDER, g_reminder_partial, fx_reveal, DP},
+    {D, KEV_REMINDER_DUE, NULL, fx_reminder_due, R},
+    {D, KEV_TOTAL_DUE, NULL, fx_finish, FIN},
+
+    /* RAPPEL */
+    {R, KEV_TOTAL_UP, g_total_precise, fx_adjust_total, SET},
+    {R, KEV_TOTAL_UP, g_total_partial, fx_reveal, RP},
+    {R, KEV_TOTAL_DOWN, g_total_precise, fx_adjust_total, SET},
+    {R, KEV_TOTAL_DOWN, g_total_partial, fx_reveal, RP},
+    {R, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
+    {R, KEV_ACKNOWLEDGE, NULL, fx_acknowledge, D},
+    {R, KEV_TOTAL_DUE, NULL, fx_finish, FIN},
+
+    /* RAPPEL PRÉCIS */
+    {RP, KEV_TOTAL_UP, g_held_repeat, NULL, RP},
+    {RP, KEV_TOTAL_DOWN, g_held_repeat, NULL, RP},
+    {RP, KEV_REMINDER, g_held_repeat, NULL, RP},
+    {RP, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
+    {RP, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
+    {RP, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
+    {RP, KEV_ACKNOWLEDGE, NULL, fx_acknowledge, DP},
+    {RP, KEV_RELEASED, g_precise_held, fx_precise_release, RP},
+    {RP, KEV_PRECISE_END, NULL, fx_precise_end, R},
+    {RP, KEV_TOTAL_DUE, NULL, fx_finish, FIN},
+
+    /* Terminé : provisoire jusqu'à l'étape 4 (DÉPASSEMENT). */
+    {FIN, KEV_TOTAL_UP, g_adjust_when_finished, fx_adjust_total, SET},
+    {FIN, KEV_TOTAL_DOWN, g_adjust_when_finished, fx_adjust_total, SET},
+    {FIN, KEV_REMINDER, g_adjust_when_finished, fx_link_enter, LSET},
+    {FIN, KEV_ACKNOWLEDGE, NULL, fx_to_zero, Z},
+    {FIN, KEV_LIMIT, NULL, fx_to_idle, IDL},
+};
+#define TABLE_SIZE (sizeof TABLE / sizeof TABLE[0])
+
+#undef Z
+#undef SET
+#undef ST
+#undef LSET
+#undef LST
+#undef DP
+#undef D
+#undef R
+#undef RP
+#undef FIN
+#undef IDL
+
+/*
+ * Veille provisoire (étape 5 : VEILLE réveillée par G+ ou R seulement) : les
+ * actions y valent celles de ZÉRO, comme avant la machine. Les échéances
+ * n'y ont pas de ligne.
+ */
+static ktimer_state_t lookup_state(ktimer_state_t s, ktimer_event_t e)
+{
+    return (s == STATE_IDLE && e < KEV_INPUT_COUNT) ? STATE_ZERO : s;
+}
+
+static const transition_t *find_row(const ktimer_t *m, int64_t now,
+                                    ktimer_event_t event, uint32_t repeat)
+{
+    ktimer_state_t s = lookup_state(m->state, event);
+    guard_ctx_t g = {m, now, repeat};
+    for (size_t i = 0; i < TABLE_SIZE; i++) {
+        const transition_t *t = &TABLE[i];
+        if (t->from == s && t->event == event &&
+            (t->guard == NULL || t->guard(&g))) {
+            return t;
+        }
+    }
+    return NULL;
+}
+
+static uint32_t fire(ktimer_t *m, const transition_t *t, int64_t at,
+                     uint32_t repeat)
+{
+    fx_ctx_t c = {t->event, at, repeat};
+    uint32_t signals = t->effect != NULL ? t->effect(m, &c) : SIGNAL_NONE;
+    m->state = t->to;
+    return signals;
+}
+
+/* Instant de l'échéance d'un événement interne. */
+static int64_t due_time(const ktimer_t *m, ktimer_event_t event)
+{
+    switch (event) {
+    case KEV_LIMIT:
+        return m->limit_ms;
+    case KEV_TOTAL_DUE:
+        return m->end_ms;
+    case KEV_REMINDER_DUE:
+        return m->reminder_ms;
+    case KEV_PRECISE_END:
+        return m->precise_until_ms;
+    default:
+        break;
+    }
+    return KTIMER_NEVER;
+}
+
+void ktimer_init(ktimer_t *m)
+{
+    clear_all(m);
+    m->state = STATE_ZERO;
+    m->alert_start_ms = 0;
+    m->last_action_ms = 0;
+}
+
+void ktimer_power_on(ktimer_t *m, int64_t now)
+{
+    ktimer_init(m);
+    m->limit_ms = now + CST_INACTIVITY_DELAY_MS; /* ETA-12 */
+}
+
+uint32_t ktimer_advance(ktimer_t *m, int64_t now)
+{
+    static const ktimer_event_t TIMED[] = {
+        /* ECH-08, ECH-03 : la globale d'abord. */
+        KEV_TOTAL_DUE, KEV_REMINDER_DUE, KEV_LIMIT, KEV_PRECISE_END,
+    };
+    uint32_t signals = SIGNAL_NONE;
+
+    /* Une boucle, car un réveil tardif peut franchir plusieurs échéances. */
+    for (bool fired = true; fired;) {
+        fired = false;
+        for (size_t i = 0; i < sizeof TIMED / sizeof TIMED[0]; i++) {
+            int64_t at = due_time(m, TIMED[i]);
+            const transition_t *t;
+            if (at > now || (t = find_row(m, now, TIMED[i], 0)) == NULL) {
+                continue;
+            }
+            uint32_t s = fire(m, t, at, 0);
+            if (s & SIGNAL_END_RING) {
+                signals &= ~(uint32_t)SIGNAL_REMINDER_RING;
+            }
+            signals |= s;
+            fired = true;
+            break;
+        }
+    }
+    return signals;
+}
+
+uint32_t ktimer_event(ktimer_t *m, int64_t now, ktimer_event_t event,
+                      uint32_t repeat)
+{
+    uint32_t signals = ktimer_advance(m, now);
+    if (event >= KEV_INPUT_COUNT) {
+        return signals;
+    }
+    const transition_t *t = find_row(m, now, event, repeat);
+    if (t != NULL) {
+        signals |= fire(m, t, now, repeat);
+    }
+    return signals;
+}
+
 void ktimer_view(const ktimer_t *m, int64_t now,
                  ktimer_view_t *view)
 {
@@ -341,81 +630,58 @@ void ktimer_view(const ktimer_t *m, int64_t now,
     view->total_ms = 0;
     view->reminder = (m->interval_ms > 0) ? REMINDER_SET : REMINDER_OFF;
     view->reminder_ms = m->interval_ms;
-    view->reminder_alert = m->reminder_alert;
+    view->reminder_alert = false;
     view->end_alert = m->end_alert;
     view->alert_inverted = false;
     view->gauge_shown = false;
     view->gauge_filled = 0;
     view->gauge_steps = 0;
-    /* INK-06 : précis hors Décompte. */
+    /* INK-06 : précis hors décompte. */
     view->total_level = LEVEL_PRECISE;
     view->reminder_level = LEVEL_PRECISE;
     view->led_flash = false;
 
     switch (m->state) {
+    case STATE_ZERO:
     case STATE_IDLE:
         view->reminder = REMINDER_OFF;
         view->reminder_ms = 0;
         break;
 
     case STATE_SETTING:
+    case STATE_LINKED_SETTING:
         view->total_ms = m->total_ms;
         break;
 
     case STATE_STARTING: /* DEM-02, INK-32 */
+    case STATE_LINKED_STARTING:
         view->total_ms = m->total_ms;
         view->gauge_shown = true;
         view->gauge_steps = GAUGE_STEPS;
         view->gauge_filled = gauge_filled(m, now);
         break;
 
-    case STATE_RUNNING: {
+    case STATE_COUNTDOWN_PRECISE:
+    case STATE_COUNTDOWN:
+    case STATE_REMINDER:
+    case STATE_REMINDER_PRECISE:
         view->total_ms = m->end_ms - now;
-        bool reminder_active = false;
-        int64_t reminder_remaining = 0;
-        if (m->reminder_alert) {
+        if (m->state == STATE_REMINDER || m->state == STATE_REMINDER_PRECISE) {
             view->reminder = REMINDER_ALERT;
             view->reminder_ms = 0;
+            view->reminder_alert = true;
             view->alert_inverted = !off_phase(
                 m->alert_start_ms, CST_REMINDER_ALERT_PERIOD_MS, now);
             view->led_flash = is_led_flash(m->alert_start_ms, now);
         } else if (m->interval_ms == 0) {
-            view->reminder = REMINDER_OFF;
-            view->reminder_ms = 0;
-        } else if (m->reminder_ms >= m->end_ms) {
-            view->reminder = REMINDER_SPENT; /* ECH-07 */
+            view->reminder = REMINDER_OFF; /* ACQ-02, ECH-07 : « 00:00 » */
             view->reminder_ms = 0;
         } else {
             view->reminder = REMINDER_RUNNING;
-            reminder_remaining = m->reminder_ms - now;
-            view->reminder_ms = reminder_remaining;
-            reminder_active = true;
+            view->reminder_ms = m->reminder_ms - now;
         }
-        /*
-         * INK-04, INK-05 : chaque minuterie prend son niveau d'après son
-         * propre temps restant, sauf pendant la précision temporaire du
-         * départ et des réglages (INK-10, INK-13). Un rappel sans temps
-         * restant à montrer reste en précis (INK-06).
-         */
-        if (now >= m->full_until_ms) {
-            view->total_level =
-                ktimer_level(view->total_ms, CST_TOTAL_TENS_ABOVE_MS,
-                             CST_TOTAL_MINUTES_ABOVE_MS);
-            /*
-             * INK-04 : le rappel n'est jamais moins précis que la globale.
-             * Globale précise : l'écran se met déjà à jour chaque seconde,
-             * le rappel suit (essai I2, décision de Benoît). L'inverse ne
-             * vaut pas : un rappel précis laisse la globale à son niveau.
-             */
-            if (reminder_active &&
-                view->total_level != LEVEL_PRECISE) {
-                view->reminder_level = ktimer_level(
-                    reminder_remaining, CST_REMINDER_TENS_ABOVE_MS,
-                    CST_REMINDER_MINUTES_ABOVE_MS);
-            }
-        }
+        levels(m, now, &view->total_level, &view->reminder_level);
         break;
-    }
 
     case STATE_FINISHED: /* ETA-07 : « 00:00 » */
         view->led_flash = is_led_flash(m->alert_start_ms, now);
@@ -423,6 +689,9 @@ void ktimer_view(const ktimer_t *m, int64_t now,
         view->reminder_ms = 0;
         view->alert_inverted = !off_phase(
             m->alert_start_ms, CST_END_ALERT_PERIOD_MS, now);
+        break;
+
+    case STATE_COUNT:
         break;
     }
 }
@@ -523,24 +792,33 @@ int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now)
     int64_t t = KTIMER_NEVER;
     switch (m->state) {
     case STATE_IDLE:
+    case STATE_SETTING: /* un bouton est tenu : la saisie réveille */
+    case STATE_LINKED_SETTING:
+    case STATE_COUNT:
         break;
 
-    case STATE_SETTING:
+    case STATE_ZERO:
         t = m->limit_ms;
         break;
 
     case STATE_STARTING:
+    case STATE_LINKED_STARTING:
         /* INK-36 : chaque cran est une mise à jour, puis le départ. */
         t = min64(m->limit_ms,
                   next_multiple(m->last_action_ms, SECOND_MS, now));
         break;
 
-    case STATE_RUNNING:
+    case STATE_COUNTDOWN_PRECISE:
+    case STATE_COUNTDOWN:
+    case STATE_REMINDER:
+    case STATE_REMINDER_PRECISE:
         t = m->end_ms;
         t = min64(t, display_wakeup(m->end_ms, now, view.total_level,
                                     CST_TOTAL_TENS_ABOVE_MS));
-        if (m->full_until_ms > now) {
-            t = min64(t, m->full_until_ms); /* INK-13 : retour au niveau */
+        if ((m->state == STATE_COUNTDOWN_PRECISE ||
+             m->state == STATE_REMINDER_PRECISE) &&
+            m->precise_until_ms > now) {
+            t = min64(t, m->precise_until_ms); /* INK-13 : retour au niveau */
         }
         if (view.reminder == REMINDER_RUNNING) {
             t = min64(t, m->reminder_ms);
@@ -548,14 +826,12 @@ int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now)
                                         view.reminder_level,
                                         CST_REMINDER_TENS_ABOVE_MS));
         }
-        if (m->reminder_alert) {
+        if (view.reminder_alert) {
             t = min64(t, next_phase(m->alert_start_ms,
-                                    CST_REMINDER_ALERT_PERIOD_MS,
-                                    now));
+                                    CST_REMINDER_ALERT_PERIOD_MS, now));
             if (CST_ALERT_LED) {
                 t = min64(t, next_multiple(m->alert_start_ms,
-                                           CST_ALERT_LED_PERIOD_MS,
-                                             now));
+                                           CST_ALERT_LED_PERIOD_MS, now));
             }
         }
         break;
@@ -566,8 +842,7 @@ int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now)
                                 CST_END_ALERT_PERIOD_MS, now));
         if (CST_ALERT_LED) {
             t = min64(t, next_multiple(m->alert_start_ms,
-                                       CST_ALERT_LED_PERIOD_MS,
-                                         now));
+                                       CST_ALERT_LED_PERIOD_MS, now));
         }
         break;
     }

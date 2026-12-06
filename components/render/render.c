@@ -456,7 +456,6 @@ static void reminder_zone(render_image_t *im, const ktimer_view_t *view)
     int available_width = RENDER_WIDTH - MARGIN - value_left;
     switch (view->reminder) {
     case REMINDER_OFF:
-    case REMINDER_SPENT:
     case REMINDER_SET:
     case REMINDER_RUNNING:
     case REMINDER_ALERT: {
@@ -466,8 +465,7 @@ static void reminder_zone(render_image_t *im, const ktimer_view_t *view)
          * qu'un bouton arrête la minuterie, « APRÈS LA FIN » déroutait
          * (essai du 23 novembre 2026).
          */
-        bool none = view->reminder == REMINDER_OFF ||
-                    view->reminder == REMINDER_SPENT;
+        bool none = view->reminder == REMINDER_OFF;
         char t[10];
         /* INK-06 : kitchen_timer ne donne un niveau qu'au rappel qui décompte. */
         render_format_duration(none ? 0 : view->reminder_ms,
@@ -533,15 +531,24 @@ void render_draw(render_image_t *im, const ktimer_view_t *view,
         finished_screen(im, view);
         break;
 
+    case STATE_ZERO:
     case STATE_SETTING:
     case STATE_STARTING:
-    case STATE_RUNNING:
+    case STATE_LINKED_SETTING:
+    case STATE_LINKED_STARTING:
+    case STATE_COUNTDOWN_PRECISE:
+    case STATE_COUNTDOWN:
+    case STATE_REMINDER:
+    case STATE_REMINDER_PRECISE:
         if (view->gauge_shown) {
             start_gauge(im, view->gauge_filled, view->gauge_steps);
         }
         total_zone(im, view);
         rectangle(im, 0, RENDER_SEPARATOR_Y, RENDER_WIDTH, 2);
         reminder_zone(im, view);
+        break;
+
+    case STATE_COUNT:
         break;
     }
 

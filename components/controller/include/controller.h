@@ -1,6 +1,6 @@
 /*
- * Commande de la minuterie : traduit les événements de saisie en appels à
- * `kitchen_timer` et `adjust`, et prend les petites décisions de `main` qui
+ * Commande de la minuterie : transmet les événements de saisie à
+ * `kitchen_timer` (la machine à états), et prend les petites décisions de `main` qui
  * ne dépendent pas du matériel (sonnerie, batterie faible, prochain réveil).
  * Le choix partiel ou complet de l'écran e-ink n'est pas ici : il dépend de
  * l'écran (eink_refresh.h, composant eink_display).
@@ -20,37 +20,27 @@
 #include "kitchen_timer.h"
 #include "render.h"
 
-/* Mémoire de la commande entre deux événements (RAM ordinaire). */
+/*
+ * Mémoire de la commande entre deux événements (RAM ordinaire). La révélation
+ * n'y est plus : c'est un état de la machine (DÉCOMPTE PRÉCIS, INK-73).
+ */
 typedef struct {
-    /*
-     * INK-14 : un appui sur une minuterie en niveau partiel montre les
-     * secondes sans régler ; ses répétitions, molette tenue, ne règlent pas
-     * non plus (INK-15).
-     */
-    bool revealing;
-    input_type_t revealed_type;
     /* Instant pour lequel l'image affichée a été calculée (controller_shown). */
     int64_t shown_ms;
 } controller_t;
 
-/* Ce que `main` doit faire après un événement. */
-typedef enum {
-    CONTROLLER_NONE = 0,
-    CONTROLLER_REVEALED,  /* INK-14 : secondes montrées, rien réglé */
-    CONTROLLER_ADJUSTED,  /* globale ou rappel réglé */
-    CONTROLLER_ACKNOWLEDGED,
-} controller_action_t;
-
 typedef struct {
-    controller_action_t action;
-    uint32_t signals;   /* SIGNAL_* rendus par la minuterie */
-    int64_t before_ms;  /* valeur réglée avant (CONTROLLER_ADJUSTED) */
-    int64_t after_ms;   /* valeur réglée après (CONTROLLER_ADJUSTED) */
+    uint32_t signals;       /* SIGNAL_* rendus par la minuterie */
+    ktimer_state_t before;  /* état de la machine avant l'événement */
+    ktimer_state_t after;   /* et après */
 } controller_result_t;
 
 void controller_init(controller_t *c);
 
-/* Applique un événement de saisie à la minuterie, à l'instant `now`. */
+/*
+ * Transmet un événement de saisie à la machine (INK-60) : la commande n'a
+ * pas de logique d'état propre.
+ */
 controller_result_t controller_apply(controller_t *c, ktimer_t *m,
                                      const input_event_t *ev, int64_t now);
 
