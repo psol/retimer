@@ -1280,6 +1280,8 @@ static void test_INK_60_state_survives_a_memory_copy(void)
         memcpy(&copy, &m, sizeof copy);
         for (int64_t dt = 1; dt < M(12); dt += S(7) + 13) {
             ktimer_view_t a, b;
+            memset(&a, 0, sizeof a); /* octets de remplissage */
+            memset(&b, 0, sizeof b);
             ktimer_view(&m, t + dt, &a);
             ktimer_view(&copy, t + dt, &b);
             TEST_ASSERT_EQUAL_MEMORY(&a, &b, sizeof a);
