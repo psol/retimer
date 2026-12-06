@@ -103,7 +103,7 @@ int64_t adjust_reminder_below(int64_t total_ms)
 }
 
 adjust_values_t adjust_apply(adjust_values_t in, adjust_action_t action,
-                             uint32_t repeat, bool countdown_suspended)
+                             uint32_t repeat)
 {
     adjust_values_t out = in;
 
@@ -120,8 +120,7 @@ adjust_values_t adjust_apply(adjust_values_t in, adjust_action_t action,
     }
 
     /* ADJUST_REMINDER */
-    if (!in.linked && in.total_ms == 0 && in.reminder_ms == 0 &&
-        !countdown_suspended) {
+    if (!in.linked && in.total_ms == 0 && in.reminder_ms == 0) {
         out.linked = true; /* INK-63 : départ du réglage lié */
     }
     if (out.linked) {

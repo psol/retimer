@@ -66,9 +66,6 @@ typedef struct {
  * `in` : les valeurs réglées et l'état du réglage lié. Le rappel est
  * l'intervalle réglé, jamais le temps restant (INK-64).
  * `repeat` : répétition de la molette (REG-03), sans effet pour R.
- * `countdown_suspended` : un décompte déjà parti est suspendu ; le réglage
- * lié ne commence alors pas (il ne part que d'un 00:00 / 00:00 sans
- * décompte, INK-63).
  *
  * Règles :
  * - G+ et G− règlent la globale et font sortir du réglage lié ; si le
@@ -77,13 +74,13 @@ typedef struct {
  * - R, hors réglage lié, passe à l'intervalle qui suit celui réglé, parmi
  *   les valeurs inférieures à la globale, puis à l'arrêt ; la globale ne
  *   change pas (INK-64) ;
- * - R depuis 00:00 / 00:00 commence le réglage lié, où le rappel monte dans
+ * - R depuis 00:00 / 00:00 (ZÉRO, seul point d'entrée) commence le réglage lié, où le rappel monte dans
  *   la liste et la globale vaut deux fois le rappel ; après le dernier
  *   intervalle (60 min), l'appui suivant remet tout à 00:00 et le réglage
  *   lié se termine (INK-63).
  */
 adjust_values_t adjust_apply(adjust_values_t in, adjust_action_t action,
-                             uint32_t repeat, bool countdown_suspended);
+                             uint32_t repeat);
 
 /*
  * Plus grande valeur de la liste du rappel strictement inférieure à

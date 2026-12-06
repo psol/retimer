@@ -162,7 +162,7 @@ static adjust_values_t vals(int64_t total, int64_t reminder, bool linked)
 static adjust_values_t lower_total_to(adjust_values_t v, int64_t target)
 {
     while (v.total_ms > target) {
-        v = adjust_apply(v, ADJUST_TOTAL_DOWN, 0, false);
+        v = adjust_apply(v, ADJUST_TOTAL_DOWN, 0);
     }
     return v;
 }
@@ -173,7 +173,7 @@ static void test_PLG_04_list_stays_below_total(void)
     for (int64_t total = S(5); total <= H(3); total += S(5)) {
         adjust_values_t v = vals(total, 0, false);
         for (int i = 0; i < 20; i++) {
-            v = adjust_apply(v, ADJUST_REMINDER, 0, false);
+            v = adjust_apply(v, ADJUST_REMINDER, 0);
             TEST_ASSERT_TRUE(v.reminder_ms == 0 || v.reminder_ms < total);
             TEST_ASSERT_TRUE(v.reminder_ms <= H(1));
             TEST_ASSERT_EQUAL_INT64(total, v.total_ms);
@@ -186,9 +186,9 @@ static void test_PLG_04_list_stays_below_total(void)
 static void test_PLG_04_reminder_button_below_total(void)
 {
     adjust_values_t v = vals(M(2), 0, false);
-    v = adjust_apply(v, ADJUST_REMINDER, 0, false);
+    v = adjust_apply(v, ADJUST_REMINDER, 0);
     TEST_ASSERT_EQUAL_INT64(M(1), v.reminder_ms);
-    v = adjust_apply(v, ADJUST_REMINDER, 0, false);
+    v = adjust_apply(v, ADJUST_REMINDER, 0);
     TEST_ASSERT_EQUAL_INT64(0, v.reminder_ms);
     TEST_ASSERT_EQUAL_INT64(M(2), v.total_ms);
 }
@@ -201,7 +201,7 @@ static void test_REG_05_example_of_spec(void)
     TEST_ASSERT_EQUAL_INT64(M(30), v.reminder_ms); /* encore au-dessus */
     v = vals(H(1), M(30), false);
     v.total_ms = M(25) + S(5); /* 25:05 -> G− atteint 25:00 */
-    v = adjust_apply(v, ADJUST_TOTAL_DOWN, 0, false);
+    v = adjust_apply(v, ADJUST_TOTAL_DOWN, 0);
     TEST_ASSERT_EQUAL_INT64(M(25), v.total_ms);
     TEST_ASSERT_EQUAL_INT64(M(20), v.reminder_ms);
     v = lower_total_to(v, M(15));
@@ -219,9 +219,9 @@ static void test_REG_05_example_of_spec(void)
 static void test_REG_05_reminder_below_total_unchanged(void)
 {
     adjust_values_t v = vals(M(30), M(10), false);
-    v = adjust_apply(v, ADJUST_TOTAL_DOWN, 0, false);
+    v = adjust_apply(v, ADJUST_TOTAL_DOWN, 0);
     TEST_ASSERT_EQUAL_INT64(M(10), v.reminder_ms);
-    v = adjust_apply(v, ADJUST_TOTAL_UP, 0, false);
+    v = adjust_apply(v, ADJUST_TOTAL_UP, 0);
     TEST_ASSERT_EQUAL_INT64(M(10), v.reminder_ms);
 }
 
@@ -229,10 +229,10 @@ static void test_REG_05_reminder_below_total_unchanged(void)
 static void test_REG_05_reminder_does_not_climb_back(void)
 {
     adjust_values_t v = vals(M(2), M(1), false);
-    v = adjust_apply(v, ADJUST_TOTAL_DOWN, 0, false);
+    v = adjust_apply(v, ADJUST_TOTAL_DOWN, 0);
     v = lower_total_to(v, M(1));
     TEST_ASSERT_EQUAL_INT64(0, v.reminder_ms);
-    v = adjust_apply(v, ADJUST_TOTAL_UP, 0, false);
+    v = adjust_apply(v, ADJUST_TOTAL_UP, 0);
     TEST_ASSERT_EQUAL_INT64(0, v.reminder_ms);
 }
 
@@ -252,10 +252,10 @@ static void test_INK_64_reminder_starts_from_set_interval(void)
 {
     /* Globale en décompte à 7:13 : la valeur passée est la globale réglée. */
     adjust_values_t v = vals(M(7) + S(13), M(5), false);
-    v = adjust_apply(v, ADJUST_REMINDER, 0, false);
+    v = adjust_apply(v, ADJUST_REMINDER, 0);
     TEST_ASSERT_EQUAL_INT64(M(10) > v.total_ms ? 0 : M(10), v.reminder_ms);
     v = vals(M(40), M(5), false);
-    v = adjust_apply(v, ADJUST_REMINDER, 0, false);
+    v = adjust_apply(v, ADJUST_REMINDER, 0);
     TEST_ASSERT_EQUAL_INT64(M(10), v.reminder_ms);
     TEST_ASSERT_EQUAL_INT64(M(40), v.total_ms);
 }
@@ -264,14 +264,14 @@ static void test_INK_64_reminder_starts_from_set_interval(void)
 static void test_INK_63_linked_setting_doubles_total(void)
 {
     adjust_values_t v = vals(0, 0, false);
-    v = adjust_apply(v, ADJUST_REMINDER, 0, false);
+    v = adjust_apply(v, ADJUST_REMINDER, 0);
     TEST_ASSERT_TRUE(v.linked);
     TEST_ASSERT_EQUAL_INT64(M(1), v.reminder_ms);
     TEST_ASSERT_EQUAL_INT64(M(2), v.total_ms);
-    v = adjust_apply(v, ADJUST_REMINDER, 0, false);
+    v = adjust_apply(v, ADJUST_REMINDER, 0);
     TEST_ASSERT_EQUAL_INT64(M(2), v.reminder_ms);
     TEST_ASSERT_EQUAL_INT64(M(4), v.total_ms);
-    v = adjust_apply(v, ADJUST_REMINDER, 0, false);
+    v = adjust_apply(v, ADJUST_REMINDER, 0);
     TEST_ASSERT_EQUAL_INT64(M(3), v.reminder_ms);
     TEST_ASSERT_EQUAL_INT64(M(6), v.total_ms);
 }
@@ -281,7 +281,7 @@ static void test_INK_63_linked_setting_respects_PLG_04(void)
 {
     adjust_values_t v = vals(0, 0, false);
     for (int i = 0; i < 10; i++) {
-        v = adjust_apply(v, ADJUST_REMINDER, 0, false);
+        v = adjust_apply(v, ADJUST_REMINDER, 0);
         TEST_ASSERT_TRUE(v.linked);
         TEST_ASSERT_TRUE(v.reminder_ms < v.total_ms);
         TEST_ASSERT_EQUAL_INT64(2 * v.reminder_ms, v.total_ms);
@@ -294,12 +294,12 @@ static void test_INK_63_linked_setting_respects_PLG_04(void)
 static void test_INK_63_linked_setting_wraps_to_zero(void)
 {
     adjust_values_t v = vals(H(2), H(1), true);
-    v = adjust_apply(v, ADJUST_REMINDER, 0, false);
+    v = adjust_apply(v, ADJUST_REMINDER, 0);
     TEST_ASSERT_EQUAL_INT64(0, v.reminder_ms);
     TEST_ASSERT_EQUAL_INT64(0, v.total_ms);
     TEST_ASSERT_FALSE(v.linked);
     /* Et R repart du réglage lié. */
-    v = adjust_apply(v, ADJUST_REMINDER, 0, false);
+    v = adjust_apply(v, ADJUST_REMINDER, 0);
     TEST_ASSERT_TRUE(v.linked);
     TEST_ASSERT_EQUAL_INT64(M(1), v.reminder_ms);
 }
@@ -308,29 +308,29 @@ static void test_INK_63_linked_setting_wraps_to_zero(void)
 static void test_INK_64_leaving_linked_setting(void)
 {
     adjust_values_t v = vals(M(6), M(3), true);
-    v = adjust_apply(v, ADJUST_TOTAL_UP, 0, false);
+    v = adjust_apply(v, ADJUST_TOTAL_UP, 0);
     TEST_ASSERT_FALSE(v.linked);
     TEST_ASSERT_EQUAL_INT64(M(3), v.reminder_ms);
     TEST_ASSERT_TRUE(v.total_ms > M(6));
     /* Règle normale : R plafonne sous la globale, ne la touche pas. */
     adjust_values_t t = vals(M(6), M(3), true);
-    t = adjust_apply(t, ADJUST_TOTAL_DOWN, 0, false);
+    t = adjust_apply(t, ADJUST_TOTAL_DOWN, 0);
     TEST_ASSERT_FALSE(t.linked);
     TEST_ASSERT_EQUAL_INT64(M(3), t.reminder_ms);
-    t = adjust_apply(t, ADJUST_REMINDER, 0, false);
+    t = adjust_apply(t, ADJUST_REMINDER, 0);
     TEST_ASSERT_FALSE(t.linked);
     TEST_ASSERT_EQUAL_INT64(M(5) > t.total_ms ? 0 : M(5), t.reminder_ms);
 }
 
-/* INK-63 : le réglage lié ne part que de 00:00 / 00:00 sans décompte suspendu. */
+/* INK-63 : le réglage lié ne part que de 00:00 / 00:00. */
 static void test_INK_63_linked_setting_only_from_zero(void)
 {
-    adjust_values_t v = adjust_apply(vals(M(10), 0, false), ADJUST_REMINDER, 0, false);
+    adjust_values_t v = adjust_apply(vals(M(10), 0, false), ADJUST_REMINDER, 0);
     TEST_ASSERT_FALSE(v.linked);
     TEST_ASSERT_EQUAL_INT64(M(10), v.total_ms);
-    v = adjust_apply(vals(0, 0, false), ADJUST_REMINDER, 0, true);
+    /* Globale à zéro mais rappel réglé : pas de réglage lié. */
+    v = adjust_apply(vals(0, M(1), false), ADJUST_REMINDER, 0);
     TEST_ASSERT_FALSE(v.linked);
-    TEST_ASSERT_EQUAL_INT64(0, v.total_ms);
 }
 
 /* PLG-04 : tous les couples atteints par les actions restent cohérents. */
@@ -341,7 +341,7 @@ static void test_PLG_04_invariant_over_random_actions(void)
     for (int i = 0; i < 5000; i++) {
         seed = seed * 1664525u + 1013904223u;
         adjust_action_t action = (adjust_action_t)((seed >> 16) % 3);
-        v = adjust_apply(v, action, (seed >> 8) % 20, false);
+        v = adjust_apply(v, action, (seed >> 8) % 20);
         TEST_ASSERT_TRUE(v.reminder_ms == 0 || v.reminder_ms < v.total_ms);
         TEST_ASSERT_TRUE(v.reminder_ms <= H(1));
     }
