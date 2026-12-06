@@ -33,8 +33,8 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
 - Un besoin qui précise une exigence de SPEC.md la cite entre parenthèses.
 - Ce document ne modifie pas SPEC.md. Les retouches de SPEC.md qu'il appelle
   sont dans la section 13.
-- Ce document est provisoire comme le matériel : si l'e-ink est abandonné
-  (CLAUDE.md, « La question ouverte »), il disparaît avec lui.
+- Ce document vaut pour l'écran e-ink retenu (CLAUDE.md, « Choix du
+  matériel »).
 
 ### Vocabulaire
 
@@ -488,7 +488,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 4. À observer en essai : traces après des heures de mises à jour fréquentes
    (INK-19), lisibilité des niveaux dizaine et minute, rendu de l'inversion
    (INK-43).
-5. Voir aussi CLAUDE.md, « La question ouverte : e-ink ou Sharp Memory LCD ».
+5. Voir aussi CLAUDE.md, « Décision : on reste sur le CoreInk ».
 6. **Point d'attention : l'indicateur de batterie est mal testé (INK-53).**
    Ses seuils (section 11) viennent d'une seule décharge accélérée, en 2 h 55
    à ~120 mA (`test/board/discharge`, docs/mesures.md),

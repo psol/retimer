@@ -157,7 +157,7 @@ Un fichier par tour, `docs/essais/essai-N.md` :
    - **défaut** : la minuterie ne fait pas ce que dit SPEC.md ;
    - **ajustement** : une constante à changer ;
    - **évolution** : SPEC.md devrait dire autre chose ;
-   - **matériel** : limite du CoreInk, à garder pour le bilan du matériel (docs/PLAN.md).
+   - **matériel** : limite du CoreInk, notée dans docs/coreink.md.
 
    Avec une gravité : **bloquant** (empêche d'utiliser la minuterie),
    **gênant**, **mineur**.
@@ -174,7 +174,7 @@ Le rapport est trié en lots, chaque lot dans sa propre pull request :
 | Défaut | D'abord un test qui reproduit le défaut et échoue, puis la correction. Le test reste. |
 | Ajustement | Changement de la table de constantes, avec l'observation qui le justifie dans le commit. |
 | Évolution | Mise à jour de SPEC.md avec `/spec`, **avec l'accord de Benoît** : un OUV tranché devient une exigence de la partie 1 avec un nouvel identifiant. Puis développement et tests. |
-| Matériel | Noté pour le bilan du matériel (docs/PLAN.md) ; contournement logiciel si c'est simple. |
+| Matériel | Noté dans docs/coreink.md ; contournement logiciel si c'est simple. |
 
 Ordre : les défauts bloquants, puis les évolutions de SPEC.md (elles changent ce
 qu'on teste), puis le reste.

@@ -5,7 +5,7 @@ Ce plan est temporaire : il est effacé quand toutes ses étapes sont réalisée
 README écrit, la chaîne, la logique métier, les pilotes CoreInk et l'assemblage
 faits. La méthode de test, d'essai et de versions est dans
 [DEVELOPMENT.md](DEVELOPMENT.md). Les besoins sont dans [SPEC.md](../SPEC.md),
-le matériel provisoire et l'architecture dans [CLAUDE.md](../CLAUDE.md),
+le choix du matériel et l'architecture dans [CLAUDE.md](../CLAUDE.md),
 l'affichage e-ink et les commandes dans [EINK.md](EINK.md).
 
 Chaque étape a sa case : on la coche quand l'étape est réalisée, c'est-à-dire
@@ -63,7 +63,7 @@ pull request.
   exigences qui les remplacent, pas supprimés sans remplaçant.
 
 Ordre : du sans-matériel vers le matériel. Les étapes 1 à 4 se testent
-presque entièrement sur l'hôte ; 5 à 8 demandent la carte ; 9 à 11 sont
+presque entièrement sur l'hôte ; 5 à 8 demandent la carte ; 9 et 10 sont
 les essais en cuisine et leurs suites.
 
 - [ ] **1. Filtre de cohérence entre le rappel et la globale** (`adjust`).
@@ -91,15 +91,24 @@ les essais en cuisine et leurs suites.
   `controller`). INK-60, INK-62, INK-65, INK-73, DEM-05, DEM-06, MOD-05,
   ETA-31 ; états ZÉRO, RÉGLAGE, DÉMARRAGE, RÉGLAGE LIÉ, DÉMARRAGE LIÉ, DÉCOMPTE
   PRÉCIS, DÉCOMPTE et RAPPEL.
-  - La minuterie reçoit les actions abstraites, le relâchement et le temps, et
-    rend un état abstrait ; `controller` ne garde plus de drapeau de révélation
-    (l'état DÉCOMPTE PRÉCIS le remplace) et ne fait que le branchement.
+  - Une seule machine, dans `kitchen_timer` (décision de Benoît, 6 décembre
+    2026 ; CLAUDE.md, « Architecture logicielle ») : la table des transitions
+    d'EINK.md, section 14, codée comme une table de données (état × événement
+    → effet, état suivant), pas comme des `switch` dispersés. La minuterie
+    reçoit les actions abstraites, le relâchement et le temps, et rend un état
+    abstrait ; son état tient toujours dans la structure copiée en mémoire RTC.
+  - `controller` ne garde plus de drapeau de révélation (l'état DÉCOMPTE
+    PRÉCIS le remplace) : il transmet les événements et garde la sonnerie, le
+    niveau de batterie et le prochain réveil. Pas de fusion avec
+    `kitchen_timer` : ces décisions ne font pas partie de la machine.
   - Jauge masquée tant qu'un bouton est tenu, partie au relâchement ; décompte
     suspendu pendant un réglage, repris après la jauge ; 15 s de précis après un
     départ, une reprise ou une révélation ; révélation sans suspension.
   - Tests sur l'hôte : un par transition de ces états (table d'EINK.md,
     section 14), dont le défaut constaté à l'usage (jauge qui tourne pendant
-    qu'on tient le bouton R) : le test échoue sur le code actuel.
+    qu'on tient le bouton R) : le test échoue sur le code actuel. Plus un test
+    qui parcourt tous les couples état × événement (INK-60 : sans case dans la
+    table, aucun effet).
   - Carte (nouveau seulement) : jauge au relâchement (molette tenue, bouton R
     tenu) ; suspension visible pendant un réglage en décompte ; réglage lié.
 
@@ -163,8 +172,6 @@ les essais en cuisine et leurs suites.
   la Veille.
 - [ ] **10. Correctifs.** Tri du rapport, corrections, constantes, évolutions
   de SPEC.md avec l'accord de Benoît (DEVELOPMENT.md, section 3).
-- [ ] **11. Bilan matériel.** Décision e-ink ou Sharp Memory LCD, à partir des
-  points d'observation de DEVELOPMENT.md, section 2.1. Livrable : note de décision.
 
 ## 2. Étapes reportées
 
@@ -203,4 +210,5 @@ section 1 (étapes 5 à 7).
 
 **Critères de sortie** des essais : aucun défaut bloquant ou gênant ouvert, les
 OUV et CST concernés tranchés, les points d'observation du CoreInk renseignés.
-On passe alors au bilan matériel (étape 11).
+Il n'y a plus de bilan matériel : on reste sur le CoreInk (CLAUDE.md, « Choix
+du matériel »).
