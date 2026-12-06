@@ -36,6 +36,9 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
      * Les répétitions de ce même appui, si la molette reste tenue, ne
      * règlent pas non plus (soirée 2, E18 : 44:02 devenait 44:00).
      */
+    if (ev->type == EV_RELEASED || ev->type == EV_LAST_PROGRAM) {
+        return r;
+    }
     if (ev->repeat == 0) {
         c->revealing = false;
     } else if (c->revealing && ev->type == c->revealed_type) {
@@ -76,8 +79,9 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
         r.signals = ktimer_acknowledge(m, now);
         r.action = CONTROLLER_ACKNOWLEDGED;
         break;
-    case EV_POWER_OFF:
-        r.action = CONTROLLER_POWER_OFF;
+    case EV_LAST_PROGRAM:
+    case EV_RELEASED:
+        /* Réalisés par la machine à états (étapes 3 et 6 de docs/PLAN.md). */
         break;
     }
     return r;

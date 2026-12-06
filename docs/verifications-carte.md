@@ -360,6 +360,18 @@ Si G avait montré un redémarrage, une alarme quotidienne aurait pu interrompre
 une mesure ; ce n'est pas le cas, mais l'alarme ne sera de toute façon armée
 qu'à l'extinction.
 
+## Itération machine à états, étape 2 : saisie (INK-61, INK-71, INK-72)
+
+Nouveau seulement ; les vérifications d'entrée des campagnes précédentes ne
+sont pas rejouées (PLAN.md). P et le relâchement sont lus et transmis, mais la
+machine qui les emploie vient à l'étape 3 : l'écran ne doit donc rien montrer
+de plus qu'avant.
+
+| N° | Manipulation | Résultat attendu | Résultat |
+|---|---|---|---|
+| S2-1 | Firmware en Veille légère (globale réglée, décompte lancé), journal série ouvert : appuyer sur le bouton au-dessus de l'écran. | La carte se réveille (veille légère) ; le journal montre l'événement P puis le relâchement ; aucun effet à l'écran. | |
+| S2-2 | Décompte en cours : tenir le bouton marche 3 s, puis plus longtemps (10 s). | Pas d'extinction, pas d'écran « ÉTEINT » ; la carte reste allumée ; le relâchement apparaît au journal. | |
+
 ## Ce que les résultats changent
 
 | Si… | Alors… |

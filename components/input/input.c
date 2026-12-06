@@ -3,9 +3,10 @@
  *
  * Correspondance des commandes (docs/EINK.md, section 10) :
  * molette haut / bas → globale plus / moins, avec répétition au maintien ;
- * bouton sous la molette → rappel suivant, et extinction s'il reste enfoncé
- * POWER_OFF_HOLD_MS (c'est aussi le bouton marche) ; appui sur la molette →
- * acquitter.
+ * bouton sous la molette (aussi bouton marche) → rappel suivant, sans
+ * extinction au maintien (INK-71) ; appui sur la molette → acquitter ;
+ * bouton au-dessus de l'écran → dernier programme (INK-72). Le relâchement
+ * du dernier bouton est un événement (INK-61).
  */
 #include "input.h"
 
@@ -25,6 +26,8 @@ static input_type_t type_of(input_button_t b)
         return EV_TOTAL_MINUS;
     case BUTTON_REMINDER:
         return EV_NEXT_REMINDER;
+    case BUTTON_PROGRAM:
+        return EV_LAST_PROGRAM;
     case BUTTON_PUSH:
     default:
         return EV_ACKNOWLEDGE;
@@ -39,7 +42,9 @@ void input_init(input_t *s)
         s->buttons[i].change_ms = 0;
         s->buttons[i].next_repeat_ms = INT64_MAX;
         s->buttons[i].repeat = 0;
+        s->buttons[i].counted = false;
     }
+    s->held = false;
 }
 
 static size_t emit(input_type_t type, uint32_t repeat,
@@ -73,23 +78,17 @@ size_t input_process(input_t *s, int64_t now, uint32_t pressed,
             if (b->stable) {
                 /* Appui : un événement tout de suite. */
                 b->repeat = 0;
+                b->counted = true;
                 n = emit(type_of((input_button_t)i), 0, out, n, max);
                 if (repeated((input_button_t)i)) {
                     b->next_repeat_ms = now + CST_REPEAT_DELAY_MS;
-                } else if (i == BUTTON_REMINDER) {
-                    b->next_repeat_ms = now + POWER_OFF_HOLD_MS;
                 } else {
                     b->next_repeat_ms = INT64_MAX;
                 }
             } else {
                 b->next_repeat_ms = INT64_MAX;
+                b->counted = false;
             }
-        }
-
-        /* Bouton du rappel maintenu : extinction, une seule fois. */
-        if (i == BUTTON_REMINDER && b->stable && now >= b->next_repeat_ms) {
-            n = emit(EV_POWER_OFF, 0, out, n, max);
-            b->next_repeat_ms = INT64_MAX;
         }
 
         /* Répétition au maintien (remplace REG-03, rotation continue). */
@@ -105,6 +104,16 @@ size_t input_process(input_t *s, int64_t now, uint32_t pressed,
             }
         }
     }
+
+    /* INK-61 : relâchement du dernier bouton compté. */
+    bool held = false;
+    for (int i = 0; i < BUTTON_COUNT; i++) {
+        held = held || (s->buttons[i].stable && s->buttons[i].counted);
+    }
+    if (s->held && !held) {
+        n = emit(EV_RELEASED, 0, out, n, max);
+    }
+    s->held = held;
     return n;
 }
 
@@ -122,7 +131,9 @@ size_t input_wake_press(input_t *s, input_button_t button,
     b->raw = true;
     b->stable = true;
     b->repeat = 0;
+    b->counted = true;
     b->next_repeat_ms = INT64_MAX;
+    s->held = true;
     return emit(type_of(button), 0, out, 0, max);
 }
 
@@ -135,6 +146,7 @@ void input_ignore_until_release(input_t *s, input_button_t button)
     b->raw = true;
     b->stable = true;
     b->repeat = 0;
+    b->counted = false;
     b->next_repeat_ms = INT64_MAX;
 }
 

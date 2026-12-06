@@ -1,7 +1,8 @@
 /*
  * Tests de la logique de saisie (docs/EINK.md, section 10) :
  * anti-rebond, répétition au maintien de la molette, correspondance des
- * commandes avec CMD-01, CMD-02 et CMD-03.
+ * commandes avec CMD-01, CMD-02, CMD-03 et CMD-09, relâchement (INK-61),
+ * pas d'extinction au maintien (INK-71), lecture du bouton P.
  */
 #include "constants.h"
 #include "input.h"
@@ -22,6 +23,7 @@ static size_t read_input(int64_t t, uint32_t pressed)
 #define DOWN INPUT_MASK(BUTTON_DOWN)
 #define PUSH INPUT_MASK(BUTTON_PUSH)
 #define REMINDER INPUT_MASK(BUTTON_REMINDER)
+#define PROGRAM INPUT_MASK(BUTTON_PROGRAM)
 
 /* CMD-01 : molette haut et bas règlent la globale. */
 static void test_CMD_01_wheel_up_and_down(void)
@@ -44,22 +46,105 @@ static void test_CMD_02_reminder_button(void)
     TEST_ASSERT_EQUAL(1, read_input(CST_DEBOUNCE_MS, REMINDER));
     TEST_ASSERT_EQUAL(EV_NEXT_REMINDER, ev[0].type);
     /* Pas de répétition : un appui = un intervalle. */
-    TEST_ASSERT_EQUAL(0, read_input(CST_DEBOUNCE_MS + POWER_OFF_HOLD_MS - 1,
-                                    REMINDER));
+    TEST_ASSERT_EQUAL(0, read_input(CST_DEBOUNCE_MS + 2999, REMINDER));
 }
 
-/* Le bouton du rappel est aussi le bouton marche : maintenu, il éteint. */
-static void test_reminder_button_held_powers_off(void)
+/*
+ * INK-71 : le bouton du rappel est aussi le bouton marche, mais le maintenir
+ * n'éteint plus rien : ni événement, ni réveil programmé, même après 10 s.
+ */
+static void test_INK_71_held_reminder_button_has_no_effect(void)
 {
     read_input(0, REMINDER);
-    read_input(CST_DEBOUNCE_MS, REMINDER);
-    TEST_ASSERT_EQUAL_INT64(CST_DEBOUNCE_MS + POWER_OFF_HOLD_MS,
-                            input_next_wakeup(&s));
-    TEST_ASSERT_EQUAL(1, read_input(CST_DEBOUNCE_MS + POWER_OFF_HOLD_MS,
-                                    REMINDER));
-    TEST_ASSERT_EQUAL(EV_POWER_OFF, ev[0].type);
-    /* Une seule fois, même si l'appui continue. */
+    TEST_ASSERT_EQUAL(1, read_input(CST_DEBOUNCE_MS, REMINDER));
+    TEST_ASSERT_EQUAL_INT64(INT64_MAX, input_next_wakeup(&s));
+    TEST_ASSERT_EQUAL(0, read_input(CST_DEBOUNCE_MS + 3000, REMINDER));
     TEST_ASSERT_EQUAL(0, read_input(10000, REMINDER));
+    TEST_ASSERT_EQUAL(0, read_input(60000, REMINDER));
+}
+
+/* Lecture de P (INK-72 : l'effet est à l'étape 6) : le bouton au-dessus de l'écran donne l'action P, sans répétition. */
+static void test_program_button_is_P_action(void)
+{
+    read_input(0, PROGRAM);
+    TEST_ASSERT_EQUAL(1, read_input(CST_DEBOUNCE_MS, PROGRAM));
+    TEST_ASSERT_EQUAL(EV_LAST_PROGRAM, ev[0].type);
+    TEST_ASSERT_EQUAL_UINT32(0, ev[0].repeat);
+    TEST_ASSERT_EQUAL_INT64(INT64_MAX, input_next_wakeup(&s));
+    TEST_ASSERT_EQUAL(0, read_input(10000, PROGRAM));
+}
+
+/* Relâche le bouton à l'instant t et rend le nombre d'événements. */
+static size_t release(int64_t t)
+{
+    read_input(t, 0);
+    return read_input(t + CST_DEBOUNCE_MS, 0);
+}
+
+/* INK-61 : un cran de molette, puis le relâchement, une seule fois. */
+static void test_INK_61_released_after_one_click(void)
+{
+    read_input(0, UP);
+    TEST_ASSERT_EQUAL(1, read_input(CST_DEBOUNCE_MS, UP));
+    TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
+    TEST_ASSERT_EQUAL(1, release(100));
+    TEST_ASSERT_EQUAL(EV_RELEASED, ev[0].type);
+    TEST_ASSERT_EQUAL(0, read_input(500, 0));
+}
+
+/* INK-61 : pas de relâchement tant que la molette tient, répétitions comprises. */
+static void test_INK_61_released_after_repeats(void)
+{
+    int64_t t0 = CST_DEBOUNCE_MS;
+    read_input(0, UP);
+    read_input(t0, UP);
+    TEST_ASSERT_EQUAL(1, read_input(t0 + CST_REPEAT_DELAY_MS, UP));
+    TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
+    TEST_ASSERT_EQUAL(1, read_input(t0 + CST_REPEAT_DELAY_MS +
+                                        CST_REPEAT_PERIOD_MS, UP));
+    TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
+    TEST_ASSERT_EQUAL(1, release(t0 + 2000));
+    TEST_ASSERT_EQUAL(EV_RELEASED, ev[0].type);
+}
+
+/* INK-61 : bouton R tenu longtemps, relâchement seulement à la fin. */
+static void test_INK_61_released_after_held_reminder_button(void)
+{
+    read_input(0, REMINDER);
+    TEST_ASSERT_EQUAL(1, read_input(CST_DEBOUNCE_MS, REMINDER));
+    TEST_ASSERT_EQUAL(0, read_input(5000, REMINDER));
+    TEST_ASSERT_EQUAL(1, release(5100));
+    TEST_ASSERT_EQUAL(EV_RELEASED, ev[0].type);
+}
+
+/* INK-61 : deux boutons, relâchement quand le dernier est lâché. */
+static void test_INK_61_released_when_last_button_lets_go(void)
+{
+    read_input(0, UP | REMINDER);
+    TEST_ASSERT_EQUAL(2, read_input(CST_DEBOUNCE_MS, UP | REMINDER));
+    read_input(100, REMINDER);
+    TEST_ASSERT_EQUAL(0, read_input(100 + CST_DEBOUNCE_MS, REMINDER));
+    TEST_ASSERT_EQUAL(1, release(300));
+    TEST_ASSERT_EQUAL(EV_RELEASED, ev[0].type);
+}
+
+/* INK-61 : le relâchement de P aussi. */
+static void test_INK_61_released_after_program(void)
+{
+    read_input(0, PROGRAM);
+    read_input(CST_DEBOUNCE_MS, PROGRAM);
+    TEST_ASSERT_EQUAL(1, release(100));
+    TEST_ASSERT_EQUAL(EV_RELEASED, ev[0].type);
+}
+
+/* Un rebond au relâchement ne produit pas deux relâchements. */
+static void test_INK_61_released_not_on_bounce(void)
+{
+    read_input(0, UP);
+    read_input(CST_DEBOUNCE_MS, UP);
+    read_input(100, 0);
+    read_input(105, UP);
+    TEST_ASSERT_EQUAL(0, read_input(105 + CST_DEBOUNCE_MS, UP));
 }
 
 /* CMD-03 : l'appui sur la molette acquitte. */
@@ -83,7 +168,9 @@ static void test_debounce(void)
     read_input(300, 0);
     read_input(305, UP);
     read_input(310, 0);
-    TEST_ASSERT_EQUAL(0, read_input(310 + CST_DEBOUNCE_MS, 0));
+    TEST_ASSERT_EQUAL(1, read_input(310 + CST_DEBOUNCE_MS, 0));
+    TEST_ASSERT_EQUAL(EV_RELEASED, ev[0].type);
+    TEST_ASSERT_EQUAL(0, read_input(500, 0));
 }
 
 /* REG-03 (maintien) : répétition après un délai, rang croissant. */
@@ -100,8 +187,7 @@ static void test_REG_03_repeat_while_held(void)
     TEST_ASSERT_EQUAL(1, read_input(t, UP));
     TEST_ASSERT_EQUAL_UINT32(2, ev[0].repeat);
     /* Le relâchement arrête la répétition. */
-    read_input(t + 10, 0);
-    read_input(t + 10 + CST_DEBOUNCE_MS, 0);
+    TEST_ASSERT_EQUAL(1, release(t + 10));
     TEST_ASSERT_EQUAL_INT64(INT64_MAX, input_next_wakeup(&s));
     TEST_ASSERT_FALSE(input_busy(&s));
 }
@@ -112,8 +198,7 @@ static void test_REG_03_new_press_starts_over(void)
     read_input(0, UP);
     read_input(CST_DEBOUNCE_MS, UP);
     read_input(2000, UP);
-    read_input(2100, 0);
-    read_input(2100 + CST_DEBOUNCE_MS, 0);
+    release(2100);
     read_input(3000, UP);
     TEST_ASSERT_EQUAL(1, read_input(3000 + CST_DEBOUNCE_MS, UP));
     TEST_ASSERT_EQUAL_UINT32(0, ev[0].repeat);
@@ -126,8 +211,8 @@ static void test_wake_press_counts_once(void)
     TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
     TEST_ASSERT_EQUAL(0, read_input(0, UP));
     TEST_ASSERT_EQUAL(0, read_input(100, UP));
-    read_input(200, 0);
-    TEST_ASSERT_EQUAL(0, read_input(200 + CST_DEBOUNCE_MS, 0));
+    TEST_ASSERT_EQUAL(1, release(200));
+    TEST_ASSERT_EQUAL(EV_RELEASED, ev[0].type);
     TEST_ASSERT_FALSE(input_busy(&s));
 }
 
@@ -138,7 +223,8 @@ static void test_power_on_press_is_ignored(void)
     TEST_ASSERT_EQUAL(0, read_input(0, REMINDER));
     TEST_ASSERT_EQUAL(0, read_input(10000, REMINDER));
     read_input(10100, 0);
-    read_input(10100 + CST_DEBOUNCE_MS, 0);
+    /* INK-71 : le relâchement de l'appui d'allumage ne produit rien. */
+    TEST_ASSERT_EQUAL(0, read_input(10100 + CST_DEBOUNCE_MS, 0));
     /* L'appui suivant compte normalement. */
     read_input(11000, REMINDER);
     TEST_ASSERT_EQUAL(1, read_input(11000 + CST_DEBOUNCE_MS, REMINDER));
@@ -158,7 +244,14 @@ int main(void)
     RUN_TEST(test_CMD_01_wheel_up_and_down);
     RUN_TEST(test_CMD_02_reminder_button);
     RUN_TEST(test_CMD_03_push_acknowledges);
-    RUN_TEST(test_reminder_button_held_powers_off);
+    RUN_TEST(test_INK_71_held_reminder_button_has_no_effect);
+    RUN_TEST(test_program_button_is_P_action);
+    RUN_TEST(test_INK_61_released_after_one_click);
+    RUN_TEST(test_INK_61_released_after_repeats);
+    RUN_TEST(test_INK_61_released_after_held_reminder_button);
+    RUN_TEST(test_INK_61_released_when_last_button_lets_go);
+    RUN_TEST(test_INK_61_released_after_program);
+    RUN_TEST(test_INK_61_released_not_on_bounce);
     RUN_TEST(test_debounce);
     RUN_TEST(test_REG_03_repeat_while_held);
     RUN_TEST(test_REG_03_new_press_starts_over);

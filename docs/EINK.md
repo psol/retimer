@@ -597,7 +597,12 @@ matériel aurait sa propre machine.*
   globale à **deux fois le rappel** (1:00 et 2:00, puis 2:00 et 4:00, puis
   3:00 et 6:00…). Après 60 min, l'appui suivant remet le rappel et la globale
   à 00:00. G+, G−, P, ou le départ du décompte, font revenir à la règle
-  normale (INK-64). Le réglage lié respecte PLG-04.
+  normale (INK-64). Le réglage lié respecte PLG-04. **Une seule porte
+  d'entrée : l'état ZÉRO.** Le réglage lié ne commence jamais ailleurs, ni
+  depuis RÉGLAGE ou DÉMARRAGE, même si les deux valeurs y sont revenues à
+  `00:00` (G+ puis G− sans relâcher), ni pendant un décompte, suspendu ou non :
+  c'est l'état de la machine qui décide, non les valeurs affichées. Hors
+  réglage lié, R suit toujours la règle normale (INK-64).
 - **INK-64. Règle normale du rappel.** Hors du réglage lié, la liste du rappel
   s'arrête aux intervalles inférieurs à la globale (PLG-04) : une erreur sur le
   rappel ne touche jamais la globale. Quand la globale descend au niveau du
@@ -764,11 +769,12 @@ leurs transitions diffèrent (bouton R, sortie par G±, P ou le départ).
 | ÉTEINT | RTC (24 h) | — | RÉVEIL RTC |
 | RÉVEIL RTC | Fin | Efface le drapeau de la RTC. Batterie au-dessus du seuil (section 11) : complet de l'écran d'arrêt et RTC réarmée pour 24 h ; sinon, pas de nouvelle RTC | ÉTEINT |
 | ZÉRO | G+ | Règle la globale | RÉGLAGE |
-| ZÉRO | R | Rappel 1:00, globale 2:00 (INK-63) | RÉGLAGE LIÉ |
+| ZÉRO | R | Seule entrée du réglage lié : rappel 1:00, globale 2:00 (INK-63) | RÉGLAGE LIÉ |
 | ZÉRO | P | Charge le dernier programme; sans programme mémorisé, `00:00` / `00:00` (INK-72) | RÉGLAGE |
 | ZÉRO | G−, A | Aucun effet | ZÉRO |
 | ZÉRO | 2 min sans action (CST-02) | — | VEILLE |
 | RÉGLAGE | Répétition (molette tenue) | Règle | RÉGLAGE |
+| RÉGLAGE | R | Règle le rappel, règle normale (INK-64) ; jamais de réglage lié (INK-63) | RÉGLAGE |
 | RÉGLAGE | Relâché, globale non nulle | Jauge vide | DÉMARRAGE |
 | RÉGLAGE | Relâché, globale nulle | Arrêt du décompte s'il y en avait un (ACQ-01) ; rappel à l'arrêt | ZÉRO |
 | DÉMARRAGE | G+, G−, R | Règle ; jauge masquée | RÉGLAGE |
