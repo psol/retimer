@@ -73,7 +73,7 @@ pull request.
   code actuel. PLG-02 (1 h au lieu de 2 h : `test_PLG_01_PLG_02_bounds`,
   `test_PLG_02_reminder_intervals` et les tests `PLG_02` d'`adjust` et de
   `controller`, étape 1) ; INK-10 (15 s aussi à chaque reprise), INK-13,
-  INK-14, INK-15 (étape 3) ; INK-06 et INK-50 (chronomètre, cloche, étape 4) ;
+  INK-14, INK-15, ECH-07 et ETA-16 (le rappel passe à zéro, étape 3) ; INK-06 et INK-50 (chronomètre, cloche, étape 4) ;
   CMD-08 (batterie figée en Veille, étape 5).
 
 Ordre : du sans-matériel vers le matériel. Les étapes 1 à 4 se testent
@@ -126,7 +126,9 @@ presque entièrement sur l'hôte ; 5 à 8 demandent la carte ; 9 met CLAUDE.md
     suspendu pendant un réglage, repris après la jauge ; 15 s de précis après un
     départ, une reprise ou une révélation ; révélation sans suspension ni
     acquittement, en DÉCOMPTE comme en RAPPEL ; le rappel suspendu repart de
-    la reprise (MOD-06).
+    la reprise (MOD-06) ; une relance qui tomberait à la fin ou après met le
+    rappel à zéro (ECH-07) : l'état « consommé » du code (`REMINDER_SPENT`)
+    disparaît, avec un test qui échoue sur le code actuel.
   - Constantes : une seule durée de temps précis (INK-65) :
     `CST_FULL_DISPLAY_AFTER_ADJUST_MS` (5 s) et `CST_FULL_DISPLAY_AT_START_MS`
     fusionnées en une constante de 15 s.

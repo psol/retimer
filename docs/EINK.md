@@ -115,8 +115,8 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   Réglage, en Démarrage imminent et en Dépassement (pour la globale à
   `00:00`), l'affichage est précis ; le chronomètre de dépassement a ses
   propres niveaux (INK-67). Une
-  minuterie sans temps restant à montrer (rappel à l'arrêt, rappel consommé
-  par ECH-07, `00:00`) n'a pas de niveau partiel.
+  minuterie sans temps restant à montrer (rappel à l'arrêt, y compris après
+  ECH-07, `00:00`) n'a pas de niveau partiel.
 
 ## 2. Précision temporaire
 
@@ -549,6 +549,8 @@ Faites le 6 décembre 2026, après la relecture de la machine à états :
   mémorisé, la commande ramène les minuteries à zéro ;
 - **CST-10** reformulé (durée du dépassement) ; renvois des OUV barrés
   corrigés.
+- **ECH-07** (une relance du rappel qui tomberait à la fin ou après le met à
+  zéro), **ETA-16** ; **PLG-04** et **REG-05** limités au réglage.
 
 ## 14. Machine à états des écrans
 
@@ -665,8 +667,8 @@ matériel aurait sa propre machine.*
   la suspension (MOD-05) et l'acquittement (ACQ-03), commencent à l'appui
   suivant. Sur une minuterie déjà en précis, ou sur un rappel sans temps
   restant (INK-15), le premier appui suspend et règle. Un rappel est sans
-  temps restant quand il est à l'arrêt, en alerte, ou quand sa prochaine
-  échéance tomberait après la fin (ECH-07) : il s'affiche alors `00:00`. Un seul geste
+  temps restant quand il est à l'arrêt (y compris après ECH-07) ou en
+  alerte : il s'affiche alors `00:00`. Un seul geste
   sert ainsi deux besoins : voir les secondes, ou préparer un réglage. Le
   niveau qui décide est celui de la minuterie visée (G+ et G− : la globale ;
   R : le rappel), INK-04 restant tel quel.

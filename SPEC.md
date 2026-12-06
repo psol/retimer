@@ -130,10 +130,11 @@ limites :
 
 - **PLG-03.** Un décompte court, par exemple 45 s pour le micro-ondes, doit être
   possible, sans minuterie rappel.
-- **PLG-04.** **La minuterie rappel est toujours nulle ou strictement inférieure
-  à la minuterie globale** : un rappel qui tomberait après la fin ne
-  sonnerait jamais. Régler le rappel ne peut pas le faire dépasser la
-  globale.
+- **PLG-04.** **Au réglage, la minuterie rappel est toujours nulle ou
+  strictement inférieure à la minuterie globale** : un rappel qui tomberait
+  après la fin ne sonnerait jamais. Régler le rappel ne peut pas le faire
+  dépasser la globale. Pendant le décompte, une relance du rappel qui
+  tomberait après la fin est traitée par ECH-07.
 
 ## 4. Réglage par les encodeurs
 
@@ -148,7 +149,7 @@ limites :
   ou 5 min, puis 10 min.
 - **REG-04.** Les seuils et les pas sont définis dans des tables de constantes
   (voir CST-03 et CST-04).
-- **REG-05.** **Quand la minuterie globale descend au niveau du rappel, le
+- **REG-05.** **Quand on règle la minuterie globale au niveau du rappel, le
   rappel descend avec elle** : il prend la plus grande valeur réglable encore
   inférieure à la globale (PLG-04), et passe à zéro s'il n'y en a plus.
   Exemple, avec des rappels de 1, 2, 3, 5, 10, 15, 20, 30, 45 et 60 min : globale
@@ -199,9 +200,12 @@ limites :
   le démarrage.
 - **ECH-06.** Tant qu'une échéance de la minuterie rappel n'est pas acquittée, la
   minuterie rappel ne redémarre pas ; aucune nouvelle sonnerie n'est émise.
-- **ECH-07.** Si la prochaine échéance de la minuterie rappel tombe après celle
-  de la minuterie globale, il n'y a plus d'échéance de rappel ; la minuterie
-  globale sonnera la fin.
+- **ECH-07.** Quand la minuterie rappel repart (après un acquittement, ou à
+  la reprise d'un décompte suspendu) et que sa prochaine échéance tomberait à
+  la fin du décompte ou après, elle passe à zéro, comme après ACQ-02 : il n'y
+  a plus de rappel pour ce décompte, et la minuterie globale sonnera la fin.
+  On arrose toutes les 20 min, mais s'il ne reste que 5 min de cuisson, on
+  n'arrose plus. Un nouveau réglage peut la réactiver (MOD-04).
 - **ECH-08.** Si les deux échéances coïncident, seule l'échéance de la minuterie
   globale sonne.
 - **ECH-09.** **Chronomètre de dépassement.** À l'échéance de la minuterie
@@ -312,7 +316,7 @@ Transitions :
 | ETA-13 | Démarrage imminent | Rotation d'un encodeur | Réglage |
 | ETA-14 | Démarrage imminent | Fin du délai de démarrage | Décompte |
 | ETA-15 | Décompte | Échéance de la minuterie rappel | Décompte (sonnerie, alerte de rappel active) |
-| ETA-16 | Décompte | Acquittement de l'alerte de rappel | Décompte (minuterie rappel relancée, sauf après ACQ-02 ou dans le cas d'ECH-07) |
+| ETA-16 | Décompte | Acquittement de l'alerte de rappel | Décompte (minuterie rappel relancée, sauf après ACQ-02 ; à zéro dans le cas d'ECH-07) |
 | ~~ETA-17~~ | ~~Décompte~~ | Remplacé par ETA-24. | |
 | ~~ETA-18~~ | ~~Décompte~~ | Remplacé par ETA-25. | |
 | ~~ETA-19~~ | ~~Terminé~~ | Remplacé par ETA-26. | |
