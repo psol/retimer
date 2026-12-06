@@ -369,8 +369,8 @@ de plus qu'avant.
 
 | N° | Manipulation | Résultat attendu | Résultat |
 |---|---|---|---|
-| S2-1 | Firmware en Veille légère (globale réglée, décompte lancé), journal série ouvert : appuyer sur le bouton au-dessus de l'écran. | La carte se réveille (veille légère) ; le journal montre « P (dernier programme) » puis « relâché » ; aucun effet à l'écran. | |
-| S2-2 | Décompte en cours : tenir le bouton marche 3 s, puis plus longtemps (10 s). | Pas d'extinction, pas d'écran « ÉTEINT » ; la carte reste allumée ; le relâchement apparaît au journal. | |
+| S2-1 | Firmware en Veille légère (globale réglée, décompte lancé), journal série ouvert : appuyer sur le bouton au-dessus de l'écran. | La carte se réveille (veille légère) ; le journal montre « P (dernier programme) » puis « relâché » ; aucun effet à l'écran. | Lecture de P OK (6/12/2026, 5bc097b, décompte de 4:00) : « P (dernier programme) » puis « relâché » 0,4 s plus tard, aucun effet à l'écran. Le réveil de la veille légère par P n'est pas distingué : la carte était éveillée en décompte (S2-1b). |
+| S2-2 | Décompte en cours : tenir le bouton marche 3 s, puis plus longtemps (10 s). | Pas d'extinction, pas d'écran « ÉTEINT » ; la carte reste allumée ; le relâchement apparaît au journal. | OK (6/12/2026, 5bc097b) : bouton tenu plus de 8 s (journal : de 19:07:28 à 19:07:36), pas d'extinction ni d'écran « ÉTEINT », « relâché » au journal. L'appui lance un rappel (comportement actuel, l'étape 3 le change). |
 
 ## Ce que les résultats changent
 
