@@ -62,7 +62,7 @@ imposés par le matériel du moment sont dans EINK.md ou ici, pas dans SPEC.md.
 Une autre technologie d'écran aurait son propre fichier, à côté d'EINK.md. En
 cas de doute sur le fichier, on demande à Benoît.
 
-## Choix du matériel (provisoire) : M5Stack CoreInk
+## Choix du matériel : M5Stack CoreInk
 
 ### Pourquoi le CoreInk
 
@@ -86,19 +86,15 @@ brochage mais autres commandes) et fonctionne de 0 à 50 °C : une cuisine
 convient, pas un four ouvert. Détails, durée de vie et consommation : voir
 [docs/coreink.md](docs/coreink.md).
 
-### La question ouverte : e-ink ou Sharp Memory LCD
+### Décision : on reste sur le CoreInk (6 décembre 2026)
 
-L'adéquation de l'e-ink à une minuterie reste à démontrer :
-
-- l'e-ink garde l'image sans consommer, mais un rafraîchissement partiel chaque
-  seconde et un clignotement (DEM-02) risquent de laisser des traces et
-  d'user l'écran ;
-- le Sharp Memory LCD se rafraîchit instantanément pour quelques µA, mais perd
-  l'image hors tension et n'existe pour l'instant qu'en solution à souder.
-
-Le choix tactique rejoint cette question : le CoreInk permet de **tester l'e-ink
-sur le terrain**, lors des essais d'utilisation. Si l'e-ink ne convient pas,
-cela confirmera le besoin de la solution à souder avec écran Sharp.
+La question de départ était l'adéquation de l'e-ink à une minuterie : un
+rafraîchissement partiel chaque seconde risquait de laisser des traces et
+d'user l'écran, face au Sharp Memory LCD (rafraîchissement instantané pour
+quelques µA, mais image perdue hors tension, solution à souder). La carte
+s'est montrée efficace à l'usage : Benoît a décidé de rester sur le CoreInk et
+de l'ajuster, sans évaluation de l'écran Sharp. La comparaison du matériel
+reste une référence si la question revenait.
 
 Les points à observer sur le CoreInk pendant les essais sont dans
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), section 2.1.
@@ -114,9 +110,11 @@ réglage, rafraîchissements, démarrage imminent, alertes à l'écran) et les
 commits, les tests et le code, et on ne les renumérote pas.
 
 Commandes, en résumé : molette haut / bas pour la globale, bouton sous la
-molette (appui court) pour le rappel suivant, appui sur la molette pour
-acquitter, bouton maintenu 3 s pour éteindre. La minuterie globale s'affiche
-en haut, le rappel en dessous.
+molette pour le rappel suivant (depuis 00:00, il règle aussi la globale),
+appui sur la molette pour acquitter, bouton au-dessus de l'écran pour le
+dernier programme ; pas d'extinction manuelle, l'arrêt est automatique. La
+minuterie globale s'affiche en haut, le rappel en dessous. L'enchaînement des
+écrans est la machine à états de [docs/EINK.md](docs/EINK.md), section 14.
 
 ## Chaîne de développement
 
@@ -154,9 +152,13 @@ Pour vérifier qu'un outil est natif : `file $(which <outil>)` doit indiquer
 
 ## Architecture logicielle
 
-Le matériel actuel est provisoire. Le code est donc **modulaire** : chaque
-composant doit pouvoir être extrait et réutilisé sur une autre architecture
-(nRF52840 avec écran Sharp, par exemple) sans emporter les autres.
+Le code est **modulaire** : la logique sans matériel est séparée des pilotes,
+pour être testée sur l'hôte, et chaque dépendance au matériel passe par une
+interface courte. Sans viser un portage (on reste sur le CoreInk), les
+composants purs (`adjust`, `render`, `constants`) restent réutilisables tels
+quels. `kitchen_timer`, lui, réalise la machine à états du CoreInk (EINK.md,
+section 14) : une seule machine, lisible d'un bloc, plutôt qu'une machine
+générique doublée d'une couche propre aux commandes du CoreInk.
 
 Règles :
 
@@ -181,11 +183,11 @@ Découpage prévu (composants ESP-IDF sous `components/`) :
 
 | Composant | Rôle | Dépend du matériel |
 |---|---|---|
-| `kitchen_timer` (minuterie) | États ETA, échéances ECH, acquittements ACQ, modifications MOD. Reçoit des événements et l'heure, rend l'état à afficher et la date du prochain réveil nécessaire. | Non |
-| `adjust` (réglage) | Pas de réglage selon la valeur de départ et l'accélération (REG, CST-03, CST-04), liste des intervalles de rappel. | Non |
+| `kitchen_timer` (minuterie) | La machine à états des écrans d'EINK.md, section 14 (INK-60), qui réalise les états ETA, échéances ECH, acquittements ACQ et modifications MOD de SPEC.md. Codée comme une table de données. Reçoit les actions abstraites (G+, G−, R, A, P), le relâchement et l'heure ; rend l'état abstrait à afficher et la date du prochain réveil nécessaire. | Non |
+| `adjust` (réglage) | Pas de réglage selon la valeur de départ et l'accélération (REG, CST-03, CST-04), liste des intervalles de rappel, filtre de cohérence entre le rappel et la globale (PLG-04, REG-05, INK-63, INK-64 : fonction pure, testée seule). | Non |
 | `constants` | Tables de constantes (GEN-06, CST). | Non |
 | `render` (rendu) | Construit l'image à afficher (temps restants et leurs niveaux de précision, jauge de démarrage, alertes) dans un tampon, sans connaître l'écran. | Non |
-| `controller` (commande) | Applique les événements de saisie à la minuterie (réglage, première pression sur un affichage partiel, acquittement, extinction) et prend les petites décisions de `main` : sonnerie, batterie faible, prochain réveil. | Non |
+| `controller` (commande) | Transmet les événements de saisie à la minuterie, sans logique d'état propre (la révélation est un état de la machine), et prend les petites décisions de `main` qui ne dépendent pas du matériel : sonnerie, niveau de batterie, prochain réveil compté depuis l'image affichée. | Non |
 | `input` (saisie) | Traduit la molette et les boutons en événements abstraits (globale +/-, rappel suivant, acquitter) : anti-rebond, répétition accélérée. | Oui (CoreInk) |
 | `eink_display` | Écran e-ink. `eink_refresh.c` (sans matériel, testé sur l'hôte) choisit entre partiel et complet contre les traces : allumage, sortie de Veille, alertes inversées, borne de partiels (INK-20, INK-21). `coreink/eink_display.c` envoie le tampon au contrôleur. Un autre écran ne reprend pas ces règles. | `coreink/` seulement |
 | `signals` (signaux) | Motifs de sonnerie (buzzer) et d'alerte (LED, écran). | Oui (CoreInk) |
@@ -198,9 +200,9 @@ Points de conception :
   `kitchen_timer` doit tenir dans une structure simple, copiable en mémoire RTC ;
 - le prochain réveil est calculé par `kitchen_timer` (échéance, rafraîchissement
   de l'affichage, motif d'alerte) et appliqué par `power` (GEN-05) ;
-- veilles (état actuel) : pendant le décompte, l'ESP32 est en veille légère
-  (RAM conservée, réveil par minuterie ou par commande) ; en Veille, il passe en
-  veille profonde, l'état tenant en mémoire RTC. L'extinction complète avec
-  réveil par l'horloge BM8563 est une piste non retenue à ce jour : elle est
-  décrite, avec ses réserves, dans `docs/coreink.md`, section 4, « La BM8563 »
-  et « Extinction automatique en Veille ».
+- veilles : hors VEILLE, l'ESP32 est en veille légère (RAM conservée, réveil
+  par minuterie ou par commande) ; en VEILLE, il passe en veille profonde,
+  l'état tenant en mémoire RTC ; après 30 min de VEILLE, il s'éteint, et la
+  BM8563 le rallume toutes les 24 h pour le rafraîchissement complet. Détail :
+  `docs/coreink.md`, section 4, « Extinction automatique en Veille » et « Mise
+  en œuvre future du complet de 24 h ».

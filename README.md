@@ -50,11 +50,11 @@ The new Retimer is designed from a written specification. Its goals:
   by a hardware timer or a user action.
 - **Everything on the device**: no app, no connection.
 
-The first hardware is a provisional, tactical choice: an
+The hardware is an
 [M5Stack CoreInk](https://docs.m5stack.com/en/core/coreink) (ESP32, 1.54" e-ink
-display, three-way wheel, buzzer) that was available at no cost. It is a way to
-find out, in real kitchen use, whether e-ink suits a timer. If it doesn't, the
-next step is a custom build with a Sharp Memory LCD and two rotary encoders.
+display, three-way wheel, buzzer) that was available at no cost. It started as
+a tactical choice to find out whether e-ink suits a kitchen timer; it proved
+good enough, so the project stays on it and adjusts to it.
 
 Firmware: C11 on ESP-IDF. The timer logic is independent from the hardware and
 is unit-tested on the development machine. The whole toolchain runs natively on

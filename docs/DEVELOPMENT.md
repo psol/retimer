@@ -48,7 +48,7 @@ touche au matériel.
   preuve qu'ils restent portables.
 - **Temps simulé** : `kitchen_timer` reçoit l'heure de l'extérieur (CLAUDE.md). Un
   test peut donc faire avancer le temps de 24 h en une microseconde et vérifier
-  chaque échéance au milliseconde près (PLG-01, ECH-05, ECH-07, ERR-03).
+  chaque échéance au milliseconde près (PLG-01, ECH-05, ECH-07, ETA-28).
 - **Traçabilité** : chaque test porte dans son nom l'exigence qu'il vérifie,
   par exemple `test_ECH_05_ETA_16_reminder_restarts_from_ack`. Le script
   `tools/coverage.py` liste les identifiants de la partie 1 de SPEC.md et
@@ -88,8 +88,8 @@ multiplient.
 ### 1.4 Recette technique
 
 Liste de contrôle passée sur le CoreInk avant de remettre une version à
-l'essai : chaque transition du tableau ETA (ETA-10 à ETA-21), les cas d'erreur
-(ERR-01 à ERR-08), un décompte court (PLG-03), un décompte long avec rappels,
+l'essai : chaque transition du tableau ETA (ETA-10 à ETA-32), les cas d'erreur
+(ERR-01 à ERR-09), un décompte court (PLG-03), un décompte long avec rappels,
 et une nuit en veille. Le résultat est noté dans la pull request de la version.
 
 ## 2. Tests d'usage (essais d'utilisation)
@@ -157,7 +157,7 @@ Un fichier par tour, `docs/essais/essai-N.md` :
    - **défaut** : la minuterie ne fait pas ce que dit SPEC.md ;
    - **ajustement** : une constante à changer ;
    - **évolution** : SPEC.md devrait dire autre chose ;
-   - **matériel** : limite du CoreInk, à garder pour le bilan du matériel (docs/PLAN.md).
+   - **matériel** : limite du CoreInk, notée dans docs/coreink.md.
 
    Avec une gravité : **bloquant** (empêche d'utiliser la minuterie),
    **gênant**, **mineur**.
@@ -174,7 +174,7 @@ Le rapport est trié en lots, chaque lot dans sa propre pull request :
 | Défaut | D'abord un test qui reproduit le défaut et échoue, puis la correction. Le test reste. |
 | Ajustement | Changement de la table de constantes, avec l'observation qui le justifie dans le commit. |
 | Évolution | Mise à jour de SPEC.md avec `/spec`, **avec l'accord de Benoît** : un OUV tranché devient une exigence de la partie 1 avec un nouvel identifiant. Puis développement et tests. |
-| Matériel | Noté pour le bilan du matériel (docs/PLAN.md) ; contournement logiciel si c'est simple. |
+| Matériel | Noté dans docs/coreink.md ; contournement logiciel si c'est simple. |
 
 Ordre : les défauts bloquants, puis les évolutions de SPEC.md (elles changent ce
 qu'on teste), puis le reste.
