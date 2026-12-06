@@ -107,13 +107,18 @@ static void test_ETA_19_acknowledge_end(void)
     TEST_ASSERT_EQUAL(STATE_IDLE, m.state);
 }
 
-/* Bouton du rappel maintenu 3 s : main doit éteindre, sans toucher au reste. */
-static void test_power_off_request(void)
+/*
+ * Étape 2 : P et le relâchement sont transmis ; la machine qui les utilise
+ * vient à l'étape 3 (INK-60) et au dernier programme (étape 6). En attendant,
+ * ils n'ont aucun effet (et le maintien du bouton marche non plus, INK-71).
+ */
+static void test_INK_61_release_and_program_have_no_effect_yet(void)
 {
     int64_t start = start_countdown(M(10));
     ktimer_t before = m;
-    controller_result_t r = press(EV_POWER_OFF, 0, start + 1);
-    TEST_ASSERT_EQUAL(CONTROLLER_POWER_OFF, r.action);
+    TEST_ASSERT_EQUAL(CONTROLLER_NONE, press(EV_RELEASED, 0, start + 1).action);
+    TEST_ASSERT_EQUAL(CONTROLLER_NONE,
+                      press(EV_LAST_PROGRAM, 0, start + 2).action);
     TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
 }
 
@@ -443,7 +448,7 @@ int main(void)
     RUN_TEST(test_PLG_02_next_reminder);
     RUN_TEST(test_PLG_02_reminder_capped_by_displayed_total);
     RUN_TEST(test_ETA_19_acknowledge_end);
-    RUN_TEST(test_power_off_request);
+    RUN_TEST(test_INK_61_release_and_program_have_no_effect_yet);
     RUN_TEST(test_INK_14_INK_12_first_wheel_press_reveals);
     RUN_TEST(test_INK_15_E18_held_reveal_press_does_not_adjust);
     RUN_TEST(test_INK_15_during_reveal_everything_adjusts);

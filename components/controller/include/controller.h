@@ -39,7 +39,6 @@ typedef enum {
     CONTROLLER_REVEALED,  /* INK-14 : secondes montrées, rien réglé */
     CONTROLLER_ADJUSTED,  /* globale ou rappel réglé */
     CONTROLLER_ACKNOWLEDGED,
-    CONTROLLER_POWER_OFF, /* bouton du rappel maintenu : éteindre */
 } controller_action_t;
 
 typedef struct {

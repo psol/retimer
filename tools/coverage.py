@@ -104,7 +104,6 @@ INK_NOT_YET = {
     "INK-22": "étape 8 (complet toutes les 24 h)",
     "INK-23": "étape 8 (journal des rafraîchissements de 24 h)",
     "INK-60": "étape 3 (machine à états explicite)",
-    "INK-61": "étape 2 (action à l'appui, délais au relâchement)",
     "INK-62": "étape 3 (jauge au relâchement)",
     "INK-65": "étape 3 (temps précis 15 s)",
     "INK-66": "étapes 4 et 5 (zone du rappel multifonction)",
@@ -112,7 +111,6 @@ INK_NOT_YET = {
     "INK-68": "étape 5 (veille assumée)",
     "INK-69": "étape 7 (écran d'arrêt)",
     "INK-70": "étape 5 (batterie par état)",
-    "INK-71": "étape 2 (pas d'extinction manuelle)",
     "INK-72": "étape 6 (dernier programme)",
     "INK-73": "étape 3 (révélation sans suspension)",
 }

@@ -20,6 +20,7 @@ typedef enum {
     BUTTON_PUSH,     /* appui sur la molette */
     BUTTON_DOWN,     /* molette bas */
     BUTTON_REMINDER, /* bouton sous la molette (bouton marche) */
+    BUTTON_PROGRAM,  /* bouton au-dessus de l'écran (GPIO 5) */
     BUTTON_COUNT,
 } input_button_t;
 
@@ -30,7 +31,8 @@ typedef enum {
     EV_TOTAL_MINUS,    /* remplace CMD-01 */
     EV_NEXT_REMINDER,  /* remplace CMD-02 */
     EV_ACKNOWLEDGE,    /* CMD-03 */
-    EV_POWER_OFF,      /* bouton du rappel maintenu (docs/EINK.md, section 10) */
+    EV_LAST_PROGRAM,   /* P : dernier programme (INK-72, CMD-09) */
+    EV_RELEASED,       /* plus aucun bouton enfoncé (INK-61) */
 } input_type_t;
 
 typedef struct {
@@ -45,17 +47,27 @@ typedef struct {
     int64_t change_ms; /* instant du dernier changement brut */
     int64_t next_repeat_ms;
     uint32_t repeat;
+    /*
+     * Vrai si l'appui a produit une action : le relâchement d'un appui
+     * ignoré (allumage) ne produit pas d'événement.
+     */
+    bool counted;
 } input_button_state_t;
 
 typedef struct {
     input_button_state_t buttons[BUTTON_COUNT];
+    /* Un bouton compté était enfoncé au dernier appel (pour EV_RELEASED). */
+    bool held;
 } input_t;
 
 void input_init(input_t *s);
 
 /*
  * Traite l'état des boutons (masque INPUT_MASK des boutons enfoncés) à
- * l'instant donné. Écrit au plus max événements dans sortie et rend leur
+ * l'instant donné. Chaque appui produit son action tout de suite (INK-61) ;
+ * quand le dernier bouton compté est relâché, un seul EV_RELEASED suit : c'est
+ * de lui que partent les délais (jauge, temps précis). Maintenir un bouton,
+ * le bouton marche compris, n'a pas d'autre effet (INK-71). Écrit au plus max événements dans sortie et rend leur
  * nombre.
  */
 size_t input_process(input_t *s, int64_t now, uint32_t pressed,

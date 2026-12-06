@@ -28,6 +28,7 @@ static const char *TAG = "power";
 #define PIN_PUSH 38
 #define PIN_DOWN 39
 #define PIN_REMINDER 27 /* bouton sous la molette, aussi bouton marche */
+#define PIN_PROGRAM 5   /* bouton au-dessus de l'écran : réveille la veille légère seulement */
 #define BATTERY_CHANNEL ADC_CHANNEL_7 /* GPIO 35 */
 
 void power_init(void)
@@ -109,8 +110,8 @@ void power_sleep(int64_t wakeup_ms, power_mode_t mode)
 
     if (mode == POWER_LIGHT_SLEEP) {
         /* Toutes les commandes réveillent, au niveau bas. */
-        const gpio_num_t pins[] = {PIN_UP, PIN_PUSH, PIN_DOWN,
-                                      PIN_REMINDER};
+        const gpio_num_t pins[] = {PIN_UP, PIN_PUSH, PIN_DOWN, PIN_REMINDER,
+                                      PIN_PROGRAM};
         for (size_t i = 0; i < sizeof pins / sizeof pins[0]; i++) {
             gpio_wakeup_enable(pins[i], GPIO_INTR_LOW_LEVEL);
         }

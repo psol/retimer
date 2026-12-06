@@ -81,12 +81,6 @@ extern const size_t CST_ACCELERATION_COUNT;
 /* Anti-rebond des boutons. */
 #define CST_DEBOUNCE_MS 20
 
-/*
- * Interface réduite du CoreInk (docs/EINK.md, section 10) : le bouton du rappel est aussi le
- * bouton marche. Un appui maintenu aussi longtemps éteint l'appareil.
- */
-#define POWER_OFF_HOLD_MS 3000
-
 /* ---- Intervalles de rappel (docs/EINK.md, section 10) --------------- */
 
 /* Liste parcourue par le bouton sous la molette ; 0 = arrêt (ACQ-02). */

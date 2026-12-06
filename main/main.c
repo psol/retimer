@@ -75,39 +75,15 @@ static int64_t last_battery_measure = INT64_MIN / 2;
 static const render_polarity_t DISPLAY_POLARITY =
     EINK_ONE_IS_WHITE ? RENDER_ONE_IS_WHITE : RENDER_ONE_IS_BLACK;
 
-/*
- * Bouton du rappel maintenu (c'est aussi le bouton marche, docs/EINK.md, section 10) :
- * message à l'écran, puis extinction. Sur USB, la carte reste alimentée et
- * dort jusqu'à un appui sur le bouton marche.
- */
-static void turn_off(void)
-{
-    render_options_t options = {.polarity = DISPLAY_POLARITY};
-    render_message(&image, "RETIMER", "ÉTEINT", &options);
-    options.negative = true;
-    render_message(&negative, "RETIMER", "ÉTEINT", &options);
-    eink_show(image.bytes, negative.bytes, EINK_FULL);
-    rtc.displayed = image;
-    eink_sleep();
-    /*
-     * Le bouton tenu tire lui-même PWR_TRIG vers le bas et garde la carte
-     * alimentée (docs/coreink.md, section 3), et réveillerait aussitôt la
-     * veille profonde de power_off : on attend qu'il soit relâché (10 s au
-     * plus, essai M7, 30/11/2026).
-     */
-    for (int i = 0; i < 1000 &&
-                    (input_hw_read() & INPUT_MASK(BUTTON_REMINDER)) != 0;
-         i++) {
-        vTaskDelay(pdMS_TO_TICKS(10));
-    }
-    /* Au rallumage, on repart de la Veille, comme après une coupure (ERR-08). */
-    rtc.signature = 0;
-    power_off();
-}
-
 /* Applique un événement de saisie à la minuterie (composant controller). */
 static uint32_t apply(const input_event_t *ev, int64_t now)
 {
+    /* Événements de saisie sans effet sur la minuterie : tracés pour la carte. */
+    if (ev->type == EV_LAST_PROGRAM) {
+        ESP_LOGI(TAG, "P (dernier programme)");
+    } else if (ev->type == EV_RELEASED) {
+        ESP_LOGI(TAG, "relâché");
+    }
     controller_result_t r = controller_apply(&controller, &rtc.timer, ev, now);
     switch (r.action) {
     case CONTROLLER_REVEALED:
@@ -120,9 +96,6 @@ static uint32_t apply(const input_event_t *ev, int64_t now)
         break;
     case CONTROLLER_ACKNOWLEDGED:
         ESP_LOGI(TAG, "acquitter");
-        break;
-    case CONTROLLER_POWER_OFF:
-        turn_off();
         break;
     case CONTROLLER_NONE:
         break;

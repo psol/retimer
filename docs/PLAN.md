@@ -93,7 +93,7 @@ presque entièrement sur l'hôte ; 5 à 8 demandent la carte ; 9 met CLAUDE.md
     4:00… ; remise à 00:00 après 60 min) ; sortie du réglage lié.
   - Carte : rien.
 
-- [ ] **2. Saisie : actions abstraites et relâchement** (`input`). INK-61,
+- [x] **2. Saisie : actions abstraites et relâchement** (`input`). INK-61,
   INK-71, INK-72 (lecture du bouton P).
   - Événement « relâché » quand plus aucun bouton n'est enfoncé ; action toujours
     à l'appui.

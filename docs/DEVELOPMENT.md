@@ -59,6 +59,11 @@ touche au matériel.
   PBM et le comparent à une image de référence enregistrée dans le dépôt (tests
   d'instantané). On relit ainsi les écrans sans flasher, et on voit toute
   modification involontaire de l'affichage.
+- **Écrans de référence à relire** : après tout changement de rendu, on
+  régénère les images de référence (`RETIMER_UPDATE_REFERENCES=1`, avant
+  `ctest`), puis les PNG de `docs/ecrans/` avec `python3 tools/screens.py`
+  (Pillow requis). Les deux jeux d'images vont dans la même pull request,
+  pour que Benoît relise les écrans sans carte.
 - **Qualité** : avertissements traités comme des erreurs (`-Wall -Wextra
   -Werror`), et AddressSanitizer et UndefinedBehaviorSanitizer activés sur
   l'hôte pour détecter les débordements et calculs indéfinis.

@@ -360,6 +360,19 @@ Si G avait montré un redémarrage, une alarme quotidienne aurait pu interrompre
 une mesure ; ce n'est pas le cas, mais l'alarme ne sera de toute façon armée
 qu'à l'extinction.
 
+## Itération machine à états, étape 2 : saisie (INK-61, INK-71, INK-72)
+
+Nouveau seulement ; les vérifications d'entrée des campagnes précédentes ne
+sont pas rejouées (PLAN.md). P et le relâchement sont lus et transmis, mais la
+machine qui les emploie vient à l'étape 3 : l'écran ne doit donc rien montrer
+de plus qu'avant.
+
+| N° | Manipulation | Résultat attendu | Résultat |
+|---|---|---|---|
+| S2-1 | Firmware en Veille légère (globale réglée, décompte lancé), journal série ouvert : appuyer sur le bouton au-dessus de l'écran. | La carte se réveille (veille légère) ; le journal montre « P (dernier programme) » puis « relâché » ; aucun effet à l'écran. | Lecture de P OK (6/12/2026, 5bc097b, décompte de 4:00) : « P (dernier programme) » puis « relâché » 0,4 s plus tard, aucun effet à l'écran. Le réveil de la veille légère par P n'est pas distingué : la carte était éveillée en décompte (S2-1b). |
+| S2-2 | Décompte en cours : tenir le bouton marche 3 s, puis plus longtemps (10 s). | Pas d'extinction, pas d'écran « ÉTEINT » ; la carte reste allumée ; le relâchement apparaît au journal. | OK (6/12/2026, 5bc097b) : bouton tenu plus de 8 s (journal : de 19:07:28 à 19:07:36), pas d'extinction ni d'écran « ÉTEINT », « relâché » au journal. L'appui lance un rappel (comportement actuel, l'étape 3 le change). |
+| S2-1b | Décompte long (30 min : l'écran ne change qu'une fois par minute, la carte dort en veille légère entre deux mises à jour). Attendre la fin d'une mise à jour, puis un appui sur le bouton au-dessus de l'écran. | Le journal montre « P (dernier programme) » aussitôt (moins de 100 ms), sans attendre la mise à jour suivante : P réveille la veille légère. | Premier essai (6/12/2026) : essai non valable. Après l'acquittement de la fin, la carte est en Veille (veille profonde, écran « Retimer en veille ») : P, qui ne réveille pas la veille profonde (docs/coreink.md, section 4), n'a eu aucun effet, comme prévu. La veille légère n'existe qu'en décompte. Second essai OK (6/12/2026, 5bc097b, décompte de 30 min) : carte endormie depuis la dernière partielle (19:14:36, aucun signe de vie pendant 24,5 s), puis « P (dernier programme) » à 19:15:01,164 (38 ms de carte après la partielle du réveil), « relâché » 0,4 s plus tard, puis la carte se rendort et le décompte continue : P réveille la veille légère aussitôt. |
+
 ## Ce que les résultats changent
 
 | Si… | Alors… |
