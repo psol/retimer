@@ -90,3 +90,49 @@ int64_t adjust_next_reminder(int64_t interval_ms, int64_t total_ms)
     }
     return 0; /* après le dernier : arrêt (ACQ-02) */
 }
+
+int64_t adjust_reminder_below(int64_t total_ms)
+{
+    int64_t best = 0;
+    for (size_t i = 0; i < CST_REMINDER_INTERVAL_COUNT; i++) {
+        if (CST_REMINDER_INTERVALS_MS[i] < total_ms) {
+            best = CST_REMINDER_INTERVALS_MS[i];
+        }
+    }
+    return best;
+}
+
+adjust_values_t adjust_apply(adjust_values_t in, adjust_action_t action,
+                             uint32_t repeat)
+{
+    adjust_values_t out = in;
+
+    if (action == ADJUST_TOTAL_UP || action == ADJUST_TOTAL_DOWN) {
+        adjust_direction_t direction =
+            action == ADJUST_TOTAL_UP ? ADJUST_UP : ADJUST_DOWN;
+        out.total_ms = adjust_total(in.total_ms, direction, repeat);
+        out.linked = false; /* INK-64 : retour à la règle normale */
+        /* PLG-04, REG-05 : le rappel reste strictement sous la globale. */
+        if (out.reminder_ms > 0 && out.reminder_ms >= out.total_ms) {
+            out.reminder_ms = adjust_reminder_below(out.total_ms);
+        }
+        return out;
+    }
+
+    /* ADJUST_REMINDER */
+    if (!in.linked && in.total_ms == 0 && in.reminder_ms == 0) {
+        out.linked = true; /* INK-63 : départ du réglage lié */
+    }
+    if (out.linked) {
+        /* La liste n'est pas limitée par la globale : c'est elle qui suit. */
+        out.reminder_ms = adjust_next_reminder(in.reminder_ms, 0);
+        out.total_ms = 2 * out.reminder_ms;
+        if (out.reminder_ms == 0) {
+            out.linked = false; /* après 60 min : retour à 00:00 / 00:00 */
+        }
+        return out;
+    }
+    /* INK-64 : depuis l'intervalle réglé, sous la globale. */
+    out.reminder_ms = adjust_next_reminder(in.reminder_ms, in.total_ms);
+    return out;
+}

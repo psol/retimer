@@ -80,7 +80,7 @@ Ordre : du sans-matériel vers le matériel. Les étapes 1 à 4 se testent
 presque entièrement sur l'hôte ; 5 à 8 demandent la carte ; 9 met CLAUDE.md
 à jour ; 10 et 11 sont les essais en cuisine et leurs suites.
 
-- [ ] **1. Filtre de cohérence entre le rappel et la globale** (`adjust`).
+- [x] **1. Filtre de cohérence entre le rappel et la globale** (`adjust`).
   PLG-02 (liste du rappel limitée à 60 min), PLG-04, REG-05, INK-63, INK-64.
   - Une fonction pure : à partir de l'état (réglage lié ou non, décompte jamais
     parti ou suspendu), de l'action et des deux valeurs, elle rend les deux

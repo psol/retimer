@@ -572,7 +572,7 @@ static void test_CMD_08_INK_52_battery_in_every_state_but_idle(void)
 static void test_PLG_01_24_h_fit_on_screen(void)
 {
     ktimer_set_total(&m, T0, H(24));
-    ktimer_set_reminder(&m, T0, H(2));
+    ktimer_set_reminder(&m, T0, H(1)); /* PLG-02 : 1 h au plus */
     draw(T0);
     snapshot("12_setting_maximum");
     /* Rien ne touche les bords, hormis la ligne de séparation. */
