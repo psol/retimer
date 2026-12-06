@@ -9,10 +9,17 @@ le matériel provisoire et l'architecture dans [CLAUDE.md](../CLAUDE.md),
 l'affichage e-ink et les commandes dans [EINK.md](EINK.md).
 
 Chaque étape a sa case : on la coche quand l'étape est réalisée, c'est-à-dire
-fusionnée dans `master` avec ses tests sur l'hôte et, si elle touche le
-matériel, sa vérification sur la carte (`verifications-carte.md`). Une étape =
-une pull request. Les commits, les tests et le code citent les identifiants
-`INK-xx`, `CMD-xx`… concernés.
+fusionnée dans `master`, après validation par Benoît, avec ses tests sur
+l'hôte et, si elle touche le matériel, sa vérification sur la carte
+(`verifications-carte.md`). Une étape = une pull request. Les commits,
+les tests et le code citent les identifiants `INK-xx`, `CMD-xx`… concernés.
+
+Le plan se trouve en section 1. Si, lors de l'exécution du plan, une étape
+ne peut pas être réalisée, elle est déplacée en section 2 après validation
+par Benoît. Quand toutes les étapes de la section 1 sont terminées, on
+nettoie le plan pour l'itération suivante en effaçant les étapes. Lors de
+la préparation de l'itération suivante, on crée un nouvelle section 1
+avec les étapes numérotées dans l'ordre 1, 2, 3, etc.
 
 **Tests automatiques, pour chaque étape** : tout changement qui peut se tester
 sur l'hôte met à jour les tests de `test/host` dans la même pull request (tests
