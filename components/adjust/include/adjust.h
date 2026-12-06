@@ -9,6 +9,7 @@
 #ifndef ADJUST_H
 #define ADJUST_H
 
+#include <stdbool.h>
 #include <stdint.h>
 
 typedef enum {
@@ -41,5 +42,53 @@ int64_t adjust_total(int64_t value_ms, adjust_direction_t direction,
  * à rien (retour de Benoît, soirée 2). total_ms = 0 : pas de limite.
  */
 int64_t adjust_next_reminder(int64_t interval_ms, int64_t total_ms);
+
+/*
+ * Filtre de cohérence entre le rappel et la globale (PLG-04, REG-05,
+ * INK-63, INK-64). C'est le seul endroit qui lie les deux valeurs : une
+ * fonction pure, qui rend les deux valeurs corrigées.
+ */
+typedef enum {
+    ADJUST_TOTAL_UP,   /* G+ */
+    ADJUST_TOTAL_DOWN, /* G− */
+    ADJUST_REMINDER,   /* R : intervalle suivant de la liste */
+} adjust_action_t;
+
+typedef struct {
+    int64_t total_ms;    /* globale réglée */
+    int64_t reminder_ms; /* intervalle de rappel réglé, non le temps restant */
+    bool linked;         /* réglage lié en cours (INK-63) */
+} adjust_values_t;
+
+/*
+ * Applique une action de réglage.
+ *
+ * `in` : les valeurs réglées et l'état du réglage lié. Le rappel est
+ * l'intervalle réglé, jamais le temps restant (INK-64).
+ * `repeat` : répétition de la molette (REG-03), sans effet pour R.
+ * `countdown_suspended` : un décompte déjà parti est suspendu ; le réglage
+ * lié ne commence alors pas (il ne part que d'un 00:00 / 00:00 sans
+ * décompte, INK-63).
+ *
+ * Règles :
+ * - G+ et G− règlent la globale et font sortir du réglage lié ; si le
+ *   rappel n'est plus strictement inférieur à la globale, il prend la plus
+ *   grande valeur de la liste encore inférieure, ou 0 (PLG-04, REG-05) ;
+ * - R, hors réglage lié, passe à l'intervalle qui suit celui réglé, parmi
+ *   les valeurs inférieures à la globale, puis à l'arrêt ; la globale ne
+ *   change pas (INK-64) ;
+ * - R depuis 00:00 / 00:00 commence le réglage lié, où le rappel monte dans
+ *   la liste et la globale vaut deux fois le rappel ; après le dernier
+ *   intervalle (60 min), l'appui suivant remet tout à 00:00 et le réglage
+ *   lié se termine (INK-63).
+ */
+adjust_values_t adjust_apply(adjust_values_t in, adjust_action_t action,
+                             uint32_t repeat, bool countdown_suspended);
+
+/*
+ * Plus grande valeur de la liste du rappel strictement inférieure à
+ * total_ms, ou 0 s'il n'y en a pas (REG-05).
+ */
+int64_t adjust_reminder_below(int64_t total_ms);
 
 #endif /* ADJUST_H */

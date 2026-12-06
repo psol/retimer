@@ -61,8 +61,6 @@ NOT_ON_HOST = {
 
 # Exigences pas encore implémentées, avec l'étape qui les attend (docs/PLAN.md).
 SPEC_NOT_YET = {
-    "PLG-04": "étape 1 (filtre de cohérence)",
-    "REG-05": "étape 1 (filtre de cohérence)",
     "DEM-05": "étape 3 (machine : réglage et décompte)",
     "DEM-06": "étape 3 (machine : réglage et décompte)",
     "MOD-05": "étape 3 (décompte suspendu pendant un réglage)",
@@ -108,8 +106,6 @@ INK_NOT_YET = {
     "INK-60": "étape 3 (machine à états explicite)",
     "INK-61": "étape 2 (action à l'appui, délais au relâchement)",
     "INK-62": "étape 3 (jauge au relâchement)",
-    "INK-63": "étape 1 (réglage lié)",
-    "INK-64": "étape 1 (règle normale du rappel)",
     "INK-65": "étape 3 (temps précis 15 s)",
     "INK-66": "étapes 4 et 5 (zone du rappel multifonction)",
     "INK-67": "étape 4 (dépassement)",

@@ -13,7 +13,7 @@ static void test_PLG_01_PLG_02_bounds(void)
 {
     TEST_ASSERT_EQUAL_INT64(5 * SECOND_MS, CST_TOTAL_MIN_MS);
     TEST_ASSERT_EQUAL_INT64(24 * HOUR_MS, CST_TOTAL_MAX_MS);
-    TEST_ASSERT_EQUAL_INT64(2 * HOUR_MS, CST_REMINDER_MAX_MS);
+    TEST_ASSERT_EQUAL_INT64(1 * HOUR_MS, CST_REMINDER_MAX_MS);
 }
 
 /* CST-01, CST-02, CST-10 : valeurs de départ de SPEC.md. */
@@ -69,6 +69,9 @@ static void test_PLG_02_reminder_intervals(void)
                          CST_REMINDER_INTERVALS_MS[i - 1]);
         TEST_ASSERT_TRUE(CST_REMINDER_INTERVALS_MS[i] <= CST_REMINDER_MAX_MS);
     }
+    /* PLG-02 : la liste s'arrête à 60 min (90 et 120 min retirés). */
+    TEST_ASSERT_EQUAL_INT64(CST_REMINDER_MAX_MS,
+                            CST_REMINDER_INTERVALS_MS[CST_REMINDER_INTERVAL_COUNT - 1]);
 }
 
 /* CMD-06, CST-05 : plusieurs bips brefs sur 1 à 2 s, pas de tonalité continue. */

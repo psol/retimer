@@ -470,6 +470,7 @@ static void test_ERR_06_bounded_values(void)
     ktimer_set_total(&m, T0, H(30));
     TEST_ASSERT_EQUAL_INT64(CST_TOTAL_MAX_MS, m.total_ms);
     ktimer_set_reminder(&m, T0, H(3));
+    TEST_ASSERT_EQUAL_INT64(H(1), m.interval_ms);
     TEST_ASSERT_EQUAL_INT64(CST_REMINDER_MAX_MS, m.interval_ms);
 }
 

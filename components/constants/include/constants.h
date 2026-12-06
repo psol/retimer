@@ -25,8 +25,8 @@
 #define CST_TOTAL_MIN_MS (5 * SECOND_MS)
 #define CST_TOTAL_MAX_MS (24 * HOUR_MS)
 
-/* PLG-02 : le rappel va de 0 (désactivé) à 2 h. */
-#define CST_REMINDER_MAX_MS (2 * HOUR_MS)
+/* PLG-02 : le rappel va de 0 (désactivé) à 1 h. */
+#define CST_REMINDER_MAX_MS (1 * HOUR_MS)
 
 /* ---- Délais (DEM, ETA, ERR) --------------------------------------------- */
 
