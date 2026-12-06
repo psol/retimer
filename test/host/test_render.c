@@ -170,7 +170,7 @@ static long gauge_ink(void)
     return count;
 }
 
-/* ZÉRO : 00:00 / 00:00, sans jauge (INK-38), avec la batterie (INK-70). */
+/* ZÉRO : 00:00 / 00:00, sans jauge (INK-38). Batterie « inconnue » : pas d'icône. */
 static void test_ETA_02_INK_38_zero_screen(void)
 {
     draw(T0);
