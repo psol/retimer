@@ -78,6 +78,12 @@ static const render_polarity_t DISPLAY_POLARITY =
 /* Applique un événement de saisie à la minuterie (composant controller). */
 static uint32_t apply(const input_event_t *ev, int64_t now)
 {
+    /* Événements de saisie sans effet sur la minuterie : tracés pour la carte. */
+    if (ev->type == EV_LAST_PROGRAM) {
+        ESP_LOGI(TAG, "P (dernier programme)");
+    } else if (ev->type == EV_RELEASED) {
+        ESP_LOGI(TAG, "relâché");
+    }
     controller_result_t r = controller_apply(&controller, &rtc.timer, ev, now);
     switch (r.action) {
     case CONTROLLER_REVEALED:
