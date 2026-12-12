@@ -883,10 +883,15 @@ static void test_ETA_23_INK_69_off_screen(void)
     TEST_ASSERT_EQUAL_DOUBLE(0.0, darkness(0, RENDER_BAND_HEIGHT - 1));
     /* Pas d'alerte inversée. */
     TEST_ASSERT_FALSE(render_is_inverted(&view));
-    /* La pointe de la flèche touche le bord droit de l'écran, à hauteur de
-     * la zone du rappel (le bouton marche). */
+    /* La flèche est à hauteur de la zone du rappel (le bouton marche) et ne
+     * touche pas le bord de l'écran : une marge libre à droite. */
     int middle = RENDER_SEPARATOR_Y + 2 + (RENDER_HEIGHT - RENDER_SEPARATOR_Y - 2) / 2;
-    TEST_ASSERT_TRUE(render_pixel(&image, RENDER_WIDTH - 1, middle));
+    TEST_ASSERT_TRUE(render_pixel(&image, RENDER_WIDTH - 12, middle));
+    for (int y = RENDER_SEPARATOR_Y + 2; y < RENDER_HEIGHT; y++) {
+        for (int x = RENDER_WIDTH - 6; x < RENDER_WIDTH; x++) {
+            TEST_ASSERT_FALSE(render_pixel(&image, x, y));
+        }
+    }
     /* « 00:00 » : la zone de la globale est la même que celle de ZÉRO. */
     render_image_t off = image;
     m.state = STATE_ZERO;

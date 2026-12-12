@@ -635,17 +635,19 @@ static void standby_symbol(render_image_t *im, int cx, int cy)
 
 /*
  * INK-69 : flèche horizontale pointée vers la droite, vers le bouton marche
- * (à droite de l'écran, à hauteur de la zone du rappel) : tige de 6 points
- * d'épaisseur, de x0 à la pointe, qui touche le bord de l'écran.
+ * (à droite de l'écran, à hauteur de la zone du rappel) : tige épaisse (8
+ * points), pointe étroite (16 points de haut), qui s'arrête à la marge, sans
+ * toucher le bord de l'écran.
  */
 static void arrow_right(render_image_t *im, int x0, int cy)
 {
-    const int head = 18; /* longueur de la pointe */
-    const int tip = RENDER_WIDTH - 1;
-    rectangle(im, x0, cy - 3, tip - head - x0 + 1, 6);
+    const int head = 14; /* longueur de la pointe */
+    const int half_head = 8;
+    const int tip = RENDER_WIDTH - 1 - MARGIN - 4;
+    rectangle(im, x0, cy - 4, tip - head - x0 + 1, 8);
     for (int i = 0; i < head; i++) {
-        int half = 12 - i * 12 / head;
-        rectangle(im, tip - head + 1 + i, cy - half, 1, 2 * half + 1);
+        int half = half_head - i * half_head / head;
+        rectangle(im, tip - head + 1 + i, cy - half, 1, 2 * half);
     }
 }
 
