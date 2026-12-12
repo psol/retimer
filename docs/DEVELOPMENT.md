@@ -33,7 +33,7 @@ touche au matériel.
 |---|---|---|---|
 | Tests unitaires sur l'hôte | `constants`, `adjust`, `kitchen_timer`, `controller`, `render`, `input`, `eink_refresh` (la part sans matériel de `eink_display`) | Mac et CI | À chaque modification ; avant chaque commit. |
 | Tests de scénario sur l'hôte | Séquences d'événements complètes (régler, démarrer, rappels, fin) avec une horloge simulée | Mac et CI | Idem. |
-| Compilation du firmware | Projet ESP-IDF complet | CI | À chaque poussée. |
+| Compilation du firmware | Projet ESP-IDF complet | CI | À chaque pull request. |
 | Tests sur la carte | Pilotes `eink_display` (`coreink/`), `input`, `signals`, `power` | CoreInk, console série | À chaque modification d'un pilote. |
 | Recette technique | Version complète, liste de contrôle | CoreInk | Avant chaque version d'essai. |
 
@@ -69,7 +69,12 @@ touche au matériel.
   l'hôte pour détecter les débordements et calculs indéfinis.
 - **Intégration continue** : GitHub Actions lance les tests sur un runner
   macOS arm64 (ce qui vérifie aussi GEN-07 pour cette partie) et compile le
-  firmware dans l'image Docker officielle d'ESP-IDF.
+  firmware dans l'image Docker officielle d'ESP-IDF (application principale,
+  puis les trois applications d'essai de `test/board/` en parallèle). Elle ne
+  se déclenche que sur les pull requests (`pull_request`), pas sur chaque
+  poussée ni après la fusion sur master : avec un seul contributeur, le run
+  d'une PR teste déjà le résultat de la fusion, et les doublons ne font que
+  ralentir. Un nouveau commit annule le run obsolète de la même PR.
 
 ### 1.3 Tests sur la carte
 

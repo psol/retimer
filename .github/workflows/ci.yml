@@ -4,9 +4,17 @@
 # - Compilation du firmware dans l'image Docker officielle d'ESP-IDF.
 name: CI
 
+# Déclenchement sur les pull requests seulement (un seul contributeur : pas de
+# doublon push + pull_request, pas de contrôle redondant sur master). Le run
+# d'une PR teste déjà le résultat de la fusion avec master.
 on:
-  push:
   pull_request:
+  workflow_dispatch:
+
+# Un nouveau commit sur la même PR annule le run devenu obsolète.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   host-tests:
@@ -50,27 +58,6 @@ jobs:
           idf.py set-target esp32
           idf.py build
           idf.py size
-      - name: Compiler l'application de diagnostic
-        shell: bash
-        working-directory: test/board/diagnostic
-        run: |
-          . $IDF_PATH/export.sh
-          idf.py set-target esp32
-          idf.py build
-      - name: Compiler l'application de décharge
-        shell: bash
-        working-directory: test/board/discharge
-        run: |
-          . $IDF_PATH/export.sh
-          idf.py set-target esp32
-          idf.py build
-      - name: Compiler l'application d'essai de l'alarme du BM8563
-        shell: bash
-        working-directory: test/board/rtc_alarm
-        run: |
-          . $IDF_PATH/export.sh
-          idf.py set-target esp32
-          idf.py build
       - name: Binaire
         uses: actions/upload-artifact@v4
         with:
@@ -80,3 +67,22 @@ jobs:
             build/bootloader/bootloader.bin
             build/partition_table/partition-table.bin
             build/flash_args
+
+  board-apps:
+    name: Application d'essai ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    container: espressif/idf:v5.4.1
+    strategy:
+      fail-fast: false
+      matrix:
+        # diagnostic, décharge, essai de l'alarme du BM8563
+        app: [diagnostic, discharge, rtc_alarm]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler
+        shell: bash
+        working-directory: test/board/${{ matrix.app }}
+        run: |
+          . $IDF_PATH/export.sh
+          idf.py set-target esp32
+          idf.py build
