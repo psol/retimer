@@ -3,88 +3,58 @@
  */
 #include "controller.h"
 
-#include "adjust.h"
-
 void controller_init(controller_t *c)
 {
-    c->revealing = false;
-    c->revealed_type = EV_TOTAL_PLUS;
     c->shown_ms = 0;
+    c->set_since_shown = false;
+    c->gauge_lag = false;
 }
 
-static bool is_adjustment(input_type_t type)
+/* Action abstraite de la saisie → événement de la machine. */
+static ktimer_event_t to_event(input_type_t type)
 {
-    return type == EV_TOTAL_PLUS || type == EV_TOTAL_MINUS ||
-           type == EV_NEXT_REMINDER;
+    switch (type) {
+    case EV_TOTAL_PLUS:
+        return KEV_TOTAL_UP;
+    case EV_TOTAL_MINUS:
+        return KEV_TOTAL_DOWN;
+    case EV_NEXT_REMINDER:
+        return KEV_REMINDER;
+    case EV_ACKNOWLEDGE:
+        return KEV_ACKNOWLEDGE;
+    case EV_LAST_PROGRAM:
+        return KEV_PROGRAM;
+    case EV_RELEASED:
+        break;
+    }
+    return KEV_RELEASED;
 }
 
 controller_result_t controller_apply(controller_t *c, ktimer_t *m,
                                      const input_event_t *ev, int64_t now)
 {
-    controller_result_t r = {CONTROLLER_NONE, SIGNAL_NONE, 0, 0};
-    ktimer_view_t view;
-    ktimer_view(m, now, &view);
-
-    /*
-     * INK-14 : sur une minuterie en niveau partiel (dizaine ou minute), le
-     * premier cran ne règle rien : il montre les secondes des deux
-     * minuteries pour la rémanence du réglage (INK-12). C'est le niveau de
-     * la minuterie réglée qui décide : la molette regarde la globale, le
-     * bouton regarde le rappel. Un rappel à l'arrêt est en précis (INK-06) :
-     * le bouton le règle tout de suite (INK-15). Pendant la rémanence, les
-     * deux minuteries sont en précis : tout règle (INK-15).
-     * Les répétitions de ce même appui, si la molette reste tenue, ne
-     * règlent pas non plus (soirée 2, E18 : 44:02 devenait 44:00).
-     */
-    if (ev->type == EV_RELEASED || ev->type == EV_LAST_PROGRAM) {
-        return r;
-    }
-    if (ev->repeat == 0) {
-        c->revealing = false;
-    } else if (c->revealing && ev->type == c->revealed_type) {
-        return r;
-    }
-    ktimer_level_t level = ev->type == EV_NEXT_REMINDER ? view.reminder_level
-                                                        : view.total_level;
-    if (level != LEVEL_PRECISE && ev->repeat == 0 &&
-        is_adjustment(ev->type)) {
-        ktimer_reveal(m, now);
-        c->revealing = true;
-        c->revealed_type = ev->type;
-        r.action = CONTROLLER_REVEALED;
-        return r;
-    }
-
-    switch (ev->type) {
-    case EV_TOTAL_PLUS:
-    case EV_TOTAL_MINUS: {
-        /* REG-01 : on part de la valeur affichée. */
-        adjust_direction_t direction =
-            ev->type == EV_TOTAL_PLUS ? ADJUST_UP : ADJUST_DOWN;
-        r.before_ms = view.state == STATE_FINISHED ? 0 : view.total_ms;
-        r.after_ms = adjust_total(r.before_ms, direction, ev->repeat);
-        r.signals = ktimer_set_total(m, now, r.after_ms);
-        r.action = CONTROLLER_ADJUSTED;
-        break;
-    }
-    case EV_NEXT_REMINDER: {
-        r.before_ms = view.state == STATE_FINISHED ? 0 : m->interval_ms;
-        int64_t total = view.state == STATE_FINISHED ? 0 : view.total_ms;
-        r.after_ms = adjust_next_reminder(r.before_ms, total);
-        r.signals = ktimer_set_reminder(m, now, r.after_ms);
-        r.action = CONTROLLER_ADJUSTED;
-        break;
-    }
-    case EV_ACKNOWLEDGE:
-        r.signals = ktimer_acknowledge(m, now);
-        r.action = CONTROLLER_ACKNOWLEDGED;
-        break;
-    case EV_LAST_PROGRAM:
-    case EV_RELEASED:
-        /* Réalisés par la machine à états (étapes 3 et 6 de docs/PLAN.md). */
-        break;
+    controller_result_t r = {SIGNAL_NONE, m->state, m->state};
+    r.signals = ktimer_event(m, now, to_event(ev->type), ev->repeat);
+    r.after = m->state;
+    if (r.after == STATE_SETTING || r.after == STATE_LINKED_SETTING) {
+        c->set_since_shown = true;
+        c->gauge_lag = false;
     }
     return r;
+}
+
+void controller_mask_gauge(controller_t *c, ktimer_view_t *view)
+{
+    if (c->set_since_shown) {
+        /* INK-62 : réglage non montré (appui plus bref qu'une mise à jour) :
+         * la jauge n'est pas dessinée, elle reviendra vide une seconde plus
+         * tard puis suivra avec une seconde de retard. */
+        c->gauge_lag = view->gauge_shown;
+        view->gauge_shown = false;
+    } else if (c->gauge_lag && view->gauge_shown && view->gauge_filled > 0) {
+        view->gauge_filled--;
+    }
+    c->set_since_shown = false;
 }
 
 const cst_note_t *controller_ring(uint32_t signals, size_t *count)

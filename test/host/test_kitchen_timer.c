@@ -1,10 +1,18 @@
 /*
- * Tests du composant minuterie : ETA, DEM, ECH, MOD, ACQ, ERR de SPEC.md, et
- * les besoins de docs/EINK.md qui en dépendent (niveaux d'affichage INK-01 à
- * INK-17, INK-30, INK-40, INK-42).
- * Le temps est simulé : chaque test fixe lui-même « maintenant ».
+ * Tests du composant minuterie : la machine à états de docs/EINK.md, section
+ * 14 (INK-60 à INK-73) et les besoins de SPEC.md qu'elle réalise (ETA, DEM,
+ * ECH, MOD, ACQ, ERR), avec les niveaux d'affichage (INK-01 à INK-17, INK-30,
+ * INK-40, INK-42).
+ * Le temps est simulé : chaque test fixe lui-même « maintenant ». Les tests
+ * des transitions passent par les gestes (ktimer_event) ; les mises en place
+ * d'autres tests posent l'état directement (fixtures.h).
  */
+#include <stdio.h>
+#include <string.h>
+
+#include "adjust.h"
 #include "constants.h"
+#include "fixtures.h"
 #include "kitchen_timer.h"
 #include "unity.h"
 
@@ -23,89 +31,145 @@ void tearDown(void) {}
 
 static void look(int64_t t) { ktimer_view(&m, t, &view); }
 
-/* Règle la globale (et le rappel) à T0, puis laisse démarrer. */
+static uint32_t press_n(ktimer_event_t e, int64_t t, uint32_t repeat)
+{
+    return ktimer_event(&m, t, e, repeat);
+}
+static uint32_t press(ktimer_event_t e, int64_t t) { return press_n(e, t, 0); }
+static void release(int64_t t) { press(KEV_RELEASED, t); }
+
+/* Un appui bref : action à `t`, relâché à `t`. */
+static void tap(ktimer_event_t e, int64_t t)
+{
+    press(e, t);
+    release(t);
+}
+
+/* Décompte parti (DÉCOMPTE PRÉCIS) ; rend l'instant du départ. */
 static int64_t start_countdown(int64_t total, int64_t reminder)
 {
-    ktimer_set_total(&m, T0, total);
-    if (reminder > 0) {
-        ktimer_set_reminder(&m, T0, reminder);
-    }
-    int64_t start_value = T0 + CST_START_DELAY_MS;
-    ktimer_advance(&m, start_value);
-    TEST_ASSERT_EQUAL(STATE_RUNNING, m.state);
-    return start_value;
+    int64_t start = fixture_countdown(&m, T0, total, reminder);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+    return start;
 }
 
-/* ---- États et transitions ----------------------------------------------- */
+/* ---- Mise sous tension, ZÉRO ---------------------------------------------- */
 
-static void test_ETA_01_initial_state_idle(void)
+static void test_ETA_01_power_on_is_zero(void)
 {
-    TEST_ASSERT_EQUAL(STATE_IDLE, m.state);
+    ktimer_init(&m);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
     TEST_ASSERT_EQUAL_INT64(KTIMER_NEVER, ktimer_next_wakeup(&m, T0));
-}
-
-static void test_ETA_10_ETA_11_setting_then_imminent_start(void)
-{
-    ktimer_set_total(&m, T0, M(10));
-    TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
     look(T0);
-    TEST_ASSERT_EQUAL_INT64(M(10), view.total_ms);
+    TEST_ASSERT_EQUAL_INT64(0, view.total_ms);
+    TEST_ASSERT_EQUAL(REMINDER_OFF, view.reminder);
+    TEST_ASSERT_FALSE(view.gauge_shown); /* INK-38 */
 }
 
-static void test_ETA_10_reminder_alone_opens_setting(void)
+/* ETA-12 : ZÉRO sans action pendant CST-02 → Veille. */
+static void test_ETA_12_zero_sleeps_after_inactivity(void)
 {
-    ktimer_set_reminder(&m, T0, M(5));
-    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
-    look(T0);
-    TEST_ASSERT_EQUAL(REMINDER_SET, view.reminder);
-    TEST_ASSERT_EQUAL_INT64(M(5), view.reminder_ms);
-}
-
-/* ETA-12, ERR-01 : globale nulle, pas de démarrage, veille après CST-02. */
-static void test_ETA_12_ERR_01_zero_total_back_to_idle(void)
-{
-    ktimer_set_reminder(&m, T0, M(5));
-    int64_t limit = T0 + CST_INACTIVITY_DELAY_MS;
-    TEST_ASSERT_EQUAL_INT64(limit, ktimer_next_wakeup(&m, T0));
-    ktimer_advance(&m, limit - 1);
-    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
-    ktimer_advance(&m, limit);
+    ktimer_power_on(&m, T0);
+    TEST_ASSERT_EQUAL_INT64(T0 + CST_INACTIVITY_DELAY_MS,
+                            ktimer_next_wakeup(&m, T0));
+    ktimer_advance(&m, T0 + CST_INACTIVITY_DELAY_MS - 1);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    ktimer_advance(&m, T0 + CST_INACTIVITY_DELAY_MS);
     TEST_ASSERT_EQUAL(STATE_IDLE, m.state);
 }
 
-/* Ramener la globale à 0 pendant le démarrage imminent : plus de démarrage. */
-static void test_ETA_13_total_back_to_zero_before_start(void)
+/* ---- Réglage, délai de démarrage, jauge --------------------------------- */
+
+/* ETA-10, INK-61 : G+ règle à l'appui ; le relâchement lance le délai. */
+static void test_ETA_10_ETA_11_INK_61_G_plus_sets_then_release_arms_delay(void)
 {
-    ktimer_set_total(&m, T0, S(5));
-    ktimer_set_total(&m, T0 + 500, 0);
+    press(KEV_TOTAL_UP, T0);
     TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
-    ktimer_advance(&m, T0 + S(10));
-    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    look(T0);
+    TEST_ASSERT_EQUAL_INT64(adjust_total(0, ADJUST_UP, 0), view.total_ms);
+    release(T0 + 200);
+    TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(T0 + 200 + CST_START_DELAY_MS, m.limit_ms);
 }
 
-/* DEM-01, DEM-04, ETA-14 : démarrage CST-01 après la dernière action. */
+/*
+ * INK-62, INK-61 : la jauge est masquée tant que le bouton est tenu, vide au
+ * relâchement, puis un cran par seconde. Défaut constaté à l'usage : elle
+ * tournait pendant qu'on tenait le bouton.
+ */
+static void test_INK_62_gauge_hidden_while_held_then_empty_at_release(void)
+{
+    press(KEV_TOTAL_UP, T0);
+    for (int64_t t = T0; t <= T0 + S(10); t += 500) {
+        look(t);
+        TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
+        TEST_ASSERT_FALSE(view.gauge_shown);
+        TEST_ASSERT_EQUAL_INT64(KTIMER_NEVER, ktimer_next_wakeup(&m, t));
+    }
+    release(T0 + S(10));
+    look(T0 + S(10));
+    TEST_ASSERT_TRUE(view.gauge_shown);
+    TEST_ASSERT_EQUAL_INT(0, view.gauge_filled);
+    look(T0 + S(11));
+    TEST_ASSERT_EQUAL_INT(1, view.gauge_filled);
+}
+
+/* DEM-05 : le délai de démarrage compte depuis la fin de l'action. */
+static void test_DEM_05_delay_counts_from_release(void)
+{
+    press(KEV_TOTAL_UP, T0);
+    ktimer_advance(&m, T0 + S(30));
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    release(T0 + S(30));
+    ktimer_advance(&m, T0 + S(30) + CST_START_DELAY_MS - 1);
+    TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
+    ktimer_advance(&m, T0 + S(30) + CST_START_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+}
+
+/* DEM-01, DEM-04, ETA-14 : le décompte part de la fin du délai. */
 static void test_DEM_01_DEM_04_ETA_14_start_after_delay(void)
 {
-    ktimer_set_total(&m, T0, M(1));
+    tap(KEV_TOTAL_UP, T0);
+    int64_t total = m.total_ms;
     ktimer_advance(&m, T0 + CST_START_DELAY_MS - 1);
     TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
     ktimer_advance(&m, T0 + CST_START_DELAY_MS);
-    TEST_ASSERT_EQUAL(STATE_RUNNING, m.state);
-    TEST_ASSERT_EQUAL_INT64(T0 + CST_START_DELAY_MS + M(1), m.end_ms);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+    TEST_ASSERT_EQUAL_INT64(T0 + CST_START_DELAY_MS + total, m.end_ms);
 }
 
-/* DEM-03, ETA-13 : toute action pendant le délai le recommence. */
-static void test_DEM_03_action_restarts_delay(void)
+/* DEM-03, ETA-13, INK-35 : toute action pendant le délai le recommence. */
+static void test_DEM_03_action_restarts_delay_and_hides_gauge(void)
 {
-    ktimer_set_total(&m, T0, M(1));
-    ktimer_set_total(&m, T0 + S(2), M(2));
-    ktimer_advance(&m, T0 + CST_START_DELAY_MS);
+    fixture_starting(&m, T0, M(1), 0);
+    press(KEV_TOTAL_UP, T0 + S(2));
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    look(T0 + S(2));
+    TEST_ASSERT_FALSE(view.gauge_shown);
+    release(T0 + S(2) + 300);
+    look(T0 + S(2) + 300);
+    TEST_ASSERT_EQUAL_INT(0, view.gauge_filled);
+    ktimer_advance(&m, T0 + S(2) + 300 + CST_START_DELAY_MS - 1);
     TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
-    ktimer_set_reminder(&m, T0 + S(4), M(1));
-    ktimer_advance(&m, T0 + S(4) + CST_START_DELAY_MS - 1);
-    TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
-    ktimer_advance(&m, T0 + S(4) + CST_START_DELAY_MS);
-    TEST_ASSERT_EQUAL(STATE_RUNNING, m.state);
+    ktimer_advance(&m, T0 + S(2) + 300 + CST_START_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+}
+
+/* ETA-13, ERR-01 : globale ramenée à zéro avant le départ : retour à ZÉRO. */
+static void test_ETA_13_ERR_01_total_back_to_zero_before_start(void)
+{
+    fixture_starting(&m, T0, adjust_total(0, ADJUST_UP, 0), 0);
+    press(KEV_TOTAL_DOWN, T0 + 500);
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    release(T0 + 600);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    TEST_ASSERT_EQUAL_INT64(T0 + 600 + CST_INACTIVITY_DELAY_MS, m.limit_ms);
+    look(T0 + S(5));
+    TEST_ASSERT_FALSE(view.gauge_shown); /* INK-38 */
+    ktimer_advance(&m, T0 + S(10));
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
 }
 
 /*
@@ -115,7 +179,7 @@ static void test_DEM_03_action_restarts_delay(void)
  */
 static void test_DEM_02_INK_32_INK_33_gauge_one_step_per_second(void)
 {
-    ktimer_set_total(&m, T0, M(1));
+    fixture_starting(&m, T0, M(1), 0);
     TEST_ASSERT_EQUAL_INT64(4 * SECOND_MS, CST_START_DELAY_MS);
     int expected[] = {0, 0, 1, 1, 2, 2, 3, 3};
     int64_t times[] = {T0, T0 + 999, T0 + S(1), T0 + S(1) + 999,
@@ -138,7 +202,7 @@ static void test_DEM_02_INK_32_INK_33_gauge_one_step_per_second(void)
  */
 static void test_INK_36_gauge_wakes_up_every_second(void)
 {
-    ktimer_set_total(&m, T0, M(1));
+    fixture_starting(&m, T0, M(1), 0);
     TEST_ASSERT_EQUAL_INT64(T0 + S(1), ktimer_next_wakeup(&m, T0));
     TEST_ASSERT_EQUAL_INT64(T0 + S(2), ktimer_next_wakeup(&m, T0 + S(1)));
     TEST_ASSERT_EQUAL_INT64(T0 + S(3), ktimer_next_wakeup(&m, T0 + 2500));
@@ -148,63 +212,394 @@ static void test_INK_36_gauge_wakes_up_every_second(void)
 }
 
 /*
- * INK-35, DEM-03 : toute action vide la jauge, qui se remplit de nouveau
- * depuis la dernière action (globale ou rappel).
+ * INK-37, INK-38 : pas de jauge hors du Démarrage ; elle disparaît quand le
+ * décompte démarre.
  */
-static void test_INK_35_DEM_03_action_empties_gauge(void)
-{
-    ktimer_set_total(&m, T0, M(1));
-    look(T0 + S(2) + 500);
-    TEST_ASSERT_EQUAL_INT(2, view.gauge_filled);
-    ktimer_set_total(&m, T0 + S(2) + 500, M(2));
-    look(T0 + S(2) + 500);
-    TEST_ASSERT_EQUAL_INT(0, view.gauge_filled);
-    TEST_ASSERT_EQUAL_INT64(T0 + S(3) + 500,
-                            ktimer_next_wakeup(&m, T0 + S(2) + 500));
-    look(T0 + S(5) + 500);
-    TEST_ASSERT_EQUAL_INT(3, view.gauge_filled);
-    ktimer_set_reminder(&m, T0 + S(5) + 600, M(5));
-    look(T0 + S(5) + 600);
-    TEST_ASSERT_EQUAL(STATE_STARTING, view.state);
-    TEST_ASSERT_EQUAL_INT(0, view.gauge_filled);
-}
-
-/*
- * INK-37 : pas de jauge hors du Démarrage imminent ; elle disparaît quand
- * le décompte démarre. INK-38, ERR-01 : globale à zéro, pas de démarrage,
- * donc pas de jauge.
- */
-static void test_INK_37_INK_38_gauge_only_while_starting(void)
+static void test_INK_38_gauge_only_while_starting(void)
 {
     look(T0);
-    TEST_ASSERT_FALSE(view.gauge_shown); /* Veille */
-    ktimer_set_total(&m, T0, M(1));
+    TEST_ASSERT_FALSE(view.gauge_shown); /* ZÉRO */
+    fixture_starting(&m, T0, M(1), 0);
     look(T0 + CST_START_DELAY_MS - 1);
     TEST_ASSERT_TRUE(view.gauge_shown);
     look(T0 + CST_START_DELAY_MS);
-    TEST_ASSERT_EQUAL(STATE_RUNNING, view.state);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, view.state);
     TEST_ASSERT_FALSE(view.gauge_shown);
     TEST_ASSERT_EQUAL_INT(0, view.gauge_filled);
-
-    ktimer_init(&m);
-    ktimer_set_total(&m, T0, 0);
-    look(T0 + S(1));
-    TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
-    TEST_ASSERT_FALSE(view.gauge_shown);
 }
 
 /* Un réveil tardif ne décale pas le départ (DEM-04). */
 static void test_DEM_04_late_wakeup(void)
 {
-    ktimer_set_total(&m, T0, M(1));
+    fixture_starting(&m, T0, M(1), 0);
     ktimer_advance(&m, T0 + S(10));
-    TEST_ASSERT_EQUAL(STATE_RUNNING, m.state);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
     look(T0 + S(10));
     TEST_ASSERT_EQUAL_INT64(M(1) - S(10) + CST_START_DELAY_MS,
                             view.total_ms);
 }
 
-/* ETA-17, ECH-02 : sonnerie de fin, alerte de fin, Terminé, « 00:00 ». */
+/* ---- Réglage lié (INK-63) et règle normale (INK-64) --------------------- */
+
+/* INK-63 : R depuis ZÉRO règle le rappel et, à deux fois, la globale. */
+static void test_INK_63_R_from_zero_enters_linked_setting(void)
+{
+    press(KEV_REMINDER, T0);
+    TEST_ASSERT_EQUAL(STATE_LINKED_SETTING, m.state);
+    look(T0);
+    TEST_ASSERT_EQUAL_INT64(M(1), view.reminder_ms);
+    TEST_ASSERT_EQUAL_INT64(M(2), view.total_ms);
+    TEST_ASSERT_FALSE(view.gauge_shown); /* INK-62 : tenu */
+    release(T0 + 100);
+    TEST_ASSERT_EQUAL(STATE_LINKED_STARTING, m.state);
+    look(T0 + 100);
+    TEST_ASSERT_TRUE(view.gauge_shown);
+}
+
+static void test_INK_63_linked_next_doubles_total(void)
+{
+    tap(KEV_REMINDER, T0);
+    tap(KEV_REMINDER, T0 + S(1));
+    TEST_ASSERT_EQUAL(STATE_LINKED_STARTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(adjust_next_reminder(M(1), 0), m.interval_ms);
+    TEST_ASSERT_EQUAL_INT64(2 * m.interval_ms, m.total_ms);
+}
+
+static void test_INK_63_linked_start_launches_countdown(void)
+{
+    tap(KEV_REMINDER, T0);
+    ktimer_advance(&m, T0 + CST_START_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+    TEST_ASSERT_EQUAL_INT64(T0 + CST_START_DELAY_MS + M(2), m.end_ms);
+    TEST_ASSERT_EQUAL_INT64(T0 + CST_START_DELAY_MS + M(1), m.reminder_ms);
+}
+
+/* INK-63 : après 60 min, l'appui suivant remet tout à 00:00. */
+static void test_INK_63_after_last_interval_back_to_zero(void)
+{
+    m.state = STATE_LINKED_STARTING;
+    m.interval_ms = CST_REMINDER_MAX_MS;
+    m.total_ms = 2 * CST_REMINDER_MAX_MS;
+    m.limit_ms = T0 + S(3);
+    press(KEV_REMINDER, T0);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+    TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+}
+
+/* INK-63, INK-64 : G+ ou G− sortent du réglage lié ; R suit la règle normale. */
+static void test_INK_63_INK_64_G_leaves_linked_setting(void)
+{
+    tap(KEV_REMINDER, T0);
+    tap(KEV_REMINDER, T0 + S(1)); /* rappel 2:00, globale 4:00 */
+    int64_t reminder = m.interval_ms;
+    press(KEV_TOTAL_DOWN, T0 + S(2));
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    release(T0 + S(2));
+    TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
+    TEST_ASSERT_TRUE(m.interval_ms < m.total_ms); /* PLG-04 */
+    TEST_ASSERT_TRUE(m.interval_ms <= reminder);
+    /* R : règle normale, la globale ne bouge plus (INK-64). */
+    int64_t total = m.total_ms;
+    int64_t interval = m.interval_ms;
+    tap(KEV_REMINDER, T0 + S(3));
+    TEST_ASSERT_EQUAL_INT64(total, m.total_ms);
+    TEST_ASSERT_EQUAL_INT64(adjust_next_reminder(interval, total),
+                            m.interval_ms);
+}
+
+/*
+ * INK-63 : une seule porte d'entrée, l'état ZÉRO. Depuis RÉGLAGE, même avec
+ * les deux valeurs revenues à 00:00 (G+ puis G− sans relâcher), R ne lie rien.
+ */
+static void test_INK_63_no_linked_entry_from_setting_at_zero(void)
+{
+    press(KEV_TOTAL_UP, T0);
+    press(KEV_TOTAL_DOWN, T0 + 100);
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+    press(KEV_REMINDER, T0 + 200);
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+    TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+}
+
+/* INK-63 : pas non plus depuis DÉMARRAGE, ni pendant un décompte. */
+static void test_INK_63_no_linked_entry_elsewhere(void)
+{
+    fixture_starting(&m, T0, M(10), 0);
+    press(KEV_REMINDER, T0 + 100);
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(M(10), m.total_ms);
+    TEST_ASSERT_EQUAL_INT64(adjust_next_reminder(0, M(10)), m.interval_ms);
+
+    int64_t start = start_countdown(M(10), 0);
+    press(KEV_REMINDER, start + S(1));
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(M(10) - S(1), m.total_ms);
+}
+
+/* INK-64, PLG-04 : la liste du rappel s'arrête sous la globale. */
+static void test_INK_64_reminder_list_stops_below_total(void)
+{
+    fixture_setting(&m, M(2), 0);
+    for (int i = 0; i < 20; i++) {
+        press(KEV_REMINDER, T0 + i);
+        TEST_ASSERT_TRUE(m.interval_ms < M(2));
+    }
+    TEST_ASSERT_EQUAL_INT64(M(2), m.total_ms);
+}
+
+/* PLG-04, REG-05 : la globale qui descend entraîne le rappel. */
+static void test_REG_05_total_down_lowers_reminder(void)
+{
+    fixture_setting(&m, M(60), M(30));
+    m.state = STATE_SETTING;
+    press(KEV_TOTAL_DOWN, T0);
+    TEST_ASSERT_TRUE(m.interval_ms < m.total_ms);
+    while (m.total_ms > 0) {
+        press_n(KEV_TOTAL_DOWN, T0, 3);
+        TEST_ASSERT_TRUE(m.interval_ms == 0 || m.interval_ms < m.total_ms);
+    }
+    TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+}
+
+/* ERR-06, PLG-01, PLG-02 : valeurs bornées. */
+static void test_ERR_06_bounded_values(void)
+{
+    fixture_setting(&m, H(24), 0);
+    press(KEV_TOTAL_UP, T0);
+    TEST_ASSERT_EQUAL_INT64(CST_TOTAL_MAX_MS, m.total_ms);
+    for (int i = 0; i < 30; i++) {
+        press(KEV_REMINDER, T0 + i);
+        TEST_ASSERT_TRUE(m.interval_ms <= CST_REMINDER_MAX_MS);
+    }
+}
+
+/* ---- Suspension du décompte par un réglage (MOD-05, MOD-06) ------------- */
+
+/*
+ * MOD-05, DEM-06, INK-62 : un réglage pendant le décompte le suspend ; la
+ * valeur de départ est le temps restant (REG-01) ; le temps du réglage ne
+ * compte pas ; le décompte reprend à la fin du délai, de la valeur réglée.
+ */
+static void test_ETA_31_MOD_01_MOD_05_DEM_06_adjust_suspends_then_resumes(void)
+{
+    int64_t start = start_countdown(M(10), 0);
+    int64_t t = start + S(5); /* encore en précis (INK-65) */
+    press(KEV_TOTAL_UP, t);
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_TRUE(m.suspended);
+    int64_t value = adjust_total(M(10) - S(5), ADJUST_UP, 0);
+    TEST_ASSERT_EQUAL_INT64(value, m.total_ms);
+
+    /* Le réglage dure : rien ne s'écoule (jauge masquée, valeur figée). */
+    look(t + S(20));
+    TEST_ASSERT_EQUAL_INT64(value, view.total_ms);
+    TEST_ASSERT_FALSE(view.gauge_shown);
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE, ktimer_advance(&m, t + M(30)));
+
+    int64_t released = t + M(30);
+    release(released);
+    TEST_ASSERT_EQUAL(STATE_STARTING, m.state); /* DEM-06 */
+    look(released + S(1));
+    TEST_ASSERT_TRUE(view.gauge_shown);
+    TEST_ASSERT_EQUAL_INT64(value, view.total_ms);
+    int64_t resume = released + CST_START_DELAY_MS;
+    ktimer_advance(&m, resume);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+    TEST_ASSERT_FALSE(m.suspended);
+    TEST_ASSERT_EQUAL_INT64(resume + value, m.end_ms);
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_END_RING,
+                             ktimer_advance(&m, resume + value));
+}
+
+/* ETA-18, ACQ-01 : ramener la globale à zéro en décompte arrête tout. */
+static void test_ETA_18_ACQ_01_total_to_zero_stops_all(void)
+{
+    int64_t start = start_countdown(S(5), 0);
+    int64_t t = start + S(1);
+    press(KEV_TOTAL_DOWN, t);
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+    release(t + 100);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    TEST_ASSERT_FALSE(m.suspended);
+    TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE, ktimer_advance(&m, t + H(1)));
+}
+
+/*
+ * MOD-06, ECH-05 : le rappel modifié pendant un décompte remplace
+ * l'intervalle ; sa prochaine échéance tombe un intervalle après la reprise.
+ */
+static void test_MOD_06_reminder_restarts_from_resume(void)
+{
+    int64_t start = start_countdown(M(30), M(5));
+    int64_t t = start + S(5);
+    press(KEV_REMINDER, t); /* rappel précis : règle tout de suite (INK-73) */
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    int64_t interval = m.interval_ms;
+    TEST_ASSERT_EQUAL_INT64(adjust_next_reminder(M(5), M(30) - S(5)),
+                            interval);
+    release(t + S(2));
+    int64_t resume = t + S(2) + CST_START_DELAY_MS;
+    ktimer_advance(&m, resume);
+    TEST_ASSERT_EQUAL_INT64(resume + interval, m.reminder_ms);
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_REMINDER_RING,
+                             ktimer_advance(&m, resume + interval));
+}
+
+/* MOD-05 : la suspension compte aussi pour un rappel non modifié. */
+static void test_MOD_05_reminder_also_waits_for_resume(void)
+{
+    int64_t start = start_countdown(M(30), M(5));
+    int64_t t = start + S(5);
+    press(KEV_TOTAL_UP, t);
+    TEST_ASSERT_EQUAL_INT64(M(5), m.interval_ms);
+    ktimer_advance(&m, start + M(6));
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state); /* rien n'a sonné */
+    release(start + M(6));
+    int64_t resume = start + M(6) + CST_START_DELAY_MS;
+    ktimer_advance(&m, resume);
+    TEST_ASSERT_EQUAL_INT64(resume + M(5), m.reminder_ms);
+}
+
+/* ECH-07 : une relance qui tomberait à la fin ou après met le rappel à zéro. */
+static void test_ECH_07_reminder_restart_beyond_end_goes_to_zero(void)
+{
+    int64_t start = start_countdown(M(10), M(4));
+    ktimer_advance(&m, start + M(4));
+    TEST_ASSERT_EQUAL(STATE_REMINDER, m.state);
+    press(KEV_ACKNOWLEDGE, start + M(7)); /* prochain à 11 min > 10 min */
+    TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+    TEST_ASSERT_EQUAL_INT64(KTIMER_NEVER, m.reminder_ms);
+    look(start + M(8));
+    TEST_ASSERT_EQUAL(REMINDER_OFF, view.reminder);
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_END_RING,
+                             ktimer_advance(&m, start + M(10)));
+}
+
+/* ECH-07 aussi à la reprise : la globale a raccourci sous le rappel. */
+static void test_ECH_07_resume_with_reminder_beyond_end(void)
+{
+    int64_t start = start_countdown(M(30), M(10));
+    int64_t t = start + S(5);
+    press(KEV_TOTAL_DOWN, t);
+    m.total_ms = M(10); /* globale ramenée à 10 min, rappel inchangé */
+    release(t + 100);
+    ktimer_advance(&m, t + 100 + CST_START_DELAY_MS);
+    TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+    look(t + M(1));
+    TEST_ASSERT_EQUAL(REMINDER_OFF, view.reminder);
+}
+
+/* ---- Révélation (INK-14, INK-15, INK-65, INK-73) ------------------------ */
+
+/*
+ * INK-73, INK-14 : sur une globale en niveau partiel, le premier cran montre
+ * les secondes sans régler, sans suspendre le décompte.
+ */
+static void test_INK_14_INK_73_reveal_does_not_adjust_nor_suspend(void)
+{
+    int64_t start = start_countdown(H(1), 0);
+    int64_t t = start + M(1);
+    ktimer_advance(&m, t);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN, m.state);
+    look(t);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+    int64_t end = m.end_ms;
+    press(KEV_TOTAL_UP, t);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+    TEST_ASSERT_FALSE(m.suspended);
+    TEST_ASSERT_EQUAL_INT64(end, m.end_ms);
+    look(t + S(3)); /* tenu : en précis, sans limite */
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+}
+
+/* INK-15 : les répétitions de la révélation, molette tenue, ne règlent pas. */
+static void test_INK_15_repeats_of_reveal_do_not_adjust(void)
+{
+    int64_t start = start_countdown(H(1), 0);
+    int64_t t = start + M(1);
+    ktimer_advance(&m, t);
+    press(KEV_TOTAL_UP, t);
+    ktimer_t before = m;
+    for (uint32_t i = 1; i < 6; i++) {
+        press_n(KEV_TOTAL_UP, t + (int64_t)i * 150, i);
+    }
+    TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
+    /* Un nouvel appui (répétition 0) règle, et suspend (INK-73). */
+    release(t + S(1));
+    press(KEV_TOTAL_UP, t + S(2));
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_TRUE(m.suspended);
+}
+
+/* INK-65, INK-61 : 15 s de précis depuis le relâchement, puis le niveau. */
+static void test_INK_65_precise_15_s_after_reveal_release(void)
+{
+    int64_t start = start_countdown(H(1), 0);
+    int64_t t = start + M(1);
+    ktimer_advance(&m, t);
+    press(KEV_TOTAL_UP, t);
+    TEST_ASSERT_EQUAL_INT64(KTIMER_NEVER, m.precise_until_ms); /* tenu */
+    int64_t released = t + S(7);
+    release(released);
+    TEST_ASSERT_EQUAL_INT64(released + CST_PRECISE_DISPLAY_MS,
+                            m.precise_until_ms);
+    TEST_ASSERT_EQUAL(15 * SECOND_MS, CST_PRECISE_DISPLAY_MS);
+    ktimer_advance(&m, released + CST_PRECISE_DISPLAY_MS - 1);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+    look(released + CST_PRECISE_DISPLAY_MS - 1);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    TEST_ASSERT_EQUAL_INT64(released + CST_PRECISE_DISPLAY_MS,
+                            ktimer_next_wakeup(
+                                &m, released + CST_PRECISE_DISPLAY_MS - 1));
+    ktimer_advance(&m, released + CST_PRECISE_DISPLAY_MS);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN, m.state);
+    look(released + CST_PRECISE_DISPLAY_MS);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
+}
+
+/* INK-73 : un rappel sans temps restant (arrêt) se règle au premier appui. */
+static void test_INK_73_R_with_reminder_off_adjusts_at_once(void)
+{
+    int64_t start = start_countdown(H(1), 0);
+    int64_t t = start + M(1);
+    ktimer_advance(&m, t);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN, m.state);
+    press(KEV_REMINDER, t);
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_TRUE(m.suspended);
+}
+
+/* INK-73 : R sur un rappel en niveau partiel le révèle d'abord. */
+static void test_INK_73_R_with_partial_reminder_reveals(void)
+{
+    int64_t start = start_countdown(H(1), M(15));
+    int64_t t = start + M(1);
+    ktimer_advance(&m, t);
+    look(t);
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.reminder_level);
+    press(KEV_REMINDER, t);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+    TEST_ASSERT_EQUAL_INT64(M(15), m.interval_ms);
+    TEST_ASSERT_FALSE(m.suspended);
+}
+
+/* INK-73 : globale précise (moins de 2 min) : le premier appui règle. */
+static void test_INK_73_precise_total_adjusts_at_once(void)
+{
+    int64_t start = start_countdown(S(90), 0);
+    int64_t t = start + S(20);
+    ktimer_advance(&m, t);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN, m.state);
+    press(KEV_TOTAL_DOWN, t);
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+}
+
+/* ---- Fin, rappel, acquittement ------------------------------------------ */
+
+/* ETA-17, ECH-02 : sonnerie de fin, alerte de fin, « 00:00 » (étape 4 : DÉPASSEMENT). */
 static void test_ETA_17_ECH_02_ETA_07_end_of_countdown(void)
 {
     int64_t start_value = start_countdown(M(1), 0);
@@ -221,46 +616,27 @@ static void test_ETA_17_ECH_02_ETA_07_end_of_countdown(void)
                              ktimer_advance(&m, start_value + M(2)));
 }
 
-/* ETA-18, ACQ-01 : globale ramenée à zéro en décompte, tout est acquitté. */
-static void test_ETA_18_ACQ_01_total_to_zero_stops_all(void)
-{
-    int64_t start_value = start_countdown(M(10), M(1));
-    ktimer_advance(&m, start_value + M(1));
-    TEST_ASSERT_TRUE(m.reminder_alert);
-    ktimer_set_total(&m, start_value + M(1) + S(5), 0);
-    TEST_ASSERT_EQUAL(STATE_IDLE, m.state);
-    TEST_ASSERT_FALSE(m.reminder_alert);
-    TEST_ASSERT_FALSE(m.end_alert);
-}
-
-/* ETA-19, ACQ-04 : le bouton acquitte la fin et renvoie en Veille. */
+/* ETA-19, ACQ-04 : le bouton acquitte la fin et ramène à ZÉRO. */
 static void test_ETA_19_ACQ_04_acknowledge_end(void)
 {
     int64_t start_value = start_countdown(M(1), 0);
     ktimer_advance(&m, start_value + M(1));
-    ktimer_acknowledge(&m, start_value + M(1) + S(3));
-    TEST_ASSERT_EQUAL(STATE_IDLE, m.state);
+    press(KEV_ACKNOWLEDGE, start_value + M(1) + S(3));
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
     TEST_ASSERT_FALSE(m.end_alert);
 }
 
-/* ETA-20, OUV-07 : en Terminé, régler acquitte la fin et commence un réglage. */
+/* ETA-20, OUV-07 : en Terminé, régler acquitte la fin et repart de zéro. */
 static void test_ETA_20_OUV_07_adjust_when_finished(void)
 {
     int64_t start_value = start_countdown(M(1), 0);
     ktimer_advance(&m, start_value + M(1));
-    ktimer_set_total(&m, start_value + M(1) + S(2), S(5));
-    TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
-    TEST_ASSERT_FALSE(m.end_alert);
-    TEST_ASSERT_EQUAL_INT64(S(5), m.total_ms);
-}
-
-static void test_ETA_20_OUV_07_reminder_when_finished(void)
-{
-    int64_t start_value = start_countdown(M(1), 0);
-    ktimer_advance(&m, start_value + M(1));
-    ktimer_set_reminder(&m, start_value + M(1) + S(2), M(1));
+    int64_t t = start_value + M(1) + S(2);
+    press(KEV_TOTAL_UP, t);
     TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
     TEST_ASSERT_FALSE(m.end_alert);
+    TEST_ASSERT_EQUAL_INT64(adjust_total(0, ADJUST_UP, 0), m.total_ms);
+    TEST_ASSERT_FALSE(m.suspended);
 }
 
 /* ETA-21, ERR-03 : alerte de fin abandonnée après CST-10. */
@@ -278,8 +654,6 @@ static void test_ETA_21_ERR_03_end_alert_gives_up(void)
     TEST_ASSERT_FALSE(m.end_alert);
 }
 
-/* ---- Échéances ---------------------------------------------------------- */
-
 /* ECH-01, ETA-15 : sonnerie de rappel une fois, puis alerte persistante. */
 static void test_ECH_01_ETA_15_reminder_deadline(void)
 {
@@ -288,10 +662,25 @@ static void test_ECH_01_ETA_15_reminder_deadline(void)
                              ktimer_advance(&m, start_value + M(5) - 1));
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_REMINDER_RING,
                              ktimer_advance(&m, start_value + M(5)));
-    TEST_ASSERT_EQUAL(STATE_RUNNING, m.state);
+    TEST_ASSERT_EQUAL(STATE_REMINDER, m.state);
     look(start_value + M(6));
     TEST_ASSERT_TRUE(view.reminder_alert);
     TEST_ASSERT_EQUAL(REMINDER_ALERT, view.reminder);
+}
+
+/* L'échéance du rappel pendant le temps précis mène à RAPPEL PRÉCIS. */
+static void test_ECH_01_reminder_deadline_during_precise_time(void)
+{
+    int64_t start_value = start_countdown(M(30), M(5));
+    m.interval_ms = S(10); /* échéance dans les 15 s de précis du départ */
+    m.reminder_ms = start_value + S(10);
+    ktimer_advance(&m, start_value + S(10));
+    TEST_ASSERT_EQUAL(STATE_REMINDER_PRECISE, m.state);
+    /* Le temps précis continue jusqu'au même instant. */
+    ktimer_advance(&m, start_value + CST_PRECISE_DISPLAY_MS - 1);
+    TEST_ASSERT_EQUAL(STATE_REMINDER_PRECISE, m.state);
+    ktimer_advance(&m, start_value + CST_PRECISE_DISPLAY_MS);
+    TEST_ASSERT_EQUAL(STATE_REMINDER, m.state);
 }
 
 /* ECH-06, ERR-02 : pas de relance ni de nouvelle sonnerie sans acquittement. */
@@ -303,7 +692,7 @@ static void test_ECH_06_ERR_02_no_restart_without_ack(void)
         TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE,
                                  ktimer_advance(&m, start_value + M(i)));
     }
-    TEST_ASSERT_TRUE(m.reminder_alert);
+    TEST_ASSERT_EQUAL(STATE_REMINDER, m.state);
 }
 
 /* ECH-05, ETA-16 : le rappel repart de l'acquittement. */
@@ -312,40 +701,41 @@ static void test_ECH_05_ETA_16_reminder_restarts_from_ack(void)
     int64_t start_value = start_countdown(M(30), M(5));
     ktimer_advance(&m, start_value + M(5));
     int64_t ack = start_value + M(5) + S(47);
-    ktimer_acknowledge(&m, ack);
-    TEST_ASSERT_FALSE(m.reminder_alert);
+    press(KEV_ACKNOWLEDGE, ack);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN, m.state);
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE,
                              ktimer_advance(&m, ack + M(5) - 1));
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_REMINDER_RING,
                              ktimer_advance(&m, ack + M(5)));
 }
 
-/* ECH-03, ECH-04, ERR-02 : la fin sonne même avec une alerte de rappel ;
- * elle éteint l'alerte de rappel et arrête le rappel. */
+/* RAPPEL PRÉCIS : A ramène en DÉCOMPTE PRÉCIS, le temps précis continue. */
+static void test_ACQ_04_acknowledge_in_precise_reminder(void)
+{
+    int64_t start_value = start_countdown(M(30), M(5));
+    m.reminder_ms = start_value + S(10);
+    ktimer_advance(&m, start_value + S(10));
+    TEST_ASSERT_EQUAL(STATE_REMINDER_PRECISE, m.state);
+    press(KEV_ACKNOWLEDGE, start_value + S(12));
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+    TEST_ASSERT_EQUAL_INT64(start_value + CST_PRECISE_DISPLAY_MS,
+                            m.precise_until_ms);
+    TEST_ASSERT_EQUAL_INT64(start_value + S(12) + M(5), m.reminder_ms);
+}
+
+/* ECH-03, ECH-04, ERR-02 : la fin sonne même avec une alerte de rappel. */
 static void test_ECH_03_ECH_04_end_during_reminder_alert(void)
 {
     int64_t start_value = start_countdown(M(10), M(3));
     ktimer_advance(&m, start_value + M(3));
-    TEST_ASSERT_TRUE(m.reminder_alert);
+    TEST_ASSERT_EQUAL(STATE_REMINDER, m.state);
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_END_RING,
                              ktimer_advance(&m, start_value + M(10)));
     TEST_ASSERT_EQUAL(STATE_FINISHED, m.state);
-    TEST_ASSERT_FALSE(m.reminder_alert);
     TEST_ASSERT_TRUE(m.end_alert);
     look(start_value + M(10));
     TEST_ASSERT_EQUAL(REMINDER_OFF, view.reminder);
-}
-
-/* ECH-07 : rappel suivant après la fin : plus d'échéance de rappel. */
-static void test_ECH_07_reminder_after_end(void)
-{
-    int64_t start_value = start_countdown(M(10), M(4));
-    ktimer_advance(&m, start_value + M(4));
-    ktimer_acknowledge(&m, start_value + M(7)); /* prochain à 11 min > 10 min */
-    look(start_value + M(8));
-    TEST_ASSERT_EQUAL(REMINDER_SPENT, view.reminder);
-    TEST_ASSERT_EQUAL_UINT32(SIGNAL_END_RING,
-                             ktimer_advance(&m, start_value + M(11)));
+    TEST_ASSERT_FALSE(view.reminder_alert);
 }
 
 /* ECH-08 : échéances simultanées : seule la globale sonne. */
@@ -353,7 +743,8 @@ static void test_ECH_08_simultaneous_deadlines(void)
 {
     int64_t start_value = start_countdown(M(10), M(5));
     ktimer_advance(&m, start_value + M(5));
-    ktimer_acknowledge(&m, start_value + M(5)); /* prochain rappel à 10 min */
+    m.state = STATE_COUNTDOWN;
+    m.reminder_ms = start_value + M(10);
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_END_RING,
                              ktimer_advance(&m, start_value + M(10)));
 }
@@ -366,112 +757,79 @@ static void test_ECH_08_late_wakeup_after_both_deadlines(void)
                              ktimer_advance(&m, start_value + M(12)));
 }
 
-/* ---- Modifications en cours de décompte --------------------------------- */
-
-/* MOD-01, MOD-03 : la globale modifie le temps restant ; pas de redémarrage. */
-static void test_MOD_01_MOD_03_change_total(void)
+/*
+ * ACQ-03, INK-73 : régler la globale pendant l'alerte du rappel (globale en
+ * précis) l'acquitte, suspend le décompte, et le rappel repart de la reprise.
+ */
+static void test_ACQ_03_INK_73_adjust_during_reminder_alert(void)
 {
-    int64_t start_value = start_countdown(M(30), 0);
-    ktimer_set_total(&m, start_value + M(10), M(25));
-    TEST_ASSERT_EQUAL(STATE_RUNNING, m.state);
-    look(start_value + M(10));
-    TEST_ASSERT_EQUAL_INT64(M(25), view.total_ms);
-    TEST_ASSERT_EQUAL_UINT32(SIGNAL_END_RING,
-                             ktimer_advance(&m, start_value + M(35)));
+    int64_t start_value = start_countdown(M(3), M(1));
+    ktimer_advance(&m, start_value + M(1));
+    TEST_ASSERT_EQUAL(STATE_REMINDER, m.state);
+    int64_t t = start_value + M(1) + S(2);
+    look(t);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
+    press(KEV_TOTAL_UP, t);
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_TRUE(m.suspended);
+    look(t);
+    TEST_ASSERT_FALSE(view.reminder_alert);
+    release(t + S(1));
+    int64_t resume = t + S(1) + CST_START_DELAY_MS;
+    ktimer_advance(&m, resume);
+    TEST_ASSERT_EQUAL_INT64(resume + M(1), m.reminder_ms);
 }
 
-/* Raccourcir la globale sous le prochain rappel : ECH-07 s'applique. */
-static void test_MOD_01_ECH_07_shorten_below_reminder(void)
-{
-    int64_t start_value = start_countdown(M(30), M(10));
-    ktimer_set_total(&m, start_value + M(2), M(5));
-    look(start_value + M(3));
-    TEST_ASSERT_EQUAL(REMINDER_SPENT, view.reminder);
-    /* Rallonger rend le rappel à nouveau possible. */
-    ktimer_set_total(&m, start_value + M(3), M(20));
-    look(start_value + M(4));
-    TEST_ASSERT_EQUAL(REMINDER_RUNNING, view.reminder);
-    TEST_ASSERT_EQUAL_INT64(M(6), view.reminder_ms);
-}
-
-/* MOD-02 (lecture retenue pour OUV-02) : nouvel intervalle depuis maintenant. */
-static void test_MOD_02_OUV_02_change_reminder(void)
-{
-    int64_t start_value = start_countdown(M(30), M(5));
-    ktimer_set_reminder(&m, start_value + M(2), M(10));
-    look(start_value + M(2));
-    TEST_ASSERT_EQUAL_INT64(M(10), view.reminder_ms);
-    TEST_ASSERT_EQUAL_UINT32(SIGNAL_REMINDER_RING,
-                             ktimer_advance(&m, start_value + M(12)));
-}
-
-/* ACQ-02 : rappel ramené à zéro : acquitte et désactive. */
-static void test_ACQ_02_reminder_to_zero(void)
+/* INK-73 : en RAPPEL, G± sur une globale en partiel ne fait que révéler. */
+static void test_INK_73_reveal_during_reminder_alert(void)
 {
     int64_t start_value = start_countdown(M(30), M(5));
     ktimer_advance(&m, start_value + M(5));
-    ktimer_set_reminder(&m, start_value + M(6), 0);
-    TEST_ASSERT_FALSE(m.reminder_alert);
-    look(start_value + M(6));
+    TEST_ASSERT_EQUAL(STATE_REMINDER, m.state);
+    press(KEV_TOTAL_UP, start_value + M(5) + S(2));
+    TEST_ASSERT_EQUAL(STATE_REMINDER_PRECISE, m.state);
+    TEST_ASSERT_FALSE(m.suspended);
+    look(start_value + M(5) + S(3));
+    TEST_ASSERT_TRUE(view.reminder_alert); /* pas acquittée */
+    release(start_value + M(5) + S(4));
+    ktimer_advance(&m, start_value + M(5) + S(4) + CST_PRECISE_DISPLAY_MS);
+    TEST_ASSERT_EQUAL(STATE_REMINDER, m.state);
+}
+
+/* ACQ-02, MOD-04 : le rappel ramené à zéro en décompte, puis réactivé. */
+static void test_ACQ_02_MOD_04_reminder_to_zero_then_reactivated(void)
+{
+    int64_t start = start_countdown(M(30), M(5));
+    int64_t t = start + S(2);
+    int guard = 0;
+    while (m.state != STATE_SETTING || m.interval_ms != 0) {
+        press(KEV_REMINDER, t);
+        TEST_ASSERT_TRUE(++guard < 40);
+    }
+    release(t + 100);
+    int64_t resume = t + 100 + CST_START_DELAY_MS;
+    ktimer_advance(&m, resume);
+    look(resume);
     TEST_ASSERT_EQUAL(REMINDER_OFF, view.reminder);
-    for (int i = 7; i < 30; i++) {
-        TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE,
-                                 ktimer_advance(&m, start_value + M(i)));
+    for (int i = 1; i < 30; i++) {
+        TEST_ASSERT_EQUAL_UINT32(
+            SIGNAL_NONE, ktimer_advance(&m, resume + M(i)) &
+                             SIGNAL_REMINDER_RING);
     }
 }
 
-/* ACQ-03, OUV-01 : modifier le rappel pendant son alerte vaut acquittement. */
-static void test_ACQ_03_OUV_01_change_acknowledges(void)
-{
-    int64_t start_value = start_countdown(M(30), M(5));
-    ktimer_advance(&m, start_value + M(5));
-    ktimer_set_reminder(&m, start_value + M(6), M(2));
-    TEST_ASSERT_FALSE(m.reminder_alert);
-    TEST_ASSERT_EQUAL_UINT32(SIGNAL_REMINDER_RING,
-                             ktimer_advance(&m, start_value + M(8)));
-}
-
-/* Modifier la globale n'acquitte pas l'alerte de rappel (autre minuterie). */
-static void test_ACQ_03_total_does_not_acknowledge_reminder(void)
-{
-    int64_t start_value = start_countdown(M(30), M(5));
-    ktimer_advance(&m, start_value + M(5));
-    ktimer_set_total(&m, start_value + M(6), M(20));
-    TEST_ASSERT_TRUE(m.reminder_alert);
-}
-
-/* MOD-04, OUV-08 : après ACQ-02, on peut réactiver le rappel. */
-static void test_MOD_04_OUV_08_reactivate_reminder(void)
-{
-    int64_t start_value = start_countdown(M(30), M(5));
-    ktimer_set_reminder(&m, start_value + M(1), 0);
-    ktimer_set_reminder(&m, start_value + M(2), M(1));
-    TEST_ASSERT_EQUAL_UINT32(SIGNAL_REMINDER_RING,
-                             ktimer_advance(&m, start_value + M(3)));
-}
-
-/* ---- Acquittement par le bouton ----------------------------------------- */
-
-/* ACQ-05, ERR-04 : appui sans échéance en attente : aucun effet. */
+/* ACQ-05, ERR-04 : A sans échéance en attente n'a aucun effet. */
 static void test_ACQ_05_ERR_04_push_without_deadline(void)
 {
-    ktimer_acknowledge(&m, T0);
-    TEST_ASSERT_EQUAL(STATE_IDLE, m.state);
+    ktimer_t before = m;
+    press(KEV_ACKNOWLEDGE, T0);
+    TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
 
     int64_t start_value = start_countdown(M(30), M(5));
-    ktimer_t before = m;
-    ktimer_acknowledge(&m, start_value + M(1));
+    ktimer_advance(&m, start_value + M(1));
+    before = m;
+    press(KEV_ACKNOWLEDGE, start_value + M(1));
     TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
-}
-
-/* ERR-06 : au-delà des plages, la valeur reste bornée. */
-static void test_ERR_06_bounded_values(void)
-{
-    ktimer_set_total(&m, T0, H(30));
-    TEST_ASSERT_EQUAL_INT64(CST_TOTAL_MAX_MS, m.total_ms);
-    ktimer_set_reminder(&m, T0, H(3));
-    TEST_ASSERT_EQUAL_INT64(H(1), m.interval_ms);
-    TEST_ASSERT_EQUAL_INT64(CST_REMINDER_MAX_MS, m.interval_ms);
 }
 
 /* PLG-01 : 24 h décomptées à la milliseconde près. */
@@ -599,7 +957,7 @@ static void test_INK_04_INK_17_precise_reminder_wakes_on_its_own_seconds(void)
 {
     int64_t start_value = start_countdown(M(3), M(1));
     ktimer_advance(&m, start_value + M(1));
-    ktimer_acknowledge(&m, start_value + M(1) + 500);
+    press(KEV_ACKNOWLEDGE, start_value + M(1) + 500);
     int64_t t = start_value + M(1) + S(1); /* globale 1:59 */
     look(t);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
@@ -609,55 +967,50 @@ static void test_INK_04_INK_17_precise_reminder_wakes_on_its_own_seconds(void)
 }
 
 /*
- * INK-06 : niveaux partiels seulement en Décompte. Réglage, Démarrage
- * imminent et Terminé sont en précis ; un rappel à l'arrêt, consommé
- * (ECH-07) ou en alerte n'a pas de niveau partiel.
+ * INK-06 : niveaux partiels seulement en décompte. Réglage, Démarrage et
+ * Dépassement sont en précis ; un rappel à l'arrêt ou en alerte n'a pas de
+ * niveau partiel.
  */
 static void test_INK_06_levels_only_in_countdown(void)
 {
-    ktimer_set_reminder(&m, T0, M(30));
+    fixture_setting(&m, H(1), M(30));
     look(T0);
     TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
-    ktimer_set_total(&m, T0, H(1));
+    fixture_starting(&m, T0, H(1), M(30));
     look(T0 + S(1));
     TEST_ASSERT_EQUAL(STATE_STARTING, view.state);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
 
-    /* Rappel en alerte, puis rappel à l'arrêt, globale en minute. */
+    /* Rappel en alerte, globale en minute. */
     int64_t start_value = T0 + CST_START_DELAY_MS;
     ktimer_advance(&m, start_value + M(30));
     look(start_value + M(30) + S(1));
     TEST_ASSERT_EQUAL(REMINDER_ALERT, view.reminder);
     TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
-    ktimer_set_reminder(&m, start_value + M(31), 0);
-    look(start_value + M(31) + CST_FULL_DISPLAY_AFTER_ADJUST_MS);
+
+    /* Rappel à l'arrêt, globale en minute. */
+    m.state = STATE_COUNTDOWN;
+    m.interval_ms = 0;
+    look(start_value + M(31));
     TEST_ASSERT_EQUAL(REMINDER_OFF, view.reminder);
     TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
 
-    /* Rappel consommé : prochaine échéance après la fin. */
-    ktimer_init(&m);
-    start_value = start_countdown(M(30), M(20));
-    ktimer_advance(&m, start_value + M(20));
-    ktimer_acknowledge(&m, start_value + M(20));
-    look(start_value + M(21));
-    TEST_ASSERT_EQUAL(REMINDER_SPENT, view.reminder);
-    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
-
-    /* Terminé. */
-    ktimer_advance(&m, start_value + M(30));
-    look(start_value + M(30) + S(1));
+    /* Fin. */
+    ktimer_advance(&m, start_value + H(1));
+    look(start_value + H(1) + S(1));
     TEST_ASSERT_EQUAL(STATE_FINISHED, view.state);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
 }
 
 /*
- * INK-10, INK-13 : précis sur les deux minuteries pendant les 15 premières
- * secondes du décompte, puis chaque minuterie reprend son niveau.
+ * INK-10, INK-13, INK-65 : précis sur les deux minuteries pendant les 15
+ * premières secondes du décompte, puis chaque minuterie reprend son niveau.
  */
 static void test_INK_10_INK_13_precise_at_start_then_level(void)
 {
@@ -665,63 +1018,34 @@ static void test_INK_10_INK_13_precise_at_start_then_level(void)
     look(start_value);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
-    look(start_value + CST_FULL_DISPLAY_AT_START_MS - 1);
+    look(start_value + CST_PRECISE_DISPLAY_MS - 1);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
-    look(start_value + CST_FULL_DISPLAY_AT_START_MS);
+    look(start_value + CST_PRECISE_DISPLAY_MS);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN, view.state);
     TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
     TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.reminder_level);
     /* Réveil pour reprendre le niveau. */
-    TEST_ASSERT_EQUAL_INT64(start_value + CST_FULL_DISPLAY_AT_START_MS,
-                            ktimer_next_wakeup(
-                                &m, start_value + CST_FULL_DISPLAY_AT_START_MS -
-                                        1));
+    TEST_ASSERT_EQUAL_INT64(
+        start_value + CST_PRECISE_DISPLAY_MS,
+        ktimer_next_wakeup(&m, start_value + CST_PRECISE_DISPLAY_MS - 1));
 }
 
-/* INK-13 : montrer les secondes sans régler, puis retour au niveau. */
-static void test_INK_13_reveal_without_adjusting(void)
+/* INK-65 : 15 s de précis aussi après une reprise (réglage en décompte). */
+static void test_INK_65_precise_15_s_after_resume(void)
 {
-    int64_t start_value = start_countdown(H(1), 0);
-    int64_t t = start_value + M(1);
-    look(t);
-    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
-    int64_t end = m.end_ms;
-    ktimer_reveal(&m, t);
-    look(t);
+    int64_t start = start_countdown(H(1), 0);
+    int64_t t = start + M(1);
+    ktimer_advance(&m, t);
+    press(KEV_REMINDER, t); /* rappel sans temps restant : règle (INK-73) */
+    release(t + S(1));
+    int64_t resume = t + S(1) + CST_START_DELAY_MS;
+    ktimer_advance(&m, resume);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+    look(resume + CST_PRECISE_DISPLAY_MS - 1);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
-    TEST_ASSERT_EQUAL_INT64(end, m.end_ms);
-    look(t + CST_FULL_DISPLAY_AFTER_ADJUST_MS);
+    look(resume + CST_PRECISE_DISPLAY_MS);
     TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
-}
-
-/*
- * INK-13 : après un réglage pendant le décompte, les secondes, puis retour
- * au niveau à la fin du délai, avec un réveil pour cela.
- */
-static void test_INK_13_back_to_level_after_adjust(void)
-{
-    int64_t start_value = start_countdown(H(1), 0);
-    int64_t t = start_value + M(1);
-    look(t);
-    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
-    ktimer_set_total(&m, t, M(62));
-    look(t);
-    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
-    /* Réveil chaque seconde, puis retour au niveau. */
-    TEST_ASSERT_EQUAL_INT64(t + S(1), ktimer_next_wakeup(&m, t + 1));
-    TEST_ASSERT_EQUAL_INT64(t + CST_FULL_DISPLAY_AFTER_ADJUST_MS,
-                            ktimer_next_wakeup(
-                                &m, t + CST_FULL_DISPLAY_AFTER_ADJUST_MS - 1));
-    look(t + CST_FULL_DISPLAY_AFTER_ADJUST_MS);
-    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
-    /* Pareil pour un réglage du rappel. */
-    ktimer_set_reminder(&m, t + S(20), M(15));
-    look(t + S(20));
-    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
-    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
-    look(t + S(20) + CST_FULL_DISPLAY_AFTER_ADJUST_MS);
-    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
-    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.reminder_level);
 }
 
 /* INK-16, GEN-05 : au niveau minute, un réveil par minute au plus. */
@@ -794,12 +1118,12 @@ static void test_INK_17_each_timer_contributes(void)
     /* Rappel 4:40 « 04:4- » ; « 04:3- » à 4:39. */
     TEST_ASSERT_EQUAL_INT64(start_value + S(21),
                             ktimer_next_wakeup(&m, start_value + S(20)));
-    /* Sans rappel, seule la globale : « 58:-- » à 58:59. */
-    ktimer_set_reminder(&m, start_value + S(20), 0);
+    /* Sans rappel (ACQ-02), seule la globale : « 58:-- » à 58:59. */
+    ktimer_advance(&m, start_value + S(20));
+    m.interval_ms = 0;
+    m.reminder_ms = KTIMER_NEVER;
     TEST_ASSERT_EQUAL_INT64(start_value + M(1) + S(1),
-                            ktimer_next_wakeup(
-                                &m, start_value + S(20) +
-                                        CST_FULL_DISPLAY_AFTER_ADJUST_MS));
+                            ktimer_next_wakeup(&m, start_value + S(20)));
 }
 
 /* GEN-05 : pendant une alerte, réveil pour l'éclat de la LED (CST-06). */
@@ -818,13 +1142,178 @@ static void test_GEN_05_CST_06_wakeup_for_led_flashes(void)
     TEST_ASSERT_FALSE(view.led_flash);
 }
 
-/* ERR-08 : l'état initial est la Veille, rien n'est conservé. */
+/* ---- La table (INK-60) ---------------------------------------------------- */
+
+/* Met la minuterie dans l'état demandé, par les gestes ou la fixture. */
+static int64_t make_state_at(ktimer_state_t s)
+{
+    ktimer_init(&m);
+    switch (s) {
+    case STATE_ZERO:
+        ktimer_power_on(&m, T0);
+        return T0;
+    case STATE_SETTING:
+        press(KEV_TOTAL_UP, T0);
+        return T0 + 1;
+    case STATE_STARTING:
+        tap(KEV_TOTAL_UP, T0);
+        return T0 + 1;
+    case STATE_LINKED_SETTING:
+        press(KEV_REMINDER, T0);
+        return T0 + 1;
+    case STATE_LINKED_STARTING:
+        tap(KEV_REMINDER, T0);
+        return T0 + 1;
+    case STATE_COUNTDOWN_PRECISE:
+        return start_countdown(M(10), M(1)) + S(1);
+    case STATE_COUNTDOWN:
+        return start_countdown(M(10), M(5)) + S(20);
+    case STATE_REMINDER: {
+        int64_t start = start_countdown(M(10), M(1));
+        ktimer_advance(&m, start + M(1));
+        return start + M(1) + S(1);
+    }
+    case STATE_REMINDER_PRECISE: {
+        int64_t start = start_countdown(M(10), M(1));
+        m.reminder_ms = start + S(5);
+        ktimer_advance(&m, start + S(5));
+        return start + S(6);
+    }
+    default:
+        break;
+    }
+    TEST_FAIL_MESSAGE("état non prévu");
+    return T0;
+}
+
+static int64_t make_state(ktimer_state_t s)
+{
+    int64_t t = make_state_at(s);
+    ktimer_advance(&m, t); /* les échéances passées sont déjà traitées */
+    return t;
+}
+
+/*
+ * INK-60 : un état sans case pour un événement l'ignore. Les paires qui ont
+ * une case, d'après la table d'EINK.md, section 14 (les autres tests vérifient
+ * leur effet) ; pour les autres, la minuterie ne change pas d'un octet.
+ */
+static const unsigned HAS_ROW[STATE_COUNT][KEV_INPUT_COUNT] = {
+    /*                      G+ G− R  A  P  rel */
+    [STATE_ZERO]            = {1, 0, 1, 0, 0, 0},
+    [STATE_SETTING]         = {1, 1, 1, 0, 0, 1},
+    [STATE_STARTING]        = {1, 1, 1, 0, 0, 0},
+    [STATE_LINKED_SETTING]  = {1, 1, 0, 0, 0, 1},
+    [STATE_LINKED_STARTING] = {1, 1, 1, 0, 0, 0},
+    [STATE_COUNTDOWN_PRECISE] = {1, 1, 1, 0, 0, 1},
+    [STATE_COUNTDOWN]       = {1, 1, 1, 0, 0, 0},
+    [STATE_REMINDER]        = {1, 1, 1, 1, 0, 0},
+    [STATE_REMINDER_PRECISE] = {1, 1, 1, 1, 0, 1},
+};
+
+static void test_INK_60_pairs_without_row_have_no_effect(void)
+{
+    for (int s = 0; s <= STATE_REMINDER_PRECISE; s++) {
+        for (int e = 0; e < KEV_INPUT_COUNT; e++) {
+            if (HAS_ROW[s][e]) {
+                continue;
+            }
+            int64_t t = make_state((ktimer_state_t)s);
+            TEST_ASSERT_EQUAL_INT(s, m.state);
+            ktimer_t before = m;
+            uint32_t signals = press((ktimer_event_t)e, t);
+            char msg[64];
+            snprintf(msg, sizeof msg, "état %d, événement %d", s, e);
+            TEST_ASSERT_EQUAL_UINT32_MESSAGE(SIGNAL_NONE, signals, msg);
+            TEST_ASSERT_EQUAL_MEMORY_MESSAGE(&before, &m, sizeof m, msg);
+        }
+    }
+}
+
+/* INK-60 : l'événement interne, passé à ktimer_event, est ignoré. */
+static void test_INK_60_internal_events_are_not_inputs(void)
+{
+    int64_t t = make_state(STATE_COUNTDOWN);
+    ktimer_t before = m;
+    ktimer_event(&m, t, KEV_TOTAL_DUE, 0);
+    TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
+}
+
+/* INK-61 : le relâchement hors réglage n'a pas d'effet sur le décompte. */
+static void test_INK_61_release_in_countdown_has_no_effect(void)
+{
+    int64_t t = make_state(STATE_COUNTDOWN);
+    ktimer_t before = m;
+    release(t);
+    TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
+}
+
+/* P : sans effet jusqu'à l'étape 6 du plan (dernier programme). */
+static void test_program_button_has_no_effect_before_step_6(void)
+{
+    for (int s = 0; s <= STATE_REMINDER_PRECISE; s++) {
+        int64_t t = make_state((ktimer_state_t)s);
+        ktimer_t before = m;
+        press(KEV_PROGRAM, t);
+        TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
+    }
+}
+
+/*
+ * INK-60, ERR-08 : l'état tient dans une structure copiable en mémoire RTC.
+ * Copié à mi-décompte, il reprend à l'identique (dont suspendu, et temps
+ * précis tenu).
+ */
+static void test_INK_60_state_survives_a_memory_copy(void)
+{
+    ktimer_state_t states[] = {STATE_COUNTDOWN, STATE_REMINDER,
+                               STATE_STARTING, STATE_LINKED_STARTING};
+    for (size_t i = 0; i < sizeof states / sizeof states[0]; i++) {
+        int64_t t = make_state(states[i]);
+        /* Un décompte suspendu, en cours de réglage, par-dessus. */
+        if (states[i] == STATE_REMINDER) {
+            press(KEV_REMINDER, t);
+            release(t + 100);
+            TEST_ASSERT_TRUE(m.suspended);
+        }
+        ktimer_t copy;
+        memcpy(&copy, &m, sizeof copy);
+        for (int64_t dt = 1; dt < M(12); dt += S(7) + 13) {
+            ktimer_view_t a, b;
+            memset(&a, 0, sizeof a); /* octets de remplissage */
+            memset(&b, 0, sizeof b);
+            ktimer_view(&m, t + dt, &a);
+            ktimer_view(&copy, t + dt, &b);
+            TEST_ASSERT_EQUAL_MEMORY(&a, &b, sizeof a);
+            TEST_ASSERT_EQUAL_INT64(ktimer_next_wakeup(&m, t + dt),
+                                    ktimer_next_wakeup(&copy, t + dt));
+        }
+        TEST_ASSERT_EQUAL_UINT32(ktimer_advance(&m, t + M(12)),
+                                 ktimer_advance(&copy, t + M(12)));
+        TEST_ASSERT_EQUAL_MEMORY(&m, &copy, sizeof m);
+    }
+}
+
+/* ERR-08 : après une coupure, ZÉRO ; rien n'est conservé. */
 static void test_ERR_08_state_after_power_loss(void)
 {
     start_countdown(M(30), M(5));
-    ktimer_init(&m);
-    TEST_ASSERT_EQUAL(STATE_IDLE, m.state);
+    ktimer_power_on(&m, T0);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
     TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+}
+
+/* ---- Veille provisoire (étape 5) : les actions y valent celles de ZÉRO --- */
+
+static void test_ETA_01_sleep_wakes_like_zero_until_step_5(void)
+{
+    ktimer_power_on(&m, T0);
+    ktimer_advance(&m, T0 + CST_INACTIVITY_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_IDLE, m.state);
+    TEST_ASSERT_EQUAL_INT64(KTIMER_NEVER, ktimer_next_wakeup(&m, T0 + H(1)));
+    press(KEV_TOTAL_UP, T0 + H(1));
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
 }
 
 /* ---- Écran e-ink (docs/EINK.md) ----------------------------------------- */
@@ -836,8 +1325,7 @@ static void test_ERR_08_state_after_power_loss(void)
  */
 static void test_INK_30_no_blink_during_start_delay(void)
 {
-    ktimer_set_reminder(&m, T0, M(5));
-    ktimer_set_total(&m, T0, M(1));
+    fixture_starting(&m, T0, M(1), M(5));
     for (int64_t t = T0; t < T0 + CST_START_DELAY_MS; t += 100) {
         look(t);
         TEST_ASSERT_EQUAL(STATE_STARTING, view.state);
@@ -901,43 +1389,56 @@ static void test_INK_42_inverted_alert_is_steady(void)
 int main(void)
 {
     UNITY_BEGIN();
-    RUN_TEST(test_INK_30_no_blink_during_start_delay);
-    RUN_TEST(test_INK_40_no_led_during_alerts);
-    RUN_TEST(test_INK_42_inverted_alert_is_steady);
-    RUN_TEST(test_ETA_01_initial_state_idle);
-    RUN_TEST(test_ETA_10_ETA_11_setting_then_imminent_start);
-    RUN_TEST(test_ETA_10_reminder_alone_opens_setting);
-    RUN_TEST(test_ETA_12_ERR_01_zero_total_back_to_idle);
-    RUN_TEST(test_ETA_13_total_back_to_zero_before_start);
+    RUN_TEST(test_ETA_01_power_on_is_zero);
+    RUN_TEST(test_ETA_12_zero_sleeps_after_inactivity);
+    RUN_TEST(test_ETA_10_ETA_11_INK_61_G_plus_sets_then_release_arms_delay);
+    RUN_TEST(test_INK_62_gauge_hidden_while_held_then_empty_at_release);
+    RUN_TEST(test_DEM_05_delay_counts_from_release);
     RUN_TEST(test_DEM_01_DEM_04_ETA_14_start_after_delay);
-    RUN_TEST(test_DEM_03_action_restarts_delay);
+    RUN_TEST(test_DEM_03_action_restarts_delay_and_hides_gauge);
+    RUN_TEST(test_ETA_13_ERR_01_total_back_to_zero_before_start);
     RUN_TEST(test_DEM_02_INK_32_INK_33_gauge_one_step_per_second);
     RUN_TEST(test_INK_36_gauge_wakes_up_every_second);
-    RUN_TEST(test_INK_35_DEM_03_action_empties_gauge);
-    RUN_TEST(test_INK_37_INK_38_gauge_only_while_starting);
+    RUN_TEST(test_INK_38_gauge_only_while_starting);
     RUN_TEST(test_DEM_04_late_wakeup);
-    RUN_TEST(test_ETA_17_ECH_02_ETA_07_end_of_countdown);
+    RUN_TEST(test_INK_63_R_from_zero_enters_linked_setting);
+    RUN_TEST(test_INK_63_linked_next_doubles_total);
+    RUN_TEST(test_INK_63_linked_start_launches_countdown);
+    RUN_TEST(test_INK_63_after_last_interval_back_to_zero);
+    RUN_TEST(test_INK_63_INK_64_G_leaves_linked_setting);
+    RUN_TEST(test_INK_63_no_linked_entry_from_setting_at_zero);
+    RUN_TEST(test_INK_63_no_linked_entry_elsewhere);
+    RUN_TEST(test_INK_64_reminder_list_stops_below_total);
+    RUN_TEST(test_REG_05_total_down_lowers_reminder);
+    RUN_TEST(test_ERR_06_bounded_values);
+    RUN_TEST(test_ETA_31_MOD_01_MOD_05_DEM_06_adjust_suspends_then_resumes);
     RUN_TEST(test_ETA_18_ACQ_01_total_to_zero_stops_all);
+    RUN_TEST(test_MOD_06_reminder_restarts_from_resume);
+    RUN_TEST(test_MOD_05_reminder_also_waits_for_resume);
+    RUN_TEST(test_ECH_07_reminder_restart_beyond_end_goes_to_zero);
+    RUN_TEST(test_ECH_07_resume_with_reminder_beyond_end);
+    RUN_TEST(test_INK_14_INK_73_reveal_does_not_adjust_nor_suspend);
+    RUN_TEST(test_INK_15_repeats_of_reveal_do_not_adjust);
+    RUN_TEST(test_INK_65_precise_15_s_after_reveal_release);
+    RUN_TEST(test_INK_73_R_with_reminder_off_adjusts_at_once);
+    RUN_TEST(test_INK_73_R_with_partial_reminder_reveals);
+    RUN_TEST(test_INK_73_precise_total_adjusts_at_once);
+    RUN_TEST(test_ETA_17_ECH_02_ETA_07_end_of_countdown);
     RUN_TEST(test_ETA_19_ACQ_04_acknowledge_end);
     RUN_TEST(test_ETA_20_OUV_07_adjust_when_finished);
-    RUN_TEST(test_ETA_20_OUV_07_reminder_when_finished);
     RUN_TEST(test_ETA_21_ERR_03_end_alert_gives_up);
     RUN_TEST(test_ECH_01_ETA_15_reminder_deadline);
+    RUN_TEST(test_ECH_01_reminder_deadline_during_precise_time);
     RUN_TEST(test_ECH_06_ERR_02_no_restart_without_ack);
     RUN_TEST(test_ECH_05_ETA_16_reminder_restarts_from_ack);
+    RUN_TEST(test_ACQ_04_acknowledge_in_precise_reminder);
     RUN_TEST(test_ECH_03_ECH_04_end_during_reminder_alert);
-    RUN_TEST(test_ECH_07_reminder_after_end);
     RUN_TEST(test_ECH_08_simultaneous_deadlines);
     RUN_TEST(test_ECH_08_late_wakeup_after_both_deadlines);
-    RUN_TEST(test_MOD_01_MOD_03_change_total);
-    RUN_TEST(test_MOD_01_ECH_07_shorten_below_reminder);
-    RUN_TEST(test_MOD_02_OUV_02_change_reminder);
-    RUN_TEST(test_ACQ_02_reminder_to_zero);
-    RUN_TEST(test_ACQ_03_OUV_01_change_acknowledges);
-    RUN_TEST(test_ACQ_03_total_does_not_acknowledge_reminder);
-    RUN_TEST(test_MOD_04_OUV_08_reactivate_reminder);
+    RUN_TEST(test_ACQ_03_INK_73_adjust_during_reminder_alert);
+    RUN_TEST(test_INK_73_reveal_during_reminder_alert);
+    RUN_TEST(test_ACQ_02_MOD_04_reminder_to_zero_then_reactivated);
     RUN_TEST(test_ACQ_05_ERR_04_push_without_deadline);
-    RUN_TEST(test_ERR_06_bounded_values);
     RUN_TEST(test_PLG_01_24_h_countdown);
     RUN_TEST(test_PLG_03_short_countdown);
     RUN_TEST(test_INK_01_INK_05_CST_08_total_levels);
@@ -947,14 +1448,22 @@ int main(void)
     RUN_TEST(test_INK_04_INK_17_precise_reminder_wakes_on_its_own_seconds);
     RUN_TEST(test_INK_06_levels_only_in_countdown);
     RUN_TEST(test_INK_10_INK_13_precise_at_start_then_level);
-    RUN_TEST(test_INK_13_reveal_without_adjusting);
-    RUN_TEST(test_INK_13_back_to_level_after_adjust);
+    RUN_TEST(test_INK_65_precise_15_s_after_resume);
     RUN_TEST(test_INK_16_GEN_05_wakeup_each_minute_at_minute_level);
     RUN_TEST(test_INK_16_wakeup_every_ten_seconds_at_tens_level);
     RUN_TEST(test_GEN_05_wakeup_each_second_at_precise_level);
     RUN_TEST(test_INK_17_wakeup_on_level_change);
     RUN_TEST(test_INK_17_each_timer_contributes);
     RUN_TEST(test_GEN_05_CST_06_wakeup_for_led_flashes);
+    RUN_TEST(test_INK_60_pairs_without_row_have_no_effect);
+    RUN_TEST(test_INK_60_internal_events_are_not_inputs);
+    RUN_TEST(test_INK_61_release_in_countdown_has_no_effect);
+    RUN_TEST(test_program_button_has_no_effect_before_step_6);
+    RUN_TEST(test_INK_60_state_survives_a_memory_copy);
     RUN_TEST(test_ERR_08_state_after_power_loss);
+    RUN_TEST(test_ETA_01_sleep_wakes_like_zero_until_step_5);
+    RUN_TEST(test_INK_30_no_blink_during_start_delay);
+    RUN_TEST(test_INK_40_no_led_during_alerts);
+    RUN_TEST(test_INK_42_inverted_alert_is_steady);
     return UNITY_END();
 }

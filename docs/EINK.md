@@ -123,7 +123,7 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
 - **INK-10. Départ du décompte.** Les 15 premières secondes du décompte, et de
   chaque reprise après une modification (MOD-05), sont en précis sur les deux
   minuteries (par exemple 5:00, 4:59, 4:58…), puis chaque
-  minuterie reprend son niveau (`CST_FULL_DISPLAY_AT_START_MS`).
+  minuterie reprend son niveau (`CST_PRECISE_DISPLAY_MS`).
 
 - **INK-11. Pourquoi les 15 s.** Après avoir réglé, on s'attend à voir les
   secondes tourner un instant ; un passage immédiat à `05:--` surprend.
@@ -457,8 +457,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | seuil dizaine ↔ minute, globale | 20 min | INK-05, CST-08 |
 | seuil précis ↔ dizaine, rappel | 20 s | INK-05, CST-08 |
 | seuil dizaine ↔ minute, rappel | 10 min | INK-05, CST-08 |
-| `CST_FULL_DISPLAY_AT_START_MS` | 15 s | INK-10 |
-| `CST_FULL_DISPLAY_AFTER_ADJUST_MS` | 15 s (5 s jusqu'au 6 décembre 2026) | INK-65 |
+| `CST_PRECISE_DISPLAY_MS` | 15 s (5 s après un réglage jusqu'au 6 décembre 2026) | INK-10, INK-65 |
 | liste du rappel | arrêt, 1, 2, 3, 5, 10, 15, 20, 30, 45, 60 min | section 10, PLG-02, INK-63 |
 | seuils du chronomètre de dépassement | précis sous 1 min, dizaine jusqu'à 5 min, minute jusqu'à 10 min, à essayer | INK-67 |
 | durée du chronomètre de dépassement | 10 min (CST-10 de SPEC.md) | INK-67 |
@@ -590,7 +589,7 @@ matériel aurait sa propre machine.*
   tenu (RÉGLAGE). Au relâchement, elle apparaît vide, puis gagne un cran par
   seconde (INK-33) jusqu'au départ ou à la reprise du décompte. Elle termine
   chaque réglage, y compris pendant un décompte, qui est alors suspendu
-  (DEM-06, MOD-05). Remplace INK-35 et INK-37.
+  (DEM-06, MOD-05). Un appui plus bref qu'une mise à jour de l'écran (environ 0,3 s) remet lui aussi la jauge à zéro : la nouvelle valeur est dessinée sans jauge, qui apparaît vide une seconde après le relâchement puis suit son cours. Remplace INK-35 et INK-37.
 - **INK-63. Réglage lié.** Depuis ZÉRO (00:00 / 00:00), le bouton R suffit
   pour régler les deux minuteries : tant qu'on n'appuie que sur R, chaque
   appui monte le rappel d'un cran de la liste (section 10) et règle la

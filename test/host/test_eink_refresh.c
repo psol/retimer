@@ -7,6 +7,7 @@
 #include "constants.h"
 #include "controller.h"
 #include "eink_refresh.h"
+#include "fixtures.h"
 #include "render.h"
 #include "unity.h"
 
@@ -25,6 +26,7 @@ void setUp(void)
     eink_refresh_init(&r);
     controller_init(&c);
     ktimer_init(&m);
+    m.state = STATE_IDLE; /* Veille provisoire (étape 5) : écran de veille */
 }
 void tearDown(void) {}
 
@@ -40,11 +42,8 @@ static controller_result_t press(input_type_t type, uint32_t repeat,
 /* Règle la globale, laisse démarrer le décompte, rend l'instant du départ. */
 static int64_t start_countdown(int64_t total)
 {
-    press(EV_TOTAL_PLUS, 0, T0);
-    ktimer_set_total(&m, T0, total);
-    int64_t start = T0 + CST_START_DELAY_MS;
-    ktimer_advance(&m, start);
-    TEST_ASSERT_EQUAL(STATE_RUNNING, m.state);
+    int64_t start = fixture_countdown(&m, T0, total, 0);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
     return start;
 }
 
@@ -52,7 +51,7 @@ static ktimer_view_t alert_view(bool reminder, bool end, bool inverted)
 {
     ktimer_view_t v;
     memset(&v, 0, sizeof v);
-    v.state = end ? STATE_FINISHED : STATE_RUNNING;
+    v.state = end ? STATE_FINISHED : STATE_COUNTDOWN;
     v.reminder_alert = reminder;
     v.end_alert = end;
     v.alert_inverted = inverted;
@@ -242,7 +241,7 @@ static void test_INK_20_full_when_leaving_idle_awake(void)
                       choose(&view, false));
     press(EV_TOTAL_PLUS, 0, T0 + S(1));
     look(T0 + S(1));
-    TEST_ASSERT_EQUAL(STATE_STARTING, view.state);
+    TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
     TEST_ASSERT_EQUAL(EINK_FULL, update_of(&view));
     press(EV_TOTAL_PLUS, 0, T0 + S(2));
     look(T0 + S(2));
@@ -250,11 +249,11 @@ static void test_INK_20_full_when_leaving_idle_awake(void)
 }
 
 /*
- * INK-20 : sortie de la Veille après un acquittement de fin, sans veille
- * profonde : le complet de sortie d'alerte (INK-21) mène à la Veille, puis le
- * premier réglage refait un complet.
+ * INK-20 : après un acquittement de fin, la minuterie revient à ZÉRO, éveillée
+ * (la Veille vient seulement après l'inactivité) : le complet de sortie
+ * d'alerte (INK-21) suffit, le réglage suivant est partiel.
  */
-static void test_INK_20_full_when_leaving_idle_after_end(void)
+static void test_INK_20_no_full_after_end_acknowledged(void)
 {
     int64_t start = start_countdown(S(10));
     look(start);
@@ -266,11 +265,11 @@ static void test_INK_20_full_when_leaving_idle_after_end(void)
     press(EV_ACKNOWLEDGE, 0, t + 1);
     look(t + 1);
     TEST_ASSERT_TRUE(full(&view)); /* sortie de l'alerte */
-    TEST_ASSERT_EQUAL(STATE_IDLE, view.state);
+    TEST_ASSERT_EQUAL(STATE_ZERO, view.state);
     press(EV_TOTAL_PLUS, 0, t + S(1));
     look(t + S(1));
-    TEST_ASSERT_EQUAL(STATE_STARTING, view.state);
-    TEST_ASSERT_TRUE(full(&view)); /* sortie de la Veille */
+    TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
+    TEST_ASSERT_FALSE(full(&view));
 }
 
 /*
@@ -289,7 +288,7 @@ static void test_INK_20_full_after_deep_sleep_wake(void)
     m = rtc_copy;
     press(EV_TOTAL_PLUS, 0, T0 + M(10)); /* appui qui réveille */
     look(T0 + M(10));
-    TEST_ASSERT_EQUAL(STATE_STARTING, view.state);
+    TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
     TEST_ASSERT_EQUAL(EINK_FULL,
                       choose(&view, false));
     press(EV_TOTAL_PLUS, 0, T0 + M(10) + S(1));
@@ -307,16 +306,16 @@ static void test_INK_20_INK_36_countdown_start_is_partial(void)
     look(T0);
     first_display(&view);
     press(EV_TOTAL_PLUS, 0, T0);
-    ktimer_set_total(&m, T0, M(2));
     look(T0);
     TEST_ASSERT_TRUE(full(&view)); /* sortie de la Veille */
+    press(EV_RELEASED, 0, T0);
     for (int64_t s = 1; s <= CST_START_DELAY_MS / SECOND_MS; s++) {
         int64_t t = T0 + S(s);
         ktimer_advance(&m, t);
         look(t);
         TEST_ASSERT_EQUAL(EINK_PARTIAL, update_of(&view));
     }
-    TEST_ASSERT_EQUAL(STATE_RUNNING, view.state);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, view.state);
 }
 
 int main(void)
@@ -332,7 +331,7 @@ int main(void)
     RUN_TEST(test_INK_20_unchanged_image_not_counted);
     RUN_TEST(test_INK_20_INK_21_alert_full_resets_count);
     RUN_TEST(test_INK_20_full_when_leaving_idle_awake);
-    RUN_TEST(test_INK_20_full_when_leaving_idle_after_end);
+    RUN_TEST(test_INK_20_no_full_after_end_acknowledged);
     RUN_TEST(test_INK_20_full_after_deep_sleep_wake);
     RUN_TEST(test_INK_20_INK_36_countdown_start_is_partial);
     return UNITY_END();

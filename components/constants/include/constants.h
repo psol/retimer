@@ -90,12 +90,6 @@ extern const size_t CST_REMINDER_INTERVAL_COUNT;
 /* ---- Comportements à valider en essai (OUV) ----------------------------- */
 
 /*
- * OUV-01 / ACQ-03 : modifier une minuterie dont l'échéance n'est pas
- * acquittée vaut acquittement. A priori oui.
- */
-#define CST_OUV01_CHANGE_ACKNOWLEDGES true
-
-/*
  * OUV-07 / ETA-20 : en Terminé, une action de réglage acquitte l'alerte de
  * fin et commence un nouveau réglage. A priori oui.
  */
@@ -118,17 +112,12 @@ extern const size_t CST_REMINDER_INTERVAL_COUNT;
 #define CST_REMINDER_MINUTES_ABOVE_MS (10 * MINUTE_MS)
 
 /*
- * INK-12 : après un réglage pendant le décompte, les deux minuteries restent
- * en précis ce temps-là, pour voir la valeur qu'on règle (soirée 2).
+ * INK-65 : temps précis, après un départ, une reprise (INK-10) ou une
+ * révélation (INK-14) : les deux minuteries restent en précis ce temps-là
+ * (5:00, 4:59, 4:58…), puis chaque minuterie prend son niveau (INK-13).
+ * Une seule durée pour les trois gestes.
  */
-#define CST_FULL_DISPLAY_AFTER_ADJUST_MS (5 * SECOND_MS)
-
-/*
- * INK-10 : au départ du décompte, les deux minuteries restent en précis ce
- * temps-là (5:00, 4:59, 4:58…), puis chaque minuterie prend son niveau
- * (soirée 2, demande de Benoît).
- */
-#define CST_FULL_DISPLAY_AT_START_MS (15 * SECOND_MS)
+#define CST_PRECISE_DISPLAY_MS (15 * SECOND_MS)
 
 /*
  * Rafraîchissement complet de l'écran e-ink contre les traces : au plus tard

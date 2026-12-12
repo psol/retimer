@@ -12,6 +12,7 @@
 
 #include "helpers.h"
 #include "constants.h"
+#include "fixtures.h"
 #include "kitchen_timer.h"
 #include "render.h"
 #include "unity.h"
@@ -51,13 +52,7 @@ static void snapshot(const char *name)
 
 static int64_t start_countdown(int64_t total, int64_t reminder)
 {
-    ktimer_set_total(&m, T0, total);
-    if (reminder > 0) {
-        ktimer_set_reminder(&m, T0, reminder);
-    }
-    int64_t start_value = T0 + CST_START_DELAY_MS;
-    ktimer_advance(&m, start_value);
-    return start_value;
+    return fixture_countdown(&m, T0, total, reminder);
 }
 
 /* Proportion de points noirs dans une bande de lignes. */
@@ -151,14 +146,14 @@ static void test_INK_05_threshold_examples(void)
 
 static void test_ETA_08_MAT_12_idle_screen(void)
 {
+    m.state = STATE_IDLE; /* Veille provisoire (étape 5) */
     draw(T0);
     snapshot("01_idle");
 }
 
 static void test_CMD_05_setting_total_and_reminder(void)
 {
-    ktimer_set_reminder(&m, T0, M(5));
-    ktimer_set_total(&m, T0, M(20));
+    fixture_starting(&m, T0, M(20), M(5));
     draw(T0);
     snapshot("02_setting");
 }
@@ -173,6 +168,15 @@ static long gauge_ink(void)
         }
     }
     return count;
+}
+
+/* ZÉRO : 00:00 / 00:00, sans jauge (INK-38). Batterie « inconnue » : pas d'icône. */
+static void test_ETA_02_INK_38_zero_screen(void)
+{
+    draw(T0);
+    TEST_ASSERT_EQUAL(STATE_ZERO, view.state);
+    TEST_ASSERT_EQUAL_INT(0, gauge_ink());
+    snapshot("01b_zero");
 }
 
 /*
@@ -207,8 +211,7 @@ static int gauge_steps_drawn(int *widths)
  */
 static void test_DEM_02_starting_indicator(void)
 {
-    ktimer_set_reminder(&m, T0, M(5));
-    ktimer_set_total(&m, T0, M(20));
+    fixture_starting(&m, T0, M(20), M(5));
     int widths[16];
 
     draw(T0);
@@ -237,8 +240,7 @@ static void test_INK_33_INK_34_gauge_drawing(void)
     int counts[] = {3, 5};
     for (int c = 0; c < 2; c++) {
         int steps = counts[c];
-        ktimer_init(&m);
-        ktimer_set_total(&m, T0, M(20));
+        fixture_starting(&m, T0, M(20), 0);
         draw(T0);
         view.gauge_steps = steps;
         view.gauge_filled = steps;
@@ -273,24 +275,31 @@ static void test_INK_33_INK_34_gauge_drawing(void)
 }
 
 /*
- * INK-35, INK-37 : un réglage vide la jauge (ligne seule) ; au démarrage, la
- * jauge disparaît entièrement, ligne comprise.
+ * INK-62, INK-37 : un réglage masque la jauge, ligne comprise, tant que le
+ * bouton est tenu ; au relâchement elle revient vide ; au démarrage, elle
+ * disparaît entièrement.
  */
-static void test_INK_35_INK_37_gauge_emptied_then_removed(void)
+static void test_INK_62_INK_37_gauge_hidden_then_empty_then_removed(void)
 {
-    ktimer_set_total(&m, T0, M(20));
+    fixture_starting(&m, T0, M(20), 0);
     int widths[16];
     draw(T0 + S(2) + 500);
     TEST_ASSERT_EQUAL_INT(2, gauge_steps_drawn(widths));
-    ktimer_set_total(&m, T0 + S(2) + 500, M(21));
+    ktimer_event(&m, T0 + S(2) + 500, KEV_TOTAL_UP, 0);
     draw(T0 + S(2) + 500);
+    TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
+    TEST_ASSERT_EQUAL_INT(0, gauge_ink());
+    draw(T0 + S(9)); /* tenu longtemps : toujours masquée */
+    TEST_ASSERT_EQUAL_INT(0, gauge_ink());
+    ktimer_event(&m, T0 + S(9), KEV_RELEASED, 0);
+    draw(T0 + S(9));
     TEST_ASSERT_EQUAL_INT(0, gauge_steps_drawn(widths));
     TEST_ASSERT_TRUE(gauge_ink() > 0);
 
-    int64_t start = T0 + S(2) + 500 + CST_START_DELAY_MS;
+    int64_t start = T0 + S(9) + CST_START_DELAY_MS;
     ktimer_advance(&m, start);
     draw(start);
-    TEST_ASSERT_EQUAL(STATE_RUNNING, view.state);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, view.state);
     TEST_ASSERT_EQUAL_INT(0, gauge_ink());
 }
 
@@ -300,7 +309,7 @@ static void test_INK_35_INK_37_gauge_emptied_then_removed(void)
  */
 static void test_INK_38_ERR_01_no_gauge_when_total_is_zero(void)
 {
-    ktimer_set_reminder(&m, T0, M(5));
+    fixture_setting(&m, 0, M(5));
     for (int64_t t = T0; t < T0 + S(5); t += 500) {
         draw(t);
         TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
@@ -314,7 +323,7 @@ static void test_INK_38_ERR_01_no_gauge_when_total_is_zero(void)
  */
 static void test_INK_36_gauge_image_changes_only_at_wakeups(void)
 {
-    ktimer_set_total(&m, T0, M(20));
+    fixture_starting(&m, T0, M(20), 0);
     int64_t t = T0;
     int wakeups = 0;
     while (m.state == STATE_STARTING) {
@@ -399,7 +408,7 @@ static void test_ECH_07_spent_reminder_shows_off(void)
 {
     int64_t start_value = start_countdown(M(10), M(4));
     ktimer_advance(&m, start_value + M(4));
-    ktimer_acknowledge(&m, start_value + M(7));
+    ktimer_event(&m, start_value + M(7), KEV_ACKNOWLEDGE, 0);
     draw(start_value + M(7) + S(30));
     snapshot("08_reminder_spent");
 }
@@ -505,6 +514,7 @@ static void test_CMD_08_no_icon_when_level_unknown(void)
 /* CMD-08, INK-53 : l'icône n'est jamais affichée en Veille (ETA-01). */
 static void test_CMD_08_INK_53_no_battery_in_idle(void)
 {
+    m.state = STATE_IDLE;
     draw(T0);
     TEST_ASSERT_EQUAL(STATE_IDLE, view.state);
     render_image_t without = image;
@@ -523,7 +533,7 @@ static void test_CMD_08_INK_53_no_battery_in_idle(void)
 static void test_CMD_08_INK_52_battery_in_every_state_but_idle(void)
 {
     options.battery = BATTERY_66;
-    ktimer_set_total(&m, T0, M(10));
+    fixture_starting(&m, T0, M(10), 0);
     /* Jauge pleine, pour que ses crans montent jusqu'en haut. */
     int64_t full_gauge = T0 + CST_START_DELAY_MS - 500;
     ktimer_advance(&m, full_gauge);
@@ -550,7 +560,7 @@ static void test_CMD_08_INK_52_battery_in_every_state_but_idle(void)
     int64_t start_value = T0 + CST_START_DELAY_MS;
     ktimer_advance(&m, start_value);
     draw(start_value + S(30));
-    TEST_ASSERT_EQUAL(STATE_RUNNING, view.state);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN, view.state);
     TEST_ASSERT_EQUAL_INT(2 * 16, ink_count(BATTERY_INSIDE_X0,
                                             BATTERY_INSIDE_X1,
                                             BATTERY_INSIDE_Y0,
@@ -571,8 +581,7 @@ static void test_CMD_08_INK_52_battery_in_every_state_but_idle(void)
 /* Le plus long texte possible tient dans l'écran (24:00:00). */
 static void test_PLG_01_24_h_fit_on_screen(void)
 {
-    ktimer_set_total(&m, T0, H(24));
-    ktimer_set_reminder(&m, T0, H(1)); /* PLG-02 : 1 h au plus */
+    fixture_starting(&m, T0, H(24), H(1)); /* PLG-02 : 1 h au plus */
     draw(T0);
     snapshot("12_setting_maximum");
     /* Rien ne touche les bords, hormis la ligne de séparation. */
@@ -630,10 +639,10 @@ static void test_INK_16_INK_17_wakeups_match_text_changes(void)
     int64_t start_value = start_countdown(H(1) + M(5), M(12));
     int64_t t = start_value;
     int wakeups = 0;
-    while (m.state == STATE_RUNNING) {
+    while (m.state != STATE_FINISHED) {
         ktimer_advance(&m, t);
-        if (m.reminder_alert) {
-            ktimer_acknowledge(&m, t + 700); /* retard de l'appui */
+        if (m.state == STATE_REMINDER || m.state == STATE_REMINDER_PRECISE) {
+            ktimer_event(&m, t + 700, KEV_ACKNOWLEDGE, 0); /* retard de l'appui */
             t += 700;
             continue;
         }
@@ -646,7 +655,7 @@ static void test_INK_16_INK_17_wakeups_match_text_changes(void)
                                      "texte changé sans réveil");
         }
         shown_t after = shown_at(w);
-        if (w != m.full_until_ms) {
+        if (w != m.precise_until_ms) {
             TEST_ASSERT_FALSE_MESSAGE(same_shown(&before, &after),
                                       "réveil sans changement");
         }
@@ -695,8 +704,7 @@ static void assert_blank(int x0, int x1, int y0, int y1)
  */
 static void test_INK_50_layout_without_total_label(void)
 {
-    ktimer_set_reminder(&m, T0, M(5));
-    ktimer_set_total(&m, T0, M(20));
+    fixture_starting(&m, T0, M(20), M(5));
     int64_t times[] = {T0, T0 + S(1), T0 + CST_START_DELAY_MS + S(1)};
     for (size_t i = 0; i < sizeof times / sizeof times[0]; i++) {
         ktimer_advance(&m, times[i]);
@@ -720,7 +728,7 @@ static void test_INK_50_layout_without_total_label(void)
         TEST_ASSERT_TRUE(reminder > 0);
         TEST_ASSERT_TRUE(total > reminder);
     }
-    TEST_ASSERT_EQUAL(STATE_RUNNING, view.state);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, view.state);
 }
 
 /*
@@ -807,11 +815,11 @@ static void check_formats(bool message_screen)
  */
 static void test_INK_18_polarity_and_negative_are_bitwise_complements(void)
 {
+    m.state = STATE_IDLE;
     draw(T0); /* veille */
     check_formats(false);
 
-    ktimer_set_reminder(&m, T0, M(5));
-    ktimer_set_total(&m, T0, M(20));
+    fixture_starting(&m, T0, M(20), M(5));
     draw(T0); /* réglage */
     check_formats(false);
 
@@ -848,10 +856,11 @@ int main(void)
     RUN_TEST(test_INK_01_INK_03_dash_rule);
     RUN_TEST(test_INK_05_threshold_examples);
     RUN_TEST(test_ETA_08_MAT_12_idle_screen);
+    RUN_TEST(test_ETA_02_INK_38_zero_screen);
     RUN_TEST(test_CMD_05_setting_total_and_reminder);
     RUN_TEST(test_DEM_02_starting_indicator);
     RUN_TEST(test_INK_33_INK_34_gauge_drawing);
-    RUN_TEST(test_INK_35_INK_37_gauge_emptied_then_removed);
+    RUN_TEST(test_INK_62_INK_37_gauge_hidden_then_empty_then_removed);
     RUN_TEST(test_INK_36_gauge_image_changes_only_at_wakeups);
     RUN_TEST(test_INK_38_ERR_01_no_gauge_when_total_is_zero);
     RUN_TEST(test_INK_01_countdown_minute_level);

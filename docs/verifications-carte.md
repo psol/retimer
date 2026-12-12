@@ -373,6 +373,27 @@ de plus qu'avant.
 | S2-2 | Décompte en cours : tenir le bouton marche 3 s, puis plus longtemps (10 s). | Pas d'extinction, pas d'écran « ÉTEINT » ; la carte reste allumée ; le relâchement apparaît au journal. | OK (6/12/2026, 5bc097b) : bouton tenu plus de 8 s (journal : de 19:07:28 à 19:07:36), pas d'extinction ni d'écran « ÉTEINT », « relâché » au journal. L'appui lance un rappel (comportement actuel, l'étape 3 le change). |
 | S2-1b | Décompte long (30 min : l'écran ne change qu'une fois par minute, la carte dort en veille légère entre deux mises à jour). Attendre la fin d'une mise à jour, puis un appui sur le bouton au-dessus de l'écran. | Le journal montre « P (dernier programme) » aussitôt (moins de 100 ms), sans attendre la mise à jour suivante : P réveille la veille légère. | Premier essai (6/12/2026) : essai non valable. Après l'acquittement de la fin, la carte est en Veille (veille profonde, écran « Retimer en veille ») : P, qui ne réveille pas la veille profonde (docs/coreink.md, section 4), n'a eu aucun effet, comme prévu. La veille légère n'existe qu'en décompte. Second essai OK (6/12/2026, 5bc097b, décompte de 30 min) : carte endormie depuis la dernière partielle (19:14:36, aucun signe de vie pendant 24,5 s), puis « P (dernier programme) » à 19:15:01,164 (38 ms de carte après la partielle du réveil), « relâché » 0,4 s plus tard, puis la carte se rendort et le décompte continue : P réveille la veille légère aussitôt. |
 
+## Itération machine à états, étape 3 : réglage et décompte (INK-60 à INK-65, INK-73)
+
+Nouveau seulement ; les vérifications des campagnes précédentes ne sont pas
+rejouées (PLAN.md). La logique est testée sur l'hôte ; il reste à voir sur la
+carte ce que les tests ne montrent pas. Au démarrage, la carte est maintenant en
+ZÉRO (`00:00` / `00:00`, éveillée, sans jauge) : elle ne passe en Veille qu'après
+2 min sans action. Les écarts aux comportements précédents (P sans effet, pas de
+dépassement ni de lune) sont ceux des étapes 4 à 6.
+
+| N° | Manipulation | Résultat attendu | Résultat |
+|---|---|---|---|
+| S3-1 | Allumer (Reset) : écran de départ. | `00:00` / `00:00` sans jauge, avec la batterie ; pas d'écran « EN VEILLE ». | OK (12/12/2026) |
+| S3-2 | Depuis ZÉRO, tenir la molette haut 6 s (valeur qui monte). | Pas de jauge pendant que la molette est tenue (INK-62). | OK (12/12/2026) |
+| S3-3 | Relâcher. | La jauge apparaît vide, puis un cran par seconde, puis le décompte part (4 s). | OK (12/12/2026) |
+| S3-4 | Depuis ZÉRO, tenir le bouton R 3 s. | Rappel 1:00 et globale 2:00, sans jauge tant qu'il est tenu, jauge au relâchement. | OK (12/12/2026) |
+| S3-5 | Appuyer sur R plusieurs fois (réglage lié), puis une fois sur la molette haut. | Chaque appui monte le rappel et fait la globale double ; la molette sort du réglage lié (globale réglable seule). | OK (12/12/2026) |
+| S3-6 | Décompte en cours sous 2 min, appuyer sur la molette haut. | La valeur se règle tout de suite, le temps cesse de s'écouler ; la jauge au relâchement, puis le décompte reprend de la valeur réglée. | OK (12/12/2026) |
+| S3-7 | Décompte à plus de 20 min, un cran de molette. | Les secondes apparaissent (15 s après le relâchement), sans régler ni suspendre ; un second appui règle. | OK (12/12/2026) |
+| S3-8 | Rappel sonnant (alerte), un cran de molette (globale en niveau partiel), puis A. | Les secondes apparaissent, l'alerte reste ; A l'acquitte. | OK (12/12/2026) |
+| S3-9 | Depuis ZÉRO, plusieurs chiquenaudes rapides sur la molette (haut puis bas). | La valeur change sans que la barre reste affichée ; une seconde après la dernière, la barre apparaît vide, puis monte d'un cran par seconde ; le décompte part 4 s après le relâchement. | OK (12/12/2026) |
+
 ## Ce que les résultats changent
 
 | Si… | Alors… |
