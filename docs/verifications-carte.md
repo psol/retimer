@@ -424,13 +424,13 @@ Flashage depuis une version poussée sur GitHub.
 
 | N° | Manipulation | Résultat attendu | Résultat |
 |---|---|---|---|
-| S5-1 | Allumer, ne toucher à rien pendant CST-02 (2 min). | L'écran reste figé sur `00:00` / `00:00` ; le croissant de lune remplace « RAPPEL » à gauche de la zone du rappel ; l'icône de batterie reste ; plus de message « RETIMER EN VEILLE » ; la carte entre en veille profonde. | |
-| S5-2 | Depuis S5-1 : molette haut. | La carte se réveille, ramène à `00:00` / `00:00` (« RAPPEL » revient), **sans rien régler** ; un complet au réveil. | |
-| S5-3 | Refaire S4-1 (globale 10 s) et laisser passer CST-10 (10 min ; durée réduite en essai). Puis molette haut. | À CST-10 : `>10:00` figé en B/N, lune à la place de la cloche. Molette haut : retour à `00:00` sans réglage. (Reprend S4-5.) | |
-| S5-4 | Depuis une veille : bouton R (sous la molette). | Même réveil, sans réglage lié (pas de 1:00 / 2:00). | |
-| S5-5 | Aussitôt après le réveil (S5-2), un cran de molette haut, puis P (bouton au-dessus de l'écran). | Le cran règle (00:05) ; P n'a pas d'effet de plus (pas encore de programme mémorisé avant l'étape 6). | |
-| S5-6 | Depuis une veille : molette bas, appui sur la molette, P. | La carte ne se réveille pas (limite du matériel, coreink.md section 4) ; l'écran ne change pas. | |
-| S5-7 | Tenir la molette haut 3 s depuis une veille. | Un seul réveil, aucun réglage pendant que la molette est tenue ; le cran suivant règle. | |
+| S5-1 | Allumer, ne toucher à rien pendant CST-02 (2 min). | L'écran reste figé sur `00:00` / `00:00` ; le croissant de lune remplace « RAPPEL » à gauche de la zone du rappel ; l'icône de batterie reste ; plus de message « RETIMER EN VEILLE » ; la carte entre en veille profonde. | OK (12/12/2026) : écran figé, lune et batterie visibles, pas de message de veille ; journal : veille 2 min après le démarrage, un partiel de 324 ms, puis veille profonde. |
+| S5-2 | Depuis S5-1 : molette haut. | La carte se réveille, ramène à `00:00` / `00:00` (« RAPPEL » revient), **sans rien régler** ; un complet au réveil. | OK (12/12/2026) à l'œil (complet, « RAPPEL » revenu, `00:00` / `00:00`) ; ce réveil n'est pas dans le journal, repris par S5-3 et S5-4. |
+| S5-3 | Refaire S4-1 (globale 10 s) et laisser passer CST-10 (10 min ; durée réduite en essai). Puis molette haut. | À CST-10 : `>10:00` figé en B/N, lune à la place de la cloche. Molette haut : retour à `00:00` sans réglage. (Reprend S4-5.) | OK (12/12/2026) : sonnerie de fin, `>10:00` figé avec la lune à 10 min pile (état 9 → 10, sans complet), réveil par la molette (10 → 0) sans réglage ; journal concordant. |
+| S5-4 | Depuis une veille : bouton R (sous la molette). | Même réveil, sans réglage lié (pas de 1:00 / 2:00). | OK (12/12/2026) : réveil par R, état 10 → 0, globale à 0, pas de réglage lié. |
+| S5-5 | Aussitôt après le réveil (S5-2), un cran de molette haut, puis P (bouton au-dessus de l'écran). | Le cran règle (00:05) ; P n'a pas d'effet de plus (pas encore de programme mémorisé avant l'étape 6). | OK (12/12/2026) : `00:05` réglé, P sans effet, sonnerie puis retour à `00:00` ; la carte était déjà éveillée (28 s après le réveil), sans conséquence. |
+| S5-6 | Depuis une veille : molette bas, appui sur la molette, P. | La carte ne se réveille pas (limite du matériel, coreink.md section 4) ; l'écran ne change pas. | OK (12/12/2026) : molette bas, appui et P ne réveillent pas ; lune inchangée ; aucun réveil au journal. |
+| S5-7 | Tenir la molette haut 3 s depuis une veille. | Un seul réveil, aucun réglage pendant que la molette est tenue ; le cran suivant règle. | OK (12/12/2026) à l'œil : un seul réveil, rien de réglé pendant que la molette est tenue, le cran suivant règle `00:05`. |
 
 ## Ce que les résultats changent
 
