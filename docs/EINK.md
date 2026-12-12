@@ -361,9 +361,8 @@ forme).
 
 ## 10. Commandes du CoreInk
 
-*Section déplacée de CLAUDE.md le 26 novembre 2026. Depuis le 12 décembre 2026,
-les commandes et leurs fonctions sont décrites dans SPEC.md (CMD-01 à CMD-09,
-REG-06) ; cette section garde ce qui tient à la carte.*
+*Les commandes et leurs fonctions sont décrites dans SPEC.md (CMD-01 à
+CMD-09, REG-06) ; cette section garde ce qui tient à la carte.*
 
 Le CoreInk a une molette à trois positions (haut, appui, bas), le bouton marche
 situé sous la molette (GPIO 27), un bouton au-dessus de l'écran (GPIO 5, il ne
@@ -410,7 +409,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | seuil dizaine ↔ minute, globale | 20 min | INK-05, CST-08 |
 | seuil précis ↔ dizaine, rappel | 20 s | INK-05, CST-08 |
 | seuil dizaine ↔ minute, rappel | 10 min | INK-05, CST-08 |
-| `CST_PRECISE_DISPLAY_MS` | 15 s (5 s après un réglage jusqu'au 6 décembre 2026) | INK-10, INK-65 |
+| `CST_PRECISE_DISPLAY_MS` | 15 s | INK-10, INK-65 |
 | liste du rappel | arrêt, 1, 2, 3, 5, 10, 15, 20, 30, 45, 60 min | REG-06, PLG-02, INK-63 |
 | seuils du chronomètre de dépassement | précis sous 1 min, dizaine jusqu'à 5 min, minute jusqu'à 10 min, à essayer | INK-67 |
 | durée du chronomètre de dépassement | 10 min (CST-10 de SPEC.md) | INK-67 |
@@ -426,25 +425,11 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 
 ## 12. Points ouverts et à observer
 
-1. ~~Rendu de la jauge de démarrage en essai : partiel suffisant ou complet
-   nécessaire (INK-36).~~ Partiel suffisant (essais K1 à K3).
-   ~~Reste : dessin exact de l'icône de batterie (INK-53).~~ Contour de
-   24 × 12 points et borne, trois segments de 4 × 4.
-2. ~~Recherche sur l'intervalle minimal entre mises à jour : 180 s contre 15 s.~~
-   Faite, voir la table de la section 6 : les deux chiffres
-   viennent de sources différentes (15 s : M5Stack, formule ambiguë ; 180 s :
-   Good Display et Waveshare, pour le complet). Le manuel Waveshare 1,54" n'a pas
-   pu être lu. Les deux sont dépassés par notre rythme en précis, sans
-   rémanence constatée.
-3. ~~Complet de 24 h (INK-22) : à décider, l'écran à laisser à l'arrêt et le
-   seuil de batterie.~~ Décidé le 6 décembre 2026 : l'écran d'arrêt (INK-69) et
-   3 750 mV (section 11). La solution est dans [coreink.md](coreink.md),
-   section 4.
-4. À observer en essai : traces après des heures de mises à jour fréquentes
+1. À observer en essai : traces après des heures de mises à jour fréquentes
    (INK-19), lisibilité des niveaux dizaine et minute, rendu de l'inversion
    (INK-43).
-5. Voir aussi CLAUDE.md, « Décision : on reste sur le CoreInk ».
-6. **Point d'attention : l'indicateur de batterie est mal testé (INK-53).**
+2. Voir aussi CLAUDE.md, « Choix du matériel ».
+3. **Point d'attention : l'indicateur de batterie est mal testé (INK-53).**
    Ses seuils (section 11) viennent d'une seule décharge accélérée, en 2 h 55
    à ~120 mA (`test/board/discharge`, docs/mesures.md),
    et non d'un usage réel de plusieurs jours, à quelques mA, qui demanderait
@@ -454,16 +439,15 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
    observer pendant les essais d'utilisation : la durée passée à chaque
    niveau, et la tension lue (journal série) quand la carte s'éteint.
 
-## 13. Retouches de SPEC.md appelées par ce document
+## 13. (Section retirée)
 
-*Section retirée le 12 décembre 2026 : SPEC.md décrit désormais la minuterie
-sur le CoreInk, il n'y a plus d'écart à reporter. L'historique des retouches
-est dans git.*
+*SPEC.md décrit la minuterie sur le CoreInk : il n'y a plus d'écart entre les
+deux documents à reporter ici. La section reste vide pour ne pas renuméroter
+la suivante, citée dans le code.*
 
 ## 14. Machine à états des écrans
 
-*Section ajoutée le 6 décembre 2026, mise au point avec Benoît du 4 au
-6 décembre. Elle détaille, geste par geste et écran par écran, les six états
+*Cette section détaille, geste par geste et écran par écran, les six états
 de SPEC.md (section 9, ETA) : SPEC.md dit ce que fait la minuterie, cette
 machine dit dans quel écran elle le fait. Les deux utilisent les mêmes noms ;
 un changement de comportement se fait d'abord dans SPEC.md (avec l'accord de
@@ -483,7 +467,7 @@ Benoît), puis ici.*
 La table des transitions ci-dessous est la seule de la minuterie : SPEC.md
 n'en a pas d'autre (section 9). Une ligne qui réalise une transition entre
 deux états de SPEC.md porte son identifiant `ETA` (ETA-10 à ETA-16, ETA-24
-à ETA-32, déplacés de SPEC.md le 12 décembre 2026), cité dans les tests
+à ETA-32, déplacés de SPEC.md), cité dans les tests
 comme les autres. Une ligne entre deux états des écrans qui réalisent le
 même état de SPEC.md (par exemple ZÉRO vers RÉGLAGE) n'en porte pas, sauf
 quand SPEC.md en faisait une transition (ETA-15, ETA-16).
@@ -558,7 +542,7 @@ quand SPEC.md en faisait une transition (ETA-15, ETA-16).
   s'affichent `00:59`, jamais `01:00` avant la minute pleine). Niveaux, seuils
   à essayer : précis sous 1 min, dizaine de 1 min à 5 min, minute de 5 min à
   10 min ; chaque seuil appartient au niveau qui commence (à 1:00 pile,
-  `01:0-`). Puis `>10:00` au bout de CST-10, et la minuterie passe en VEILLE ; ce texte, plus long, s'affiche en chiffres légèrement plus petits que le chronomètre, ce qui aide à distinguer cet état des précédents (essai du 12 décembre 2026). La cloche
+  `01:0-`). Puis `>10:00` au bout de CST-10, et la minuterie passe en VEILLE ; ce texte, plus long, s'affiche en chiffres légèrement plus petits que le chronomètre, ce qui aide à distinguer cet état des précédents (essai sur la carte). La cloche
   (IEC 60417-5013, « Bell ») est plus parlante que le mot « FIN » quand des
   chiffres défilent à côté ; aucun symbole normalisé ne veut dire « temps
   écoulé ».
@@ -577,7 +561,7 @@ quand SPEC.md en faisait une transition (ETA-15, ETA-16).
   globale, ni jauge ni batterie ; dans la zone du rappel, le symbole
   IEC 60417-5009 (« Standby ») à droite, comme les autres icônes de cette
   zone, donc près du bouton marche : sans flèche, la place suffit à dire que
-  ce bouton rallume (décision de Benoît, 12 décembre 2026). On retient 5009 plutôt que 5010
+  ce bouton rallume (décision de Benoît). On retient 5009 plutôt que 5010
   (marche et arrêt complet) : l'horloge reste alimentée et rallume la carte
   pour le complet de 24 h (INK-22), et le bouton ne sert qu'à rallumer. Le
   symbole ne change pas sur USB. Cet écran est celui que rafraîchit INK-22.

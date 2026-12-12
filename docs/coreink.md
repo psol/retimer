@@ -30,34 +30,30 @@ Sources en fin de fiche.
 
 ### Historique
 
-- 23/11/2026 : première version, sans la carte ; corrections après la
-  soirée 1 (boutons, LED, dérive de l'horloge).
-- 24/11/2026 : soirée 2 (maintien du GPIO 12 en veille profonde, B13) ;
-  schéma des pages RTC et alimentation lu par Benoît, consommation
-  calculée, écran (durée de vie, températures) ; la BM8563 n'est pas une
-  mémoire.
-- 29/11/2026 : liens vers EINK.md (logique d'affichage, INK-xx) ; chargeur
-  et état de charge lus sur le schéma.
-- 30/11/2026 : indicateur de batterie et seuils calibrés sur une décharge
-  (étape 8) ; **extinction** : le GPIO 12 à 0 seul ne coupe pas la carte en
-  marche, il faut finir par une veille profonde (section 3, « À retenir
-  pour l'extinction », essais M7 et N1 à N4) ; pratique de M5Stack ; SY7088
+Ce qui a changé la compréhension de la carte, par date ; le détail des essais
+est dans [verifications-carte.md](verifications-carte.md).
+
+- 23/11/2026 : première version, sans la carte, corrigée après la soirée 1
+  (boutons, LED, dérive de l'horloge).
+- 24/11/2026 : maintien du GPIO 12 en veille profonde (soirée 2, B13) ;
+  schéma de l'horloge et de l'alimentation lu par Benoît ; consommation
+  calculée ; durée de vie et températures de l'écran ; la BM8563 n'est pas
+  une mémoire.
+- 29/11/2026 : chargeur et état de charge lus sur le schéma.
+- 30/11/2026 : seuils de batterie calibrés sur une décharge ;
+  **extinction** : le GPIO 12 à 0 ne suffit pas, il faut finir par une
+  veille profonde (section 3, « À retenir pour l'extinction ») ; SY7088
   écarté.
-- 02/12/2026 : étape 9 (rafraîchissement de 24 h, INK-22), préparation sans
-  implémentation : essais F1, F2 et G de l'alarme de la BM8563 sur batterie
-  (section 4, « Essais de l'alarme du 2 décembre 2026 ») ; description
-  détaillée de la mise en œuvre future (section 4, « Mise en œuvre future du
-  complet de 24 h »).
+- 02/12/2026 : l'alarme de la BM8563 rallume la carte éteinte sur batterie
+  (essais F1, F2 et G, section 4).
 - 06/12/2026 : machine à états des écrans (EINK.md, section 14) : extinction
-  automatique après 30 min d'inactivité (Veille comprise), plus d'extinction manuelle, premier
-  appui au réveil qui réveille seulement, dernier programme en NVS (bouton
-  GPIO 5) ; on reste sur le CoreInk (CLAUDE.md) ; correction de la piste du
-  réveil par INT sur USB (GPIO 19 n'est pas un GPIO RTC).
-- 12/12/2026 : étapes 5 à 8 réalisées et vérifiées sur la carte : Veille
-  assumée et premier appui qui réveille seulement, dernier programme en NVS,
-  extinction automatique, complet de 24 h par l'alarme de la BM8563 (essai H :
-  alarme armée sur la minute qui précède) ; relecture de cohérence avec le
-  code (section 4, « Complet de 24 h », réécrite d'après la réalisation).
+  automatique, plus d'extinction manuelle, premier appui qui réveille
+  seulement, dernier programme en NVS ; on reste sur le CoreInk ; le GPIO 19
+  n'est pas un GPIO RTC (pas de réveil par INT sur USB).
+- 12/12/2026 : Veille, dernier programme, extinction automatique et complet
+  de 24 h réalisés et vérifiés sur la carte ; une alarme armée sur la minute
+  en cours se déclenche aussitôt (essai H) ; section 4, « Complet de 24 h »,
+  réécrite d'après la réalisation.
 
 ## 1. Brochage
 

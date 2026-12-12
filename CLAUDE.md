@@ -75,37 +75,30 @@ En cas de doute sur le fichier, on demande à Benoît.
 
 ## Choix du matériel : M5Stack CoreInk
 
-### Pourquoi le CoreInk
-
-Le choix est **tactique**. Le CoreInk n'est pas la solution qui colle le mieux
-aux besoins documentés : c'est un appareil excédentaire, disponible tout de
-suite, sans aucun surcoût.
-
-La [comparaison du 22 novembre 2026](docs/comparaison-materiel.md) (critères, solutions retenues, sources)
-recommandait plutôt :
+La [comparaison du matériel](docs/comparaison-materiel.md) (critères,
+solutions retenues, sources) recommandait un autre produit :
 
 - **à construire** : une carte Seeed XIAO nRF52840 avec un écran Sharp Memory
   LCD, deux encodeurs rotatifs et deux piles AA (~70 €), la plus sobre en veille ;
 - **packagé** : un M5Stack PaperMono (e-paper tactile, NFC) ou un PaperS3.
 
-Le CoreInk (ESP32-PICO-D4, cœur Xtensa LX6, e-ink 1,54" 200×200 GDEW0154M09,
-molette trois positions, bouton, buzzer, horloge BM8563, batterie LiPo de
-390 mAh, boîtier) remplit les critères obligatoires, mais avec des limites
-connues : écran petit, buzzer faible, pas de piles du commerce, pas
-d'encodeurs. L'écran GDEW0154M09 est arrêté (remplacé par le GDEY0154D67, même
+Le CoreInk a d'abord été un choix **tactique** : un appareil excédentaire,
+disponible tout de suite et sans surcoût, pour vérifier qu'un écran e-ink
+convient à une minuterie (traces et usure d'un rafraîchissement chaque
+seconde). Sa forme compacte et tout-en-un (écran, molette, boutons, buzzer,
+horloge, batterie et boîtier dans un seul appareil) s'est révélée en fin de
+compte un excellent choix, et l'écran n'a pas laissé de traces à l'usage :
+Benoît a décidé d'y rester et de l'ajuster, sans évaluer l'écran Sharp. La
+comparaison reste une référence si la question revenait.
+
+Le CoreInk : ESP32-PICO-D4 (cœur Xtensa LX6), e-ink 1,54" 200×200
+GDEW0154M09, molette trois positions, deux boutons, buzzer, horloge BM8563,
+batterie LiPo de 390 mAh, boîtier. Limites connues et acceptées : écran petit,
+buzzer faible, pas de piles du commerce, une molette au lieu de deux
+encodeurs. L'écran GDEW0154M09 est arrêté (remplacé par le GDEY0154D67, même
 brochage mais autres commandes) et fonctionne de 0 à 50 °C : une cuisine
 convient, pas un four ouvert. Détails, durée de vie et consommation : voir
 [docs/coreink.md](docs/coreink.md).
-
-### Décision : on reste sur le CoreInk (6 décembre 2026)
-
-La question de départ était l'adéquation de l'e-ink à une minuterie : un
-rafraîchissement partiel chaque seconde risquait de laisser des traces et
-d'user l'écran, face au Sharp Memory LCD (rafraîchissement instantané pour
-quelques µA, mais image perdue hors tension, solution à souder). La carte
-s'est montrée efficace à l'usage : Benoît a décidé de rester sur le CoreInk et
-de l'ajuster, sans évaluation de l'écran Sharp. La comparaison du matériel
-reste une référence si la question revenait.
 
 Les points à observer sur le CoreInk pendant les essais sont dans
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), section 2.1.
@@ -202,7 +195,7 @@ part matérielle, elle est dans son sous-dossier `coreink/`, ou dans un fichier
 | `render` (rendu) | Construit l'image à afficher dans un tampon, au format déclaré par le pilote (polarité, négatif), sans connaître l'écran : temps restants et leurs niveaux, jauge de démarrage, alertes inversées, cloche et chronomètre, lune, écran d'arrêt, indicateur de batterie. | Non |
 | `controller` (commande) | Transmet les événements de saisie à la minuterie, sans logique d'état propre (la révélation est un état de la machine), et prend les petites décisions de `main` qui ne dépendent pas du matériel : réveil de la Veille par un bouton (`controller_wake`), jauge masquée après un appui bref (INK-62), sonnerie à jouer, niveau de batterie, lecture et écriture du dernier programme (interface `program_store_t`), prochain réveil compté depuis l'image affichée, et façon de l'attendre : éveillé, veille légère ou veille profonde (`controller_wait`). | Non |
 | `input` (saisie) | Traduit la molette et les boutons en actions abstraites (G+, G−, R, A, P) et en relâchement (INK-61) : anti-rebond, répétition au maintien de la molette (l'accélération du pas est dans `adjust`), bouton ignoré jusqu'à son relâchement (allumage, réveil). `coreink/input_coreink.c` lit les broches. | `coreink/` seulement |
-| `eink_display` | Écran e-ink. `eink_refresh.c` (sans matériel, testé sur l'hôte) choisit entre partiel et complet contre les traces : allumage, sortie de Veille, alertes inversées, borne de partiels (INK-20, INK-21). `coreink/eink_display.c` envoie le tampon au contrôleur. Un autre écran ne reprend pas ces règles. | `coreink/` seulement |
+| `eink_display` | Écran e-ink. `eink_refresh.c` (sans matériel, testé sur l'hôte) choisit entre partiel et complet contre les traces : allumage, sortie de Veille, alertes inversées, borne de partiels (INK-20, INK-21). `coreink/eink_display.c` envoie le tampon au contrôleur. | `coreink/` seulement |
 | `signals` (signaux) | Sonnerie sur le buzzer (CST-05) ; LED, désactivée (INK-40). Les alertes à l'écran sont dans `render`. | Oui (CoreInk) |
 | `power` (veille, alimentation) | Maintien de l'alimentation (GPIO 12), horloge monotone, veille légère et veille profonde de l'ESP32 jusqu'au prochain réveil (minuterie, broches), cause du réveil, mesure de la batterie, extinction (`power_off`). | Oui (ESP32) |
 | `boot_cause` (cause du démarrage) | Décide, avant la machine, ce que vaut un démarrage : mise sous tension (ZÉRO), bouton ou minuterie depuis la Veille ou l'Arrêt (état repris en mémoire RTC), réveil par la RTC pour le complet de 24 h (ETA-30, ERR-09, INK-22). | Non |

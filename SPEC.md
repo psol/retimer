@@ -1,8 +1,7 @@
 # Retimer : spécification des besoins
 
-Version de travail du 22 novembre 2026, alignée sur le M5Stack CoreInk le
-12 décembre 2026. Ce document décrit le comportement attendu de la minuterie
-telle qu'elle est réalisée sur le CoreInk (CLAUDE.md, « Choix du matériel ») :
+Ce document décrit le comportement attendu de la minuterie telle qu'elle
+est réalisée sur le M5Stack CoreInk (CLAUDE.md, « Choix du matériel ») :
 une molette à trois positions, deux boutons, un buzzer et un écran e-ink.
 L'affichage sur cet écran et l'enchaînement des écrans sont détaillés dans
 [docs/EINK.md](docs/EINK.md) (besoins `INK-xx`). La minuterie décompte le
@@ -136,7 +135,7 @@ limites :
 | Id | Minuterie | Minimum | Maximum |
 |---|---|---|---|
 | PLG-01 | Globale | 5 s (la valeur 0 reste atteignable : elle arrête le décompte, voir ACQ-01) | 24 h |
-| PLG-02 | Rappel | 0 (désactivée) | 1 h (2 h jusqu'au 6 décembre 2026) |
+| PLG-02 | Rappel | 0 (désactivée) | 1 h |
 
 - **PLG-03.** Un décompte court, par exemple 45 s pour le micro-ondes, doit être
   possible, sans minuterie rappel.
@@ -313,8 +312,7 @@ Transitions : elles sont décrites une seule fois, dans la table des
 transitions de la machine à états des écrans (docs/EINK.md, section 14).
 Chaque ligne de cette table qui réalise une transition entre deux des six
 états ci-dessus porte l'identifiant `ETA` correspondant : ETA-10 à ETA-16 et
-ETA-24 à ETA-32 (déplacés de SPEC.md le 12 décembre 2026, mêmes
-identifiants).
+ETA-24 à ETA-32 (déplacés de SPEC.md, mêmes identifiants).
 
 - **ETA-33. Arrêt par inactivité.** Hors Décompte, sans aucune interaction
   pendant CST-12 (30 min), la minuterie passe à l'Arrêt, en passant par la
@@ -374,12 +372,12 @@ Valeurs à placer dans les tables de constantes (GEN-06) :
 | CST-02 | Délai d'inactivité en réglage avant la veille | 2 min |
 | CST-03 | Pas initial selon la valeur de départ | 5 s à partir de 0 ; 5 min à partir de 2 h ; paliers intermédiaires à définir |
 | CST-04 | Accélération selon la durée du maintien de la molette | par exemple 5 s, 10 s, 30 s ; 5 min, 10 min |
-| CST-05 | Motif de la sonnerie | rappel : trois bips de 120 ms séparés de 120 ms (0,6 s) ; fin : deux groupes de trois bips de 120 ms séparés de 80 ms, 400 ms entre les groupes (1,44 s) ; une seule fois, sans répétition ; 2,7 kHz sur le CoreInk. Retenu tel quel après les essais (6 décembre 2026). |
+| CST-05 | Motif de la sonnerie | rappel : trois bips de 120 ms séparés de 120 ms (0,6 s) ; fin : deux groupes de trois bips de 120 ms séparés de 80 ms, 400 ms entre les groupes (1,44 s) ; une seule fois, sans répétition ; 2,7 kHz sur le CoreInk. Retenu tel quel après les essais. |
 | CST-06 | Motifs des alertes | rappel : zone du rappel inversée ; fin : écran entier inversé ; sans clignotement (docs/EINK.md, INK-41, INK-67) |
 | CST-07 | Rafraîchissement de l'affichage en décompte | à chaque changement de la valeur affichée, selon son niveau de précision (docs/EINK.md, INK-16 à INK-19) |
 | CST-08 | Seuils de passage entre les niveaux d'affichage (si affichage réduit) | valeurs retenues (docs/EINK.md, INK-05) : globale précis jusqu'à 2 min, dizaine jusqu'à 20 min, minute au-delà ; rappel précis jusqu'à 20 s, dizaine jusqu'à 10 min, minute au-delà |
 | CST-09 | Seuil de batterie faible | moins de 10 % (niveau le plus bas de CST-11) ; tension retenue : docs/EINK.md, section 11 |
-| CST-10 | Durée du dépassement : chronomètre et alerte de fin avant le passage en Veille (ECH-09, ETA-28) | 10 min (1 h jusqu'au 6 décembre 2026) |
+| CST-10 | Durée du dépassement : chronomètre et alerte de fin avant le passage en Veille (ECH-09, ETA-28) | 10 min |
 | CST-11 | Niveaux de l'indicateur de batterie (CMD-08) | en charge, chargée, 66 %, 33 %, moins de 10 % ; seuils en tension : docs/EINK.md, section 11 (INK-53) |
 | CST-12 | Délai d'inactivité avant l'Arrêt (ETA-29), compté depuis la dernière action (depuis l'échéance de la globale après un dépassement). Il englobe le délai qui précède la Veille (CST-02, CST-10) : la Veille dure CST-12 moins ce délai | 30 min, soit une Veille de 28 min après ZÉRO (20 min après un dépassement) ; à revoir pour l'autonomie |
 
