@@ -132,7 +132,7 @@ Each test is named after the requirement it checks (`test_ECH_05_…`).
 test. Screen tests compare the rendered images with `test/host/references/`;
 `python3 tools/screens.py` turns them into the PNG files of `docs/ecrans/`.
 
-GitHub Actions runs the host tests on macOS arm64 and builds the firmware.
+GitHub Actions runs the host tests on macOS arm64 and builds the firmware on each pull request.
 
 ## License
 
