@@ -171,7 +171,7 @@ presque entièrement sur l'hôte ; 5 à 8 demandent la carte ; 9 met CLAUDE.md
   - Carte (nouveau seulement) : réveil par la molette haut et par le bouton R
     depuis la veille profonde, sans réglage ; P aussitôt après.
 
-- [ ] **6. Dernier programme**. DEM-07, CMD-09, ERR-09, ETA-32, INK-72.
+- [x] **6. Dernier programme**. DEM-07, CMD-09, ERR-09, ETA-32, INK-72.
   - Mémorisation au premier départ de chaque décompte, en flash (NVS,
     `docs/coreink.md`, section 4), derrière une interface courte ; P en ZÉRO,
     en DÉMARRAGE et DÉMARRAGE LIÉ avant tout départ, et en DÉPASSEMENT ; sans

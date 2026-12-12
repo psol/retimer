@@ -72,6 +72,27 @@ bool controller_wake(controller_t *c, ktimer_t *m, uint32_t wake_button,
 void controller_mask_gauge(controller_t *c, ktimer_view_t *view);
 
 /*
+ * DEM-07, ERR-09 : stockage du dernier programme, derrière une interface
+ * courte (NVS sur le CoreInk, mémoire simulée dans les tests sur l'hôte).
+ * `load` rend faux sans programme mémorisé.
+ */
+typedef struct {
+    void *ctx;
+    bool (*load)(void *ctx, int64_t *total_ms, int64_t *interval_ms);
+    void (*save)(void *ctx, int64_t total_ms, int64_t interval_ms);
+} program_store_t;
+
+/* Au démarrage à froid, après ktimer_power_on : relit le dernier programme. */
+void controller_load_program(ktimer_t *m, const program_store_t *store);
+
+/*
+ * Écrit le dernier programme si la minuterie vient de le changer
+ * (SIGNAL_PROGRAM_CHANGED : premier départ d'un décompte, pas une reprise).
+ */
+void controller_save_program(const ktimer_t *m, uint32_t signals,
+                             const program_store_t *store);
+
+/*
  * Sonnerie à jouer pour les signaux reçus (la fin l'emporte sur le rappel),
  * ou NULL. `count` reçoit le nombre de notes.
  */

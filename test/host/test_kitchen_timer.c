@@ -1375,16 +1375,16 @@ static int64_t make_state(ktimer_state_t s)
  */
 static const unsigned HAS_ROW[STATE_COUNT][KEV_INPUT_COUNT] = {
     /*                      G+ G− R  A  P  rel */
-    [STATE_ZERO]            = {1, 1, 1, 0, 0, 0}, /* G− : répétition seule */
+    [STATE_ZERO]            = {1, 1, 1, 0, 1, 0}, /* G− : répétition seule */
     [STATE_SETTING]         = {1, 1, 1, 0, 0, 1},
-    [STATE_STARTING]        = {1, 1, 1, 0, 0, 0},
+    [STATE_STARTING]        = {1, 1, 1, 0, 1, 0},
     [STATE_LINKED_SETTING]  = {1, 1, 0, 0, 0, 1},
-    [STATE_LINKED_STARTING] = {1, 1, 1, 0, 0, 0},
+    [STATE_LINKED_STARTING] = {1, 1, 1, 0, 1, 0},
     [STATE_COUNTDOWN_PRECISE] = {1, 1, 1, 0, 0, 1},
     [STATE_COUNTDOWN]       = {1, 1, 1, 0, 0, 0},
     [STATE_REMINDER]        = {1, 1, 1, 1, 0, 0},
     [STATE_REMINDER_PRECISE] = {1, 1, 1, 1, 0, 1},
-    [STATE_OVERRUN]         = {1, 1, 1, 1, 0, 0},
+    [STATE_OVERRUN]         = {1, 1, 1, 1, 1, 0},
     /* INK-68 : seuls G+ (molette haut) et R réveillent */
     [STATE_SLEEP]           = {1, 0, 1, 0, 0, 0},
 };
@@ -1426,15 +1426,199 @@ static void test_INK_61_release_in_countdown_has_no_effect(void)
     TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
 }
 
-/* P : sans effet jusqu'à l'étape 6 du plan (dernier programme). */
-static void test_program_button_has_no_effect_before_step_6(void)
+/* ---- Dernier programme (DEM-07, CMD-09, INK-72, ETA-32) ------------------ */
+
+/*
+ * Un premier départ de 30 min avec rappel de 5 min, puis retour à ZÉRO (la
+ * molette ramène la globale à zéro). Rend un instant en ZÉRO.
+ */
+static int64_t run_waffle_then_stop(void)
 {
-    for (int s = 0; s <= STATE_SLEEP; s++) {
-        int64_t t = make_state((ktimer_state_t)s);
-        ktimer_t before = m;
+    int64_t start = start_countdown(M(30), M(5));
+    press(KEV_TOTAL_DOWN, start + S(1)); /* suspend et règle */
+    for (int i = 0; i < 1000 && m.total_ms > 0; i++) {
+        press_n(KEV_TOTAL_DOWN, start + S(1) + i, 1 + (uint32_t)i);
+    }
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+    release(start + S(2));
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    return start + S(3);
+}
+
+/* DEM-07, INK-72 : en ZÉRO, P recharge le dernier programme (RÉGLAGE). */
+static void test_DEM_07_CMD_09_INK_72_program_loaded_from_zero(void)
+{
+    int64_t t = run_waffle_then_stop();
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+    TEST_ASSERT_EQUAL_INT64(M(30), m.program_total_ms);
+    press(KEV_PROGRAM, t);
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(M(30), m.total_ms);
+    TEST_ASSERT_EQUAL_INT64(M(5), m.interval_ms);
+    /* INK-72 : au relâchement, la jauge part, puis le décompte (ETA-32). */
+    release(t + 10);
+    TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
+    ktimer_advance(&m, t + 10 + CST_START_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+    TEST_ASSERT_EQUAL_INT64(t + 10 + CST_START_DELAY_MS + M(30), m.end_ms);
+}
+
+/* INK-72 : en DÉMARRAGE (avant tout départ), P recharge le programme. */
+static void test_INK_72_program_in_starting_replaces_values(void)
+{
+    ktimer_set_program(&m, M(30), M(5));
+    tap(KEV_TOTAL_UP, T0);
+    TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
+    int64_t before = m.total_ms;
+    TEST_ASSERT_TRUE(before != M(30));
+    press(KEV_PROGRAM, T0 + S(1));
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(M(30), m.total_ms);
+    TEST_ASSERT_EQUAL_INT64(M(5), m.interval_ms);
+}
+
+/* INK-72 : en DÉMARRAGE LIÉ aussi. */
+static void test_INK_72_program_in_linked_starting(void)
+{
+    ktimer_set_program(&m, M(30), M(5));
+    tap(KEV_REMINDER, T0);
+    TEST_ASSERT_EQUAL(STATE_LINKED_STARTING, m.state);
+    press(KEV_PROGRAM, T0 + S(1));
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(M(30), m.total_ms);
+    TEST_ASSERT_EQUAL_INT64(M(5), m.interval_ms);
+}
+
+/* INK-72 : en DÉMARRAGE d'un décompte suspendu, P n'a pas d'effet. */
+static void test_INK_72_program_ignored_when_countdown_suspended(void)
+{
+    ktimer_set_program(&m, M(30), M(5));
+    int64_t start = start_countdown(M(10), M(1));
+    press(KEV_TOTAL_UP, start + S(2)); /* suspend le décompte */
+    release(start + S(2) + 10);
+    TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
+    TEST_ASSERT_TRUE(m.suspended);
+    ktimer_t before = m;
+    press(KEV_PROGRAM, start + S(3));
+    TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
+}
+
+/* INK-72, ETA-32 : en DÉPASSEMENT, P arrête le chronomètre et recharge. */
+static void test_INK_72_ETA_32_program_from_overrun(void)
+{
+    int64_t start = start_countdown(M(1), 0);
+    ktimer_advance(&m, start + M(1) + S(3));
+    TEST_ASSERT_EQUAL(STATE_OVERRUN, m.state);
+    ktimer_set_program(&m, M(25), M(5));
+    press(KEV_PROGRAM, start + M(1) + S(3));
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(M(25), m.total_ms);
+    TEST_ASSERT_EQUAL_INT64(M(5), m.interval_ms);
+    look(start + M(1) + S(4));
+    TEST_ASSERT_FALSE(view.overrun_shown);
+    TEST_ASSERT_FALSE(view.end_alert);
+}
+
+/* DEM-07 : sans programme mémorisé, P ramène à 00:00 / 00:00. */
+static void test_DEM_07_program_without_stored_program(void)
+{
+    ktimer_state_t states[] = {STATE_ZERO, STATE_STARTING,
+                               STATE_LINKED_STARTING, STATE_OVERRUN};
+    for (size_t i = 0; i < sizeof states / sizeof states[0]; i++) {
+        int64_t t = make_state(states[i]);
+        ktimer_set_program(&m, 0, 0); /* aucun programme mémorisé */
+        TEST_ASSERT_FALSE(m.program_valid);
         press(KEV_PROGRAM, t);
+        TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+        TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+        TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+        /* Globale nulle : le relâchement ramène à ZÉRO (INK-72). */
+        release(t + 10);
+        TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    }
+}
+
+/* P n'a d'effet que dans ces quatre états ; ailleurs, la machine est inchangée. */
+static void test_INK_72_program_elsewhere_has_no_effect(void)
+{
+    ktimer_state_t states[] = {STATE_SETTING, STATE_LINKED_SETTING,
+                               STATE_COUNTDOWN_PRECISE, STATE_COUNTDOWN,
+                               STATE_REMINDER, STATE_REMINDER_PRECISE,
+                               STATE_SLEEP};
+    for (size_t i = 0; i < sizeof states / sizeof states[0]; i++) {
+        int64_t t = make_state(states[i]);
+        ktimer_set_program(&m, M(30), M(5));
+        ktimer_t before = m;
+        uint32_t signals = press(KEV_PROGRAM, t);
+        TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE, signals);
         TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
     }
+}
+
+/* DEM-07 : mémorisé au premier départ, signalé pour l'écriture en flash. */
+static void test_DEM_07_program_stored_at_first_start(void)
+{
+    TEST_ASSERT_FALSE(m.program_valid);
+    fixture_starting(&m, T0, M(30), M(5));
+    uint32_t signals = ktimer_advance(&m, T0 + CST_START_DELAY_MS);
+    TEST_ASSERT_TRUE(signals & SIGNAL_PROGRAM_CHANGED);
+    TEST_ASSERT_TRUE(m.program_valid);
+    TEST_ASSERT_EQUAL_INT64(M(30), m.program_total_ms);
+    TEST_ASSERT_EQUAL_INT64(M(5), m.program_interval_ms);
+}
+
+/*
+ * DEM-07 : pas à la reprise. Un réglage en décompte (MOD-05) suspend ; le
+ * départ qui suit reprend le décompte et ne change pas le programme.
+ */
+static void test_DEM_07_program_not_stored_at_resume(void)
+{
+    int64_t start = start_countdown(M(30), M(5));
+    TEST_ASSERT_EQUAL_INT64(M(30), m.program_total_ms);
+    press(KEV_TOTAL_DOWN, start + S(2)); /* suspend et règle */
+    release(start + S(2) + 10);
+    TEST_ASSERT_TRUE(m.suspended);
+    int64_t resumed = start + S(2) + 10 + CST_START_DELAY_MS;
+    uint32_t signals = ktimer_advance(&m, resumed);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+    TEST_ASSERT_FALSE(signals & SIGNAL_PROGRAM_CHANGED);
+    TEST_ASSERT_EQUAL_INT64(M(30), m.program_total_ms);
+    TEST_ASSERT_EQUAL_INT64(M(5), m.program_interval_ms);
+}
+
+/* DEM-07 : le programme est celui du réglage, rappel compris (PLG-04). */
+static void test_DEM_07_program_keeps_reminder_set_at_start(void)
+{
+    fixture_starting(&m, T0, M(6), M(5));
+    ktimer_advance(&m, T0 + CST_START_DELAY_MS);
+    TEST_ASSERT_EQUAL_INT64(M(5), m.program_interval_ms);
+}
+
+/* Même programme : pas de nouvelle écriture en flash (usure). */
+static void test_DEM_07_unchanged_program_is_not_rewritten(void)
+{
+    fixture_starting(&m, T0, M(30), M(5));
+    ktimer_advance(&m, T0 + CST_START_DELAY_MS);
+    ktimer_t keep = m;
+    fixture_starting(&m, T0 + H(2), M(30), M(5));
+    m.program_valid = keep.program_valid;
+    m.program_total_ms = keep.program_total_ms;
+    m.program_interval_ms = keep.program_interval_ms;
+    uint32_t signals = ktimer_advance(&m, T0 + H(2) + CST_START_DELAY_MS);
+    TEST_ASSERT_FALSE(signals & SIGNAL_PROGRAM_CHANGED);
+}
+
+/* ERR-09 : le programme relu en flash au démarrage est celui de P. */
+static void test_ERR_09_program_set_after_power_on(void)
+{
+    ktimer_power_on(&m, T0);
+    TEST_ASSERT_FALSE(m.program_valid);
+    ktimer_set_program(&m, M(45), M(10));
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+    press(KEV_PROGRAM, T0 + S(1));
+    TEST_ASSERT_EQUAL_INT64(M(45), m.total_ms);
+    TEST_ASSERT_EQUAL_INT64(M(10), m.interval_ms);
 }
 
 /*
@@ -1701,7 +1885,18 @@ int main(void)
     RUN_TEST(test_INK_60_pairs_without_row_have_no_effect);
     RUN_TEST(test_INK_60_internal_events_are_not_inputs);
     RUN_TEST(test_INK_61_release_in_countdown_has_no_effect);
-    RUN_TEST(test_program_button_has_no_effect_before_step_6);
+    RUN_TEST(test_DEM_07_CMD_09_INK_72_program_loaded_from_zero);
+    RUN_TEST(test_INK_72_program_in_starting_replaces_values);
+    RUN_TEST(test_INK_72_program_in_linked_starting);
+    RUN_TEST(test_INK_72_program_ignored_when_countdown_suspended);
+    RUN_TEST(test_INK_72_ETA_32_program_from_overrun);
+    RUN_TEST(test_DEM_07_program_without_stored_program);
+    RUN_TEST(test_INK_72_program_elsewhere_has_no_effect);
+    RUN_TEST(test_DEM_07_program_stored_at_first_start);
+    RUN_TEST(test_DEM_07_program_not_stored_at_resume);
+    RUN_TEST(test_DEM_07_program_keeps_reminder_set_at_start);
+    RUN_TEST(test_DEM_07_unchanged_program_is_not_rewritten);
+    RUN_TEST(test_ERR_09_program_set_after_power_on);
     RUN_TEST(test_INK_60_state_survives_a_memory_copy);
     RUN_TEST(test_ERR_08_state_after_power_loss);
     RUN_TEST(test_INK_68_wheel_up_wakes_without_setting);

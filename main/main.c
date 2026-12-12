@@ -25,6 +25,7 @@
 #include "input_hw.h"
 #include "kitchen_timer.h"
 #include "power.h"
+#include "program_store_nvs.h"
 #include "render.h"
 #include "signals.h"
 
@@ -65,6 +66,8 @@ static controller_t controller;
 /* Choix partiel ou complet de l'écran (RAM ordinaire, INK-20, INK-21). */
 static eink_refresh_t refresh;
 static render_image_t image;
+/* DEM-07 : dernier programme en flash (NVS). */
+static const program_store_t *program_store;
 /* Négatif de l'image, dessiné seulement pour un rafraîchissement complet. */
 static render_image_t negative;
 /* CMD-08 : niveau affiché ; BATTERY_UNKNOWN avant la première mesure. */
@@ -78,13 +81,14 @@ static const render_polarity_t DISPLAY_POLARITY =
 /* Applique un événement de saisie à la minuterie (composant controller). */
 static uint32_t apply(const input_event_t *ev, int64_t now)
 {
-    /* Événements de saisie sans effet sur la minuterie : tracés pour la carte. */
+    /* Tracés pour les essais sur la carte. */
     if (ev->type == EV_LAST_PROGRAM) {
         ESP_LOGI(TAG, "P (dernier programme)");
     } else if (ev->type == EV_RELEASED) {
         ESP_LOGI(TAG, "relâché");
     }
     controller_result_t r = controller_apply(&controller, &rtc.timer, ev, now);
+    controller_save_program(&rtc.timer, r.signals, program_store); /* DEM-07 */
     if (r.before != r.after) {
         ESP_LOGI(TAG, "état %d -> %d", (int)r.before, (int)r.after);
     }
@@ -186,11 +190,14 @@ void app_main(void)
 
     bool resumed = power_woke_from_deep_sleep() &&
                    rtc.signature == SIGNATURE;
+    program_store = program_store_nvs_init();
     if (!resumed) {
         /* ERR-08, ERR-09 : allumage ou coupure, on repart de ZÉRO. */
         memset(&rtc, 0, sizeof rtc);
         rtc.signature = SIGNATURE;
         ktimer_power_on(&rtc.timer, power_now_ms());
+        /* ERR-09 : seul le dernier programme survit à l'extinction. */
+        controller_load_program(&rtc.timer, program_store);
         ESP_LOGI(TAG, "Retimer : allumage");
     } else {
         ESP_LOGI(TAG, "Retimer : réveil de veille profonde");
@@ -245,7 +252,9 @@ void app_main(void)
             signals |= apply(&events[i], now);
         }
         n = 0;
-        signals |= ktimer_advance(&rtc.timer, now);
+        uint32_t due = ktimer_advance(&rtc.timer, now);
+        controller_save_program(&rtc.timer, due, program_store); /* DEM-07 */
+        signals |= due;
 
         measure_battery(now);
         show_screen(now);
