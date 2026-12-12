@@ -419,7 +419,7 @@ static void battery_indicator(render_image_t *im, battery_level_t level)
 }
 
 /*
- * DEM-02 : jauge de démarrage (docs/EINK.md, INK-32 à INK-37), dans la
+ * DEM-02 : jauge de démarrage (docs/EINK.md, INK-32 à INK-34, INK-36), dans la
  * moitié gauche de la bande libre (INK-52). Dessin retenu (EINK.md, section
  * 7, « Décision d'implémentation », variante B) : une ligne qui figure la
  * jauge vide, et des crans séparés posés au-dessus. Le cran i occupe

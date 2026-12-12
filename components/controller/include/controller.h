@@ -138,11 +138,11 @@ typedef enum {
 /*
  * Choisit l'attente jusqu'à `wakeup` (controller_next_wakeup) : éveillé si
  * le réveil tombe dans moins de CST_MIN_SLEEP_MS (ou est déjà passé) ;
- * sinon veille profonde en VEILLE seulement (INK-68, MAT-12 : l'écran garde
+ * sinon veille profonde en VEILLE seulement (INK-68, ETA-08 : l'écran garde
  * la lune sans consommer, la minuterie de l'ESP32 réveille pour l'arrêt,
  * ETA-29), veille légère dans tous les autres états, pour que toutes les
  * commandes réveillent (P, molette bas et appui compris, docs/coreink.md,
- * section 4). À l'arrêt (ÉTEINT), `main` éteint la carte avant d'attendre.
+ * section 4). À l'arrêt (ARRÊT), `main` éteint la carte avant d'attendre.
  */
 controller_wait_t controller_wait(ktimer_state_t state, int64_t now,
                                   int64_t wakeup);

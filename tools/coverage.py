@@ -8,17 +8,25 @@ exemple test_ECH_05_ETA_16_reminder_restarts_from_ack couvre ECH-05
 
 Certaines exigences ne se vérifient pas sur l'hôte (matériel, principes) :
 elles sont listées dans NOT_ON_HOST avec la raison, et vérifiées sur la carte ou
-en essai. Les exigences barrées (« ~~**MOD-03.**~~ », « | ~~ETA-17~~ | ») sont
-ignorées. Une exigence pas encore implémentée figure dans SPEC_NOT_YET avec
+en essai. Une exigence pas encore implémentée figure dans SPEC_NOT_YET avec
 l'étape de docs/PLAN.md qui l'attend ; comme pour INK_NOT_YET, une exigence
 encore listée alors qu'un test la cite fait échouer le script.
 
-Pour docs/EINK.md, les besoins sont les lignes « - **INK-xx.** » (les besoins
-barrés, « - ~~**INK-xx.**~~ », sont ignorés). Un besoin sans test doit figurer
+Les transitions ETA-10 à ETA-32 de SPEC.md sont dans la table des
+transitions de docs/EINK.md, section 14 : les identifiants ETA cités dans
+cette table comptent comme des exigences de la partie 1.
+
+Pour docs/EINK.md, les besoins sont les lignes « - **INK-xx.** ». Un besoin sans test doit figurer
 dans l'une des trois listes d'exceptions ci-dessous, avec sa raison. La liste
 INK_NOT_YET se vide à mesure qu'on implémente : on y retire un besoin en même
 temps qu'on ajoute son test, et un besoin encore listé alors qu'un test le
 cite fait échouer le script.
+
+Identifiants retirés (docs/identifiants-retires.md) : le script échoue si
+un identifiant du journal est de nouveau défini dans SPEC.md ou EINK.md
+(réemploi d'un numéro), ou s'il est encore cité dans le code ou les tests
+(components/, main/, test/host/). Il affiche le prochain numéro libre de
+chaque thème, compté sur les identifiants vivants et retirés.
 
     python3 tools/coverage.py          code de sortie 1 si une exigence manque
     python3 tools/coverage.py --eink F lit F au lieu de docs/EINK.md (essai
@@ -43,13 +51,7 @@ NOT_ON_HOST = {
     "GEN-04": "principe, vérifié par ECH-01 et ECH-02",
     "GEN-06": "vérifié par la structure du composant constantes",
     "GEN-07": "vérifié par la CI sur macOS arm64 et sur le Mac",
-    "CMD-04": "capteur « mains sales » absent du matériel actuel (CLAUDE.md)",
     "CMD-07": "indicateurs d'alerte : vérifiés sur la carte",
-    "ACQ-06": "capteur « mains sales » absent du matériel actuel",
-    "ACQ-07": "capteur « mains sales » absent du matériel actuel",
-    "ACQ-08": "capteur « mains sales » absent du matériel actuel",
-    "ACQ-09": "capteur « mains sales » absent du matériel actuel",
-    "ERR-05": "capteur « mains sales » absent du matériel actuel",
     "ETA-02": "état sans transition propre, couvert par ETA-10 à ETA-13",
     "ETA-03": "couvert par DEM-01 à DEM-04",
     "ETA-04": "couvert par ECH et MOD",
@@ -57,6 +59,7 @@ NOT_ON_HOST = {
     "HP-01": "hors périmètre",
     "HP-02": "hors périmètre",
     "HP-03": "hors périmètre",
+    "HP-04": "hors périmètre",
 }
 
 # Exigences pas encore implémentées, avec l'étape qui les attend (docs/PLAN.md).
@@ -89,6 +92,12 @@ part1 = spec.split("# Partie 2")[0]
 # Identifiants définis : en gras, ou en première colonne d'un tableau.
 ids = set(re.findall(r"(?<!~~)\*\*((?:%s)-\d\d)\b" % PREFIXES, part1))
 ids |= set(re.findall(r"^\|\s*((?:%s)-\d\d)\s*\|" % PREFIXES, part1, re.M))
+# Les transitions ETA-10 à ETA-32 sont dans la table des transitions de
+# docs/EINK.md, section 14 (SPEC.md, section 9) : chaque identifiant ETA cité
+# dans cette table est une exigence comme celles de la partie 1.
+eink = args.eink.read_text(encoding="utf-8")
+transitions = eink.split("### Transitions", 1)[-1]
+ids |= set(re.findall(r"\b(ETA-\d\d)\b", transitions))
 
 tests = ""
 for f in sorted((root / "test/host").glob("test_*.c")):
@@ -102,7 +111,7 @@ missing = sorted(i for i in ids if i not in covered and i not in NOT_ON_HOST
 spec_stale = sorted(i for i in SPEC_NOT_YET if i in covered)
 spec_unknown = sorted(i for i in {**NOT_ON_HOST, **SPEC_NOT_YET}
                       if i not in ids)
-print(f"{len(ids)} exigences en partie 1 : {len(ids & covered)} testées sur "
+print(f"{len(ids)} exigences en partie 1 et transitions : {len(ids & covered)} testées sur "
       f"l'hôte, {len(elsewhere - covered)} vérifiées ailleurs, "
       f"{len((ids & SPEC_NOT_YET.keys()) - covered)} pas encore implémentées.")
 failed = False
@@ -122,7 +131,6 @@ if not (missing or spec_stale or spec_unknown):
 
 # ---- docs/EINK.md -------------------------------------------------------
 
-eink = args.eink.read_text(encoding="utf-8")
 ink_ids = set(re.findall(r"^- \*\*(INK-\d\d)\.", eink, re.M))
 ink_covered = {m.replace("_", "-")
                for m in re.findall(r"(?<![A-Z])INK_\d\d(?!\d)", tests)}
@@ -154,5 +162,45 @@ if unknown:
     failed = True
 if not (ink_missing or stale or unknown):
     print("Tous les besoins INK ont un test ou une exception.")
+
+# ---- Identifiants retirés (docs/identifiants-retires.md) ----------------
+
+ALL_PREFIXES = PREFIXES + "|MAT|CST|OUV|INK"
+retired_text = (root / "docs" / "identifiants-retires.md").read_text(
+    encoding="utf-8")
+retired = set(re.findall(r"^\|\s*((?:%s)-\d\d)\s*\|" % ALL_PREFIXES,
+                         retired_text, re.M))
+# Tous les identifiants définis, parties 1 et 2 de SPEC.md comprises.
+defined = set(re.findall(r"\*\*((?:%s)-\d\d)\b" % ALL_PREFIXES, spec))
+defined |= set(re.findall(r"^\|\s*((?:%s)-\d\d)\s*\|" % ALL_PREFIXES,
+                          spec, re.M))
+defined |= ids | ink_ids
+reused = sorted(defined & retired)
+code = tests
+for folder in ("components", "main"):
+    for f in sorted((root / folder).rglob("*.[ch]")):
+        code += f.read_text(encoding="utf-8")
+cited = {m.replace("_", "-")
+         for m in re.findall(r"(?<![A-Z])(?:%s)[-_]\d\d(?!\d)" % ALL_PREFIXES,
+                             code)}
+stale_citations = sorted(cited & retired)
+if reused:
+    print("Identifiants retirés réutilisés (docs/identifiants-retires.md) :",
+          ", ".join(reused))
+    failed = True
+if stale_citations:
+    print("Identifiants retirés encore cités dans le code ou les tests :",
+          ", ".join(stale_citations))
+    failed = True
+if not (reused or stale_citations):
+    print(f"{len(retired)} identifiants retirés : aucun réemploi, aucune "
+          "citation dans le code.")
+used = defined | retired
+next_free = []
+for prefix in ALL_PREFIXES.split("|"):
+    numbers = [int(i.split("-")[1]) for i in used
+               if i.split("-")[0] == prefix]
+    next_free.append(f"{prefix}-{max(numbers, default=0) + 1:02d}")
+print("Prochains numéros libres :", ", ".join(next_free))
 
 sys.exit(1 if failed else 0)

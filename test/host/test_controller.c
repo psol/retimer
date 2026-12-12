@@ -478,7 +478,7 @@ static void test_ERR_09_empty_flash_gives_no_program(void)
 }
 
 /*
- * INK-68, MAT-12, GEN-05 : veille profonde en VEILLE seulement, veille légère
+ * INK-68, ETA-08, GEN-05 : veille profonde en VEILLE seulement, veille légère
  * ailleurs (toutes les commandes réveillent), éveillé si le réveil est proche.
  */
 static void test_INK_68_GEN_05_wait_mode_by_state(void)

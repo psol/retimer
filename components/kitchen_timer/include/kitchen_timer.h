@@ -34,7 +34,7 @@ typedef enum {
     STATE_REMINDER_PRECISE, /* RAPPEL PRÉCIS */
     STATE_OVERRUN,         /* DÉPASSEMENT : sonnerie de fin, chronomètre */
     STATE_SLEEP,           /* VEILLE : dernier affichage figé, lune (INK-68) */
-    STATE_OFF,             /* ÉTEINT : écran d'arrêt (INK-69), carte coupée */
+    STATE_OFF,             /* ARRÊT : écran d'arrêt (INK-69), carte coupée */
     STATE_COUNT
 } ktimer_state_t;
 
@@ -171,7 +171,7 @@ typedef struct {
      * seulement en Démarrage imminent, donc jamais avec la globale à zéro
      * (INK-38). gauge_steps : nombre de crans de la jauge pleine (délai en
      * secondes - 1, INK-33) ; gauge_filled : crans remplis, un par seconde
-     * écoulée depuis la dernière action (INK-35).
+     * écoulée depuis la dernière action (INK-62).
      */
     bool gauge_shown;
     int gauge_filled;
@@ -196,7 +196,7 @@ void ktimer_set_program(ktimer_t *m, int64_t total_ms, int64_t interval_ms);
 void ktimer_init(ktimer_t *m);
 
 /*
- * Mise sous tension ou coupure (ERR-08) : ZÉRO, dont le délai d'inactivité
+ * Mise sous tension ou coupure (ERR-09) : ZÉRO, dont le délai d'inactivité
  * (CST-02) court depuis maintenant.
  */
 void ktimer_power_on(ktimer_t *m, int64_t now);

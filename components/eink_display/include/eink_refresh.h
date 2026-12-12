@@ -7,8 +7,7 @@
  * `eink_display`, mais dans ce fichier sans dépendance au matériel, pour être
  * testées sur l'hôte (test/host/test_eink_refresh.c). Même découpage que
  * `input` : `eink_refresh.c` sans matériel, `coreink/eink_display.c` pour le
- * contrôleur. Un autre écran (Sharp Memory LCD) n'en a pas besoin et ne
- * reprend pas ce fichier.
+ * contrôleur.
  */
 #ifndef EINK_REFRESH_H
 #define EINK_REFRESH_H

@@ -1,5 +1,5 @@
 /*
- * Tests de la cause du démarrage : ETA-30, ERR-08, ERR-09, INK-68, INK-69,
+ * Tests de la cause du démarrage : ETA-30, ERR-09, INK-68, INK-69,
  * ETA-29 (composant boot_cause).
  */
 #include <string.h>
@@ -29,7 +29,7 @@ static boot_info_t woke(ktimer_state_t state, uint32_t button, bool timer)
     return b;
 }
 
-/* ERR-08, ERR-09 : Reset, coupure, USB, flashage : pas de veille profonde. */
+/* ERR-09 : Reset, coupure, USB, flashage : pas de veille profonde. */
 static void test_ERR_09_power_on_is_zero(void)
 {
     boot_info_t b = woke(STATE_SLEEP, 0, false);
@@ -37,8 +37,8 @@ static void test_ERR_09_power_on_is_zero(void)
     TEST_ASSERT_EQUAL(BOOT_POWER_ON, boot_decide(&b));
 }
 
-/* ERR-08 : signature de la mémoire RTC absente : on ne la reprend pas. */
-static void test_ERR_08_invalid_rtc_memory_is_power_on(void)
+/* ERR-09 : signature de la mémoire RTC absente : on ne la reprend pas. */
+static void test_ERR_09_invalid_rtc_memory_is_power_on(void)
 {
     boot_info_t b = woke(STATE_OFF, INPUT_MASK(BUTTON_REMINDER), false);
     b.state_valid = false;
@@ -193,7 +193,7 @@ int main(void)
 {
     UNITY_BEGIN();
     RUN_TEST(test_ERR_09_power_on_is_zero);
-    RUN_TEST(test_ERR_08_invalid_rtc_memory_is_power_on);
+    RUN_TEST(test_ERR_09_invalid_rtc_memory_is_power_on);
     RUN_TEST(test_ETA_30_INK_68_button_wakes_sleep_and_off);
     RUN_TEST(test_ETA_29_timer_wakes_sleep);
     RUN_TEST(test_ETA_29_other_saved_states_are_power_on);
