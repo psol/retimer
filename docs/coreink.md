@@ -384,7 +384,7 @@ profonde, et bloquait le bouton du dernier programme (P, GPIO 5, qui ne
 réveille pas) : en sortie de Veille, on n'était jamais à 00:00. La Veille est
 désormais **assumée** à l'écran (croissant de lune, EINK.md, INK-68) et le
 premier appui **réveille seulement** : retour à 00:00 / 00:00, puis P et tous
-les gestes agissent normalement. Le rejeu est à retirer.
+les gestes agissent normalement. Le rejeu est retiré (étape 5, 12 décembre 2026) : au réveil, `main` passe la molette haut ou le bouton R à `controller_wake`, qui les traduit en G+ ou R, et la table de la VEILLE les réduit à un retour à ZÉRO ; le bouton tenu est ensuite ignoré jusqu'à son relâchement (`input_ignore_until_release`).
 
 Stratégie retenue (`power`) :
 

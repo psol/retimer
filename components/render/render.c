@@ -462,6 +462,30 @@ static void total_zone(render_image_t *im, const ktimer_view_t *view)
 }
 
 /*
+ * INK-68 : croissant de lune plein (symbole de sommeil d'IEEE 1621,
+ * U+23FE), à la place du libellé « RAPPEL » ou de la cloche : un disque de
+ * 36 points de diamètre dont on retire un disque décalé vers le haut et la
+ * droite, centré sur cx et cy.
+ */
+static void moon(render_image_t *im, int cx, int cy)
+{
+    const int r = 18;       /* rayon du disque */
+    const int cut_r = 15;   /* rayon du disque retiré */
+    const int cut_dx = 10;  /* décalage du disque retiré */
+    const int cut_dy = -5;
+    for (int dy = -r; dy <= r; dy++) {
+        for (int dx = -r; dx <= r; dx++) {
+            int ex = dx - cut_dx;
+            int ey = dy - cut_dy;
+            if (dx * dx + dy * dy <= r * r &&
+                ex * ex + ey * ey > cut_r * cut_r) {
+                plot(im, cx + dx, cy + dy, true);
+            }
+        }
+    }
+}
+
+/*
  * Zone du rappel : libellé à gauche, centré verticalement ; valeur à droite,
  * dans la place qui reste.
  */
@@ -470,8 +494,13 @@ static void reminder_zone(render_image_t *im, const ktimer_view_t *view)
     int top = REMINDER_ZONE_Y;
     int height = RENDER_HEIGHT - top;
     int middle = top + height / 2;
-    text(im, MARGIN, middle - 7, "RAPPEL", 2);
     int value_left = MARGIN + text_width("RAPPEL", 2) + 8;
+    if (view->state == STATE_SLEEP) {
+        /* INK-68 : en VEILLE, la lune prend la place du libellé. */
+        moon(im, MARGIN + (value_left - 8 - MARGIN) / 2, middle);
+    } else {
+        text(im, MARGIN, middle - 7, "RAPPEL", 2);
+    }
     int available_width = RENDER_WIDTH - MARGIN - value_left;
     switch (view->reminder) {
     case REMINDER_OFF:
@@ -542,16 +571,6 @@ static void bell(render_image_t *im, int cx, int cy)
     }
 }
 
-static void idle_screen(render_image_t *im)
-{
-    /* MAT-12, ETA-08 : l'e-ink garde ce message sans consommer. */
-    text_centered(im, 34, "RETIMER", 4);
-    text_centered(im, 84, "EN VEILLE", 2);
-    rectangle(im, 0, RENDER_SEPARATOR_Y, RENDER_WIDTH, 2);
-    text_centered(im, REMINDER_ZONE_Y + 18, "MOLETTE :", 2);
-    text_centered(im, REMINDER_ZONE_Y + 40, "RÉGLER", 2);
-}
-
 /*
  * ETA-09, INK-66, INK-67 : la globale à « 00:00 », une cloche à la place du
  * libellé du rappel et le chronomètre de dépassement à la place de sa valeur ;
@@ -565,7 +584,12 @@ static void overrun_screen(render_image_t *im, const ktimer_view_t *view)
     int top = REMINDER_ZONE_Y;
     int middle = top + (RENDER_HEIGHT - top) / 2;
     int value_left = MARGIN + text_width("RAPPEL", 2) + 8; /* comme le rappel */
-    bell(im, MARGIN + (value_left - 8 - MARGIN) / 2, middle);
+    /* INK-68 : en VEILLE, la lune prend la place de la cloche. */
+    if (view->state == STATE_SLEEP) {
+        moon(im, MARGIN + (value_left - 8 - MARGIN) / 2, middle);
+    } else {
+        bell(im, MARGIN + (value_left - 8 - MARGIN) / 2, middle);
+    }
 
     char t[12];
     if (view->overrun_expired) {
@@ -608,12 +632,15 @@ void render_draw(render_image_t *im, const ktimer_view_t *view,
     clear(im);
 
     switch (view->state) {
-    case STATE_IDLE:
+    case STATE_SLEEP:
+        /* INK-68 : le dernier affichage reste, plus la lune. */
         if (view->overrun_shown) {
-            overrun_screen(im, view); /* ETA-28 : le dernier affichage reste */
-        } else {
-            idle_screen(im);
+            overrun_screen(im, view); /* ETA-28 */
+            break;
         }
+        total_zone(im, view);
+        rectangle(im, 0, RENDER_SEPARATOR_Y, RENDER_WIDTH, 2);
+        reminder_zone(im, view);
         break;
 
     case STATE_OVERRUN:
@@ -641,8 +668,8 @@ void render_draw(render_image_t *im, const ktimer_view_t *view,
         break;
     }
 
-    /* CMD-08 : hors de la Veille seulement (ETA-01), sauf son dernier dépassement. */
-    if (options != NULL && (view->state != STATE_IDLE || view->overrun_shown)) {
+    /* CMD-08, INK-70 : toujours, figée en VEILLE (dernière valeur mesurée). */
+    if (options != NULL) {
         battery_indicator(im, options->battery);
     }
 

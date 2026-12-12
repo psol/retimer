@@ -155,7 +155,7 @@ presque entièrement sur l'hôte ; 5 à 8 demandent la carte ; 9 met CLAUDE.md
   - Carte (nouveau seulement) : lisibilité de la cloche et du chronomètre en
     B/N ; passage en VEILLE au bout de 10 min (durée réduite en essai).
 
-- [ ] **5. Veille assumée**. INK-66, INK-68, INK-70.
+- [x] **5. Veille assumée**. INK-66, INK-68, INK-70.
   - En VEILLE, dernier affichage figé, et le croissant de lune à gauche de la
     zone du rappel (à la place de la cloche ou du libellé « RAPPEL ») ; le
     premier appui réveille seulement et ramène à ZÉRO ; retrait du

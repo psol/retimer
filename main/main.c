@@ -136,7 +136,7 @@ static void show_screen(int64_t now)
         .changed = memcmp(image.bytes, rtc.displayed.bytes,
                           sizeof image.bytes) != 0,
         .inverted = render_is_inverted(&view),
-        .idle = view.state == STATE_IDLE,
+        .idle = view.state == STATE_SLEEP,
     };
     eink_update_t kind = eink_refresh_choose(&refresh, &frame);
     if (kind == EINK_FULL) {
@@ -209,11 +209,23 @@ void app_main(void)
 
     input_event_t events[8];
     size_t n = 0;
-    uint32_t button = resumed ? power_wake_button() : 0;
-    for (int b = 0; b < BUTTON_COUNT && n == 0; b++) {
-        if (button & INPUT_MASK(b)) {
-            n = input_wake_press(&input, (input_button_t)b, events,
-                                 8);
+    if (resumed) {
+        /*
+         * INK-68 : le bouton qui a réveillé la carte réveille seulement. La
+         * machine passe de VEILLE à ZÉRO, et l'appui, encore tenu, est
+         * ignoré jusqu'à son relâchement : le geste suivant agit.
+         */
+        uint32_t button = power_wake_button();
+        controller_result_t woke;
+        if (controller_wake(&controller, &rtc.timer, button,
+                            power_now_ms(), &woke)) {
+            ESP_LOGI(TAG, "état %d -> %d (réveil)", (int)woke.before,
+                     (int)woke.after);
+            for (int b = 0; b < BUTTON_COUNT; b++) {
+                if (button & INPUT_MASK(b)) {
+                    input_ignore_until_release(&input, (input_button_t)b);
+                }
+            }
         }
     }
 
@@ -258,8 +270,8 @@ void app_main(void)
         int64_t wakeup =
             controller_next_wakeup(&controller, &rtc.timer, input_wakeup);
 
-        if (rtc.timer.state == STATE_IDLE) {
-            /* MAT-12 : l'écran garde le message de veille sans consommer. */
+        if (rtc.timer.state == STATE_SLEEP) {
+            /* INK-68, MAT-12 : l'écran garde le dernier affichage, avec la lune, sans consommer. */
             eink_sleep();
             power_sleep(INT64_MAX, POWER_DEEP_SLEEP); /* ne revient pas */
         }

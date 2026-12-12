@@ -117,26 +117,6 @@ size_t input_process(input_t *s, int64_t now, uint32_t pressed,
     return n;
 }
 
-size_t input_wake_press(input_t *s, input_button_t button,
-                        input_event_t *out, size_t max)
-{
-    if (button >= BUTTON_COUNT) {
-        return 0;
-    }
-    /*
-     * Le bouton est peut-être encore enfoncé : on le note comme tel pour ne
-     * pas compter l'appui deux fois. Pas de répétition pour cet appui.
-     */
-    input_button_state_t *b = &s->buttons[button];
-    b->raw = true;
-    b->stable = true;
-    b->repeat = 0;
-    b->counted = true;
-    b->next_repeat_ms = INT64_MAX;
-    s->held = true;
-    return emit(type_of(button), 0, out, 0, max);
-}
-
 void input_ignore_until_release(input_t *s, input_button_t button)
 {
     if (button >= BUTTON_COUNT) {
