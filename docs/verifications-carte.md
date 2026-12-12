@@ -495,6 +495,23 @@ dit-il ce qui s'est passé ?
 | S8-5 | Seuil de batterie (`CST_BATTERY_10_MV`). | Couvert par un test sur l'hôte (`test_INK_22_low_battery_skips_refresh_and_rearm`) ; pas d'essai sur la carte : relever le seuil empêcherait aussi d'armer l'alarme à l'arrêt (même décision), donc le réveil avec batterie faible ne s'observerait pas, et on ne vide pas la batterie. | Retiré le 12/12/2026 (Benoît : pas de décharge pour un essai). |
 | S8-6 | Sur USB (câble branché), laisser l'arrêt, attendre plus que la période d'essai. | Rien ne se rafraîchit (la carte dort) ; le bouton marche rallume normalement ; journal : « alarme manquée ». | OK (12/12/2026, USB, d17b0d2) : écran immobile, pas de clignotement ; journal : alarme armée à 23:53:58, « alarme manquée (AF levé) » à 23:57:57 au rallumage, aucun complet entre les deux ; le bouton marche rallume à 00:00. |
 
+### Étapes 9 et 11 (itération en cours) : contrôle après la sortie de la logique de `main`
+
+Le second commit de la PR #28 déplace dans des composants testés la séquence
+de la RTC (`refresh_sequence.c`) et le choix de la veille (`controller_wait`),
+sans changer le comportement. Contrôle court, environ 10 min, version
+**à durées réduites** (`-DRETIMER_FAST_TIMINGS`, commit 841e2bb, feu vert de
+Benoît le 12/12/2026) : Veille après 15 s, dépassement de 20 s, arrêt 60 s
+après la dernière action, alarme 3 min après l'extinction. Rien d'autre n'est
+rejoué. Questions avant chaque essai : la carte passe-t-elle en Veille, puis
+s'éteint-elle, à l'heure ? le journal dit-il la même chose qu'aux essais S8 ?
+
+| N° | Manipulation | Résultat attendu | Résultat |
+|---|---|---|---|
+| T9-1 | Sur USB, journal ouvert. Régler `00:10`, laisser sonner sans acquitter ; après la lune, molette haut. | Dépassement, puis `>10:00` et la lune au bout de 20 s (journal « veille profonde ») ; la molette haut réveille seulement, `00:00` / `00:00`. | |
+| T9-2 | Sur batterie, USB débranché : ne plus toucher. | Écran d'arrêt 60 s après la dernière action ; environ 3 min plus tard, un complet seul, sans son, puis la carte se rééteint. | |
+| T9-3 | Bouton marche, puis ouvrir la console. | Rallumage à `00:00` ; journal : « alarme armée », « réveil par l'alarme, complet fait », « alarme armée », sans anomalie. | |
+
 ## Ce que les résultats changent
 
 | Si… | Alors… |
