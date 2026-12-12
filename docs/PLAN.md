@@ -227,6 +227,12 @@ presque entièrement sur l'hôte ; 5 à 8 demandent la carte ; 9 met CLAUDE.md
 Aucune pour l'instant. Une étape de la section 1 qui ne peut pas être
 réalisée vient ici, avec l'accord de Benoît.
 
+- [ ] **Nettoyer les journaux de diagnostic**, après la fin de toutes les
+  itérations : retirer de `main/main.c` la ligne « dessin état… » (une ligne
+  par dessin, ajoutée à l'étape 3 pour les essais) et les autres traces de
+  diagnostic devenues inutiles. Un journal n'ajoute aucun dessin ; il reste
+  jusque-là pour les essais.
+
 ## 3. Évolutions et ajustements déjà notés
 
 Notés pendant les vérifications sur la carte (soirée 1, 23 novembre 2026), à
