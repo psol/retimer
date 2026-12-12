@@ -185,7 +185,7 @@ presque entièrement sur l'hôte ; 5 à 8 demandent la carte ; 9 met CLAUDE.md
 - [ ] **7. Extinction automatique et écran d'arrêt**. ETA-23, ETA-29, ETA-30,
   CST-12, INK-69, INK-71.
   - VEILLE de 30 min (minuterie de l'ESP32 en veille profonde), puis écran
-    d'arrêt (`00:00`, flèche vers le bouton marche, symbole IEC 60417-5009),
+    d'arrêt (`00:00`, symbole IEC 60417-5009 près du bouton marche),
     puis extinction ; l'allumage ramène à ZÉRO.
   - Cause du démarrage, décidée avant la machine, dans un composant sans
     matériel : bouton marche (ÉTEINT → ZÉRO, l'appui ne règle rien),

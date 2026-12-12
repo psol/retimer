@@ -633,74 +633,10 @@ static void standby_symbol(render_image_t *im, int cx, int cy)
     rectangle(im, cx - 2, cy - outer - 2, 5, outer + 2); /* le trait */
 }
 
-/* Carré de la distance du point (px, py) au segment (ax, ay)-(bx, by). */
-static long segment_distance2(int px, int py, int ax, int ay, int bx, int by)
-{
-    long dx = bx - ax, dy = by - ay;
-    long len2 = dx * dx + dy * dy;
-    long t = (px - ax) * dx + (py - ay) * dy; /* projection, fois len2 */
-    long qx, qy; /* le point du segment le plus proche, fois len2 */
-    if (t <= 0) {
-        qx = (long)ax * len2;
-        qy = (long)ay * len2;
-    } else if (t >= len2) {
-        qx = (long)bx * len2;
-        qy = (long)by * len2;
-    } else {
-        qx = (long)ax * len2 + t * dx;
-        qy = (long)ay * len2 + t * dy;
-    }
-    double ex = (double)((long)px * len2 - qx) / (double)len2;
-    double ey = (double)((long)py * len2 - qy) / (double)len2;
-    return (long)(ex * ex + ey * ey + 0.5);
-}
-
-/*
- * INK-69 : flèche pleine, large, pointée vers la droite, vers le bouton marche
- * (à droite de l'écran, à hauteur de la zone du rappel) : tige épaisse à queue
- * en encoche, grande pointe, angles arrondis. Elle s'arrête avant le bord de
- * l'écran. Forme : un polygone « noyau » épaissi de ROUND points (distance au
- * polygone au plus ROUND), ce qui arrondit les angles saillants. De x0 à
- * x1, centrée verticalement sur cy.
- */
-static void arrow_right(render_image_t *im, int x0, int x1, int cy)
-{
-    enum { ROUND = 2, HEAD = 36, SHAFT = 10, WING = 23, NOTCH = 12 };
-    const int pts[][2] = { /* noyau : le contour moins ROUND */
-        {x0 + ROUND, cy - SHAFT},          {x1 - HEAD + ROUND, cy - SHAFT},
-        {x1 - HEAD + ROUND, cy - WING},    {x1 - 4, cy},
-        {x1 - HEAD + ROUND, cy + WING},    {x1 - HEAD + ROUND, cy + SHAFT},
-        {x0 + ROUND, cy + SHAFT},          {x0 + ROUND + NOTCH, cy},
-    };
-    const int n = (int)(sizeof pts / sizeof pts[0]);
-    for (int y = cy - WING - ROUND; y <= cy + WING + ROUND; y++) {
-        for (int x = x0; x <= x1; x++) {
-            /* Dans le polygone (règle pair-impair) ? */
-            bool inside = false;
-            long best = 1L << 30;
-            for (int i = 0, j = n - 1; i < n; j = i++) {
-                int ax = pts[j][0], ay = pts[j][1];
-                int bx = pts[i][0], by = pts[i][1];
-                if ((ay > y) != (by > y) &&
-                    (double)x < ax + (double)(y - ay) * (bx - ax) / (by - ay)) {
-                    inside = !inside;
-                }
-                long d = segment_distance2(x, y, ax, ay, bx, by);
-                if (d < best) {
-                    best = d;
-                }
-            }
-            if (inside || best <= ROUND * ROUND) {
-                plot(im, x, y, true);
-            }
-        }
-    }
-}
-
 /*
  * INK-69 : écran d'arrêt. « 00:00 » dans la zone de la globale, ni jauge ni
- * batterie ; dans la zone du rappel, le symbole de veille et une flèche vers
- * le bouton marche.
+ * batterie ; dans la zone du rappel, le symbole de veille, à droite, près du
+ * bouton marche.
  */
 static void off_screen(render_image_t *im)
 {
@@ -711,8 +647,8 @@ static void off_screen(render_image_t *im)
     rectangle(im, 0, RENDER_SEPARATOR_Y, RENDER_WIDTH, 2);
     int top = REMINDER_ZONE_Y;
     int middle = top + (RENDER_HEIGHT - top) / 2;
-    standby_symbol(im, MARGIN + 24, middle);
-    arrow_right(im, MARGIN + 24 + 22 + 12, RENDER_WIDTH - 1 - 12, middle);
+    /* À droite, comme les autres icônes : près du bouton marche, sans flèche. */
+    standby_symbol(im, RENDER_WIDTH - MARGIN - 24, middle);
 }
 
 void render_message(render_image_t *im, const char *line1,

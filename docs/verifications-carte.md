@@ -458,13 +458,13 @@ M7 et N1 à N4 de l'itération précédente, qui valent pour sa séquence). Flas
 depuis une version poussée sur GitHub. Les durées sont réelles (2 min de ZÉRO,
 puis 30 min de VEILLE) ; une version d'essai à durées réduites ne se flashe pas
 sans l'accord de Benoît (consigne du 12 décembre 2026). Questions à poser
-avant chaque essai : l'écran d'arrêt est-il lisible de loin ? la flèche
-montre-t-elle bien le bouton marche ? l'écran garde-t-il l'image sans
+avant chaque essai : l'écran d'arrêt est-il lisible de loin ? le symbole
+à droite, près du bouton marche, dit-il bien que ce bouton rallume ? l'écran garde-t-il l'image sans
 alimentation ?
 
 | N° | Manipulation | Résultat attendu | Résultat |
 |---|---|---|---|
-| S7-1 | Sur batterie seule (USB débranché), allumer, ne toucher à rien : 2 min de ZÉRO, puis 30 min de VEILLE. | À 2 min : VEILLE (lune). À 32 min : un complet, écran d'arrêt (`00:00`, symbole de veille, flèche vers la droite, pas de batterie) ; la carte est coupée (écran figé, plus de LED ni de journal). Journal : « arrêt ». | À faire. |
+| S7-1 | Sur batterie seule (USB débranché), allumer, ne toucher à rien : 2 min de ZÉRO, puis 30 min de VEILLE. | À 2 min : VEILLE (lune). À 32 min : un complet, écran d'arrêt (`00:00`, symbole de veille à droite, pas de batterie) ; la carte est coupée (écran figé, plus de LED ni de journal). Journal : « arrêt ». | À faire. |
 | S7-2 | Depuis S7-1 : appuyer sur le bouton marche (celui sous la molette). | La carte démarre à froid sur `00:00` / `00:00`, **sans rien régler** (pas de réglage lié 1:00 / 2:00, pas de rappel) ; un complet. | À faire. |
 | S7-3 | Après S7-2, laisser 2 min + 30 min puis rallumer par le bouton marche, **en tenant 3 s** ; recommencer en relâchant aussitôt. | Même résultat ; tenir 3 s n'éteint pas (INK-71). | À faire. |
 | S7-4 | VEILLE (S5-1), réveiller par la molette haut ou R **avant** 30 min (par exemple à 20 min), puis ne plus toucher à rien. | Retour à ZÉRO ; l'arrêt n'a pas lieu à l'ancienne échéance (32 min) : il vient 2 min + 30 min après le réveil. | À faire. |

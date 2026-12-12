@@ -570,8 +570,8 @@ une fois tous les deux jours.
   revoir à l'usage), puis extinction ; la minuterie reste prête tant qu'on
   cuisine (lancer une cuisson, la finir, préparer la suite) et s'endort quand
   on ne l'utilise plus, jusqu'à la cuisson du lendemain ou du surlendemain.
-  À l'extinction, l'écran affiche l'écran d'arrêt (EINK.md, INK-69 : flèche
-  vers le bouton qui rallume et symbole de veille ; l'écran le garde sans
+  À l'extinction, l'écran affiche l'écran d'arrêt (EINK.md, INK-69 : symbole de
+  veille près du bouton qui rallume ; l'écran le garde sans
   alimentation) et la carte est coupée
   (GPIO 12 à 0, puis veille profonde : section 3, « À retenir pour
   l'extinction »), au lieu de la veille profonde sans limite d'aujourd'hui.

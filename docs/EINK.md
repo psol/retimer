@@ -618,8 +618,8 @@ matériel aurait sa propre machine.*
 - **INK-66. Zone du rappel multifonction.** Sous la globale, la zone du rappel
   montre, selon l'état : le rappel (« RAPPEL » et son temps restant, INK-50) ;
   en DÉPASSEMENT, une **cloche** et le chronomètre (INK-67) ; en VEILLE, un
-  **croissant de lune** (INK-68) ; à l'arrêt, une
-  flèche vers le bouton marche et le symbole de veille (INK-69). La globale
+  **croissant de lune** (INK-68) ; à l'arrêt, le
+  symbole de veille (INK-69). La globale
   reste toujours en haut.
 - **INK-67. Dépassement.** À l'échéance de la globale, avec la sonnerie de
   fin (CST-05), tout l'écran passe en B/N (INK-41) : la globale affiche
@@ -645,9 +645,10 @@ matériel aurait sa propre machine.*
   (docs/coreink.md, section 4). L'icône de batterie reste figée à sa dernière
   valeur : sur 30 min de veille, la charge ne change pas de façon visible.
 - **INK-69. Écran d'arrêt.** À l'arrêt, en N/B : `00:00` dans la zone de la
-  globale, ni jauge ni batterie ; dans la zone du rappel, une flèche à hauteur
-  du bouton marche, qui pointe vers lui, avec le symbole IEC 60417-5009
-  (« Standby ») dans la flèche ou à côté. On retient 5009 plutôt que 5010
+  globale, ni jauge ni batterie ; dans la zone du rappel, le symbole
+  IEC 60417-5009 (« Standby ») à droite, comme les autres icônes de cette
+  zone, donc près du bouton marche : sans flèche, la place suffit à dire que
+  ce bouton rallume (décision de Benoît, 12 décembre 2026). On retient 5009 plutôt que 5010
   (marche et arrêt complet) : l'horloge reste alimentée et rallume la carte
   pour le complet de 24 h (INK-22), et le bouton ne sert qu'à rallumer. Le
   symbole ne change pas sur USB. Cet écran est celui que rafraîchit INK-22.

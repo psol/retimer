@@ -868,8 +868,8 @@ static void check_formats(bool message_screen);
 
 /*
  * INK-69, ETA-23 : écran d'arrêt : « 00:00 » dans la zone de la globale, ni
- * jauge ni batterie ; dans la zone du rappel, le symbole de veille et une
- * flèche vers le bouton marche, à droite.
+ * jauge ni batterie ; dans la zone du rappel, le symbole de veille, à droite,
+ * près du bouton marche.
  */
 static void test_ETA_23_INK_69_off_screen(void)
 {
@@ -883,15 +883,18 @@ static void test_ETA_23_INK_69_off_screen(void)
     TEST_ASSERT_EQUAL_DOUBLE(0.0, darkness(0, RENDER_BAND_HEIGHT - 1));
     /* Pas d'alerte inversée. */
     TEST_ASSERT_FALSE(render_is_inverted(&view));
-    /* La flèche est à hauteur de la zone du rappel (le bouton marche) et ne
-     * touche pas le bord de l'écran : une marge libre à droite. */
-    int middle = RENDER_SEPARATOR_Y + 2 + (RENDER_HEIGHT - RENDER_SEPARATOR_Y - 2) / 2;
-    TEST_ASSERT_TRUE(render_pixel(&image, RENDER_WIDTH - 24, middle));
-    for (int y = RENDER_SEPARATOR_Y + 2; y < RENDER_HEIGHT; y++) {
-        for (int x = RENDER_WIDTH - 6; x < RENDER_WIDTH; x++) {
-            TEST_ASSERT_FALSE(render_pixel(&image, x, y));
+    /* Le symbole de veille est à droite, à hauteur de la zone du rappel (près
+     * du bouton marche) ; la moitié gauche de la zone est libre, sans flèche. */
+    int top = RENDER_SEPARATOR_Y + 2;
+    long right = 0, left = 0;
+    for (int y = top; y < RENDER_HEIGHT; y++) {
+        for (int x = 0; x < RENDER_WIDTH; x++) {
+            (x >= RENDER_WIDTH / 2 ? &right : &left)[0] +=
+                render_pixel(&image, x, y);
         }
     }
+    TEST_ASSERT_TRUE(right > 300);
+    TEST_ASSERT_EQUAL(0, left);
     /* « 00:00 » : la zone de la globale est la même que celle de ZÉRO. */
     render_image_t off = image;
     m.state = STATE_ZERO;
