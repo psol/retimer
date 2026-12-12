@@ -33,8 +33,7 @@ typedef enum {
     STATE_REMINDER,        /* RAPPEL */
     STATE_REMINDER_PRECISE, /* RAPPEL PRÉCIS */
     STATE_OVERRUN,         /* DÉPASSEMENT : sonnerie de fin, chronomètre */
-    /* Provisoire : remplacé à l'étape 5 (VEILLE). */
-    STATE_IDLE,            /* Veille */
+    STATE_SLEEP,           /* VEILLE : dernier affichage figé, lune (INK-68) */
     STATE_COUNT
 } ktimer_state_t;
 

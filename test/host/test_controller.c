@@ -333,6 +333,54 @@ static void test_GEN_05_INK_13_J2_wakeup_counted_from_shown_image(void)
     TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
 }
 
+/* ---- Réveil de la veille profonde (INK-68) ------------------------------- */
+
+static void sleep_state(void)
+{
+    ktimer_power_on(&m, T0);
+    ktimer_advance(&m, T0 + CST_INACTIVITY_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
+}
+
+/*
+ * INK-68 : l'état est copié en mémoire RTC, la carte redémarre, la copie est
+ * relue ; le bouton de réveil (molette haut ou R) ramène à ZÉRO sans rien
+ * régler.
+ */
+static void test_INK_68_wake_button_returns_to_zero_after_rtc_copy(void)
+{
+    uint32_t buttons[] = {INPUT_MASK(BUTTON_UP), INPUT_MASK(BUTTON_REMINDER)};
+    for (size_t i = 0; i < 2; i++) {
+        sleep_state();
+        ktimer_t rtc;
+        memcpy(&rtc, &m, sizeof rtc);
+        memset(&m, 0xA5, sizeof m); /* RAM perdue */
+        memcpy(&m, &rtc, sizeof m);
+        controller_init(&c);
+
+        controller_result_t r;
+        TEST_ASSERT_TRUE(controller_wake(&c, &m, buttons[i], T0 + M(30), &r));
+        TEST_ASSERT_EQUAL(STATE_SLEEP, r.before);
+        TEST_ASSERT_EQUAL(STATE_ZERO, r.after);
+        TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+        TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+    }
+}
+
+/* INK-68 : ni la molette bas, ni l'appui, ni P ne réveillent ; masque nul : rien. */
+static void test_INK_68_other_buttons_do_not_wake(void)
+{
+    uint32_t buttons[] = {0, INPUT_MASK(BUTTON_DOWN), INPUT_MASK(BUTTON_PUSH),
+                          INPUT_MASK(BUTTON_PROGRAM)};
+    for (size_t i = 0; i < sizeof buttons / sizeof buttons[0]; i++) {
+        sleep_state();
+        ktimer_t before = m;
+        controller_result_t r;
+        TEST_ASSERT_FALSE(controller_wake(&c, &m, buttons[i], T0 + M(30), &r));
+        TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
+    }
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -350,5 +398,7 @@ int main(void)
     RUN_TEST(test_CMD_08_INK_53_battery_level_hysteresis);
     RUN_TEST(test_GEN_05_next_wakeup_is_earliest);
     RUN_TEST(test_GEN_05_INK_13_J2_wakeup_counted_from_shown_image);
+    RUN_TEST(test_INK_68_wake_button_returns_to_zero_after_rtc_copy);
+    RUN_TEST(test_INK_68_other_buttons_do_not_wake);
     return UNITY_END();
 }

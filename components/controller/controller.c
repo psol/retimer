@@ -43,6 +43,23 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
     return r;
 }
 
+bool controller_wake(controller_t *c, ktimer_t *m, uint32_t wake_button,
+                     int64_t now, controller_result_t *result)
+{
+    input_event_t ev;
+    ev.repeat = 0;
+    if (wake_button & INPUT_MASK(BUTTON_UP)) {
+        ev.type = EV_TOTAL_PLUS;
+    } else if (wake_button & INPUT_MASK(BUTTON_REMINDER)) {
+        ev.type = EV_NEXT_REMINDER;
+    } else {
+        return false;
+    }
+    /* INK-68 : la table de la VEILLE sait seulement réveiller (G+ et R). */
+    *result = controller_apply(c, m, &ev, now);
+    return true;
+}
+
 void controller_mask_gauge(controller_t *c, ktimer_view_t *view)
 {
     if (c->set_since_shown) {

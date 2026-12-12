@@ -180,7 +180,7 @@ static void prepare_adjust(ktimer_t *m, int64_t at)
 {
     if (is_countdown(m->state)) {
         suspend(m, at);
-    } else if (m->state == STATE_ZERO || m->state == STATE_IDLE) {
+    } else if (m->state == STATE_ZERO) {
         clear_all(m);
     }
     m->limit_ms = KTIMER_NEVER;
@@ -239,8 +239,8 @@ static uint32_t fx_to_zero(ktimer_t *m, const fx_ctx_t *c)
     return SIGNAL_NONE;
 }
 
-/* ZÉRO sans action : Veille provisoire (étape 5). */
-static uint32_t fx_to_idle(ktimer_t *m, const fx_ctx_t *c)
+/* ZÉRO sans action (CST-02) : VEILLE, dernier affichage figé (INK-68). */
+static uint32_t fx_to_sleep(ktimer_t *m, const fx_ctx_t *c)
 {
     (void)c;
     clear_all(m);
@@ -438,16 +438,16 @@ typedef struct {
 #define R STATE_REMINDER
 #define RP STATE_REMINDER_PRECISE
 #define OV STATE_OVERRUN
-#define IDL STATE_IDLE
+#define SLP STATE_SLEEP
 
 /* La première ligne qui convient l'emporte. Table d'EINK.md, section 14. */
 static const transition_t TABLE[] = {
-    /* ZÉRO (la Veille provisoire se comporte de même, voir find_row) */
+    /* ZÉRO */
     {Z, KEV_TOTAL_UP, g_repeat, NULL, Z},
     {Z, KEV_TOTAL_DOWN, g_repeat, NULL, Z},
     {Z, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {Z, KEV_REMINDER, NULL, fx_link_enter, LSET},
-    {Z, KEV_LIMIT, NULL, fx_to_idle, IDL},
+    {Z, KEV_LIMIT, NULL, fx_to_sleep, SLP},
 
     /* RÉGLAGE */
     {SET, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
@@ -523,7 +523,17 @@ static const transition_t TABLE[] = {
     {OV, KEV_TOTAL_DOWN, NULL, fx_to_zero, Z},
     {OV, KEV_REMINDER, NULL, fx_to_zero, Z},
     {OV, KEV_ACKNOWLEDGE, NULL, fx_to_zero, Z},
-    {OV, KEV_LIMIT, NULL, fx_overrun_expire, IDL},
+    {OV, KEV_LIMIT, NULL, fx_overrun_expire, SLP},
+
+    /*
+     * VEILLE : la molette haut et le bouton R réveillent la carte de la
+     * veille profonde ; ce premier appui réveille seulement, sans rien régler
+     * (INK-68). Les autres actions n'ont pas de ligne : la molette bas,
+     * l'appui sur la molette et P ne réveillent pas la carte (coreink.md,
+     * section 4). La table de 30 min vers ÉTEINT vient à l'étape 7.
+     */
+    {SLP, KEV_TOTAL_UP, NULL, fx_to_zero, Z},
+    {SLP, KEV_REMINDER, NULL, fx_to_zero, Z},
 };
 #define TABLE_SIZE (sizeof TABLE / sizeof TABLE[0])
 
@@ -537,22 +547,12 @@ static const transition_t TABLE[] = {
 #undef R
 #undef RP
 #undef OV
-#undef IDL
-
-/*
- * Veille provisoire (étape 5 : VEILLE réveillée par G+ ou R seulement) : les
- * actions y valent celles de ZÉRO, comme avant la machine. Les échéances
- * n'y ont pas de ligne.
- */
-static ktimer_state_t lookup_state(ktimer_state_t s, ktimer_event_t e)
-{
-    return (s == STATE_IDLE && e < KEV_INPUT_COUNT) ? STATE_ZERO : s;
-}
+#undef SLP
 
 static const transition_t *find_row(const ktimer_t *m, int64_t now,
                                     ktimer_event_t event, uint32_t repeat)
 {
-    ktimer_state_t s = lookup_state(m->state, event);
+    ktimer_state_t s = m->state;
     guard_ctx_t g = {m, now, repeat};
     for (size_t i = 0; i < TABLE_SIZE; i++) {
         const transition_t *t = &TABLE[i];
@@ -680,7 +680,7 @@ void ktimer_view(const ktimer_t *m, int64_t now,
         view->reminder_ms = 0;
         break;
 
-    case STATE_IDLE:
+    case STATE_SLEEP:
         view->reminder = REMINDER_OFF;
         view->reminder_ms = 0;
         if (m->overrun_gave_up) {
@@ -855,7 +855,7 @@ int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now)
 
     int64_t t = KTIMER_NEVER;
     switch (m->state) {
-    case STATE_IDLE:
+    case STATE_SLEEP:
     case STATE_SETTING: /* un bouton est tenu : la saisie réveille */
     case STATE_LINKED_SETTING:
     case STATE_COUNT:

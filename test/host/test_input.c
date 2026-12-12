@@ -204,16 +204,21 @@ static void test_REG_03_new_press_starts_over(void)
     TEST_ASSERT_EQUAL_UINT32(0, ev[0].repeat);
 }
 
-/* Réveil par un bouton : l'appui compte une fois, même s'il dure. */
-static void test_wake_press_counts_once(void)
+/*
+ * INK-68 : l'appui qui a réveillé la carte est ignoré jusqu'au relâchement,
+ * sans événement (ni action ni relâchement) : il réveille seulement.
+ */
+static void test_INK_68_wake_press_is_ignored_until_release(void)
 {
-    TEST_ASSERT_EQUAL(1, input_wake_press(&s, BUTTON_UP, ev, 8));
-    TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
+    input_ignore_until_release(&s, BUTTON_UP);
     TEST_ASSERT_EQUAL(0, read_input(0, UP));
-    TEST_ASSERT_EQUAL(0, read_input(100, UP));
-    TEST_ASSERT_EQUAL(1, release(200));
-    TEST_ASSERT_EQUAL(EV_RELEASED, ev[0].type);
-    TEST_ASSERT_FALSE(input_busy(&s));
+    TEST_ASSERT_EQUAL(0, read_input(CST_REPEAT_DELAY_MS + 100, UP));
+    TEST_ASSERT_EQUAL(0, release(CST_REPEAT_DELAY_MS + 200));
+    TEST_ASSERT_EQUAL(0, read_input(CST_REPEAT_DELAY_MS + 300, 0));
+    /* Le geste suivant agit. */
+    read_input(CST_REPEAT_DELAY_MS + 1000, UP);
+    TEST_ASSERT_EQUAL(1, read_input(CST_REPEAT_DELAY_MS + 1000 + CST_DEBOUNCE_MS, UP));
+    TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
 }
 
 /* À l'allumage, le bouton marche encore tenu ne compte pas et n'éteint pas. */
@@ -255,7 +260,7 @@ int main(void)
     RUN_TEST(test_debounce);
     RUN_TEST(test_REG_03_repeat_while_held);
     RUN_TEST(test_REG_03_new_press_starts_over);
-    RUN_TEST(test_wake_press_counts_once);
+    RUN_TEST(test_INK_68_wake_press_is_ignored_until_release);
     RUN_TEST(test_power_on_press_is_ignored);
     RUN_TEST(test_two_buttons);
     return UNITY_END();

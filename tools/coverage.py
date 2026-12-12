@@ -89,9 +89,7 @@ INK_BOARD_ONLY = {
 INK_NOT_YET = {
     "INK-22": "étape 8 (complet toutes les 24 h)",
     "INK-23": "étape 8 (journal des rafraîchissements de 24 h)",
-    "INK-68": "étape 5 (veille assumée)",
     "INK-69": "étape 7 (écran d'arrêt)",
-    "INK-70": "étape 5 (batterie par état)",
     "INK-72": "étape 6 (dernier programme)",
 }
 

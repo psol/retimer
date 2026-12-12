@@ -48,6 +48,18 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
                                      const input_event_t *ev, int64_t now);
 
 /*
+ * INK-68 : la carte vient de sortir de la veille profonde par le bouton
+ * `wake_button` (masque INPUT_MASK de power_wake_button). La molette haut et
+ * le bouton R valent G+ et R, que la table de la VEILLE traduit en réveil
+ * seul, vers ZÉRO, sans rien régler. Rend faux, sans toucher à la machine,
+ * si aucun bouton ne réveille (masque nul ou autre bouton). L'appelant
+ * ignore ensuite ce bouton jusqu'à son relâchement (`input_ignore_until_release`),
+ * pour que le même appui ne règle rien.
+ */
+bool controller_wake(controller_t *c, ktimer_t *m, uint32_t wake_button,
+                     int64_t now, controller_result_t *result);
+
+/*
  * INK-62 : un appui bref peut commencer et finir pendant une mise à jour de
  * l'écran (environ 0,3 s) ; les deux événements sont alors traités ensemble,
  * et l'image montrerait la nouvelle valeur avec la jauge, sans que la jauge

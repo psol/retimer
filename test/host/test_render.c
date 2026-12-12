@@ -144,11 +144,29 @@ static void test_INK_05_threshold_examples(void)
 
 /* ---- Écrans ------------------------------------------------------------- */
 
-static void test_ETA_08_MAT_12_idle_screen(void)
+/*
+ * INK-68 : en VEILLE après ZÉRO, le dernier affichage reste (`00:00` /
+ * `00:00`), avec la lune à la place du libellé « RAPPEL ».
+ */
+static void test_ETA_08_INK_68_sleep_after_zero_screen(void)
 {
-    m.state = STATE_IDLE; /* Veille provisoire (étape 5) */
     draw(T0);
-    snapshot("01_idle");
+    render_image_t zero = image;
+    m.state = STATE_SLEEP;
+    draw(T0);
+    TEST_ASSERT_EQUAL(STATE_SLEEP, view.state);
+    snapshot("01_sleep_after_zero");
+    /* Même image que ZÉRO partout hors de la zone du libellé. */
+    int differing = 0;
+    for (int y = 0; y < RENDER_HEIGHT; y++) {
+        for (int x = 0; x < RENDER_WIDTH; x++) {
+            if (render_pixel(&zero, x, y) != render_pixel(&image, x, y)) {
+                differing++;
+                TEST_ASSERT_TRUE(y > RENDER_SEPARATOR_Y + 1 && x < 80);
+            }
+        }
+    }
+    TEST_ASSERT_TRUE(differing > 0);
 }
 
 static void test_CMD_05_setting_total_and_reminder(void)
@@ -442,12 +460,38 @@ static void test_INK_67_chronometer_screens(void)
     snapshot("09c_overrun_minutes");
 }
 
+/*
+ * INK-68 : en VEILLE après un dépassement, la lune prend la place de la
+ * cloche ; le reste (« >10:00 », écran inversé) ne change pas.
+ */
+static void test_INK_68_sleep_after_overrun_has_moon_instead_of_bell(void)
+{
+    int64_t t = overrun_at(CST_END_GIVE_UP_DELAY_MS - S(1));
+    draw(t);
+    TEST_ASSERT_EQUAL(STATE_OVERRUN, view.state);
+    render_image_t before = image;
+    t = overrun_at(CST_END_GIVE_UP_DELAY_MS);
+    draw(t);
+    TEST_ASSERT_EQUAL(STATE_SLEEP, view.state);
+    snapshot("09e_sleep_after_overrun");
+    TEST_ASSERT_TRUE(render_is_inverted(&view));
+    /* À gauche, le dessin n'est plus celui de la cloche. */
+    int differing = 0;
+    for (int y = RENDER_SEPARATOR_Y + 2; y < RENDER_HEIGHT; y++) {
+        for (int x = 0; x < 80; x++) {
+            differing += render_pixel(&before, x, y) !=
+                         render_pixel(&image, x, y);
+        }
+    }
+    TEST_ASSERT_TRUE(differing > 100);
+}
+
 /* ETA-28, INK-67 : au bout de CST-10, le dernier affichage reste, « >10:00 ». */
 static void test_ETA_28_INK_67_overrun_expired_screen(void)
 {
     int64_t t = overrun_at(CST_END_GIVE_UP_DELAY_MS);
     draw(t);
-    TEST_ASSERT_EQUAL(STATE_IDLE, view.state);
+    TEST_ASSERT_EQUAL(STATE_SLEEP, view.state);
     TEST_ASSERT_TRUE(view.overrun_expired);
     snapshot("09d_overrun_expired");
     TEST_ASSERT_TRUE(render_is_inverted(&view));
@@ -562,18 +606,26 @@ static void test_CMD_08_no_icon_when_level_unknown(void)
     assert_blank(0, RENDER_WIDTH - 1, 0, RENDER_BAND_HEIGHT - 1);
 }
 
-/* CMD-08, INK-53 : l'icône n'est jamais affichée en Veille (ETA-01). */
-static void test_CMD_08_INK_53_no_battery_in_idle(void)
+/*
+ * CMD-08, INK-70 : en VEILLE, l'icône est figée à sa dernière valeur : elle
+ * est dessinée, comme dans l'état d'où l'on vient.
+ */
+static void test_CMD_08_INK_70_battery_frozen_in_sleep(void)
 {
-    m.state = STATE_IDLE;
+    options.battery = BATTERY_33;
     draw(T0);
-    TEST_ASSERT_EQUAL(STATE_IDLE, view.state);
-    render_image_t without = image;
-    for (int level = BATTERY_LOW; level <= BATTERY_FULL; level++) {
-        options.battery = (battery_level_t)level;
-        draw(T0);
-        TEST_ASSERT_EQUAL_MEMORY(without.bytes, image.bytes, RENDER_SIZE);
+    render_image_t zero = image;
+    m.state = STATE_SLEEP;
+    draw(T0);
+    TEST_ASSERT_EQUAL(STATE_SLEEP, view.state);
+    for (int y = 0; y < RENDER_BAND_HEIGHT; y++) {
+        for (int x = 0; x < RENDER_WIDTH; x++) {
+            TEST_ASSERT_EQUAL(render_pixel(&zero, x, y),
+                              render_pixel(&image, x, y));
+        }
     }
+    TEST_ASSERT_TRUE(ink_count(BATTERY_INSIDE_X0, BATTERY_INSIDE_X1,
+                               BATTERY_INSIDE_Y0, BATTERY_INSIDE_Y1) > 0);
 }
 
 /*
@@ -581,7 +633,7 @@ static void test_CMD_08_INK_53_no_battery_in_idle(void)
  * (réglage, démarrage imminent avec la jauge, décompte, Terminé), à la même
  * hauteur que la jauge.
  */
-static void test_CMD_08_INK_52_battery_in_every_state_but_idle(void)
+static void test_CMD_08_INK_52_battery_in_every_state(void)
 {
     options.battery = BATTERY_66;
     fixture_starting(&m, T0, M(10), 0);
@@ -869,7 +921,7 @@ static void check_formats(bool message_screen)
  */
 static void test_INK_18_polarity_and_negative_are_bitwise_complements(void)
 {
-    m.state = STATE_IDLE;
+    m.state = STATE_SLEEP;
     draw(T0); /* veille */
     check_formats(false);
 
@@ -909,7 +961,8 @@ int main(void)
     RUN_TEST(test_CMD_05_duration_format);
     RUN_TEST(test_INK_01_INK_03_dash_rule);
     RUN_TEST(test_INK_05_threshold_examples);
-    RUN_TEST(test_ETA_08_MAT_12_idle_screen);
+    RUN_TEST(test_ETA_08_INK_68_sleep_after_zero_screen);
+    RUN_TEST(test_INK_68_sleep_after_overrun_has_moon_instead_of_bell);
     RUN_TEST(test_ETA_02_INK_38_zero_screen);
     RUN_TEST(test_CMD_05_setting_total_and_reminder);
     RUN_TEST(test_DEM_02_starting_indicator);
@@ -931,8 +984,8 @@ int main(void)
     RUN_TEST(test_PLG_03_short_countdown_without_reminder);
     RUN_TEST(test_CMD_08_INK_53_ERR_07_battery_levels);
     RUN_TEST(test_CMD_08_no_icon_when_level_unknown);
-    RUN_TEST(test_CMD_08_INK_53_no_battery_in_idle);
-    RUN_TEST(test_CMD_08_INK_52_battery_in_every_state_but_idle);
+    RUN_TEST(test_CMD_08_INK_70_battery_frozen_in_sleep);
+    RUN_TEST(test_CMD_08_INK_52_battery_in_every_state);
     RUN_TEST(test_PLG_01_24_h_fit_on_screen);
     RUN_TEST(test_power_off_screen);
     RUN_TEST(test_INK_18_polarity_and_negative_are_bitwise_complements);

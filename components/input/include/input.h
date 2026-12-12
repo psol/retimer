@@ -74,16 +74,10 @@ size_t input_process(input_t *s, int64_t now, uint32_t pressed,
                      input_event_t *out, size_t max);
 
 /*
- * Signale un appui déjà terminé, par exemple celui qui a réveillé la carte
- * de la veille profonde : la carte démarre trop lentement pour le voir.
- */
-size_t input_wake_press(input_t *s, input_button_t button,
-                        input_event_t *out, size_t max);
-
-/*
  * Ignore un bouton déjà enfoncé jusqu'à son relâchement, sans événement :
  * à l'allumage, le bouton marche (qui est aussi celui du rappel) est souvent
- * encore tenu.
+ * encore tenu ; au réveil de la veille profonde, le bouton qui a réveillé la
+ * carte réveille seulement (INK-68, controller_wake).
  */
 void input_ignore_until_release(input_t *s, input_button_t button);
 
