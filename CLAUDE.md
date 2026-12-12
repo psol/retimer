@@ -18,20 +18,27 @@ On écrit en français : documentation, messages de commit, commentaires.
 ## Rôle de SPEC.md
 
 [SPEC.md](SPEC.md) est la référence des besoins. Il décrit le comportement
-attendu de la minuterie, indépendamment du matériel.
+attendu de la minuterie telle qu'elle est réalisée sur le CoreInk : ses
+commandes (molette, boutons) y sont nommées, mais pas l'écran ni la solution
+technique. Jusqu'au 12 décembre 2026, il se voulait indépendant du matériel ;
+il a été aligné sur le CoreInk quand on a décidé d'y rester, pour ne plus
+documenter d'écarts.
 
 - **Partie 1** : ce qui est établi. **Partie 2** : ce qui reste à définir
   (matériel `MAT`, constantes `CST`, comportements à valider en essai `OUV`).
 - Chaque exigence porte un **identifiant stable** (`DEM-01`, `ACQ-04`…), jamais
   réutilisé ni renuméroté. On les cite dans les commits, les pull requests, les
-  tests et les commentaires du code (« Implémente DEM-01 »).
+  tests et les commentaires du code (« Implémente DEM-01 »). Une exigence
+  reformulée sans changer de comportement (par exemple pour nommer la
+  commande réelle) garde son identifiant ; une exigence dont le comportement
+  change est barrée et remplacée.
 - Les `OUV-xx` sont réservés aux questions qu'on ne peut trancher qu'en essai
   d'utilisation. Une question qui se tranche sans essai se pose directement à
   Benoît.
 - **On ne modifie pas SPEC.md sans l'accord de Benoît.** La commande
   `/spec` (`.claude/commands/spec.md`) sert à le faire évoluer.
-- Les écarts imposés par le matériel du moment ne vont pas dans SPEC.md : voir
-  « Où va chaque information » ci-dessous.
+- Ce que SPEC.md ne fixe pas lui-même (affichage, valeurs propres à l'écran)
+  est renvoyé vers EINK.md : voir « Où va chaque information » ci-dessous.
 
 ## Où va chaque information
 
@@ -39,8 +46,8 @@ Un fait n'est écrit qu'à **un seul** endroit ; les autres fichiers y renvoient
 
 | Fichier | Contient | Ne contient pas |
 |---|---|---|
-| [SPEC.md](SPEC.md) | Les besoins de la minuterie, vrais avec **n'importe quel matériel** (sans écran ni carte supposés : un LCD à deux lignes aurait une autre implémentation). | Écran, carte, mécanisme. |
-| [docs/EINK.md](docs/EINK.md) | Les besoins de **l'écran e-ink et de ses commandes** (molette, boutons) : disposition, niveaux de précision, jauge, rafraîchissements, interprétation des commandes (interface réduite), numérotés `INK-xx` ; les valeurs retenues des constantes que SPEC.md laisse ouvertes (CST-07, CST-08). Il ne contredit pas SPEC.md et le cite. Le nom est historique : il ne se limite pas à l'affichage. | La solution technique (composant, registre, GPIO, mécanisme), l'avancement, les essais. |
+| [SPEC.md](SPEC.md) | Les besoins **fonctionnels** de la minuterie sur le CoreInk : ce que fait chaque commande (molette, boutons), réglage, démarrage, échéances, acquittements, états, erreurs, constantes. | Ce que montre l'écran et comment (niveaux, jauge, rafraîchissements), carte, mécanisme. |
+| [docs/EINK.md](docs/EINK.md) | Les besoins de **l'écran e-ink** : disposition, niveaux de précision, jauge, rafraîchissements, alertes, particularités des commandes de la carte (révélation, réveil), et la **machine à états des écrans** (section 14), numérotés `INK-xx` ; les valeurs retenues des constantes que SPEC.md lui renvoie (CST-07, CST-08). Il ne contredit pas SPEC.md et le cite. | La solution technique (composant, registre, GPIO, mécanisme), l'avancement, les essais. |
 | [docs/coreink.md](docs/coreink.md) | Les **capacités de la carte** (brochage, alimentation, horloge, consommation) et les **décisions de solution** : mécanismes, séquences, cas limites, conception future, avec leur degré de certitude et la date des essais. | Un besoin : on y renvoie à son identifiant. |
 
 Autour : `docs/verifications-carte.md` (essais et résultats datés),
@@ -56,11 +63,11 @@ Un besoin (SPEC.md, EINK.md) ne change pas quand on l'implémente : ni
 « nouveau », ni « à étudier », ni « vérifié », ni date, ni mécanisme, ni
 périmètre technique (USB, Veille), ni avancement. **Test** : si on change de
 solution sans changer de besoin, le texte reste-t-il vrai ? Sinon, c'est de la
-solution : `docs/coreink.md`. Ce qui concerne tout affichage va dans SPEC.md
-(avec l'accord de Benoît) ; ce qui dépend de l'écran va dans EINK.md ; les écarts
-imposés par le matériel du moment sont dans EINK.md ou ici, pas dans SPEC.md.
-Une autre technologie d'écran aurait son propre fichier, à côté d'EINK.md. En
-cas de doute sur le fichier, on demande à Benoît.
+solution : `docs/coreink.md`. Ce que fait la minuterie quand on agit sur une
+commande va dans SPEC.md (avec l'accord de Benoît) ; ce que montre l'écran va
+dans EINK.md. Aucun des deux ne documente d'écart entre eux : si un besoin de
+SPEC.md ne convient plus au CoreInk, on le corrige (avec l'accord de Benoît).
+En cas de doute sur le fichier, on demande à Benoît.
 
 ## Choix du matériel : M5Stack CoreInk
 
@@ -99,14 +106,14 @@ reste une référence si la question revenait.
 Les points à observer sur le CoreInk pendant les essais sont dans
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md), section 2.1.
 
-## Interface réduite et affichage e-ink (résumé)
+## Commandes et affichage e-ink (résumé)
 
-L'interface réduite du CoreInk (molette pour la globale, intervalles prédéfinis
-pour le rappel, au lieu des deux encodeurs de CMD-01 et CMD-02), la logique
-d'affichage de l'écran e-ink (niveaux précis, dizaine et minute, rémanence du
-réglage, rafraîchissements, démarrage imminent, alertes à l'écran) et les
-écarts assumés sont décrits dans [docs/EINK.md](docs/EINK.md), avec des besoins numérotés
-`INK-xx`. Même règle que pour SPEC.md : on cite ces identifiants dans les
+Les commandes du CoreInk (molette pour la globale, intervalles prédéfinis
+pour le rappel) sont décrites dans SPEC.md (CMD-01 à CMD-09, REG-06). La
+logique d'affichage de l'écran e-ink (niveaux précis, dizaine et minute,
+rémanence du réglage, rafraîchissements, démarrage imminent, alertes à
+l'écran) et la machine à états des écrans sont décrites dans
+[docs/EINK.md](docs/EINK.md), avec des besoins numérotés `INK-xx`. Même règle que pour SPEC.md : on cite ces identifiants dans les
 commits, les tests et le code, et on ne les renumérote pas.
 
 Commandes, en résumé : molette haut / bas pour la globale, bouton sous la

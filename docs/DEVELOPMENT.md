@@ -131,7 +131,7 @@ Pendant les essais, on observe en particulier (voir aussi [EINK.md](EINK.md)) :
 
 1. lisibilité et traces après des heures de rafraîchissement partiel ;
 2. rendu de la jauge de démarrage imminent (EINK.md, INK-36) ;
-3. intérêt des niveaux d'affichage dizaine et minute (MAT-04, EINK.md) ;
+3. intérêt des niveaux d'affichage dizaine et minute (EINK.md, INK-01 à INK-05) ;
 4. réveil par la molette et le bouton depuis la veille (non documenté par
    M5Stack) et réveil par l'alarme du BM8563 depuis l'extinction complète
    (essais F1, F2 et G de `verifications-carte.md`) ;

@@ -1,7 +1,7 @@
 # EINK.md
 
 Comportement attendu de l'affichage sur l'écran e-ink du M5Stack CoreInk. À lire
-avec [SPEC.md](../SPEC.md) (besoins indépendants du matériel) et
+avec [SPEC.md](../SPEC.md) (besoins fonctionnels de la minuterie, commandes comprises) et
 [CLAUDE.md](../CLAUDE.md) (guide de travail). La fiche matérielle de l'écran est
 dans [coreink.md](coreink.md).
 
@@ -13,13 +13,13 @@ L'écran e-ink garde l'image sans consommer, mais il est lent (0,33 s pour une
 mise à jour partielle, 0,66 s pour une mise à jour complète, mesuré sur la
 carte), il clignote mal et il s'use avec le nombre de rafraîchissements. Une
 minuterie qui décompte demande des mises à jour fréquentes : l'affichage doit
-donc être adapté à l'écran. SPEC.md reste indépendant du matériel et ne dit pas
-comment ; ce document dit comment, pour cet écran, et définit les valeurs
-retenues des constantes que SPEC.md laisse ouvertes (CST-07, CST-08).
+donc être adapté à l'écran. SPEC.md dit ce que fait la minuterie ; ce
+document dit comment cet écran le montre, et définit les valeurs retenues des
+constantes que SPEC.md lui renvoie (CST-07, CST-08).
 
 Il traite : la précision de l'affichage selon le temps restant, les règles
 de rafraîchissement, le démarrage imminent, les alertes à l'écran, les
-commandes de la molette et des boutons, l'enchaînement des écrans (machine à
+particularités des commandes du CoreInk, l'enchaînement des écrans (machine à
 états, section 14), les recommandations du fabricant et nos écarts. L'état d'avancement de l'implémentation n'est pas suivi ici : les
 étapes à faire sont dans [PLAN.md](PLAN.md). Il ne traite ni la logique de la
 minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
@@ -31,8 +31,8 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   commentaires du code (« Implémente INK-04 »). Un besoin retiré est barré, pas
   supprimé.
 - Un besoin qui précise une exigence de SPEC.md la cite entre parenthèses.
-- Ce document ne modifie pas SPEC.md. Les retouches de SPEC.md qu'il appelle
-  sont dans la section 13.
+- Ce document ne contredit pas SPEC.md et ne le modifie pas : une retouche
+  de SPEC.md se fait avec l'accord de Benoît (CLAUDE.md).
 - Ce document vaut pour l'écran e-ink retenu (CLAUDE.md, « Choix du
   matériel »).
 
@@ -213,8 +213,7 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
 - **INK-22. Complet toutes les 24 h.** Une image qui reste affichée sans
   changement est rafraîchie (complet) au moins toutes les 24 h, sinon
   rémanence (« ghosting » ou « image collée », fiche du GDEY0154D67,
-  section 16). Cela concerne l'image laissée affichée des jours (ETA-08,
-  MAT-12). Ce rafraîchissement est silencieux : ni son, ni alerte, ni
+  section 16). Cela concerne l'image laissée affichée des jours (ETA-08). Ce rafraîchissement est silencieux : ni son, ni alerte, ni
   décompte démarré ; qu'il ait lieu la nuit n'est pas un problème. Le
   mécanisme est décrit dans [coreink.md](coreink.md), section 4.
 
@@ -339,7 +338,7 @@ forme).
 
 - **INK-40. Pas de LED.** La LED du CoreInk est trop petite pour être vue
   : elle n'est pas utilisée (`CST_ALERT_LED` à `false`,
-  CMD-07, MAT-05).
+  CMD-07).
 - **INK-41. Inversion.** Le signal passe par l'écran, en inversant le noir et le
   blanc :
   - alerte de rappel : seule la zone du rappel (en bas) est inversée ;
@@ -379,73 +378,44 @@ forme).
   chaque seconde ; une hystérésis sur les seuils évite qu'une mesure qui
   oscille autour d'un seuil la fasse changer d'une minute à l'autre.
 
-## 10. Interface réduite (CoreInk, option 3)
+## 10. Commandes du CoreInk
 
-*Section déplacée de CLAUDE.md. Le texte est inchangé, sauf l'affichage
-réduit, remplacé par les sections 1 à 3.*
+*Section déplacée de CLAUDE.md le 26 novembre 2026. Depuis le 12 décembre 2026,
+les commandes et leurs fonctions sont décrites dans SPEC.md (CMD-01 à CMD-09,
+REG-06) ; cette section garde ce qui tient à la carte.*
 
-Le CoreInk n'a pas les deux encodeurs prévus par CMD-01 et CMD-02. Ses
-commandes sont une molette à trois positions (haut, appui, bas), le bouton
-marche situé sous la molette (GPIO 27), un bouton au-dessus de l'écran (GPIO 5,
-dernier programme, INK-72 ; il ne réveille pas de la veille profonde) et un
-bouton de réinitialisation. L'interface retenue est « molette pour la globale, intervalles prédéfinis
-pour le rappel ».
+Le CoreInk a une molette à trois positions (haut, appui, bas), le bouton marche
+situé sous la molette (GPIO 27), un bouton au-dessus de l'écran (GPIO 5, il ne
+réveille pas de la veille profonde) et un bouton de réinitialisation.
 
 La disposition physique guide l'écran : la molette est au-dessus du bouton, donc
 la minuterie globale s'affiche en haut de l'écran et la minuterie rappel en
 dessous. Chaque commande se trouve ainsi à côté de la valeur qu'elle règle.
 
-| Commande CoreInk | Fonction | Remplace |
+| Commande CoreInk | Fonction | Besoin |
 |---|---|---|
-| Molette haut / bas | Augmente / diminue la minuterie globale, à partir de la valeur affichée. | CMD-01 |
-| Molette maintenue en haut ou en bas | Répétition dont le pas grandit avec la durée du maintien. | REG-03 (rotation continue) |
-| Bouton sous la molette (bouton marche), appui court | Chaque appui passe à l'intervalle de rappel suivant dans une liste prédéfinie, puis revient à « arrêt » après le dernier. | CMD-02 |
+| Molette haut / bas | Augmente / diminue la minuterie globale, à partir de la valeur affichée. | CMD-01, REG-01 |
+| Molette maintenue en haut ou en bas | Répétition dont le pas grandit avec la durée du maintien. | REG-03 |
+| Bouton sous la molette (bouton marche), appui court | Chaque appui passe à l'intervalle de rappel suivant dans une liste prédéfinie, puis revient à « arrêt » après le dernier. | CMD-02, REG-06, INK-64 |
 | Appui sur la molette | Acquitte l'échéance en attente. | CMD-03 |
 | ~~Bouton sous la molette, maintenu 3 s~~ | ~~Extinction de l'appareil.~~ Retiré le 6 décembre 2026 (INK-71) : l'arrêt est automatique. Le même bouton allume la carte (circuit d'alimentation) ; l'appui d'allumage ne compte pas comme un réglage du rappel. | — |
-| Bouton sous la molette, depuis 00:00 / 00:00 | Réglage lié : le rappel monte et la globale vaut deux fois le rappel (INK-63). | CMD-01, CMD-02 |
-| Bouton au-dessus de l'écran | Recharge le dernier programme (INK-72). | CMD-09 |
+| Bouton sous la molette, depuis 00:00 / 00:00 | Réglage lié : le rappel monte et la globale vaut deux fois le rappel. | REG-06, INK-63 |
+| Bouton au-dessus de l'écran | Recharge le dernier programme. | CMD-09, INK-72 |
 
-La liste des intervalles de rappel est une table de constantes (GEN-06), par
-exemple : arrêt, 1, 2, 3, 5, 10, 15, 20, 30, 45, 60 min (PLG-02 : 1 h au
-plus). La liste s'arrête aux intervalles inférieurs à la minuterie globale
+La liste des intervalles de rappel est une table de constantes (GEN-06, valeur
+en section 11). Elle s'arrête aux intervalles inférieurs à la minuterie globale
 affichée : avec 2:00, seul 1 min est proposé (soirée 2), sauf en réglage lié
 (INK-63, INK-64).
 
-Sur un affichage partiel, le premier cran de molette ou de bouton ne règle rien :
-il montre les secondes (INK-14, INK-15).
+Particularités de la carte :
 
-Ce qui reste conforme à SPEC.md :
-
-- pas de modes (GEN-03) : chaque commande garde toujours la même fonction ;
-- démarrage automatique après le délai de démarrage, relancé par toute action
-  de réglage, compté depuis la fin de l'action et terminant tout réglage
-  (DEM-01 à DEM-06) ;
-- ramener la globale à zéro arrête le décompte et acquitte tout (ACQ-01) ;
-  choisir « arrêt » dans la liste du rappel vaut ACQ-02 ;
-- modification pendant le décompte (MOD-01, MOD-05, MOD-06), les règles
-  d'échéance (ECH), les états (ETA) et les erreurs (ERR) sont suivis ;
-  l'enchaînement des écrans qui les réalise est la machine à états de la
-  section 14.
-
-Écarts assumés :
-
-- le rappel se règle par valeurs discrètes et non en continu (PLG-02, REG-01 à
-  REG-03 pour le rappel) ; pour diminuer, il faut faire le tour de la liste ;
-  chaque appui part de l'intervalle réglé, non du temps restant affiché
-  (REG-01, INK-64) ;
-- depuis 00:00, le bouton du rappel règle aussi la globale (réglage lié,
-  INK-63) ;
-- en veille profonde, le premier appui réveille seulement (INK-68) ;
-- l'accélération du réglage dépend de la durée du maintien de la molette, pas
-  d'une rotation continue ;
-- pas de clignotement pendant le délai de démarrage (DEM-02) : voir INK-30 ;
-- les alertes ne reposent pas sur la seule LED : voir INK-40 ;
-- pas de capteur « mains sales » avec cette interface (CMD-04 est souhaitable) ; un
-  capteur pourra être branché plus tard sur le port Grove.
-
-Cette interface permet de commencer les essais d'utilisation tout de suite, en
-une main, avec des doigts sales : en cuisine, le rappel se règle presque
-toujours sur quelques valeurs rondes.
+- sur un affichage partiel, le premier cran de molette ou de bouton ne règle
+  rien : il montre les secondes (INK-14, INK-15, INK-73) ;
+- en veille profonde, seuls la molette haut et le bouton marche réveillent la
+  carte, et le premier appui réveille seulement (INK-68) ;
+- la LED n'est pas utilisée (INK-40) ;
+- l'enchaînement des écrans qui réalise les états de SPEC.md est la machine à
+  états de la section 14.
 
 ## 11. Constantes
 
@@ -458,7 +428,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | seuil précis ↔ dizaine, rappel | 20 s | INK-05, CST-08 |
 | seuil dizaine ↔ minute, rappel | 10 min | INK-05, CST-08 |
 | `CST_PRECISE_DISPLAY_MS` | 15 s (5 s après un réglage jusqu'au 6 décembre 2026) | INK-10, INK-65 |
-| liste du rappel | arrêt, 1, 2, 3, 5, 10, 15, 20, 30, 45, 60 min | section 10, PLG-02, INK-63 |
+| liste du rappel | arrêt, 1, 2, 3, 5, 10, 15, 20, 30, 45, 60 min | REG-06, PLG-02, INK-63 |
 | seuils du chronomètre de dépassement | précis sous 1 min, dizaine jusqu'à 5 min, minute jusqu'à 10 min, à essayer | INK-67 |
 | durée du chronomètre de dépassement | 10 min (CST-10 de SPEC.md) | INK-67 |
 | délai d'inactivité avant l'arrêt | 30 min depuis la dernière action (CST-12 de SPEC.md) ; Veille de 28 min après ZÉRO, de 20 min après un dépassement | INK-71 |
@@ -503,53 +473,9 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 
 ## 13. Retouches de SPEC.md appelées par ce document
 
-Faites avec l'accord de Benoît :
-
-- **DEM-02** : le signal de démarrage imminent n'est plus forcément un
-  clignotement, selon l'écran (INK-30 à INK-37) ;
-- **ETA-03** : même retouche, par cohérence ;
-- **ETA-04** : les réveils programmés suivent le prochain changement de valeur
-  affichée de chacune des deux minuteries (INK-17) ;
-- **MAT-03** : la possibilité de clignoter devient un plus, non une obligation ;
-- **MAT-04** : trois niveaux, minuteries indépendantes (INK-01 à INK-05) ;
-- **CST-08** : seuil aligné sur INK-05. CST-07 reste tel quel : il indique que
-  le choix dépend du matériel, la valeur retenue est dans ce document ;
-- **CMD-08, CST-09, CST-11, ERR-07** : indicateur de batterie (INK-53) ;
-- **CMD-05** : renvoi vers CMD-08 et vocabulaire « affichage moins précis ». Le
-  reste de CMD-05 est inchangé : l'affichage couvre par nature des éléments
-  définis ailleurs, et la disposition (grands et petits chiffres) ne figure que
-  dans ce document (INK-50).
-
-Faites le 6 décembre 2026, avec la machine à états (section 14) :
-
-- **PLG-02** (rappel limité à 1 h), **PLG-04** et **REG-05** (rappel toujours
-  sous la globale, et qui descend avec elle) ;
-- **DEM-05** (délai compté depuis la fin de l'action), **DEM-06** (tout réglage
-  finit par le délai), **DEM-07** et **CMD-09** (dernier programme) ;
-- **MOD-03** remplacé par **MOD-05** (décompte suspendu pendant une
-  modification) ;
-- **ECH-09**, **ETA-22**, **ETA-09**, **ETA-24** à **ETA-28**, **ACQ-10**,
-  **ERR-10**, **CST-10** (chronomètre de dépassement à la place de l'état
-  Terminé ; OUV-07 tranché) ;
-- **ETA-23**, **ETA-29**, **ETA-30**, **ETA-33**, **CST-12** (arrêt automatique) ;
-- **ETA-31**, **ETA-32** (modification et dernier programme dans les
-  transitions) ;
-- **ERR-08** remplacé par **ERR-09** (le dernier programme survit à l'arrêt) ;
-- **CST-05** (motif de la sonnerie, retenu tel quel) ; **CMD-08** (batterie en
-  Veille selon l'écran).
-
-Faites le 6 décembre 2026, après la relecture de la machine à états :
-
-- **MOD-02** remplacé par **MOD-06** (OUV-02 tranché : la modification du
-  rappel vaut pour le temps restant et les échéances suivantes) ;
-- **ERR-10** retiré : laisser la fin sans acquittement est l'usage normal,
-  pas une erreur (ECH-09, ETA-28) ;
-- **ETA-32** aligné sur la section 14 ; **DEM-07** : sans programme
-  mémorisé, la commande ramène les minuteries à zéro ;
-- **CST-10** reformulé (durée du dépassement) ; renvois des OUV barrés
-  corrigés.
-- **ECH-07** (une relance du rappel qui tomberait à la fin ou après le met à
-  zéro), **ETA-16** ; **PLG-04** et **REG-05** limités au réglage.
+*Section retirée le 12 décembre 2026 : SPEC.md décrit désormais la minuterie
+sur le CoreInk, il n'y a plus d'écart à reporter. L'historique des retouches
+est dans git.*
 
 ## 14. Machine à états des écrans
 

@@ -62,8 +62,8 @@ Apple Silicon Macs, without Rosetta.
 
 Project documents (in French):
 
-- [SPEC.md](SPEC.md): the requirements, each with a stable identifier;
-- [docs/EINK.md](docs/EINK.md): how the e-ink display and the CoreInk controls behave, including the screen state machine, with numbered `INK-xx` requirements;
+- [SPEC.md](SPEC.md): the functional requirements of the timer on the CoreInk (controls included), each with a stable identifier;
+- [docs/EINK.md](docs/EINK.md): how the e-ink display behaves, including the screen state machine, with numbered `INK-xx` requirements;
 - [docs/coreink.md](docs/coreink.md): CoreInk hardware notes and design decisions (sleep, power-off, 24-hour refresh);
 - [docs/verifications-carte.md](docs/verifications-carte.md): dated on-board checks and their results;
 - [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md): testing, field trials and versioning method;

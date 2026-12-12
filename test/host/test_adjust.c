@@ -248,7 +248,7 @@ static void test_REG_05_reminder_below(void)
 }
 
 /* INK-64 : R part de l'intervalle réglé, pas du temps restant. */
-static void test_INK_64_reminder_starts_from_set_interval(void)
+static void test_REG_06_INK_64_reminder_starts_from_set_interval(void)
 {
     /* Globale en décompte à 7:13 : la valeur passée est la globale réglée. */
     adjust_values_t v = vals(M(7) + S(13), M(5), false);
@@ -370,7 +370,7 @@ int main(void)
     RUN_TEST(test_REG_05_reminder_below_total_unchanged);
     RUN_TEST(test_REG_05_reminder_does_not_climb_back);
     RUN_TEST(test_REG_05_reminder_below);
-    RUN_TEST(test_INK_64_reminder_starts_from_set_interval);
+    RUN_TEST(test_REG_06_INK_64_reminder_starts_from_set_interval);
     RUN_TEST(test_INK_63_linked_setting_doubles_total);
     RUN_TEST(test_INK_63_linked_setting_respects_PLG_04);
     RUN_TEST(test_INK_63_linked_setting_wraps_to_zero);

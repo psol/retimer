@@ -43,13 +43,7 @@ NOT_ON_HOST = {
     "GEN-04": "principe, vérifié par ECH-01 et ECH-02",
     "GEN-06": "vérifié par la structure du composant constantes",
     "GEN-07": "vérifié par la CI sur macOS arm64 et sur le Mac",
-    "CMD-04": "capteur « mains sales » absent du matériel actuel (CLAUDE.md)",
     "CMD-07": "indicateurs d'alerte : vérifiés sur la carte",
-    "ACQ-06": "capteur « mains sales » absent du matériel actuel",
-    "ACQ-07": "capteur « mains sales » absent du matériel actuel",
-    "ACQ-08": "capteur « mains sales » absent du matériel actuel",
-    "ACQ-09": "capteur « mains sales » absent du matériel actuel",
-    "ERR-05": "capteur « mains sales » absent du matériel actuel",
     "ETA-02": "état sans transition propre, couvert par ETA-10 à ETA-13",
     "ETA-03": "couvert par DEM-01 à DEM-04",
     "ETA-04": "couvert par ECH et MOD",
@@ -57,6 +51,7 @@ NOT_ON_HOST = {
     "HP-01": "hors périmètre",
     "HP-02": "hors périmètre",
     "HP-03": "hors périmètre",
+    "HP-04": "hors périmètre",
 }
 
 # Exigences pas encore implémentées, avec l'étape qui les attend (docs/PLAN.md).

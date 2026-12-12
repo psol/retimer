@@ -81,7 +81,7 @@ Sources en fin de fiche.
 | 0 | Écran : RST | sortie | doc, code | Aussi broche de démarrage (BOOT) de l'ESP32. |
 | 4 | Écran : BUSY | entrée | doc, code | Polarité selon le contrôleur (voir 2). |
 | 1, 3 | Console série (puce WCH CH9102 sur la carte de Benoît, CP2104 selon la doc) | — | carte | `idf.py monitor`. Pas de pilote à installer sur macOS. |
-| 32, 33 | Port Grove (PORT.CUSTOM) | libres | doc | Pour un futur capteur « mains sales » (CMD-04). |
+| 32, 33 | Port Grove (PORT.CUSTOM) | libres | doc | Pour un futur capteur « mains sales » (HP-04). |
 
 Toutes les commandes sont actives à l'état bas avec tirage externe : pas besoin
 des résistances internes (les GPIO 34 à 39 n'en ont pas de toute façon).
@@ -168,13 +168,13 @@ Certitude : principe général (général) ; durées (carte).
   Waveshare donnent 180 s, pour le rafraîchissement complet (voir EINK.md,
   section 6). Une minuterie qui affiche les
   secondes rafraîchit chaque seconde : c'est exactement le point 1 des essais
-  de DEVELOPMENT.md, section 2.1. Les niveaux dizaine et minute de l'affichage (« 05:2- », « 12:-- », MAT-04, EINK.md) ramènent le rythme à une
+  de DEVELOPMENT.md, section 2.1. Les niveaux dizaine et minute de l'affichage (« 05:2- », « 12:-- », EINK.md, INK-01 à INK-05) ramènent le rythme à une
   fois par minute pendant l'essentiel du décompte.
 - Un rafraîchissement complet périodique efface les traces : sa période est une
   constante (`CST_DISPLAY_PARTIALS_BEFORE_FULL`, nombre de partiels avant un complet ; valeur retenue : EINK.md, INK-20).
 - Éviter l'exposition prolongée aux UV (doc).
 - L'image reste affichée hors tension (doc) : utile pour l'écran de veille
-  (MAT-12) et pour les alertes persistantes.
+  (ETA-08) et pour les alertes persistantes.
 
 ### Caractéristiques, durée de vie, usure
 
