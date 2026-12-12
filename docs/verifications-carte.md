@@ -492,7 +492,7 @@ dit-il ce qui s'est passé ?
 | S8-2 | Attendre l'alarme (3 min après l'extinction). | La carte se rallume seule, **complet** de l'écran d'arrêt, sans son ni LED ; 3V3 revient à 0 V en moins de 5 s ; l'écran reste identique. | |
 | S8-3 | Relire le journal (bouton marche, ouvrir la console). | Entrées : armée, réveil par l'alarme (complet fait, batterie en mV), armée ; aucune anomalie. | |
 | S8-4 | Répéter S8-2 deux fois de suite, puis appuyer sur le bouton marche pendant la fenêtre éteinte. | Les cycles se répètent ; l'appui allume normalement à `00:00`, rien de réglé, pas de rafraîchissement silencieux. | |
-| S8-5 | Seuil de batterie (`CST_BATTERY_10_MV`, 3 750 mV) : à simuler par une version d'essai qui relève le seuil, ou à constater si la batterie est basse. | Réveil sans complet ni réarmement ; journal « batterie faible » ; carte éteinte. | |
+| S8-5 | Seuil de batterie (`CST_BATTERY_10_MV`, 3 750 mV) : version d'essai compilée avec `-DRETIMER_FAST_TIMINGS -DCST_BATTERY_10_MV=4500` (seuil au-dessus de la tension actuelle, 4,3 V : la batterie paraît faible sans l'être ; l'icône de batterie en est aussi affectée). Cycle d'arrêt et réveil de l'alarme sur batterie. | Réveil sans complet ni réarmement ; journal « batterie faible » ; carte éteinte. | |
 | S8-6 | Sur USB (câble branché), laisser l'arrêt, attendre plus que la période d'essai. | Rien ne se rafraîchit (la carte dort) ; le bouton marche rallume normalement ; journal : « alarme manquée ». | |
 | S8-7 | **Nuit** : version à 24 h réelles, éteindre le soir, relire le lendemain. | Un complet silencieux à la minute attendue ; journal cohérent (dont la tension). À mesurer : consommation sur la nuit. | |
 

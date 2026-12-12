@@ -203,7 +203,9 @@ extern const size_t CST_END_RING_NOTE_COUNT;
 #define CST_BATTERY_66_MV 4000
 #define CST_BATTERY_33_MV 3830
 /* CST-09 : sous ce seuil, batterie faible (ERR-07). */
+#ifndef CST_BATTERY_10_MV /* réglable pour l'essai S8-5 (-DCST_BATTERY_10_MV=4500) */
 #define CST_BATTERY_10_MV 3750
+#endif
 /*
  * Hystérésis : un niveau ne remonte qu'au-dessus de son seuil plus cet
  * écart, pour que le bruit de mesure ne fasse pas changer l'icône (et
