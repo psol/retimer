@@ -209,7 +209,7 @@ presque entièrement sur l'hôte ; 5 à 8 demandent la carte ; 9 met CLAUDE.md
   - Carte (nouveau seulement) : réveil par l'alarme puis réextinction, seuil de
     batterie (3 750 mV) ; les essais F1, F2 et G ne sont pas rejoués.
 
-- [ ] **9. Tableau d'architecture de CLAUDE.md.** Le relire d'après le code
+- [x] **9. Tableau d'architecture de CLAUDE.md.** Le relire d'après le code
   réalisé et le mettre à jour : rôles de `kitchen_timer` (machine),
   `controller`, `input` (actions abstraites, relâchement, P), `power`
   (extinction), composants ajoutés (cause du démarrage, dernier programme en
