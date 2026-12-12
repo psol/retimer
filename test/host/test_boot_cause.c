@@ -140,6 +140,55 @@ static void test_ETA_30_only_power_button_turns_on(void)
     TEST_ASSERT_EQUAL(STATE_OFF, m.state);
 }
 
+/* Démarrage à froid après coupure de la carte, sans veille profonde. */
+static boot_info_t cold(bool alarm_flag, bool motive, bool button_held)
+{
+    boot_info_t b = {0};
+    b.alarm_flag = alarm_flag;
+    b.off_for_refresh = motive;
+    b.power_button_held = button_held;
+    return b;
+}
+
+/*
+ * INK-22 : l'alarme de la BM8563 rallume la carte éteinte (démarrage à
+ * froid) : AF levé et motif d'extinction présent, bouton marche relâché.
+ */
+static void test_INK_22_alarm_wakes_off_board(void)
+{
+    boot_info_t b = cold(true, true, false);
+    TEST_ASSERT_EQUAL(BOOT_RTC_REFRESH, boot_decide(&b));
+}
+
+/* INK-22 : le bouton marche tenu a la priorité : démarrage normal (ZÉRO). */
+static void test_INK_22_power_button_has_priority_over_alarm(void)
+{
+    boot_info_t b = cold(true, true, true);
+    TEST_ASSERT_EQUAL(BOOT_POWER_ON, boot_decide(&b));
+}
+
+/* INK-22 : sans AF ou sans motif, ce n'est pas un réveil de l'alarme. */
+static void test_INK_22_needs_flag_and_motive(void)
+{
+    boot_info_t no_flag = cold(false, true, false);
+    boot_info_t no_motive = cold(true, false, false);
+    TEST_ASSERT_EQUAL(BOOT_POWER_ON, boot_decide(&no_flag));
+    TEST_ASSERT_EQUAL(BOOT_POWER_ON, boot_decide(&no_motive));
+}
+
+/*
+ * INK-22 : sur USB, la carte dort avec sa mémoire RTC : AF levé et motif
+ * présents, mais l'appui sur le bouton marche est un réveil de veille
+ * profonde, jamais un rafraîchissement silencieux.
+ */
+static void test_INK_22_deep_sleep_wake_is_never_refresh(void)
+{
+    boot_info_t b = woke(STATE_OFF, INPUT_MASK(BUTTON_REMINDER), false);
+    b.alarm_flag = true;
+    b.off_for_refresh = true;
+    TEST_ASSERT_EQUAL(BOOT_BUTTON, boot_decide(&b));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -151,5 +200,9 @@ int main(void)
     RUN_TEST(test_ERR_09_unknown_wake_cause_is_power_on);
     RUN_TEST(test_ETA_23_ETA_29_ETA_30_sleep_off_on_cycle);
     RUN_TEST(test_ETA_30_only_power_button_turns_on);
+    RUN_TEST(test_INK_22_alarm_wakes_off_board);
+    RUN_TEST(test_INK_22_power_button_has_priority_over_alarm);
+    RUN_TEST(test_INK_22_needs_flag_and_motive);
+    RUN_TEST(test_INK_22_deep_sleep_wake_is_never_refresh);
     return UNITY_END();
 }

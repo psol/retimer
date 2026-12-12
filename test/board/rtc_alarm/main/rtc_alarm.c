@@ -20,6 +20,8 @@
  *   bouton au-dessus de l'écran (GPIO 5)
  *                 V  : alarme dans 1 min, puis veille profonde (alimentation
  *                 maintenue, comme en Veille) : que se passe-t-il ?
+ *   bouton marche H  : alarme quotidienne (heure et minute) armée sur la
+ *                 minute EN COURS : se déclenche-t-elle aussitôt ?
  *
  * L'alarme du BM8563 a la résolution de la minute. Ici seule la minute est
  * comparée (elle revient donc toutes les heures) ; en usage, heure et minute
@@ -388,6 +390,42 @@ static void test_v(void)
     power_sleep(INT64_MAX, POWER_DEEP_SLEEP);
 }
 
+/*
+ * H : alarme quotidienne armée sur l'heure et la minute EN COURS (heure et
+ * minute comparées, comme en usage). Se déclenche-t-elle aussitôt, à la
+ * minute suivante, ou pas du tout (donc 24 h plus tard) ? On surveille AF
+ * 3 min et on note la seconde de l'armement, pour répondre à la question de
+ * docs/coreink.md, section 4 (étape 8 : « 24 h moins une minute »).
+ */
+static void test_h(void)
+{
+    rtc_state_t s = rtc_state();
+    uint8_t alarm[4] = {int_to_bcd(s.minute), int_to_bcd(s.hour), 0x80, 0x80};
+    ESP_ERROR_CHECK(rtc_write(REG_ALARM, alarm, sizeof alarm));
+    rtc_clear_flag();
+    note("H : alarme armée sur la minute en cours %02u:%02u:%02u, INT=%d",
+         s.hour, s.minute, s.second, int_level());
+    show_message("H MEME MIN", "ATTENTE");
+    bool seen = false;
+    for (int i = 0; i < 180 * 2 && !seen; i++) {
+        vTaskDelay(pdMS_TO_TICKS(500));
+        rtc_state_t now = rtc_state();
+        if (now.ctrl2 & CTRL2_AF) {
+            seen = true;
+            note("H : drapeau LEVÉ à %02u:%02u:%02u (armée à %02u:%02u:%02u), "
+                 "INT=%d",
+                 now.hour, now.minute, now.second, s.hour, s.minute, s.second,
+                 int_level());
+        }
+    }
+    if (!seen) {
+        note("H : AUCUN déclenchement en 3 min : la minute même ne revient "
+             "pas aussitôt (donc 24 h plus tard)");
+    }
+    rtc_clear_flag();
+    show_message(seen ? "H ALARME" : "H RIEN", seen ? "AUSSITOT" : "EN 3 MIN");
+}
+
 void app_main(void)
 {
     power_init();
@@ -426,7 +464,7 @@ void app_main(void)
 
     int64_t next_print = esp_timer_get_time() + 30 * 1000 * 1000;
     ESP_LOGI(TAG, "molette haut F1, molette bas F2, appui molette G, bouton "
-                  "au-dessus de l'écran V");
+                  "au-dessus de l'écran V, bouton marche H");
     for (;;) {
         if (pressed(PIN_UP)) {
             test_f1();
@@ -436,6 +474,8 @@ void app_main(void)
             test_g();
         } else if (pressed(PIN_TOP)) {
             test_v();
+        } else if (pressed(PIN_POWER)) {
+            test_h();
         } else {
             vTaskDelay(pdMS_TO_TICKS(20));
             if (esp_timer_get_time() >= next_print) {

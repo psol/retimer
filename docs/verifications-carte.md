@@ -471,6 +471,30 @@ alimentation ?
 | S7-6 | Sur USB (câble branché), laisser le cycle d'arrêt (30 min depuis le dernier geste), avec le journal lu par le Mac. | L'écran d'arrêt s'affiche, journal « arrêt » ; la carte ne peut pas être coupée : elle dort. Le bouton marche la rallume à ZÉRO, sans rien régler. | OK (12/12/2026, USB) : arrêt 30 min après le démarrage (journal : réveil par la minuterie à 21:33:59, complet, « arrêt », « extinction »), écran d'arrêt affiché, la carte dort. |
 | S7-7 | Carte éteinte après S7-1 (sur batterie), brancher puis débrancher l'USB. (Cas limite jamais essayé, coreink.md, section 4.) | À noter : la carte reste éteinte ou redémarre à ZÉRO ; dans les deux cas, le bouton marche la rallume à ZÉRO. | OK (12/12/2026) : l'écran d'arrêt reste net au débranchement ; au rebranchement sur le Mac, la carte redémarre à froid sur `00:00` / `00:00`, puis elle réagit à la molette. Ce redémarrage vient de l'ouverture du port série par le Mac (RTS, journal), pas de l'USB : branchée sur un chargeur, la carte ne redémarre pas (constaté par Benoît le 12/12/2026), donc un décompte en cours n'est pas perdu au branchement d'un chargeur. |
 
+### Étape 8 (itération en cours) : complet toutes les 24 h (INK-22, INK-23)
+
+Nouveau seulement : les essais F1, F2 et G de l'alarme ne sont pas rejoués.
+Version d'essai **à durées réduites** : flasher depuis une version poussée
+sur GitHub, compilée avec `-DRETIMER_FAST_TIMINGS` (`idf.py
+-DCMAKE_C_FLAGS=-DRETIMER_FAST_TIMINGS build`) : Veille après 15 s sans action
+(CST-02), dépassement de 20 s (CST-10), arrêt 60 s après la dernière action
+(CST-12), alarme du complet 3 min après l'extinction ; une version à durées
+réelles n'est pas essayée : l'essai de 24 h réelles n'a pas lieu (décision de Benoît, 12/12/2026) ; le journal des rafraîchissements (INK-23) garde les heures d'armement et de réveil, relues après quelques jours d'usage en cuisine, à la fin des itérations. Batterie, USB
+débranché, journal lu sur la console au démarrage suivant. Questions à poser
+avant chaque essai : l'écran d'arrêt reste-t-il identique après le
+rafraîchissement ? la carte se rééteint-elle bien (3V3 à 0 V) ? le journal
+dit-il ce qui s'est passé ?
+
+| N° | Manipulation | Résultat attendu | Résultat |
+|---|---|---|---|
+| S8-0 | **Avant tout**, application `rtc_alarm` (essai H, bouton marche) : armer l'alarme quotidienne sur la minute en cours, observer 3 min ; à faire deux fois, vers la seconde 05 puis vers la seconde 55 d'une minute. | Le journal dit si AF se lève aussitôt, à la minute suivante, ou jamais en 3 min (donc 24 h plus tard). Tranche si « 24 h moins une minute » (`rtc_alarm_target`) est nécessaire. | Seconde 05 (12/12/2026, USB, `rtc_alarm`, 343ca90) : alarme armée sur la minute en cours à 23:31:06, AF levé à 23:31:07 : elle se déclenche **aussitôt**, donc la minute précédente (24 h moins une minute) est nécessaire. Second essai (carte à 23:32:43, fin de minute) : armée à 23:32:43, AF levé à 23:32:44 : même résultat. |
+| S8-1 | Allumer, laisser arriver l'arrêt (60 s avec la version d'essai), USB débranché, multimètre sur 3V3 / GND. | Écran d'arrêt ; 3V3 à 0 V. Au démarrage suivant, le journal contient « alarme armée ». | OK sans multimètre (12/12/2026, d17b0d2, durées réduites) : écran d'arrêt 22:14:45, journal « alarme armée » 4 281 mV. |
+| S8-2 | Attendre l'alarme (3 min après l'extinction). | La carte se rallume seule, **complet** de l'écran d'arrêt, sans son ni LED ; 3V3 revient à 0 V en moins de 5 s ; l'écran reste identique. | OK (12/12/2026, batterie, d17b0d2) : complet seul à 22:17:15 pour un arrêt à 22:14:45, alarme +3 min tombée sur la minute entière (2 min 21 s après l'armement) ; sans son ni LED, image identique ; multimètre non fait. |
+| S8-3 | Relire le journal (bouton marche, ouvrir la console). | Entrées : armée, réveil par l'alarme (complet fait, batterie en mV), armée ; aucune anomalie. | OK (12/12/2026) : armée 23:36:39 (4 281 mV), réveil par l'alarme complet fait 23:39:00 (4 286 mV), réarmée 23:39:01 ; aucune anomalie. |
+| S8-4 | Répéter S8-2 deux fois de suite, puis appuyer sur le bouton marche pendant la fenêtre éteinte. | Les cycles se répètent ; l'appui allume normalement à `00:00`, rien de réglé, pas de rafraîchissement silencieux. | OK (12/12/2026) : deux réveils (23:48:00, 23:51:00), complet fait, réarmés à chaque fois ; le bouton marche rallume à 00:00 sans programme, sans rafraîchissement silencieux ; batterie 4 276 à 4 306 mV. |
+| S8-5 | Seuil de batterie (`CST_BATTERY_10_MV`). | Couvert par un test sur l'hôte (`test_INK_22_low_battery_skips_refresh_and_rearm`) ; pas d'essai sur la carte : relever le seuil empêcherait aussi d'armer l'alarme à l'arrêt (même décision), donc le réveil avec batterie faible ne s'observerait pas, et on ne vide pas la batterie. | Retiré le 12/12/2026 (Benoît : pas de décharge pour un essai). |
+| S8-6 | Sur USB (câble branché), laisser l'arrêt, attendre plus que la période d'essai. | Rien ne se rafraîchit (la carte dort) ; le bouton marche rallume normalement ; journal : « alarme manquée ». | OK (12/12/2026, USB, d17b0d2) : écran immobile, pas de clignotement ; journal : alarme armée à 23:53:58, « alarme manquée (AF levé) » à 23:57:57 au rallumage, aucun complet entre les deux ; le bouton marche rallume à 00:00. |
+
 ## Ce que les résultats changent
 
 | Si… | Alors… |

@@ -90,6 +90,16 @@ bool power_woke_by_timer(void)
     return esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_TIMER;
 }
 
+bool power_button_held(void)
+{
+    gpio_config_t c = {
+        .pin_bit_mask = 1ULL << PIN_REMINDER,
+        .mode = GPIO_MODE_INPUT,
+    };
+    gpio_config(&c);
+    return gpio_get_level(PIN_REMINDER) == 0;
+}
+
 int64_t power_now_ms(void)
 {
     /*

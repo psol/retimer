@@ -38,13 +38,25 @@
 #define CST_START_DELAY_MS (4 * SECOND_MS)
 
 /* CST-02 : délai d'inactivité en réglage avant la veille (ETA-12, ERR-01). */
+#ifndef CST_INACTIVITY_DELAY_MS
+#ifdef RETIMER_FAST_TIMINGS
+#define CST_INACTIVITY_DELAY_MS (15 * SECOND_MS)
+#else
 #define CST_INACTIVITY_DELAY_MS (2 * MINUTE_MS)
+#endif
+#endif
 
 /*
  * CST-10 : durée du dépassement, chronomètre et alerte de fin, avant le
  * passage en Veille (ECH-09, ETA-28).
  */
+#ifndef CST_END_GIVE_UP_DELAY_MS
+#ifdef RETIMER_FAST_TIMINGS
+#define CST_END_GIVE_UP_DELAY_MS (20 * SECOND_MS)
+#else
 #define CST_END_GIVE_UP_DELAY_MS (10 * MINUTE_MS)
+#endif
+#endif
 
 /*
  * CST-12 : délai d'inactivité avant l'Arrêt (ETA-29, INK-71), compté depuis
@@ -54,7 +66,13 @@
  * depuis un dépassement ; changer CST-02 ou CST-10 change la Veille, pas
  * l'instant de l'arrêt. À revoir pour l'autonomie.
  */
+#ifndef CST_OFF_DELAY_MS
+#ifdef RETIMER_FAST_TIMINGS
+#define CST_OFF_DELAY_MS (60 * SECOND_MS)
+#else
 #define CST_OFF_DELAY_MS (30 * MINUTE_MS)
+#endif
+#endif
 _Static_assert(CST_OFF_DELAY_MS > CST_INACTIVITY_DELAY_MS &&
                    CST_OFF_DELAY_MS > CST_END_GIVE_UP_DELAY_MS,
                "CST-12 doit dépasser CST-02 et CST-10 (ETA-29)");
@@ -185,12 +203,40 @@ extern const size_t CST_END_RING_NOTE_COUNT;
 #define CST_BATTERY_66_MV 4000
 #define CST_BATTERY_33_MV 3830
 /* CST-09 : sous ce seuil, batterie faible (ERR-07). */
+#ifndef CST_BATTERY_10_MV /* réglable pour l'essai S8-5 (-DCST_BATTERY_10_MV=4500) */
 #define CST_BATTERY_10_MV 3750
+#endif
 /*
  * Hystérésis : un niveau ne remonte qu'au-dessus de son seuil plus cet
  * écart, pour que le bruit de mesure ne fasse pas changer l'icône (et
  * rafraîchir l'écran) d'une minute à l'autre (INK-53).
  */
 #define CST_BATTERY_HYSTERESIS_MV 40
+
+/*
+ * Version d'essai sur la carte : -DRETIMER_FAST_TIMINGS (par exemple
+ * `idf.py -DCMAKE_C_FLAGS=-DRETIMER_FAST_TIMINGS build`) réduit les délais
+ * d'endormissement et la période du complet de 24 h : inactivité CST-02 à 15 s,
+ * dépassement CST-10 à 20 s, arrêt CST-12 à 60 s, complet à 3 min. Jamais
+ * dans une version d'usage ; chaque constante reste réglable à part
+ * (-DCST_OFF_DELAY_MS=...).
+ */
+
+/* ---- Complet toutes les 24 h (INK-22, INK-23) ---------------------------- */
+
+/*
+ * Période du réveil par l'alarme de la BM8563, carte éteinte (INK-22). Une
+ * version d'essai la réduit à quelques minutes à la compilation
+ * (-DCST_REFRESH_PERIOD_MIN=3, ou -DRETIMER_FAST_TIMINGS) ; la valeur par défaut est celle du besoin.
+ */
+#ifndef CST_REFRESH_PERIOD_MIN
+#ifdef RETIMER_FAST_TIMINGS
+#define CST_REFRESH_PERIOD_MIN 3
+#else
+#define CST_REFRESH_PERIOD_MIN (24 * 60)
+#endif
+#endif
+/* INK-23 : nombre d'entrées gardées du journal des rafraîchissements. */
+#define CST_REFRESH_LOG_ENTRIES 50
 
 #endif /* CONSTANTS_H */
