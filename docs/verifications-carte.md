@@ -384,15 +384,15 @@ dépassement ni de lune) sont ceux des étapes 4 à 6.
 
 | N° | Manipulation | Résultat attendu | Résultat |
 |---|---|---|---|
-| S3-1 | Allumer (Reset) : écran de départ. | `00:00` / `00:00` sans jauge, avec la batterie ; pas d'écran « EN VEILLE ». | |
-| S3-2 | Depuis ZÉRO, tenir la molette haut 6 s (valeur qui monte). | Pas de jauge pendant que la molette est tenue (INK-62). | |
-| S3-3 | Relâcher. | La jauge apparaît vide, puis un cran par seconde, puis le décompte part (4 s). | |
-| S3-4 | Depuis ZÉRO, tenir le bouton R 3 s. | Rappel 1:00 et globale 2:00, sans jauge tant qu'il est tenu, jauge au relâchement. | |
-| S3-5 | Appuyer sur R plusieurs fois (réglage lié), puis une fois sur la molette haut. | Chaque appui monte le rappel et fait la globale double ; la molette sort du réglage lié (globale réglable seule). | |
-| S3-6 | Décompte en cours sous 2 min, appuyer sur la molette haut. | La valeur se règle tout de suite, le temps cesse de s'écouler ; la jauge au relâchement, puis le décompte reprend de la valeur réglée. | |
-| S3-7 | Décompte à plus de 20 min, un cran de molette. | Les secondes apparaissent (15 s après le relâchement), sans régler ni suspendre ; un second appui règle. | |
-| S3-8 | Rappel sonnant (alerte), un cran de molette (globale en niveau partiel), puis A. | Les secondes apparaissent, l'alerte reste ; A l'acquitte. | |
-| S3-9 | Depuis ZÉRO, plusieurs chiquenaudes rapides sur la molette (haut puis bas). | La valeur change sans que la barre reste affichée ; une seconde après la dernière, la barre apparaît vide, puis monte d'un cran par seconde ; le décompte part 4 s après le relâchement. | |
+| S3-1 | Allumer (Reset) : écran de départ. | `00:00` / `00:00` sans jauge, avec la batterie ; pas d'écran « EN VEILLE ». | OK (12/12/2026) |
+| S3-2 | Depuis ZÉRO, tenir la molette haut 6 s (valeur qui monte). | Pas de jauge pendant que la molette est tenue (INK-62). | OK (12/12/2026) |
+| S3-3 | Relâcher. | La jauge apparaît vide, puis un cran par seconde, puis le décompte part (4 s). | OK (12/12/2026) |
+| S3-4 | Depuis ZÉRO, tenir le bouton R 3 s. | Rappel 1:00 et globale 2:00, sans jauge tant qu'il est tenu, jauge au relâchement. | OK (12/12/2026) |
+| S3-5 | Appuyer sur R plusieurs fois (réglage lié), puis une fois sur la molette haut. | Chaque appui monte le rappel et fait la globale double ; la molette sort du réglage lié (globale réglable seule). | OK (12/12/2026) |
+| S3-6 | Décompte en cours sous 2 min, appuyer sur la molette haut. | La valeur se règle tout de suite, le temps cesse de s'écouler ; la jauge au relâchement, puis le décompte reprend de la valeur réglée. | OK (12/12/2026) |
+| S3-7 | Décompte à plus de 20 min, un cran de molette. | Les secondes apparaissent (15 s après le relâchement), sans régler ni suspendre ; un second appui règle. | OK (12/12/2026) |
+| S3-8 | Rappel sonnant (alerte), un cran de molette (globale en niveau partiel), puis A. | Les secondes apparaissent, l'alerte reste ; A l'acquitte. | OK (12/12/2026) |
+| S3-9 | Depuis ZÉRO, plusieurs chiquenaudes rapides sur la molette (haut puis bas). | La valeur change sans que la barre reste affichée ; une seconde après la dernière, la barre apparaît vide, puis monte d'un cran par seconde ; le décompte part 4 s après le relâchement. | OK (12/12/2026) |
 
 ## Ce que les résultats changent
 
