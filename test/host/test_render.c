@@ -1,5 +1,5 @@
 /*
- * Tests du composant rendu : CMD-05, DEM-02, MAT-04, ETA-09, ERR-07, et les
+ * Tests du composant rendu : CMD-05, DEM-02, INK-01 à INK-05, ETA-09, ERR-07, et les
  * niveaux d'affichage (INK-01 à INK-05, INK-16), la jauge de démarrage
  * (INK-32 à INK-38) et les alertes à l'écran (INK-41) de docs/EINK.md.
  *
@@ -293,11 +293,11 @@ static void test_INK_33_INK_34_gauge_drawing(void)
 }
 
 /*
- * INK-62, INK-37 : un réglage masque la jauge, ligne comprise, tant que le
+ * INK-62, INK-34 : un réglage masque la jauge, ligne comprise, tant que le
  * bouton est tenu ; au relâchement elle revient vide ; au démarrage, elle
  * disparaît entièrement.
  */
-static void test_INK_62_INK_37_gauge_hidden_then_empty_then_removed(void)
+static void test_INK_62_INK_34_gauge_hidden_then_empty_then_removed(void)
 {
     fixture_starting(&m, T0, M(20), 0);
     int widths[16];
@@ -1010,7 +1010,7 @@ int main(void)
     RUN_TEST(test_CMD_05_setting_total_and_reminder);
     RUN_TEST(test_DEM_02_starting_indicator);
     RUN_TEST(test_INK_33_INK_34_gauge_drawing);
-    RUN_TEST(test_INK_62_INK_37_gauge_hidden_then_empty_then_removed);
+    RUN_TEST(test_INK_62_INK_34_gauge_hidden_then_empty_then_removed);
     RUN_TEST(test_INK_36_gauge_image_changes_only_at_wakeups);
     RUN_TEST(test_INK_38_ERR_01_no_gauge_when_total_is_zero);
     RUN_TEST(test_INK_01_countdown_minute_level);

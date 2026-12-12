@@ -82,7 +82,7 @@ _Static_assert(CST_START_DELAY_MS % SECOND_MS == 0,
 _Static_assert(GAUGE_STEPS >= 3, "INK-33 : au moins 3 crans lisibles");
 
 /*
- * INK-33, INK-35 : un cran par seconde écoulée depuis la dernière action ;
+ * INK-33, INK-62 : un cran par seconde écoulée depuis la dernière action ;
  * pleine pendant la dernière seconde du délai (INK-32).
  */
 static int gauge_filled(const ktimer_t *m, int64_t now)

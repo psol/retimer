@@ -28,8 +28,9 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
 
 - Chaque besoin porte un identifiant **`INK-xx`**, stable : jamais réutilisé ni
   renuméroté, comme dans SPEC.md. On le cite dans les commits, les tests et les
-  commentaires du code (« Implémente INK-04 »). Un besoin retiré est barré, pas
-  supprimé.
+  commentaires du code (« Implémente INK-04 »). Un besoin retiré est
+  supprimé du document et inscrit au
+  [journal des identifiants retirés](identifiants-retires.md).
 - Un besoin qui précise une exigence de SPEC.md la cite entre parenthèses.
 - Ce document ne contredit pas SPEC.md et ne le modifie pas : une retouche
   de SPEC.md se fait avec l'accord de Benoît (CLAUDE.md).
@@ -126,15 +127,9 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   minuterie reprend son niveau (`CST_PRECISE_DISPLAY_MS`).
 
 - **INK-11. Pourquoi les 15 s.** Après avoir réglé, on s'attend à voir les
-  secondes tourner un instant ; un passage immédiat à `05:--` surprend.
-
-- ~~**INK-12. Rémanence du réglage.** Après chaque réglage ou révélation (INK-14),
-  les **deux** minuteries restent en précis pendant 5 s
-  (`CST_FULL_DISPLAY_AFTER_ADJUST_MS`). Chaque nouvel appui relance les 5 s.~~
-  Remplacé par INK-65 (6 décembre 2026) : un réglage suspend désormais le
-  décompte (MOD-05), et la révélation donne 15 s de précis. La raison reste :
-  quand on règle, on voit la valeur précise, sinon certains changements
-  seraient invisibles (un pas de 10 s sur `12:5-`).
+  secondes tourner un instant ; un passage immédiat à `05:--` surprend. De
+  même, pendant un réglage, on voit la valeur précise, sinon certains
+  changements seraient invisibles (un pas de 10 s sur `12:5-`).
 
 - **INK-13. Retour au niveau.** À la fin du temps précis (INK-65), chaque minuterie reprend son
   niveau selon INK-05, sans autre action de l'utilisateur.
@@ -250,9 +245,6 @@ obtenue) par hypothèse : même fabricant, même génération.
 - **INK-30. Pas de clignotement.** Le clignotement (DEM-02) n'est pas retenu sur
   l'e-ink : trop lent pour se voir (soirée 2), et chaque rafraîchissement
   consomme.
-- ~~**INK-31.** Libellé fixe « AVANT DÉPART » à la place de « TOTAL ».~~
-  Retiré : la globale n'a plus de libellé (INK-50). La jauge (INK-32 à INK-37) signale
-  le démarrage imminent.
 - **INK-32. Jauge de démarrage.** À la place du clignotement, une jauge se
   remplit au fur et à mesure du délai de démarrage. Elle montre que le décompte
   va démarrer et dans combien de temps, sans clignoter. Elle est pleine pendant
@@ -273,23 +265,14 @@ obtenue) par hypothèse : même fabricant, même génération.
   d'épaisseur, d'une longueur fixe, en haut à gauche de l'écran (dans la zone
   libre, INK-52), qui représente la jauge vide ; le remplissage est un
   rectangle jointif à la ligne, dont la longueur vaut 1/3, 2/3 puis 3/3 de la
-  ligne pour un délai de 4 s.
-- ~~**INK-35. Toute action vide la jauge.** Tant que l'utilisateur règle (molette ou
-  bouton, DEM-03), le délai est relancé : la jauge se vide aussitôt (on ne voit
-  plus que la ligne), et elle se remplit de nouveau quand le délai repart. Le
-  remplissage compte donc depuis le dernier réglage.~~ Remplacé par INK-62
-  (6 décembre 2026) : la jauge est masquée tant qu'un bouton est tenu et part
-  au relâchement.
+  ligne pour un délai de 4 s. Quelle que soit sa forme, la jauge occupe la
+  zone libre en haut de l'écran (INK-52) et disparaît entièrement, ligne
+  comprise, quand le décompte démarre ; quand elle apparaît : INK-62.
 - **INK-36. Rafraîchissement.** Chaque cran, l'apparition et la disparition de la jauge sont une mise à jour
   de l'écran (INK-16, INK-17 : un réveil par seconde pendant le délai). Ces mises
   à jour sont partielles, y compris à la disparition de la jauge :
   les essais K1 à K3 (verifications-carte.md) n'ont montré ni
   trace ni mauvais rendu, un rafraîchissement complet n'est pas nécessaire.
-- ~~**INK-37. Place et disparition de la jauge.** La jauge occupe la zone libre en
-  haut de l'écran (INK-52). Elle est visible pendant le Réglage (ligne seule) et
-  le Démarrage imminent (INK-35).~~ Remplacé par INK-62 (6 décembre 2026). Reste
-  vrai : la jauge occupe la zone libre en haut de l'écran (INK-52) et disparaît
-  entièrement, ligne comprise, quand le décompte démarre.
 - **INK-38. Pas de jauge sans démarrage.** Quand la minuterie globale est à
   zéro (par exemple quand on ne règle que le rappel), le décompte ne démarrera
   pas (ERR-01) : aucune jauge n'est affichée, pas même la ligne. La jauge
@@ -360,8 +343,6 @@ forme).
   devant la minuterie rappel ; la cloche, la lune et l'écran d'arrêt
   remplacent « FIN » et les messages de veille (INK-66 à INK-69).
   Chaque commande est à côté de la valeur qu'elle règle (section 10).
-- ~~**INK-51.**~~ Retiré : le besoin est dans INK-50 (la globale n'a pas de
-  libellé).
 - **INK-52. Zone libre.** L'absence de libellé pour la globale libère une bande en haut de l'écran. À
   gauche, la jauge de démarrage (INK-32, INK-34) ; à droite, l'indicateur de
   batterie (INK-53), à la même hauteur que la jauge.
@@ -398,7 +379,6 @@ dessous. Chaque commande se trouve ainsi à côté de la valeur qu'elle règle.
 | Molette maintenue en haut ou en bas | Répétition dont le pas grandit avec la durée du maintien. | REG-03 |
 | Bouton sous la molette (bouton marche), appui court | Chaque appui passe à l'intervalle de rappel suivant dans une liste prédéfinie, puis revient à « arrêt » après le dernier. | CMD-02, REG-06, INK-64 |
 | Appui sur la molette | Acquitte l'échéance en attente. | CMD-03 |
-| ~~Bouton sous la molette, maintenu 3 s~~ | ~~Extinction de l'appareil.~~ Retiré le 6 décembre 2026 (INK-71) : l'arrêt est automatique. Le même bouton allume la carte (circuit d'alimentation) ; l'appui d'allumage ne compte pas comme un réglage du rappel. | — |
 | Bouton sous la molette, depuis 00:00 / 00:00 | Réglage lié : le rappel monte et la globale vaut deux fois le rappel. | REG-06, INK-63 |
 | Bouton au-dessus de l'écran | Recharge le dernier programme. | CMD-09, INK-72 |
 
@@ -413,6 +393,9 @@ Particularités de la carte :
   rien : il montre les secondes (INK-14, INK-15, INK-73) ;
 - en veille profonde, seuls la molette haut et le bouton marche réveillent la
   carte, et le premier appui réveille seulement (INK-68) ;
+- le bouton marche allume aussi la carte (circuit d'alimentation) : l'appui
+  d'allumage ne compte pas comme un réglage du rappel ; le maintenir n'éteint
+  pas la carte, l'arrêt est automatique (INK-71) ;
 - la LED n'est pas utilisée (INK-40) ;
 - l'enchaînement des écrans qui réalise les états de SPEC.md est la machine à
   états de la section 14.
@@ -535,7 +518,7 @@ quand SPEC.md en faisait une transition (ETA-15, ETA-16).
   tenu (RÉGLAGE). Au relâchement, elle apparaît vide, puis gagne un cran par
   seconde (INK-33) jusqu'au départ ou à la reprise du décompte. Elle termine
   chaque réglage, y compris pendant un décompte, qui est alors suspendu
-  (DEM-06, MOD-05). Un appui plus bref qu'une mise à jour de l'écran (environ 0,3 s) remet lui aussi la jauge à zéro : la nouvelle valeur est dessinée sans jauge, qui apparaît vide une seconde après le relâchement puis suit son cours. Remplace INK-35 et INK-37.
+  (DEM-06, MOD-05). Un appui plus bref qu'une mise à jour de l'écran (environ 0,3 s) remet lui aussi la jauge à zéro : la nouvelle valeur est dessinée sans jauge, qui apparaît vide une seconde après le relâchement puis suit son cours.
 - **INK-63. Réglage lié.** Depuis ZÉRO (00:00 / 00:00), le bouton R suffit
   pour régler les deux minuteries : tant qu'on n'appuie que sur R, chaque
   appui monte le rappel d'un cran de la liste (section 10) et règle la
@@ -560,7 +543,7 @@ quand SPEC.md en faisait une transition (ETA-15, ETA-16).
   révélation (INK-14), les deux minuteries restent en précis pendant 15 s
   (DÉCOMPTE PRÉCIS, RAPPEL PRÉCIS), puis chacune reprend son niveau (INK-13). Une seule durée,
   par simplicité : ces gestes sont rares, l'effet sur l'écran et la batterie est
-  négligeable. Remplace INK-12.
+  négligeable.
 - **INK-66. Zone du rappel multifonction.** Sous la globale, la zone du rappel
   montre, selon l'état : le rappel (« RAPPEL » et son temps restant, INK-50) ;
   en DÉPASSEMENT, une **cloche** et le chronomètre (INK-67) ; en VEILLE, un

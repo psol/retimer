@@ -1,12 +1,12 @@
 /*
- * Cause du démarrage (ETA-30, ERR-08, ERR-09, INK-69). Décidée avant la
+ * Cause du démarrage (ETA-30, ERR-09, INK-69). Décidée avant la
  * machine à états, à partir de ce que le matériel sait de la mise sous
  * tension, pour que `main` n'ait pas à la deviner : la décision se teste sur
  * l'hôte (test/host/test_boot_cause.c).
  *
  * Cas :
  * - mise sous tension (Reset, coupure, USB, flashage) : ZÉRO, sans rien
- *   conserver que le dernier programme (ERR-08, ERR-09) ;
+ *   conserver que le dernier programme (ERR-09) ;
  * - bouton, depuis la Veille ou l'Arrêt : la machine reprend son état en
  *   mémoire RTC et le bouton lui est transmis (Veille : réveil seulement,
  *   INK-68 ; Arrêt : bouton marche, ETA-30) ; l'appui ne règle rien ;

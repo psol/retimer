@@ -145,7 +145,7 @@ extern const size_t CST_ACCELERATION_COUNT;
 extern const int64_t CST_REMINDER_INTERVALS_MS[];
 extern const size_t CST_REMINDER_INTERVAL_COUNT;
 
-/* ---- Affichage (CMD-05, MAT-04, CST-07, CST-08) ------------------------- */
+/* ---- Affichage (CMD-05, INK-01 à INK-05, CST-07, CST-08) ------------------------- */
 
 /*
  * CST-08, docs/EINK.md, INK-05 : seuils des niveaux d'affichage, sur la

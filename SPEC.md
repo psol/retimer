@@ -34,10 +34,12 @@ Règles :
 - une exigence reformulée sans changer de comportement (par exemple pour
   nommer la commande réelle du CoreInk) garde son identifiant ;
 - une nouvelle exigence prend le numéro suivant disponible dans son thème ;
-- une exigence abandonnée reste dans le document, barrée, avec la raison ;
+- une exigence abandonnée est retirée du document et inscrite, avec la raison
+  et ce qui la remplace, au [journal des identifiants retirés](docs/identifiants-retires.md),
+  qui empêche de réutiliser son numéro (`tools/coverage.py` le vérifie) ;
 - quand un point de la partie 2 est tranché, il devient une exigence de la
-  partie 1 avec un nouvel identifiant, et le point d'origine est barré avec un
-  renvoi (par exemple « tranché, voir ACQ-09 »).
+  partie 1 avec un nouvel identifiant, et le point d'origine passe au journal
+  avec un renvoi.
 
 | Préfixe | Thème |
 |---|---|
@@ -123,7 +125,6 @@ limites :
 | CMD-01 | Molette haut / bas | Augmenter / diminuer la minuterie globale, en la réglant ou en la modifiant ; maintenue, elle répète en accélérant (REG-03). |
 | CMD-02 | Bouton du rappel (bouton marche, sous la molette) | Régler et modifier la minuterie rappel : chaque appui passe à l'intervalle suivant d'une liste prédéfinie (REG-06). Il allume aussi l'appareil à l'Arrêt (ETA-30). |
 | CMD-03 | Appui sur la molette | Acquitter l'échéance en cours. |
-| ~~CMD-04~~ | ~~Capteur « mains sales »~~ | Hors périmètre, voir HP-04 (12 décembre 2026). |
 | CMD-05 | Écran e-ink | Montrer le temps restant de la minuterie globale, en haut, et de la minuterie rappel, en dessous, à côté des commandes qui les règlent ; signaler l'imminence du démarrage ; porter les alertes (CMD-07) et l'indicateur de batterie (CMD-08, ERR-07). Un décompte lointain s'affiche avec moins de précision. Détail : docs/EINK.md. |
 | CMD-06 | Buzzer | Émettre la sonnerie : plusieurs bips brefs sur 1 à 2 s, et non une tonalité continue. |
 | CMD-07 | Alertes à l'écran | Signaux visuels persistants jusqu'à l'acquittement, portés par l'écran ; l'alerte de rappel et l'alerte de fin sont distinguables (docs/EINK.md, INK-40 à INK-43). |
@@ -183,7 +184,7 @@ limites :
   démarrage** (voir CST-01).
 - **DEM-02.** Pendant ce délai, l'affichage signale par un moyen bien visible
   que le décompte va démarrer : une jauge qui se remplit (docs/EINK.md, INK-30
-  à INK-37).
+  à INK-34, INK-36).
 - **DEM-03.** Toute action de réglage pendant ce délai le recommence.
 - **DEM-04.** À la fin du délai, le décompte démarre.
 - **DEM-05.** Le délai de démarrage compte **depuis la fin de l'action de
@@ -244,12 +245,6 @@ Les minuteries restent modifiables pendant le décompte : en fin de cuisson, on
 doit souvent allonger ou raccourcir les temps.
 
 - **MOD-01.** La molette modifie le temps restant de la minuterie globale.
-- ~~**MOD-02.** L'encodeur « minuterie rappel » modifie le temps restant avant la
-  prochaine échéance de rappel, et l'intervalle utilisé ensuite. Le comportement
-  exact est à fixer lors des essais (voir OUV-02).~~ Remplacé par MOD-06
-  (6 décembre 2026).
-- ~~**MOD-03.** Le décompte continue pendant qu'on tourne.~~ Remplacé par
-  MOD-05 (6 décembre 2026).
 - **MOD-04.** Après ACQ-02, on peut réactiver la minuterie rappel en la
   remontant pendant le même décompte ; c'est un nouveau réglage. A priori, à
   confirmer lors des essais (OUV-08).
@@ -286,9 +281,6 @@ Par l'appui sur la molette :
 - **ACQ-10.** Acquitter la fin du décompte (pendant le dépassement) arrête le
   chronomètre et ramène la minuterie globale et la minuterie rappel à zéro.
 
-- ~~**ACQ-06.** Capteur « mains sales ».~~ ~~**ACQ-07.** Retour visuel du
-  geste.~~ ~~**ACQ-08.** Geste abandonné.~~ ~~**ACQ-09.** Capteur actif
-  seulement en alerte.~~ Hors périmètre, voir HP-04 (12 décembre 2026).
 
 ## 9. États
 
@@ -306,14 +298,11 @@ minuterie (voir « Transitions » ci-dessous).
 | ETA-02 | Réglage | Aucun décompte en cours, ou décompte suspendu (MOD-05) : l'utilisateur agit sur les commandes, ou les minuteries sont à zéro et attendent un réglage. | Éveillé pendant l'action ; éteint à zéro, réveillé par une commande ou par le délai d'inactivité. |
 | ETA-03 | Démarrage imminent | Délai de démarrage en cours, l'affichage signale le démarrage imminent (DEM-02). | Éteint entre deux mises à jour de l'affichage ; réveillé aussi par une action de l'utilisateur. |
 | ETA-04 | Décompte | Les minuteries décomptent. L'alerte de rappel peut être active. | Éteint entre deux réveils programmés (échéance, prochain changement de la valeur affichée de l'une des deux minuteries, motif d'alerte) ; réveillé aussi par une action de l'utilisateur (molette, boutons). |
-| ~~ETA-05~~ | ~~Terminé~~ | Remplacé par ETA-22 (6 décembre 2026). | |
 | ETA-22 | Dépassement | La minuterie globale est arrivée à zéro ; le chronomètre de dépassement tourne (ECH-09). Seule l'alerte de fin est active (ECH-04). | Réveillé selon le besoin de l'affichage du chronomètre, et par une action de l'utilisateur (molette, boutons). |
 | ETA-23 | Arrêt | Appareil éteint après une longue inactivité (ETA-29). | Hors tension ; rallumé par le bouton marche (bouton du rappel), et brièvement, sans son, par l'horloge pour entretenir l'écran (docs/EINK.md, INK-22). |
 
 - **ETA-06.** L'alerte de rappel n'est pas un état à part : c'est un indicateur
   qui ne peut être actif qu'en Décompte.
-- ~~**ETA-07.** En Terminé, l'affichage indique « 00:00 ». L'alerte de fin est
-  portée par les indicateurs d'alerte (CMD-07).~~ Remplacé par ETA-09.
 - **ETA-09.** En Dépassement, la minuterie globale indique « 00:00 » et le
   chronomètre de dépassement s'affiche à la place de la minuterie rappel.
   L'alerte de fin est portée par les indicateurs d'alerte (CMD-07).
@@ -325,8 +314,7 @@ transitions de la machine à états des écrans (docs/EINK.md, section 14).
 Chaque ligne de cette table qui réalise une transition entre deux des six
 états ci-dessus porte l'identifiant `ETA` correspondant : ETA-10 à ETA-16 et
 ETA-24 à ETA-32 (déplacés de SPEC.md le 12 décembre 2026, mêmes
-identifiants). ~~ETA-17~~ à ~~ETA-21~~, retirés le 6 décembre 2026 avec
-l'état Terminé, sont remplacés par ETA-24 à ETA-28.
+identifiants).
 
 - **ETA-33. Arrêt par inactivité.** Hors Décompte, sans aucune interaction
   pendant CST-12 (30 min), la minuterie passe à l'Arrêt, en passant par la
@@ -351,14 +339,10 @@ Seules les commandes qui réveillent l'appareil comptent en Veille (ETA-29) : un
 |---|---|---|
 | ERR-01 | Minuterie globale nulle à la fin du réglage | Le décompte ne démarre pas ; retour en veille après le délai d'inactivité. |
 | ERR-02 | Échéance de rappel jamais acquittée | Pas de nouvelle sonnerie de rappel ; l'alerte de rappel continue jusqu'à son acquittement ou jusqu'à la fin du décompte (ECH-04). |
-| ~~ERR-03~~ | ~~Fin du décompte jamais acquittée~~ | Remplacé par ERR-10 (6 décembre 2026), lui-même retiré : voir ECH-09 et ETA-28. |
 | ERR-04 | Appui sur la molette sans échéance en attente | Aucun effet. |
-| ~~ERR-05~~ | ~~Geste incomplet ou mal reconnu~~ | Hors périmètre, voir HP-04 (12 décembre 2026). |
 | ERR-06 | Réglage au-delà des plages | La valeur reste bloquée au minimum ou au maximum. |
 | ERR-07 | Batterie faible | Un indicateur s'affiche (le niveau « moins de 10 % » de CMD-08) ; la minuterie n'interrompt jamais un décompte en cours tant que la batterie le permet (seuil : voir CST-09). |
-| ~~ERR-08~~ | ~~Coupure d'alimentation pendant un décompte~~ | Remplacé par ERR-09 (6 décembre 2026, dernier programme). |
 | ERR-09 | Coupure d'alimentation pendant un décompte, ou Arrêt | Seul le dernier programme (DEM-07) est conservé : au retour du courant, la minuterie redémarre comme à l'allumage de l'appareil, minuteries à zéro. |
-| ~~ERR-10~~ | ~~Fin du décompte jamais acquittée~~ | Retiré (6 décembre 2026) : ne pas acquitter la fin n'est pas une erreur mais l'usage normal (on sert le plat), décrit par ECH-09 et ETA-28. |
 
 ## 11. Hors périmètre de cette version
 
@@ -368,8 +352,7 @@ Seules les commandes qui réveillent l'appareil comptent en Veille (ETA-29) : un
 - **HP-04.** Capteur « mains sales » pour acquitter sans contact (geste de la
   main, avec un retour visuel progressif à l'écran, actif seulement en
   alerte). Le CoreInk n'en a pas ; un capteur pourra être branché plus tard
-  sur son port Grove. Remplace CMD-04, ACQ-06 à ACQ-09, ERR-05, MAT-06 et
-  OUV-03 (12 décembre 2026).
+  sur son port Grove.
 
 ---
 
@@ -378,23 +361,8 @@ Seules les commandes qui réveillent l'appareil comptent en Veille (ETA-29) : un
 ## 12. Matériel
 
 Tranché : M5Stack CoreInk (CLAUDE.md, « Choix du matériel » ; capacités de la
-carte dans [docs/coreink.md](docs/coreink.md)). Les points ci-dessous sont
-gardés, barrés, pour la traçabilité.
-
-| Id | Sujet | Tranché (12 décembre 2026) |
-|---|---|---|
-| ~~MAT-01~~ | ~~Microcontrôleur et langage~~ | ESP32-PICO-D4, en C11 (CLAUDE.md, « Chaîne de développement »). |
-| ~~MAT-02~~ | ~~Chaîne de développement~~ | ESP-IDF et esptool, natifs sur Mac Apple Silicon (CLAUDE.md, « Chaîne de développement »). |
-| ~~MAT-03~~ | ~~Affichage~~ | Écran e-ink 200 × 200 (CMD-05, docs/EINK.md). |
-| ~~MAT-04~~ | ~~Affichage réduit~~ | Retenu : trois niveaux, précis, dizaine et minute (docs/EINK.md, INK-01 à INK-05 ; CST-08). |
-| ~~MAT-05~~ | ~~Moyen des alertes~~ | L'écran, par inversion (CMD-07, docs/EINK.md, INK-40 à INK-43). |
-| ~~MAT-06~~ | ~~Capteur « mains sales »~~ | Hors périmètre, voir HP-04. |
-| ~~MAT-07~~ | ~~Bouton d'acquittement~~ | Appui sur la molette (CMD-03). |
-| ~~MAT-08~~ | ~~Encodeurs~~ | Molette à trois positions et deux boutons (CMD-01, CMD-02, CMD-09). |
-| ~~MAT-09~~ | ~~Émetteur sonore~~ | Buzzer du CoreInk (CMD-06, CST-05). |
-| ~~MAT-10~~ | ~~Alimentation~~ | Batterie LiPo interne de 390 mAh, pas de piles du commerce (limite connue, CLAUDE.md). |
-| ~~MAT-11~~ | ~~Boîtier~~ | Boîtier du CoreInk ; écran de 0 à 50 °C (CLAUDE.md). |
-| ~~MAT-12~~ | ~~Affichage en Veille~~ | Dernier affichage gardé (ETA-08, docs/EINK.md, INK-68). |
+carte dans [docs/coreink.md](docs/coreink.md)). Les points MAT-01 à MAT-12
+sont au [journal des identifiants retirés](docs/identifiants-retires.md).
 
 ## 13. À fixer lors des essais d'utilisation
 
@@ -421,11 +389,4 @@ restent ici. Les questions de conception sont tranchées et passent en partie 1.
 | Id | Question |
 |---|---|
 | OUV-01 | Modifier une minuterie dont l'échéance n'est pas acquittée vaut-il acquittement ? A priori oui (ACQ-03). |
-| ~~OUV-02~~ | ~~Comment la modification de la minuterie rappel en cours de décompte se répartit-elle entre le temps restant avant la prochaine échéance et l'intervalle des échéances suivantes (MOD-02) ?~~ Tranché, voir MOD-06. |
-| ~~OUV-03~~ | ~~Quel geste retient-on pour le capteur « mains sales » ?~~ Hors périmètre, voir HP-04. |
-| ~~OUV-04~~ | ~~Faut-il limiter la durée de l'alerte de fin non acquittée ?~~ Tranché, voir ECH-09, ETA-28 et CST-10. |
-| ~~OUV-05~~ | ~~Faut-il reprendre un décompte interrompu par une coupure d'alimentation ?~~ Tranché, voir ERR-09. |
-| ~~OUV-06~~ | ~~Que montre l'affichage en Veille et en Terminé ?~~ Tranché, voir ETA-08, ETA-09 et MAT-12. |
-| ~~OUV-07~~ | ~~En Terminé, tourner un encodeur acquitte-t-il et commence-t-il un nouveau réglage (ETA-20) ?~~ Tranché, voir ETA-27 : la rotation arrête le chronomètre et ramène à zéro, sans régler. |
 | OUV-08 | Après ACQ-02, peut-on réactiver la minuterie rappel pendant le même décompte (MOD-04) ? A priori oui. |
-| ~~OUV-09~~ | ~~Le capteur « mains sales » est-il actif hors alerte ?~~ Tranché, voir ACQ-09, puis hors périmètre (HP-04). |

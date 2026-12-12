@@ -141,7 +141,7 @@ static void test_DEM_01_DEM_04_ETA_14_start_after_delay(void)
     TEST_ASSERT_EQUAL_INT64(T0 + CST_START_DELAY_MS + total, m.end_ms);
 }
 
-/* DEM-03, ETA-13, INK-35 : toute action pendant le délai le recommence. */
+/* DEM-03, ETA-13, INK-62 : toute action pendant le délai le recommence. */
 static void test_DEM_03_action_restarts_delay_and_hides_gauge(void)
 {
     fixture_starting(&m, T0, M(1), 0);
@@ -214,7 +214,7 @@ static void test_INK_36_gauge_wakes_up_every_second(void)
 }
 
 /*
- * INK-37, INK-38 : pas de jauge hors du Démarrage ; elle disparaît quand le
+ * INK-34, INK-38 : pas de jauge hors du Démarrage ; elle disparaît quand le
  * décompte démarre.
  */
 static void test_INK_38_gauge_only_while_starting(void)
@@ -415,7 +415,7 @@ static void test_ETA_31_MOD_01_MOD_05_DEM_06_adjust_suspends_then_resumes(void)
                              ktimer_advance(&m, resume + value));
 }
 
-/* ETA-18, ACQ-01 : ramener la globale à zéro en décompte arrête tout. */
+/* ETA-25, ACQ-01 : ramener la globale à zéro en décompte arrête tout. */
 static void test_ETA_25_ACQ_01_total_to_zero_stops_all(void)
 {
     int64_t start = start_countdown(S(5), 0);
@@ -1025,7 +1025,7 @@ static void test_PLG_03_short_countdown(void)
                              ktimer_advance(&m, start_value + S(45)));
 }
 
-/* ---- Niveaux d'affichage et réveils (GEN-05, MAT-04, docs/EINK.md) ---- */
+/* ---- Niveaux d'affichage et réveils (GEN-05, INK-01 à INK-05) ---- */
 
 /* Instant où il reste `remaining` à une minuterie d'échéance `deadline`. */
 static int64_t at_remaining(int64_t deadline, int64_t remaining)
@@ -1633,7 +1633,7 @@ static void test_ERR_09_program_set_after_power_on(void)
 }
 
 /*
- * INK-60, ERR-08 : l'état tient dans une structure copiable en mémoire RTC.
+ * INK-60, ERR-09 : l'état tient dans une structure copiable en mémoire RTC.
  * Copié à mi-décompte, il reprend à l'identique (dont suspendu, et temps
  * précis tenu).
  */
@@ -1668,8 +1668,8 @@ static void test_INK_60_state_survives_a_memory_copy(void)
     }
 }
 
-/* ERR-08 : après une coupure, ZÉRO ; rien n'est conservé. */
-static void test_ERR_08_state_after_power_loss(void)
+/* ERR-09 : après une coupure, ZÉRO. */
+static void test_ERR_09_state_after_power_loss(void)
 {
     start_countdown(M(30), M(5));
     ktimer_power_on(&m, T0);
@@ -2177,7 +2177,7 @@ int main(void)
     RUN_TEST(test_DEM_07_unchanged_program_is_not_rewritten);
     RUN_TEST(test_ERR_09_program_set_after_power_on);
     RUN_TEST(test_INK_60_state_survives_a_memory_copy);
-    RUN_TEST(test_ERR_08_state_after_power_loss);
+    RUN_TEST(test_ERR_09_state_after_power_loss);
     RUN_TEST(test_INK_68_wheel_up_wakes_without_setting);
     RUN_TEST(test_INK_68_reminder_button_wakes_without_linked_setting);
     RUN_TEST(test_INK_68_next_gesture_acts_after_wake);

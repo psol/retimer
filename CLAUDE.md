@@ -31,7 +31,10 @@ documenter d'écarts.
   tests et les commentaires du code (« Implémente DEM-01 »). Une exigence
   reformulée sans changer de comportement (par exemple pour nommer la
   commande réelle) garde son identifiant ; une exigence dont le comportement
-  change est barrée et remplacée.
+  change est retirée et remplacée. Un identifiant retiré quitte le document
+  et passe au [journal des identifiants retirés](docs/identifiants-retires.md) ;
+  `tools/coverage.py` échoue si un numéro du journal est réutilisé ou encore
+  cité dans le code, et donne le prochain numéro libre de chaque thème.
 - Les `OUV-xx` sont réservés aux questions qu'on ne peut trancher qu'en essai
   d'utilisation. Une question qui se tranche sans essai se pose directement à
   Benoît.
@@ -48,6 +51,7 @@ Un fait n'est écrit qu'à **un seul** endroit ; les autres fichiers y renvoient
 |---|---|---|
 | [SPEC.md](SPEC.md) | Les besoins **fonctionnels** de la minuterie sur le CoreInk : ce que fait chaque commande (molette, boutons), réglage, démarrage, échéances, acquittements, les six états, erreurs, constantes. | Ce que montre l'écran et comment (niveaux, jauge, rafraîchissements), carte, mécanisme. |
 | [docs/EINK.md](docs/EINK.md) | Les besoins de **l'écran e-ink** : disposition, niveaux de précision, jauge, rafraîchissements, alertes, particularités des commandes de la carte (révélation, réveil), et la **machine à états des écrans** (section 14), numérotés `INK-xx`, dont la table des transitions est la seule de la minuterie (elle porte ETA-10 à ETA-32 de SPEC.md) ; les valeurs retenues des constantes que SPEC.md lui renvoie (CST-07, CST-08). Il ne contredit pas SPEC.md et le cite. | La solution technique (composant, registre, GPIO, mécanisme), l'avancement, les essais. |
+| [docs/identifiants-retires.md](docs/identifiants-retires.md) | Les identifiants **retirés** de SPEC.md et d'EINK.md : libellé d'origine, date, ce qui les remplace. Il empêche de réutiliser un numéro et permet de retrouver ce que désigne un ancien identifiant (commit, PR, essai daté). | Un besoin vivant. |
 | [docs/coreink.md](docs/coreink.md) | Les **capacités de la carte** (brochage, alimentation, horloge, consommation) et les **décisions de solution** : mécanismes, séquences, cas limites, conception future, avec leur degré de certitude et la date des essais. | Un besoin : on y renvoie à son identifiant. |
 
 Autour : `docs/verifications-carte.md` (essais et résultats datés),

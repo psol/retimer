@@ -2,7 +2,8 @@
 """Essai de tools/coverage.py (CI).
 
 Vérifie que le contrôle de couverture des besoins INK-xx passe sur le dépôt,
-échoue quand un besoin n'a ni test ni exception, et ignore un besoin barré.
+échoue quand un besoin n'a ni test ni exception, et quand un identifiant
+retiré (docs/identifiants-retires.md) est réutilisé.
 
     python3 tools/test_coverage.py     code de sortie 1 si un essai échoue
 """
@@ -39,9 +40,10 @@ if code != 1 or "INK-99" not in out:
     failures.append("un besoin sans test ni exception devrait échouer :\n"
                     + out)
 
-code, out = run(eink + "\n- ~~**INK-98.** Besoin retiré.~~\n")
-if code != 0 or "INK-98" in out:
-    failures.append("un besoin barré devrait être ignoré :\n" + out)
+code, out = run(eink + "\n- **INK-35. Réemploi.** Numéro retiré.\n")
+if code != 1 or "réutilisés" not in out or "INK-35" not in out:
+    failures.append("un identifiant retiré réutilisé devrait échouer :\n"
+                    + out)
 
 for failure in failures:
     print("ÉCHEC :", failure)

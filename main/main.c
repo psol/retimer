@@ -38,7 +38,7 @@
 static const char *TAG = "retimer";
 
 /*
- * Ce qui survit à la veille profonde (mémoire RTC). ERR-08 : une coupure
+ * Ce qui survit à la veille profonde (mémoire RTC). ERR-09 : une coupure
  * d'alimentation efface tout, et la signature permet de le savoir.
  */
 #define SIGNATURE 0x52544D52u /* « RTMR » */
@@ -278,7 +278,7 @@ void app_main(void)
     refresh_store_nvs_print(); /* INK-23 : relire le journal sur la console */
     bool resumed = cause != BOOT_POWER_ON;
     if (!resumed) {
-        /* ERR-08, ERR-09 : allumage ou coupure, on repart de ZÉRO. */
+        /* ERR-09 : allumage ou coupure, on repart de ZÉRO. */
         memset(&rtc, 0, sizeof rtc);
         rtc.signature = SIGNATURE;
         ktimer_power_on(&rtc.timer, power_now_ms());
