@@ -464,7 +464,7 @@ alimentation ?
 
 | N° | Manipulation | Résultat attendu | Résultat |
 |---|---|---|---|
-| S7-1 | Sur batterie seule (USB débranché), allumer, ne toucher à rien : 2 min de ZÉRO, puis 28 min de VEILLE. | À 2 min : VEILLE (lune). À 30 min : un complet, écran d'arrêt (`00:00`, symbole de veille à droite, pas de batterie) ; la carte est coupée (écran figé, plus de LED ni de journal). Journal : « arrêt ». | À faire. |
+| S7-1 | Sur batterie seule (USB débranché), allumer **par le bouton marche** (jamais par Reset : sur batterie, un Reset coupe la carte, coreink.md section 3, et grise l'écran s'il tombe pendant un dessin) ; vérifier `00:00` noir, puis ne toucher à rien : 2 min de ZÉRO, puis 28 min de VEILLE. | À 2 min : VEILLE (lune). À 30 min : un complet, écran d'arrêt (`00:00`, symbole de veille à droite, pas de batterie) ; la carte est coupée (écran figé, plus de LED ni de journal). Journal : « arrêt ». | À faire. |
 | S7-2 | Depuis S7-1 : appuyer sur le bouton marche (celui sous la molette). | La carte démarre à froid sur `00:00` / `00:00`, **sans rien régler** (pas de réglage lié 1:00 / 2:00, pas de rappel) ; un complet. | À faire. |
 | S7-3 | Après S7-2, laisser 2 min + 28 min puis rallumer par le bouton marche, **en tenant 3 s** ; recommencer en relâchant aussitôt. | Même résultat ; tenir 3 s n'éteint pas (INK-71). | À faire. |
 | S7-4 | VEILLE (S5-1), réveiller par la molette haut ou R **avant** 30 min (par exemple à 20 min), puis ne plus toucher à rien. | Retour à ZÉRO ; l'arrêt n'a pas lieu à l'ancienne échéance (30 min) : il vient 30 min après le réveil (2 min de ZÉRO + 28 min de VEILLE). | À faire. |
