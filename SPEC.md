@@ -331,6 +331,20 @@ Transitions :
 | ETA-30 | Arrêt | Commande de mise en marche | Réglage, minuteries à zéro |
 | ETA-31 | Décompte | Rotation d'un encodeur | Réglage, décompte suspendu (MOD-05) ; il reprend après le délai de démarrage (ETA-11, ETA-14) |
 | ETA-32 | Dépassement, ou Réglage et Démarrage imminent sans décompte suspendu | Commande « dernier programme » (DEM-07) | Réglage, dernier programme chargé (minuteries à zéro s'il n'y en a pas) ; puis, à la fin de l'action, Démarrage imminent (ETA-11), ou Veille après le délai d'inactivité si la globale est nulle (ETA-12) |
+| ETA-33 | Tout état hors Décompte | Aucune interaction pendant CST-12 (30 min) | Arrêt, en passant par la Veille (ETA-12, ETA-28, ETA-29). Cas ci-dessous. |
+
+**Cas de l'arrêt par inactivité (ETA-33).** Une interaction est une commande actionnée par l'utilisateur ; l'échéance de la globale en est une, car elle sonne et affiche. Le délai CST-12 se compte depuis la dernière interaction, et la Veille n'en est que le reste du délai (CST-12 moins CST-02 ou CST-10) :
+
+| Cas | Dernière interaction | Arrêt | Veille |
+|---|---|---|---|
+| a. Appareil allumé, rien touché (ou toutes les minuteries ramenées à zéro, ACQ-01) | Allumage, ou dernière commande | CST-12 plus tard | Après CST-02 |
+| b. Réglage abandonné à zéro (ERR-01) | Relâchement de la commande | CST-12 plus tard | Après CST-02 |
+| c. Dépassement acquitté (ACQ-10) | Acquittement | CST-12 plus tard | Après CST-02 |
+| d. Dépassement jamais acquitté (ECH-09, usage normal) | Échéance de la globale | CST-12 plus tard | Après CST-10 |
+| e. Réveil de la Veille avant l'arrêt (ETA-12) | La commande qui réveille | CST-12 plus tard : l'arrêt prévu est annulé | Après CST-02 |
+| f. Décompte en cours, suspendu ou non (MOD-05) | Sans objet | Jamais : l'appareil sert | Jamais |
+
+Seules les commandes qui réveillent l'appareil comptent en Veille (ETA-29) : une commande qui ne le réveille pas ne relance pas le délai.
 
 ## 10. Comportement en cas d'erreur
 

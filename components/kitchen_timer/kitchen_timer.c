@@ -492,8 +492,11 @@ typedef struct {
 /* La première ligne qui convient l'emporte. Table d'EINK.md, section 14. */
 static const transition_t TABLE[] = {
     /* ZÉRO */
-    {Z, KEV_TOTAL_UP, g_repeat, NULL, Z},
-    {Z, KEV_TOTAL_DOWN, g_repeat, NULL, Z},
+    /* ETA-33 : toute commande en ZÉRO est une interaction, même sans effet :
+     * elle relance le délai d'inactivité (fx_to_zero). */
+    {Z, KEV_TOTAL_UP, g_repeat, fx_to_zero, Z},
+    {Z, KEV_TOTAL_DOWN, NULL, fx_to_zero, Z},
+    {Z, KEV_ACKNOWLEDGE, NULL, fx_to_zero, Z},
     {Z, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {Z, KEV_REMINDER, NULL, fx_link_enter, LSET},
     {Z, KEV_PROGRAM, NULL, fx_load_program, SET},

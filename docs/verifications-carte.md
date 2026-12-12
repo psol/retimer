@@ -451,7 +451,7 @@ besoin : `idf.py erase-flash`, puis flasher).
 
 ## Étape 7 du plan (itération du 6 décembre 2026) : extinction automatique
 
-À observer : ETA-23, ETA-29, ETA-30, CST-12, INK-69, INK-71. Ne sont pas
+À observer : ETA-23, ETA-29, ETA-30, ETA-33, CST-12, INK-69, INK-71. Ne sont pas
 rejoués : la veille profonde et ses réveils par la molette haut et le bouton R
 (S5), le dernier programme (S6), l'extinction « sèche » par `power_off` (essais
 M7 et N1 à N4 de l'itération précédente, qui valent pour sa séquence). Flashage
@@ -472,6 +472,7 @@ alimentation ?
 | S7-6 | Sur USB (câble branché), refaire S7-1. | L'écran d'arrêt s'affiche ; la carte ne peut pas être coupée : elle dort. Le bouton marche la rallume à ZÉRO, sans rien régler. | À faire. |
 | S7-7 | Sur batterie, pendant l'extinction (après l'écran d'arrêt) : brancher puis débrancher l'USB. (Cas limite jamais essayé, coreink.md, section 4.) | À noter : la carte reste éteinte ou redémarre à ZÉRO ; dans les deux cas, le bouton marche la rallume à ZÉRO. | À faire. |
 | S7-8 | Programme mémorisé (S6-2), puis arrêt (S7-1), rallumage, P. | Le dernier programme survit à l'extinction complète (ERR-09, reprend S6-6 pour la coupure complète). | À faire. |
+| S7-9 | ZÉRO (allumé, rien réglé) : à 1 min, appuyer sur la molette (acquitter) ou la molette bas, puis ne plus toucher. | Aucun effet visible ; la Veille et l'arrêt sont repoussés d'autant (ETA-33) : l'arrêt vient 30 min après cet appui. | À faire. |
 
 ## Ce que les résultats changent
 

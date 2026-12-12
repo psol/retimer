@@ -993,6 +993,9 @@ static void test_ACQ_05_ERR_04_push_without_deadline(void)
 {
     ktimer_t before = m;
     press(KEV_ACKNOWLEDGE, T0);
+    /* ETA-33 : seul le délai d'inactivité est relancé, rien de visible. */
+    TEST_ASSERT_EQUAL_INT64(T0 + CST_INACTIVITY_DELAY_MS, m.limit_ms);
+    before.limit_ms = m.limit_ms;
     TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
 
     int64_t start_value = start_countdown(M(30), M(5));
@@ -1381,7 +1384,7 @@ static int64_t make_state(ktimer_state_t s)
  */
 static const unsigned HAS_ROW[STATE_COUNT][KEV_INPUT_COUNT] = {
     /*                      G+ G− R  A  P  rel */
-    [STATE_ZERO]            = {1, 1, 1, 0, 1, 0}, /* G− : répétition seule */
+    [STATE_ZERO]            = {1, 1, 1, 1, 1, 0}, /* G−, A : relancent le délai (ETA-33) */
     [STATE_SETTING]         = {1, 1, 1, 0, 0, 1},
     [STATE_STARTING]        = {1, 1, 1, 0, 1, 0},
     [STATE_LINKED_SETTING]  = {1, 1, 0, 0, 0, 1},
@@ -1882,6 +1885,137 @@ static void test_INK_71_only_the_delay_leads_to_off(void)
     }
 }
 
+
+/* ---- Arrêt par inactivité : CST-12 depuis la dernière interaction (ETA-33) -- */
+
+/* ETA-33, cas a : allumé, rien touché : arrêt CST-12 après l'allumage. */
+static void test_ETA_33_case_a_power_on_untouched(void)
+{
+    ktimer_power_on(&m, T0);
+    ktimer_advance(&m, T0 + CST_OFF_DELAY_MS - 1);
+    TEST_ASSERT_EQUAL(STATE_SLEEP, m.state); /* la Veille d'abord (CST-02) */
+    ktimer_advance(&m, T0 + CST_OFF_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_OFF, m.state);
+}
+
+/* ETA-33, cas a : la dernière commande relance le délai (ZÉRO atteint par ACQ-01). */
+static void test_ETA_33_case_a_last_command_restarts_delay(void)
+{
+    int64_t start = start_countdown(M(10), 0);
+    int64_t t = start + S(5); /* encore en précis : le réglage agit */
+    press(KEV_TOTAL_DOWN, t); /* suspend le décompte et règle */
+    for (uint32_t i = 1; i < 2000 && m.total_ms > 0; i++) {
+        press_n(KEV_TOTAL_DOWN, t, i); /* ramène à zéro : ACQ-01 */
+    }
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+    release(t + 100);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    ktimer_advance(&m, t + 100 + CST_OFF_DELAY_MS - 1);
+    TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
+    ktimer_advance(&m, t + 100 + CST_OFF_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_OFF, m.state);
+}
+
+/* ETA-33, cas b : réglage abandonné à zéro : depuis le relâchement. */
+static void test_ETA_33_case_b_setting_released_at_zero(void)
+{
+    press(KEV_TOTAL_UP, T0);
+    press_n(KEV_TOTAL_DOWN, T0 + 1000, 1);
+    int64_t t = T0 + 20000;
+    release(t);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    ktimer_advance(&m, t + CST_OFF_DELAY_MS - 1);
+    TEST_ASSERT_NOT_EQUAL(STATE_OFF, m.state);
+    ktimer_advance(&m, t + CST_OFF_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_OFF, m.state);
+}
+
+/* ETA-33, cas c : dépassement acquitté : depuis l'acquittement. */
+static void test_ETA_33_case_c_overrun_acknowledged(void)
+{
+    int64_t start = start_countdown(M(1), 0);
+    int64_t end = start + M(1);
+    ktimer_advance(&m, end);
+    int64_t t = end + M(5);
+    press(KEV_ACKNOWLEDGE, t);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    ktimer_advance(&m, t + CST_OFF_DELAY_MS - 1);
+    TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
+    ktimer_advance(&m, t + CST_OFF_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_OFF, m.state);
+}
+
+/* ETA-33, cas d : dépassement jamais acquitté : depuis l'échéance de la globale. */
+static void test_ETA_33_case_d_overrun_never_acknowledged(void)
+{
+    int64_t start = start_countdown(M(1), 0);
+    int64_t end = start + M(1);
+    ktimer_advance(&m, end + CST_OFF_DELAY_MS - 1);
+    TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
+    ktimer_advance(&m, end + CST_OFF_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_OFF, m.state);
+}
+
+/* ETA-33, cas e : réveil de la Veille : l'arrêt prévu est annulé et repart. */
+static void test_ETA_33_case_e_wake_cancels_planned_off(void)
+{
+    sleep_from_zero();
+    int64_t wake = T0 + M(20);
+    press(KEV_REMINDER, wake);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    ktimer_advance(&m, T0 + CST_OFF_DELAY_MS); /* l'ancien arrêt */
+    TEST_ASSERT_NOT_EQUAL(STATE_OFF, m.state);
+    ktimer_advance(&m, wake + CST_OFF_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_OFF, m.state);
+}
+
+/* ETA-33, cas f : jamais d'arrêt pendant un décompte, suspendu ou non. */
+static void test_ETA_33_case_f_never_off_during_countdown(void)
+{
+    int64_t start = start_countdown(H(5), M(30));
+    ktimer_advance(&m, start + H(4));
+    TEST_ASSERT_NOT_EQUAL(STATE_OFF, m.state);
+    TEST_ASSERT_NOT_EQUAL(STATE_SLEEP, m.state);
+    /* Jusqu'à l'échéance : le dépassement (sonnerie), pas l'arrêt. */
+    ktimer_advance(&m, start + H(5));
+    TEST_ASSERT_EQUAL(STATE_OVERRUN, m.state);
+}
+
+/*
+ * ETA-33 : en ZÉRO, toute commande est une interaction, même sans effet (G−,
+ * A, répétition de la molette) : elle relance le délai d'inactivité, et
+ * l'arrêt reste CST-12 après elle.
+ */
+static void test_ETA_33_zero_commands_without_effect_restart_delay(void)
+{
+    ktimer_event_t inputs[] = {KEV_TOTAL_DOWN, KEV_ACKNOWLEDGE};
+    for (size_t i = 0; i < 2; i++) {
+        ktimer_power_on(&m, T0);
+        int64_t t = T0 + M(1);
+        press(inputs[i], t);
+        TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+        TEST_ASSERT_EQUAL_INT64(t + CST_INACTIVITY_DELAY_MS, m.limit_ms);
+        ktimer_advance(&m, t + CST_OFF_DELAY_MS);
+        TEST_ASSERT_EQUAL(STATE_OFF, m.state);
+    }
+    /* Répétition de la molette tenue après un retour à ZÉRO (ETA-27). */
+    ktimer_power_on(&m, T0);
+    press_n(KEV_TOTAL_UP, T0 + M(1), 2);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    TEST_ASSERT_EQUAL_INT64(T0 + M(1) + CST_INACTIVITY_DELAY_MS, m.limit_ms);
+}
+
+/* ETA-33 : en Veille, une commande qui ne réveille pas ne relance pas le délai. */
+static void test_ETA_33_non_waking_command_does_not_restart_delay(void)
+{
+    sleep_from_zero();
+    int64_t limit = m.limit_ms;
+    press(KEV_TOTAL_DOWN, IN_SLEEP);
+    press(KEV_PROGRAM, IN_SLEEP);
+    TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
+    TEST_ASSERT_EQUAL_INT64(limit, m.limit_ms);
+}
+
 /* ---- Écran e-ink (docs/EINK.md) ----------------------------------------- */
 
 /*
@@ -2058,6 +2192,15 @@ int main(void)
     RUN_TEST(test_ETA_30_power_button_turns_on_to_zero);
     RUN_TEST(test_ETA_30_ERR_09_off_keeps_only_last_program);
     RUN_TEST(test_INK_71_only_the_delay_leads_to_off);
+    RUN_TEST(test_ETA_33_case_a_power_on_untouched);
+    RUN_TEST(test_ETA_33_case_a_last_command_restarts_delay);
+    RUN_TEST(test_ETA_33_case_b_setting_released_at_zero);
+    RUN_TEST(test_ETA_33_case_c_overrun_acknowledged);
+    RUN_TEST(test_ETA_33_case_d_overrun_never_acknowledged);
+    RUN_TEST(test_ETA_33_case_e_wake_cancels_planned_off);
+    RUN_TEST(test_ETA_33_case_f_never_off_during_countdown);
+    RUN_TEST(test_ETA_33_zero_commands_without_effect_restart_delay);
+    RUN_TEST(test_ETA_33_non_waking_command_does_not_restart_delay);
     RUN_TEST(test_INK_30_no_blink_during_start_delay);
     RUN_TEST(test_INK_40_no_led_during_alerts);
     RUN_TEST(test_INK_42_inverted_alert_is_steady);

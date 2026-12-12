@@ -531,7 +531,7 @@ Faites le 6 décembre 2026, avec la machine à états (section 14) :
 - **ECH-09**, **ETA-22**, **ETA-09**, **ETA-24** à **ETA-28**, **ACQ-10**,
   **ERR-10**, **CST-10** (chronomètre de dépassement à la place de l'état
   Terminé ; OUV-07 tranché) ;
-- **ETA-23**, **ETA-29**, **ETA-30**, **CST-12** (arrêt automatique) ;
+- **ETA-23**, **ETA-29**, **ETA-30**, **ETA-33**, **CST-12** (arrêt automatique) ;
 - **ETA-31**, **ETA-32** (modification et dernier programme dans les
   transitions) ;
 - **ERR-08** remplacé par **ERR-09** (le dernier programme survit à l'arrêt) ;
@@ -771,8 +771,8 @@ leurs transitions diffèrent (bouton R, sortie par G±, P ou le départ).
 | ZÉRO | G+ | Règle la globale | RÉGLAGE |
 | ZÉRO | R | Seule entrée du réglage lié : rappel 1:00, globale 2:00 (INK-63) | RÉGLAGE LIÉ |
 | ZÉRO | P | Charge le dernier programme; sans programme mémorisé, `00:00` / `00:00` (INK-72) | RÉGLAGE |
-| ZÉRO | G+ ou G−, répétition de la molette tenue (l'appui qui a ramené à ZÉRO, ETA-27) | Aucun effet | ZÉRO |
-| ZÉRO | G−, A | Aucun effet | ZÉRO |
+| ZÉRO | G+ ou G−, répétition de la molette tenue (l'appui qui a ramené à ZÉRO, ETA-27) | Aucun effet, sauf le délai d'inactivité, relancé (ETA-33) | ZÉRO |
+| ZÉRO | G−, A | Aucun effet, sauf le délai d'inactivité, relancé (ETA-33) | ZÉRO |
 | ZÉRO | 2 min sans action (CST-02) | — | VEILLE |
 | RÉGLAGE | Répétition (molette tenue) | Règle | RÉGLAGE |
 | RÉGLAGE | R | Règle le rappel, règle normale (INK-64) ; jamais de réglage lié (INK-63) | RÉGLAGE |
