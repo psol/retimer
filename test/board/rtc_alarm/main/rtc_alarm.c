@@ -405,7 +405,7 @@ static void test_h(void)
     rtc_clear_flag();
     note("H : alarme armée sur la minute en cours %02u:%02u:%02u, INT=%d",
          s.hour, s.minute, s.second, int_level());
-    show_message("H MEME MINUTE", "ATTENTE 3 MIN");
+    show_message("H MEME MIN", "ATTENTE");
     bool seen = false;
     for (int i = 0; i < 180 * 2 && !seen; i++) {
         vTaskDelay(pdMS_TO_TICKS(500));
@@ -423,7 +423,7 @@ static void test_h(void)
              "pas aussitôt (donc 24 h plus tard)");
     }
     rtc_clear_flag();
-    show_message(seen ? "H DECLENCHE" : "H PAS DE", seen ? "AUSSITOT" : "DECLENCHEMENT");
+    show_message(seen ? "H ALARME" : "H RIEN", seen ? "AUSSITOT" : "EN 3 MIN");
 }
 
 void app_main(void)

@@ -641,8 +641,9 @@ sur la carte).**
   garde le journal et le motif en NVS), `boot_cause` (cause `BOOT_RTC_REFRESH`),
   `main` (`silent_refresh`, `arm_refresh`).
 - Heure de l'alarme : **24 h moins une minute** après l'armement (la minute
-  précédente), jamais la minute même, pour éviter le cas limite « aussitôt ou
-  24 h plus tard » ci-dessous. Pour l'essai, `CST_REFRESH_PERIOD_MIN` se
+  précédente), jamais la minute même : l'essai H du 12 décembre 2026 a montré qu'une
+  alarme armée sur la minute en cours se déclenche aussitôt (armée à 23:31:06,
+  AF levé à 23:31:07). Pour l'essai, `CST_REFRESH_PERIOD_MIN` se
   réduit à la compilation (`-DCST_REFRESH_PERIOD_MIN=3`) : alarme à `heure + 3 min`.
 - Journal : **un seul blob NVS** de 50 entrées de 16 octets (espace
   « refresh », clé `log`), au lieu des clés `r00` à `r49` ; le motif est la
