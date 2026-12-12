@@ -179,30 +179,41 @@ Règles :
   restent en français. Les identifiants d'exigences restent tels quels, y
   compris dans les noms des tests (`test_ECH_05_ETA_16_reminder_restarts_from_ack`).
 
-Découpage prévu (composants ESP-IDF sous `components/`) :
+Découpage (composants ESP-IDF sous `components/`). Quand un composant a une
+part matérielle, elle est dans son sous-dossier `coreink/`, ou dans un fichier
+`*_nvs.c` ; le reste du composant est sans matériel et testé sur l'hôte.
 
 | Composant | Rôle | Dépend du matériel |
 |---|---|---|
-| `kitchen_timer` (minuterie) | La machine à états des écrans d'EINK.md, section 14 (INK-60), qui réalise les états ETA, échéances ECH, acquittements ACQ et modifications MOD de SPEC.md. Codée comme une table de données. Reçoit les actions abstraites (G+, G−, R, A, P), le relâchement et l'heure ; rend l'état abstrait à afficher et la date du prochain réveil nécessaire. | Non |
+| `kitchen_timer` (minuterie) | La machine à états des écrans d'EINK.md, section 14 (INK-60), qui réalise les états ETA, échéances ECH, acquittements ACQ et modifications MOD de SPEC.md. Codée comme une table de données (état × événement → garde, effet, état suivant). Reçoit les actions abstraites (G+, G−, R, A, P), le relâchement et l'heure ; rend l'état abstrait à afficher (`ktimer_view`), les signaux (sonnerie, dernier programme changé) et la date du prochain réveil nécessaire. Garde aussi le dernier programme en mémoire (DEM-07). | Non |
 | `adjust` (réglage) | Pas de réglage selon la valeur de départ et l'accélération (REG, CST-03, CST-04), liste des intervalles de rappel, filtre de cohérence entre le rappel et la globale (PLG-04, REG-05, INK-63, INK-64 : fonction pure, testée seule). | Non |
-| `constants` | Tables de constantes (GEN-06, CST). | Non |
-| `render` (rendu) | Construit l'image à afficher (temps restants et leurs niveaux de précision, jauge de démarrage, alertes) dans un tampon, sans connaître l'écran. | Non |
-| `controller` (commande) | Transmet les événements de saisie à la minuterie, sans logique d'état propre (la révélation est un état de la machine), et prend les petites décisions de `main` qui ne dépendent pas du matériel : sonnerie, niveau de batterie, prochain réveil compté depuis l'image affichée. | Non |
-| `input` (saisie) | Traduit la molette et les boutons en événements abstraits (globale +/-, rappel suivant, acquitter) : anti-rebond, répétition accélérée. | Oui (CoreInk) |
+| `constants` | Tables de constantes (GEN-06, CST), et durées réduites pour les essais sur la carte (`RETIMER_FAST_TIMINGS`). | Non |
+| `render` (rendu) | Construit l'image à afficher dans un tampon, au format déclaré par le pilote (polarité, négatif), sans connaître l'écran : temps restants et leurs niveaux, jauge de démarrage, alertes inversées, cloche et chronomètre, lune, écran d'arrêt, indicateur de batterie. | Non |
+| `controller` (commande) | Transmet les événements de saisie à la minuterie, sans logique d'état propre (la révélation est un état de la machine), et prend les petites décisions de `main` qui ne dépendent pas du matériel : réveil de la Veille par un bouton (`controller_wake`), jauge masquée après un appui bref (INK-62), sonnerie à jouer, niveau de batterie, lecture et écriture du dernier programme (interface `program_store_t`), prochain réveil compté depuis l'image affichée, et façon de l'attendre : éveillé, veille légère ou veille profonde (`controller_wait`). | Non |
+| `input` (saisie) | Traduit la molette et les boutons en actions abstraites (G+, G−, R, A, P) et en relâchement (INK-61) : anti-rebond, répétition au maintien de la molette (l'accélération du pas est dans `adjust`), bouton ignoré jusqu'à son relâchement (allumage, réveil). `coreink/input_coreink.c` lit les broches. | `coreink/` seulement |
 | `eink_display` | Écran e-ink. `eink_refresh.c` (sans matériel, testé sur l'hôte) choisit entre partiel et complet contre les traces : allumage, sortie de Veille, alertes inversées, borne de partiels (INK-20, INK-21). `coreink/eink_display.c` envoie le tampon au contrôleur. Un autre écran ne reprend pas ces règles. | `coreink/` seulement |
-| `signals` (signaux) | Motifs de sonnerie (buzzer) et d'alerte (LED, écran). | Oui (CoreInk) |
-| `power` (veille, alimentation) | Veille légère et veille profonde de l'ESP32, réveil par minuterie et par broche, conservation de l'état en mémoire RTC. | Oui (ESP32) |
-| `main` | Branche les pilotes : réveil, tâche de saisie, appel de `controller`, rendu, affichage, programmation du prochain réveil, mise en veille. | Oui |
+| `signals` (signaux) | Sonnerie sur le buzzer (CST-05) ; LED, désactivée (INK-40). Les alertes à l'écran sont dans `render`. | Oui (CoreInk) |
+| `power` (veille, alimentation) | Maintien de l'alimentation (GPIO 12), horloge monotone, veille légère et veille profonde de l'ESP32 jusqu'au prochain réveil (minuterie, broches), cause du réveil, mesure de la batterie, extinction (`power_off`). | Oui (ESP32) |
+| `boot_cause` (cause du démarrage) | Décide, avant la machine, ce que vaut un démarrage : mise sous tension (ZÉRO), bouton ou minuterie depuis la Veille ou l'Arrêt (état repris en mémoire RTC), réveil par la RTC pour le complet de 24 h (ETA-30, ERR-09, INK-22). | Non |
+| `program_store` (dernier programme) | Garde le dernier programme en flash (NVS) : réalise `program_store_t` de `controller` (DEM-07, ERR-09). | Oui (ESP32) |
+| `rtc_alarm` (alarme de la RTC) | Arme, désarme et relit l'alarme quotidienne de la BM8563, par relecture vérifiée (INK-22) ; bus I²C injecté, testé avec une BM8563 simulée. `coreink/rtc_bus_i2c.c` parle au bus. | `coreink/` seulement |
+| `refresh_log` (journal de 24 h) | Journal circulaire des rafraîchissements de 24 h et motif d'extinction (INK-23) ; stockage injecté. `refresh_sequence.c` enchaîne les séquences du complet de 24 h : extinction, démarrage normal, réveil par l'alarme (quoi armer, quoi noter, quel motif). `coreink/refresh_store_nvs.c` garde journal et motif en flash. | `coreink/` seulement |
+| `main` | Branche les composants : cause du démarrage, tâche de saisie, appel de `controller`, rendu, affichage, sonnerie, prochain réveil, mise en veille, extinction ; état gardé en mémoire RTC (machine et image affichée) ; rafraîchissement silencieux de l'écran d'arrêt au réveil par l'alarme (`silent_refresh`). Les décisions sont dans les composants sans matériel : `main` ne fait que les appeler. | Oui |
 
 Points de conception :
 
 - en veille profonde, l'ESP32 perd sa RAM sauf la mémoire RTC : l'état de
-  `kitchen_timer` doit tenir dans une structure simple, copiable en mémoire RTC ;
-- le prochain réveil est calculé par `kitchen_timer` (échéance, rafraîchissement
-  de l'affichage, motif d'alerte) et appliqué par `power` (GEN-05) ;
+  `kitchen_timer` tient dans une structure simple (`ktimer_t`), que `main`
+  garde en mémoire RTC avec l'image affichée ; à l'extinction, tout est
+  perdu sauf le dernier programme, en flash (ERR-09) ;
+- le prochain réveil est calculé par `kitchen_timer` (échéance, changement de
+  l'affichage, délai de l'état), combiné par `controller` avec la répétition
+  de la saisie, et appliqué par `power` (GEN-05) ;
 - veilles : hors VEILLE, l'ESP32 est en veille légère (RAM conservée, réveil
-  par minuterie ou par commande) ; en VEILLE, il passe en veille profonde,
-  l'état tenant en mémoire RTC ; 30 min après la dernière action (CST-12), il s'éteint, et la
-  BM8563 le rallume toutes les 24 h pour le rafraîchissement complet. Détail :
-  `docs/coreink.md`, section 4, « Extinction automatique en Veille » et « Mise
-  en œuvre future du complet de 24 h ».
+  par minuterie ou par n'importe quelle commande) ; en VEILLE, il passe en
+  veille profonde, l'état tenant en mémoire RTC (seuls la molette haut et le
+  bouton R réveillent) ; 30 min après la dernière action (CST-12), il
+  s'éteint, et la BM8563 le rallume toutes les 24 h pour le rafraîchissement
+  complet. Détail : `docs/coreink.md`, section 4, « Conséquences pour les
+  commandes du CoreInk », « Extinction automatique en Veille » et « Complet
+  de 24 h ».

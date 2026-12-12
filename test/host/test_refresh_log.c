@@ -145,6 +145,37 @@ static void test_INK_23_low_battery_not_armed_wording(void)
     TEST_ASSERT_NOT_NULL(strstr(line, "2026-12-12"));
 }
 
+/* INK-23 : chaque nature d'entrée a son libellé, les anomalies sont signalées. */
+static void test_INK_23_every_kind_has_its_wording(void)
+{
+    static const struct {
+        refresh_kind_t kind;
+        const char *text;
+    } cases[] = {
+        {REFRESH_ARMED, "alarme armée"},
+        {REFRESH_DONE, "complet fait"},
+        {REFRESH_LOW_BATTERY, "réveil par l'alarme, batterie faible"},
+        {REFRESH_ARM_FAILED, "ANOMALIE armement impossible"},
+        {REFRESH_STRAY_ALARM, "ANOMALIE alarme sans motif"},
+        {REFRESH_MISSED_ALARM, "ANOMALIE alarme manquée"},
+        {REFRESH_NOT_ARMED_LOW_BATTERY, "extinction sans alarme"},
+    };
+    TEST_ASSERT_EQUAL_size_t(REFRESH_KIND_COUNT, sizeof cases / sizeof cases[0]);
+    char line[128];
+    for (size_t i = 0; i < sizeof cases / sizeof cases[0]; i++) {
+        refresh_entry_t e = {0};
+        e.kind = (uint8_t)cases[i].kind;
+        refresh_log_format(&e, line, sizeof line);
+        TEST_ASSERT_NOT_NULL_MESSAGE(strstr(line, cases[i].text), line);
+    }
+    refresh_entry_t e = {0};
+    e.kind = REFRESH_KIND_COUNT; /* entrée abîmée */
+    e.flags = REFRESH_FLAG_TIME_SET;
+    refresh_log_format(&e, line, sizeof line);
+    TEST_ASSERT_NOT_NULL(strstr(line, "inconnu"));
+    TEST_ASSERT_NOT_NULL(strstr(line, "heure réglée"));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -154,5 +185,6 @@ int main(void)
     RUN_TEST(test_INK_23_missing_log_starts_empty);
     RUN_TEST(test_INK_23_console_line);
     RUN_TEST(test_INK_23_low_battery_not_armed_wording);
+    RUN_TEST(test_INK_23_every_kind_has_its_wording);
     return UNITY_END();
 }

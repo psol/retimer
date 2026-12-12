@@ -477,6 +477,27 @@ static void test_ERR_09_empty_flash_gives_no_program(void)
     TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
 }
 
+/*
+ * INK-68, MAT-12, GEN-05 : veille profonde en VEILLE seulement, veille légère
+ * ailleurs (toutes les commandes réveillent), éveillé si le réveil est proche.
+ */
+static void test_INK_68_GEN_05_wait_mode_by_state(void)
+{
+    int64_t now = 1000000;
+    for (int s = 0; s < STATE_COUNT; s++) {
+        ktimer_state_t st = (ktimer_state_t)s;
+        controller_wait_t far = controller_wait(st, now, now + CST_MIN_SLEEP_MS);
+        TEST_ASSERT_EQUAL(st == STATE_SLEEP ? WAIT_DEEP_SLEEP : WAIT_LIGHT_SLEEP,
+                          far);
+        TEST_ASSERT_EQUAL(WAIT_AWAKE,
+                          controller_wait(st, now, now + CST_MIN_SLEEP_MS - 1));
+        /* Réveil déjà passé (essai J2) : redessiner tout de suite. */
+        TEST_ASSERT_EQUAL(WAIT_AWAKE, controller_wait(st, now, now - 50));
+    }
+    TEST_ASSERT_EQUAL(WAIT_LIGHT_SLEEP,
+                      controller_wait(STATE_COUNTDOWN, now, KTIMER_NEVER));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -499,5 +520,6 @@ int main(void)
     RUN_TEST(test_DEM_07_program_written_at_first_start_only);
     RUN_TEST(test_ERR_09_program_survives_power_loss);
     RUN_TEST(test_ERR_09_empty_flash_gives_no_program);
+    RUN_TEST(test_INK_68_GEN_05_wait_mode_by_state);
     return UNITY_END();
 }

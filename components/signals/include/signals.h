@@ -1,7 +1,7 @@
 /*
- * Signaux sonores et lumineux (CMD-06, CMD-07) : sonnerie sur le buzzer,
- * éclats de la LED en complément des alertes à l'écran (docs/EINK.md, INK-41 ;
- * INK-40).
+ * Signaux sonores et lumineux (CMD-06, CMD-07) : sonnerie sur le buzzer ;
+ * éclats de la LED en complément des alertes à l'écran (INK-41), désactivés
+ * sur le CoreInk (`CST_ALERT_LED`, docs/EINK.md, INK-40).
  */
 #ifndef SIGNALS_H
 #define SIGNALS_H

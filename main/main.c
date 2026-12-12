@@ -6,8 +6,8 @@
  * la minuterie, sonner, dessiner, afficher, puis dormir jusqu'au prochain
  * réveil (GEN-05).
  *
- * Vérifié sur la carte les 23 et 24 novembre 2026
- * (docs/verifications-carte.md, soirées 1 et 2).
+ * Vérifié sur la carte les 23 et 24 novembre 2026 (soirées 1 et 2), puis à
+ * chaque étape qui le touche (docs/verifications-carte.md).
  */
 #include <stdio.h>
 #include <string.h>
@@ -28,6 +28,7 @@
 #include "power.h"
 #include "program_store_nvs.h"
 #include "refresh_log.h"
+#include "refresh_sequence.h"
 #include "refresh_store_nvs.h"
 #include "render.h"
 #include "rtc_alarm.h"
@@ -35,13 +36,6 @@
 #include "signals.h"
 
 static const char *TAG = "retimer";
-
-/* Pas de boucle pendant qu'un bouton est tenu (anti-rebond, répétition). */
-#define POLL_PERIOD_MS 10
-/* Sous ce délai, on attend éveillé plutôt que de dormir. */
-#define MIN_SLEEP_WAIT_MS 20
-/* La batterie se mesure au plus une fois par minute. */
-#define BATTERY_PERIOD_MS (60 * 1000)
 
 /*
  * Ce qui survit à la veille profonde (mémoire RTC). ERR-08 : une coupure
@@ -57,13 +51,12 @@ typedef struct {
 static RTC_DATA_ATTR rtc_memory_t rtc;
 
 /*
- * Saisie : une tâche lit les boutons toutes les INPUT_PERIOD_MS, y compris
+ * Saisie : une tâche lit les boutons toutes les CST_INPUT_PERIOD_MS, y compris
  * pendant les mises à jour de l'écran (environ 330 ms, bloquantes), et met
  * les événements en file. Sans elle, un cran de molette donné pendant une
  * mise à jour était perdu : en Démarrage imminent, l'écran clignote et le
  * délai n'était pas relancé (DEM-03, essai du 23 novembre 2026).
  */
-#define INPUT_PERIOD_MS 5
 static input_t input;
 static SemaphoreHandle_t input_lock;
 static QueueHandle_t input_queue;
@@ -116,7 +109,7 @@ static void ring(uint32_t signals)
 
 static void measure_battery(int64_t now)
 {
-    if (now - last_battery_measure < BATTERY_PERIOD_MS) {
+    if (now - last_battery_measure < CST_BATTERY_PERIOD_MS) {
         return;
     }
     last_battery_measure = now;
@@ -169,32 +162,14 @@ static void show_screen(int64_t now)
 
 /*
  * INK-22 : arme l'alarme quotidienne de la BM8563 juste avant l'extinction,
- * et note l'événement (INK-23). Sous le seuil de batterie, ou si l'armement
- * échoue, la carte s'éteint sans alarme : jamais avec AF levé et AIE à 1 (F2).
+ * et note l'événement (INK-23) ; séquence testée sur l'hôte
+ * (refresh_sequence.h).
  */
 static void arm_refresh(void)
 {
     uint32_t mv = power_battery_mv();
-    bool armed = false;
-    if (rtc_bus != NULL) {
-        if (rtc_alarm_wake_plan(mv).rearm) {
-            rtc_status_t at = {0};
-            rtc_arm_result_t r =
-                rtc_alarm_arm(rtc_bus, CST_REFRESH_PERIOD_MIN, &at);
-            armed = r != RTC_ARM_FAILED;
-            refresh_log_record(refresh_store,
-                               armed ? REFRESH_ARMED : REFRESH_ARM_FAILED, &at,
-                               r == RTC_ARM_TIME_SET ? REFRESH_FLAG_TIME_SET : 0,
-                               (uint16_t)mv);
-        } else {
-            rtc_status_t at = {0};
-            rtc_alarm_disarm(rtc_bus);
-            rtc_alarm_read(rtc_bus, &at); /* pour dater l'entrée */
-            refresh_log_record(refresh_store, REFRESH_NOT_ARMED_LOW_BATTERY,
-                               &at, 0, (uint16_t)mv);
-        }
-    }
-    refresh_store->set_motive(refresh_store->ctx, armed);
+    bool armed = refresh_on_power_off(rtc_bus, refresh_store, mv,
+                                      CST_REFRESH_PERIOD_MIN);
     ESP_LOGI(TAG, "alarme de 24 h %s (%lu mV)", armed ? "armée" : "non armée",
              (unsigned long)mv);
 }
@@ -226,10 +201,9 @@ static void silent_refresh(const rtc_status_t *woke)
         }
         eink_sleep();
     }
-    refresh_log_record(refresh_store,
-                       plan.refresh ? REFRESH_DONE : REFRESH_LOW_BATTERY, woke,
-                       REFRESH_FLAG_AF, (uint16_t)mv);
-    arm_refresh();
+    bool armed = refresh_after_wake(rtc_bus, refresh_store, woke, plan.refresh,
+                                    mv, CST_REFRESH_PERIOD_MIN);
+    ESP_LOGI(TAG, "alarme de 24 h %s", armed ? "réarmée" : "non réarmée");
     power_off(); /* ne revient pas */
 }
 
@@ -245,7 +219,7 @@ static void input_task(void *arg)
         for (size_t i = 0; i < n; i++) {
             xQueueSend(input_queue, &evs[i], 0);
         }
-        vTaskDelay(pdMS_TO_TICKS(INPUT_PERIOD_MS));
+        vTaskDelay(pdMS_TO_TICKS(CST_INPUT_PERIOD_MS));
     }
 }
 
@@ -297,18 +271,10 @@ void app_main(void)
      * décompte ou une alerte, et AF levé empêcherait la carte de s'éteindre
      * (F2). On note un drapeau levé qui n'a pas servi (INK-23).
      */
-    if (rtc_bus != NULL) {
-        if (boot.alarm_flag) {
-            refresh_log_record(refresh_store,
-                               boot.off_for_refresh ? REFRESH_MISSED_ALARM
-                                                    : REFRESH_STRAY_ALARM,
-                               &rtc_status, REFRESH_FLAG_AF, 0);
-        }
-        if (!rtc_alarm_disarm(rtc_bus)) {
-            ESP_LOGW(TAG, "BM8563 : alarme non désarmée");
-        }
+    if (!refresh_on_normal_boot(rtc_bus, refresh_store,
+                                rtc_read_ok ? &rtc_status : NULL)) {
+        ESP_LOGW(TAG, "BM8563 : alarme non désarmée");
     }
-    refresh_store->set_motive(refresh_store->ctx, false);
     refresh_store_nvs_print(); /* INK-23 : relire le journal sur la console */
     bool resumed = cause != BOOT_POWER_ON;
     if (!resumed) {
@@ -404,7 +370,7 @@ void app_main(void)
 
         /* Tant qu'un bouton est tenu, on reste éveillé et on scrute. */
         if (input_pending()) {
-            vTaskDelay(pdMS_TO_TICKS(POLL_PERIOD_MS));
+            vTaskDelay(pdMS_TO_TICKS(CST_HELD_POLL_PERIOD_MS));
             continue;
         }
 
@@ -420,25 +386,20 @@ void app_main(void)
         int64_t wakeup =
             controller_next_wakeup(&controller, &rtc.timer, input_wakeup);
 
-        if (rtc.timer.state == STATE_SLEEP && wakeup - now >= MIN_SLEEP_WAIT_MS) {
-            /*
-             * INK-68, MAT-12 : l'écran garde le dernier affichage, avec la
-             * lune, sans consommer. La minuterie de l'ESP32 réveille la
-             * carte au bout de CST-12, pour l'arrêt (ETA-29).
-             */
-            eink_sleep();
-            power_sleep(wakeup, POWER_DEEP_SLEEP); /* ne revient pas */
-        }
-        if (wakeup - now < MIN_SLEEP_WAIT_MS) {
+        switch (controller_wait(rtc.timer.state, now, wakeup)) {
+        case WAIT_AWAKE: {
             int64_t delay = wakeup - now;
             vTaskDelay(pdMS_TO_TICKS(delay > 0 ? delay : 1));
-            continue;
+            break;
         }
-        /*
-         * Tous les états sauf la Veille : veille légère, pour que toutes les
-         * commandes réveillent, molette bas et appui compris
-         * (docs/coreink.md, section 4).
-         */
-        power_sleep(wakeup, POWER_LIGHT_SLEEP);
+        case WAIT_DEEP_SLEEP:
+            /* INK-68 : écran figé avec la lune ; CST-12 réveille (ETA-29). */
+            eink_sleep();
+            power_sleep(wakeup, POWER_DEEP_SLEEP); /* ne revient pas */
+            break;
+        case WAIT_LIGHT_SLEEP:
+            power_sleep(wakeup, POWER_LIGHT_SLEEP);
+            break;
+        }
     }
 }

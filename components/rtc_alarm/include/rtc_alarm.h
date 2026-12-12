@@ -65,10 +65,10 @@ bool rtc_alarm_disarm(const rtc_bus_t *bus);
 
 /*
  * Heure et minute de l'alarme quotidienne armée à l'heure donnée pour qu'elle
- * se déclenche (INT bas, sans aucun son) `period_min` minutes plus tard. Une période multiple de 24 h
- * donnerait la minute même de l'armement, dont on ne sait pas si l'alarme
- * revient aussitôt ou 24 h plus tard : on prend alors la minute précédente
- * (24 h moins une minute plus tard).
+ * se déclenche (INT bas, sans aucun son) `period_min` minutes plus tard. Une
+ * période multiple de 24 h donnerait la minute même de l'armement, où
+ * l'alarme se déclenche aussitôt (essai H du 12 décembre 2026) : on prend
+ * alors la minute précédente (24 h moins une minute plus tard).
  */
 void rtc_alarm_target(uint8_t hour, uint8_t minute, int period_min,
                       uint8_t *target_hour, uint8_t *target_minute);

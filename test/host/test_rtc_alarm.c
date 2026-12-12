@@ -7,107 +7,12 @@
 #include <string.h>
 
 #include "constants.h"
+#include "bm8563_sim.h"
 #include "rtc_alarm.h"
 #include "unity.h"
 
 void setUp(void) {}
 void tearDown(void) {}
-
-/* ---- BM8563 simulée ------------------------------------------------------ */
-
-typedef struct {
-    uint8_t reg[16];
-    int write_failures;  /* nombre d'écritures à refuser */
-    int read_failures;   /* nombre de lectures à refuser */
-    bool stuck_flag;     /* AF revient aussitôt effacé (défaut simulé) */
-    bool no_int;         /* int_high absent */
-} sim_t;
-
-static uint8_t bcd(int v) { return (uint8_t)(((v / 10) << 4) | (v % 10)); }
-static int unbcd(uint8_t v) { return (v >> 4) * 10 + (v & 0x0f); }
-
-static bool sim_read(void *ctx, uint8_t reg, uint8_t *buf, size_t len)
-{
-    sim_t *s = ctx;
-    if (s->read_failures > 0) {
-        s->read_failures--;
-        return false;
-    }
-    memcpy(buf, &s->reg[reg], len);
-    return true;
-}
-
-static bool sim_write(void *ctx, uint8_t reg, const uint8_t *buf, size_t len)
-{
-    sim_t *s = ctx;
-    if (s->write_failures > 0) {
-        s->write_failures--;
-        return false;
-    }
-    memcpy(&s->reg[reg], buf, len);
-    if (reg <= RTC_REG_CTRL2 && reg + len > RTC_REG_CTRL2 &&
-        s->reg[RTC_REG_CTRL2] & RTC_CTRL2_AF) {
-        /* Écrire AF à 1 ne le lève pas : seul l'écrire à 0 l'efface. */
-    }
-    if (reg == RTC_REG_SECONDS) {
-        s->reg[RTC_REG_SECONDS] &= 0x7f; /* écrire les secondes efface VL */
-    }
-    return true;
-}
-
-static bool sim_int_high(void *ctx)
-{
-    sim_t *s = ctx;
-    /* INT est bas tant que AF est levé et l'interruption autorisée (F2). */
-    return !((s->reg[RTC_REG_CTRL2] & RTC_CTRL2_AF) &&
-             (s->reg[RTC_REG_CTRL2] & RTC_CTRL2_AIE));
-}
-
-static rtc_bus_t bus_of(sim_t *s)
-{
-    rtc_bus_t b = {s, sim_read, sim_write, s->no_int ? NULL : sim_int_high};
-    return b;
-}
-
-static void sim_set_time(sim_t *s, int hour, int minute, int second)
-{
-    s->reg[RTC_REG_SECONDS] = bcd(second);
-    s->reg[3] = bcd(minute);
-    s->reg[4] = bcd(hour);
-    s->reg[5] = 0x12;
-    s->reg[7] = 0x12;
-    s->reg[6] = 0x05;
-    s->reg[8] = 0x26;
-}
-
-static void sim_init(sim_t *s, int hour, int minute)
-{
-    memset(s, 0, sizeof *s);
-    sim_set_time(s, hour, minute, 10);
-    memset(&s->reg[RTC_REG_ALARM], RTC_AE, 4);
-}
-
-/* Une minute passe : l'heure avance, l'alarme (si autorisée) lève AF. */
-static void sim_tick_minute(sim_t *s)
-{
-    int minute = unbcd(s->reg[3] & 0x7f) + 1;
-    int hour = unbcd(s->reg[4] & 0x3f);
-    if (minute == 60) {
-        minute = 0;
-        hour = (hour + 1) % 24;
-    }
-    s->reg[3] = bcd(minute);
-    s->reg[4] = bcd(hour);
-    bool minute_match = !(s->reg[RTC_REG_ALARM] & RTC_AE) &&
-                        unbcd(s->reg[RTC_REG_ALARM]) == minute;
-    bool hour_match = !(s->reg[RTC_REG_ALARM + 1] & RTC_AE) &&
-                      unbcd(s->reg[RTC_REG_ALARM + 1]) == hour;
-    bool fields_ok = (s->reg[RTC_REG_ALARM] & RTC_AE) == 0 &&
-                     (s->reg[RTC_REG_ALARM + 1] & RTC_AE) == 0;
-    if (fields_ok && minute_match && hour_match) {
-        s->reg[RTC_REG_CTRL2] |= RTC_CTRL2_AF; /* même AIE à 0 : AF se lève */
-    }
-}
 
 /* ---- Tests --------------------------------------------------------------- */
 
@@ -312,6 +217,33 @@ static void test_INK_22_low_battery_skips_refresh_and_rearm(void)
     TEST_ASSERT_TRUE(unknown.refresh);
 }
 
+/* INK-22, F2 : AF qui ne s'efface pas : désarmement et armement en échec. */
+static void test_INK_22_stuck_flag_is_reported(void)
+{
+    sim_t s;
+    sim_init(&s, 8, 15);
+    s.reg[RTC_REG_CTRL2] = RTC_CTRL2_AF;
+    s.stuck_flag = true;
+    rtc_bus_t bus = bus_of(&s);
+    TEST_ASSERT_FALSE(rtc_alarm_disarm(&bus));
+    TEST_ASSERT_EQUAL(RTC_ARM_FAILED, rtc_alarm_arm(&bus, 24 * 60, NULL));
+    /* Jamais AIE à 1 avec AF levé : la carte pourra s'éteindre (F2). */
+    TEST_ASSERT_FALSE(s.reg[RTC_REG_CTRL2] & RTC_CTRL2_AIE);
+}
+
+/* INK-22 : heure invalide que le réglage n'efface pas : pas d'alarme. */
+static void test_INK_22_invalid_time_that_stays_invalid(void)
+{
+    sim_t s;
+    sim_init(&s, 8, 15);
+    s.reg[RTC_REG_SECONDS] |= RTC_VL;
+    s.stuck_vl = true;
+    rtc_bus_t bus = bus_of(&s);
+    TEST_ASSERT_EQUAL(RTC_ARM_FAILED, rtc_alarm_arm(&bus, 24 * 60, NULL));
+    TEST_ASSERT_FALSE(s.reg[RTC_REG_CTRL2] & RTC_CTRL2_AIE);
+    TEST_ASSERT_EQUAL_UINT8(RTC_AE, s.reg[RTC_REG_ALARM]);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -327,5 +259,7 @@ int main(void)
     RUN_TEST(test_INK_22_disarm_clears_flag_and_alarm);
     RUN_TEST(test_INK_22_arm_without_int_pin);
     RUN_TEST(test_INK_22_low_battery_skips_refresh_and_rearm);
+    RUN_TEST(test_INK_22_stuck_flag_is_reported);
+    RUN_TEST(test_INK_22_invalid_time_that_stays_invalid);
     return UNITY_END();
 }

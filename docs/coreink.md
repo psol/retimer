@@ -3,9 +3,9 @@
 Fiche rédigée le 23 novembre 2026, sans la carte, à partir de la documentation
 de M5Stack et du code de ses bibliothèques, puis corrigée d'après les
 vérifications sur la carte des 23 et 24 novembre 2026 (soirées 1 et 2), puis
-complétée au fil des étapes jusqu'au 2 décembre 2026 (voir « Historique »
+complétée au fil des étapes jusqu'au 12 décembre 2026 (voir « Historique »
 ci-dessous). Elle sert d'entrée aux pilotes (`input`, `eink_display`,
-`signals`, `power`). Son rôle : les **capacités de la carte** et les **décisions de
+`signals`, `power`, `rtc_alarm`). Son rôle : les **capacités de la carte** et les **décisions de
 solution** ; les besoins sont dans [SPEC.md](../SPEC.md) et
 [EINK.md](EINK.md) (CLAUDE.md, « Où va chaque information »). Chaque information porte son degré de certitude :
 
@@ -53,6 +53,11 @@ Sources en fin de fiche.
   appui au réveil qui réveille seulement, dernier programme en NVS (bouton
   GPIO 5) ; on reste sur le CoreInk (CLAUDE.md) ; correction de la piste du
   réveil par INT sur USB (GPIO 19 n'est pas un GPIO RTC).
+- 12/12/2026 : étapes 5 à 8 réalisées et vérifiées sur la carte : Veille
+  assumée et premier appui qui réveille seulement, dernier programme en NVS,
+  extinction automatique, complet de 24 h par l'alarme de la BM8563 (essai H :
+  alarme armée sur la minute qui précède) ; relecture de cohérence avec le
+  code (section 4, « Complet de 24 h », réécrite d'après la réalisation).
 
 ## 1. Brochage
 
@@ -61,13 +66,13 @@ Sources en fin de fiche.
 | 37 | Molette haut (bouton A) | entrée, actif bas | doc, code | GPIO d'entrée seule, résistance de tirage externe 10 kΩ (R23 à R25, schéma). GPIO RTC : peut réveiller de la veille profonde. |
 | 38 | Molette appui (bouton B) | entrée, actif bas | doc, code | Idem. |
 | 39 | Molette bas (bouton C) | entrée, actif bas | doc, code | Idem. |
-| 5 | Bouton utilisateur (« EXT », « top button » dans M5Unified), **au-dessus de l'écran** | entrée, actif bas | carte (23/11/2026) | **Pas un GPIO RTC** : ne peut pas réveiller de la veille profonde (voir 4). Inutilisé par Retimer. |
+| 5 | Bouton utilisateur (« EXT », « top button » dans M5Unified), **au-dessus de l'écran** | entrée, actif bas | carte (23/11/2026) | **Pas un GPIO RTC** : ne peut pas réveiller de la veille profonde (voir 4). Retimer s'en sert pour le dernier programme (P, EINK.md, INK-72). |
 | 27 | Bouton marche (« PWR »), **sous la molette** | entrée, actif bas | carte (23/11/2026) | GPIO RTC. Le même bouton allume la carte par le circuit d'alimentation (schéma : S1, D5, D6). Retimer s'en sert aussi pour le rappel (CLAUDE.md). |
 | 12 | Maintien de l'alimentation (« HOLD ») | sortie | doc, code, schéma (Benoît) | À mettre à 1 dès le démarrage, sinon la carte s'éteint quand on relâche le bouton marche. À 0 puis veille profonde : extinction complète sur batterie ; à 0 seul, la carte reste alimentée (voir 3, « À retenir pour l'extinction »). Commande la grille de Q5 par la diode D14 (voir 3, « Circuit d'alimentation »). Broche de configuration (MTDI) de l'ESP32 : la diode D14 l'isole du circuit (lecture Claude) ; le réveil marche depuis la correction du maintien (carte, B13 résolu). |
 | 2 | Buzzer | sortie MLI | doc, code | Piloté par un transistor S8050 (Q1, schéma). M5Stack le commande par une fréquence (LEDC), donc buzzer **passif** : à vérifier. |
-| 10 | LED verte | sortie | doc, code | Active à l'état bas (vérifié, B7). Emplacement sur le boîtier peu visible (CLAUDE.md). |
+| 10 | LED verte | sortie | doc, code | Active à l'état bas (vérifié, B7). Trop petite et peu visible sur le boîtier : Retimer ne l'utilise pas (EINK.md, INK-40). |
 | 35 | Mesure de la batterie | entrée analogique (ADC1, canal 7) | code, schéma (Benoît) | Pont diviseur 20 kΩ / 5,1 kΩ (R41, R42) : V_bat = V_adc × 25,1 / 5,1. Le pont est alimenté **derrière Q4** (schéma, Benoît) : il consomme environ 170 µA seulement carte allumée, veille profonde comprise, et rien carte éteinte (voir 6). |
-| 19 | Interruption de l'horloge BM8563 (INT) | entrée, actif bas | code, schéma (Benoît) | M5Unified l'utilise pour le réveil par l'alarme. Pas un GPIO RTC : réveille la veille légère, pas la profonde. Rappelée vers MCU_VDD par R37 (10 kΩ), derrière la diode D12. La même ligne INT agit sur l'allumage (`PWR_TRIG`, diode D13) : voir 4, « La BM8563 ». |
+| 19 | Interruption de l'horloge BM8563 (INT) | entrée, actif bas | code, schéma (Benoît) | Retimer le relit pour vérifier qu'INT est relâchée (`rtc_alarm`). Pas un GPIO RTC : réveille la veille légère, pas la profonde. Rappelée vers MCU_VDD par R37 (10 kΩ), derrière la diode D12. La même ligne INT agit sur l'allumage (`PWR_TRIG`, diode D13) : voir 4, « La BM8563 ». |
 | 21, 22 | I²C interne (SDA, SCL) : horloge BM8563, adresse 0x51 | — | doc, code, schéma (Benoît) | |
 | 9 | Écran : CS | sortie | doc, code | |
 | 15 | Écran : D/C | sortie | doc, code | |
@@ -189,10 +194,11 @@ Recommandations de la fiche du **GDEY0154D67** (Good Display, rév. 1.2, avril
 
 - durée de vie **« 1 000 000 de cycles ou 5 ans »** (conditions non précisées) ;
 - **rafraîchir au moins toutes les 24 h**, sinon rémanence ou « image collée » :
-  concerne l'écran de veille laissé affiché une nuit ;
+  concerne l'écran d'arrêt laissé affiché des jours (EINK.md, INK-22 ; mise
+  en œuvre en section 4, « Complet de 24 h ») ;
 - **un rafraîchissement complet après 5 partiels consécutifs** : bien plus
-  strict que la constante actuelle `CST_DISPLAY_PARTIALS_BEFORE_FULL`, à
-  comparer et à trancher en essai ;
+  strict que `CST_DISPLAY_PARTIALS_BEFORE_FULL` ; écart assumé, tranché en
+  essai à 300 partiels (EINK.md, INK-20 et section 6) ;
 - chaleur, humidité, soleil et lumière fluorescente dégradent la dalle.
 
 Estimation (lecture Claude, non mesurée) : à un partiel par seconde, une heure
@@ -388,16 +394,19 @@ les gestes agissent normalement. Le rejeu est retiré (étape 5, 12 décembre 20
 
 Stratégie retenue (`power`) :
 
-- en **Décompte** et en **Dépassement** (alertes possibles, tous les boutons
-  doivent agir aussitôt) : veille légère entre deux réveils programmés ;
+- dans **tous les états sauf la Veille** (ZÉRO, réglage, démarrage, décompte,
+  dépassement) : veille légère entre deux réveils programmés, pour que
+  toutes les commandes agissent aussitôt, P (GPIO 5), la molette bas et
+  l'appui compris ; seul ZÉRO pourrait dormir plus profondément, mais il ne
+  dure que CST-02 (2 min) avant la Veille ;
 - en **Veille** (aucun décompte) : veille profonde, réveil par la molette haut
   ou le bouton du rappel, et par la minuterie de l'ESP32 à l'instant de l'arrêt
   (30 min après la dernière action, CST-12 de SPEC.md) pour l'extinction ; l'état tient dans la mémoire RTC ;
 - l'**extinction** (après la Veille, EINK.md, INK-71) finit par une veille
   profonde (section 3, « À retenir pour l'extinction ») ; le réveil
   quotidien par la BM8563 depuis l'extinction (complet de 24 h, INK-22) est
-  décrit plus bas (« Mise en œuvre du complet de 24 h ») ; sa
-  faisabilité est vérifiée (essai F1).
+  décrit plus bas (« Complet de 24 h ») ; vérifié sur la carte (essais F1
+  et S8).
 
 Si la veille légère consomme trop pendant les décomptes, deux pistes : lire le
 bouton du rappel uniquement aux réveils programmés (appui long nécessaire), ou
@@ -507,12 +516,14 @@ confirmée par l'essai F2, les autres restent à tester) :
 puce est toujours alimentée. Chaque échange I²C (quelques octets) dure de
 0,2 à 1 ms (estimation) : négligeable.
 
-**Options à comparer** (aucune mise en œuvre décidée) : (A) veille profonde
-actuelle, réveil par l'horloge lente et les broches RTC ; (B) veille légère
-pendant les décomptes, réveil par INT sur GPIO 19 (alarme ou minuterie de la
-BM8563) ; (C) extinction complète avec alarme de la BM8563 (réserves
-ci-dessus). Mesures : F1 à F8 de [verifications-carte.md](verifications-carte.md).
-Voir aussi « Extinction automatique en Veille » ci-dessous.
+**Options comparées** (24 novembre 2026) : (A) veille profonde, réveil par
+l'horloge lente et les broches RTC ; (B) veille légère pendant les décomptes,
+réveil par INT sur GPIO 19 (alarme ou minuterie de la BM8563) ; (C)
+extinction complète avec alarme de la BM8563 (réserves ci-dessus). Retenu
+(6 décembre 2026) : (A) en Veille, puis (C) après CST-12, l'alarme ne
+servant qu'au complet de 24 h ; les échéances d'un décompte restent comptées
+par l'ESP32 en veille légère, sans la BM8563. Voir « Extinction automatique
+en Veille » et « Complet de 24 h » ci-dessous.
 
 ### Essais de l'alarme du 2 décembre 2026 (F1, F2, G)
 
@@ -554,10 +565,9 @@ daté par la BM8563, gardé en flash (NVS) par l'application d'essai.
   maintenu : seul le coût de INT à 0 serait à mesurer) ; l'alarme avec
   l'interruption d'alarme désactivée (AIE à 0) et le drapeau levé : la carte
   devrait alors s'éteindre, à vérifier (sert de secours si l'effacement du
-  drapeau échoue) ; l'alarme armée dans la minute même qui porte son heure
-  (24 h plus tard ou aussitôt ?) ; le réveil à l'heure et à la minute
-  (alarme quotidienne) ; l'allumage de la carte par l'alarme quand l'USB est
-  branché.
+  drapeau échoue). Tranchés depuis : l'alarme armée dans la minute même qui
+  porte son heure se déclenche aussitôt (essai H, 12 décembre 2026) ;
+  l'alarme quotidienne et l'USB branché sont couverts par les essais S8.
 
 ### Extinction automatique en Veille (décidée le 6 décembre 2026)
 
@@ -574,7 +584,7 @@ une fois tous les deux jours.
   veille près du bouton qui rallume ; l'écran le garde sans
   alimentation) et la carte est coupée
   (GPIO 12 à 0, puis veille profonde : section 3, « À retenir pour
-  l'extinction »), au lieu de la veille profonde sans limite d'aujourd'hui.
+  l'extinction »), au lieu de la veille profonde sans limite d'avant l'étape 7.
 - **Gain estimé** (non mesuré, section 6) : veille profonde ~230 µA, soit
   ~5,5 mAh par jour ; éteinte, quelques µA, soit ~0,1 mAh par jour ; pour une
   heure de décompte tous les deux jours, ~65 jours d'autonomie contre
@@ -584,17 +594,16 @@ une fois tous les deux jours.
 - **Points de mise en œuvre** : seul le bouton marche rallume (la molette
   non) ; seul le dernier programme est conservé, en NVS (section suivante) ;
   démarrage à froid plus long qu'un réveil de veille profonde ; effacer le
-  drapeau d'alarme avant d'éteindre ; vérifier sur batterie que l'extinction
-  tient (essais F1 à F5, `verifications-carte.md`).
-- **Le seul rallumage automatique** serait le rafraîchissement de l'écran
-  toutes les 24 h (INK-22), par l'alarme de la BM8563 : voir la section
-  suivante. Un rafraîchissement en Veille n'a pas de sens, puisqu'elle dure
+  drapeau d'alarme avant d'éteindre.
+- **Le seul rallumage automatique** est le rafraîchissement de l'écran
+  toutes les 24 h (INK-22), par l'alarme de la BM8563 : voir « Complet de
+  24 h ». Un rafraîchissement en Veille n'a pas de sens, puisqu'elle dure
   moins d'une heure.
 - **Décisions d'ergonomie** (6 décembre 2026) : 30 min d'inactivité depuis la dernière action (CST-12, qui englobe CST-02 ; décision du 12 décembre 2026) ;
   plus d'extinction manuelle (INK-71) ; seul le dernier programme survit à
   l'extinction (ERR-09).
-- **Mise en œuvre** (étape 7, 12 décembre 2026 ; non vérifiée sur la carte
-  avant les essais S7) :
+- **Mise en œuvre** (étape 7, 12 décembre 2026 ; vérifiée sur la carte,
+  essais S7, sur batterie et sur USB) :
   - la Veille est un état de la machine, avec sa propre fin de délai
     (CST-12, `limit_ms`) ; `ktimer_next_wakeup` le rend à `main`, qui le passe
     à `power_sleep` : la veille profonde est réveillée par la minuterie de
@@ -615,8 +624,9 @@ une fois tous les deux jours.
     ÉTEINT : R ramène à ZÉRO sans régler (la machine ne tient que cette
     ligne). Dans les deux cas, l'appui d'allumage est ignoré jusqu'à son
     relâchement (`input_ignore_until_release`) ;
-  - un réveil de l'ESP32 par la minuterie quand la machine est déjà ÉTEINT
-    (réservé au rafraîchissement de 24 h, étape 8) rééteint la carte.
+  - le rafraîchissement de 24 h ne passe pas par la machine : un réveil par
+    l'alarme de la BM8563 est un démarrage à froid, reconnu par `boot_cause`
+    avant la machine (« Complet de 24 h » ci-dessous).
 
 ### Mémorisation du dernier programme (DEM-07)
 
@@ -628,84 +638,54 @@ une fois tous les deux jours.
 - Une écriture au premier départ de chaque décompte (pas à chaque reprise),
   et seulement si le programme a changé : l'usure est négligeable (quelques
   écritures par jour, NVS répartit les écritures sur ses pages).
-- Lecture au démarrage, à froid comme au réveil.
+- Lecture au démarrage à froid (`controller_load_program`). Au réveil de la
+  veille profonde, il n'y a rien à relire : le programme fait partie de
+  l'état de la machine (`ktimer_t`), gardé en mémoire RTC.
+- Écrit par `components/program_store` (espace NVS propre) derrière
+  l'interface `program_store_t` de `controller`, simulée dans les tests sur
+  l'hôte. Vérifié sur la carte : il survit au Reset et à l'extinction
+  complète (essais S6 et S7-3).
 
-### Mise en œuvre du complet de 24 h (INK-22, INK-23) : étape 8, 12 décembre 2026
+### Complet de 24 h (INK-22, INK-23)
 
-**Écarts de la mise en œuvre (étape 8, 12 décembre 2026 ; essais S8 à faire
-sur la carte).**
-
-- Composants : `rtc_alarm` (registres de la BM8563, bus I²C injecté, sans
-  matériel, testé avec une BM8563 simulée ; `coreink/rtc_bus_i2c.c` parle au
-  bus), `refresh_log` (journal, sans matériel ; `coreink/refresh_store_nvs.c`
-  garde le journal et le motif en NVS), `boot_cause` (cause `BOOT_RTC_REFRESH`),
-  `main` (`silent_refresh`, `arm_refresh`).
-- Heure de l'alarme : **24 h moins une minute** après l'armement (la minute
-  précédente), jamais la minute même : l'essai H du 12 décembre 2026 a montré qu'une
-  alarme armée sur la minute en cours se déclenche aussitôt (armée à 23:31:06,
-  AF levé à 23:31:07). Pour l'essai, `CST_REFRESH_PERIOD_MIN` se
-  réduit à la compilation (`-DCST_REFRESH_PERIOD_MIN=3`) : alarme à `heure + 3 min`.
-- Journal : **un seul blob NVS** de 50 entrées de 16 octets (espace
-  « refresh », clé `log`), au lieu des clés `r00` à `r49` ; le motif est la
-  clé `motive`. Date de la BM8563 (année à secondes). À l'extinction,
-  `arm_refresh` écrit une entrée « armée » ; au réveil par l'alarme, « complet
-  fait » puis « armée » : deux à trois entrées par jour.
-- Cause du démarrage : AF levé, motif présent, bouton marche relâché, et
-  **démarrage à froid** (une sortie de veille profonde, donc sur USB, n'est
-  jamais un rafraîchissement). Le journal complet est écrit sur la console à
-  chaque démarrage normal.
-- Limites : sur USB, rien ne réveille la carte (INK-22 ne s'y applique pas) ;
-  un rebranchement de l'USB pendant que AF est levé (carte éteinte, motif
-  présent) démarre à froid un rafraîchissement silencieux, puis la carte se
-  rééteint : le bouton marche la rallume. Le réveil de 24 h sur USB par la
-  minuterie de l'ESP32 reste une piste, non réalisée.
-
-**Décision (Benoît, 2 décembre 2026).** On n'implémentait pas encore. Les
-essais F1, F2 et G montrent que c'est faisable, ce qui nourrit la réflexion sur
-l'endormissement (Veille puis extinction, voir ci-dessous). Le complet de 24 h est
-à réaliser **après** la mise en place d'une logique d'extinction. Cette section
-décrit ce qui serait fait, pour pouvoir le faire sans reprendre l'analyse.
+Réalisé à l'étape 8 (12 décembre 2026), vérifié sur la carte (essais H et S8,
+`verifications-carte.md`). Préparé le 2 décembre 2026 (essais F1, F2 et G
+ci-dessus), puis reporté par Benoît jusqu'à la logique d'extinction (section
+précédente), dont il dépend : sans extinction, la Veille durait indéfiniment
+en veille profonde, où la BM8563 ne réveille pas l'ESP32.
 
 **En bref.** Quand la carte s'éteint, elle arme une alarme quotidienne de la
-BM8563 (même heure et même minute que l'extinction). Le lendemain, l'alarme
-rallume la carte seule ; elle rafraîchit l'écran en complet, sans son ni LED ni
-décompte, le note au journal, réarme l'alarme et se rééteint. Le drapeau
-d'alarme est toujours effacé avant l'extinction (sinon la carte reste
-alimentée) et à chaque démarrage (aucune alarme armée pendant la Veille ou un
-décompte). **Périmètre** : la carte éteinte sur batterie ; pas la Veille (elle
-durera moins d'une heure avant l'extinction, évolution envisagée), pas
-l'USB (la carte y reste alimentée et rien ne la réveille).
+BM8563. Le lendemain, l'alarme rallume la carte seule ; elle rafraîchit
+l'écran d'arrêt en complet, sans son ni LED ni décompte, le note au journal,
+réarme l'alarme et se rééteint. Le drapeau d'alarme est toujours effacé avant
+l'extinction (sinon la carte reste alimentée, F2) et à chaque démarrage
+(aucune alarme n'est armée pendant la Veille, un décompte ou une alerte).
+**Périmètre** : la carte éteinte sur batterie ; pas la Veille (moins d'une
+heure avant l'extinction, un rafraîchissement n'y a pas de sens), pas l'USB
+(la carte y reste alimentée et rien ne la réveille).
 
-**Pourquoi un seul mécanisme.** La première proposition choisissait entre la
-minuterie de l'ESP32 (Veille) et l'alarme de la BM8563 (arrêt) selon l'état de
-la carte. Écartée (Benoît) : un rafraîchissement toutes les 24 h est rare, on ne
-teste pas deux chemins de façon exhaustive, et en cas de problème à l'usage on
-ne saurait pas quel chemin a été pris. Le changement d'évolution de la Veille
-la supprime : si la Veille dure moins d'une heure (30 à 60 min) avant
-l'extinction, **seule la carte éteinte** est concernée. Pour elle, **seule la
-BM8563 peut réveiller** : l'ESP32 est hors tension et sa minuterie avec lui. Un
-seul mécanisme, donc : **l'alarme quotidienne de la BM8563**.
+**Pourquoi un seul mécanisme** (décision de Benoît, 2 décembre 2026). La
+première proposition choisissait entre la minuterie de l'ESP32 (Veille) et
+l'alarme de la BM8563 (arrêt) selon l'état de la carte. Écartée : un
+rafraîchissement toutes les 24 h est rare, on ne teste pas deux chemins de
+façon exhaustive, et en cas de problème à l'usage on ne saurait pas quel
+chemin a été pris. La Veille durant moins d'une heure, **seule la carte
+éteinte** est concernée, et pour elle **seule la BM8563 peut réveiller** :
+l'ESP32 est hors tension, sa minuterie avec lui.
 
-**Principe.**
+**Aucun son, aucune LED** (règle de Benoît, 2 décembre 2026) : la minuterie
+**ne sonne jamais** à cause de la BM8563 ; un allumage silencieux de nuit pour
+un rafraîchissement n'est pas un problème. Le réveil de 24 h ne démarre aucun
+décompte et ne touche à aucun état (seul le dernier programme est conservé,
+ERR-09). Les échéances d'une cuisson (fin, rappel) restent comptées par
+l'ESP32 et ne passent jamais par la BM8563.
 
-1. Juste avant l'extinction, la carte arme une alarme de la BM8563 qui
-   revient **chaque jour à l'heure et à la minute de l'extinction**, soit
-   exactement 24 h après le dernier complet (l'écran d'arrêt, EINK.md, INK-69). Elle
-   ne dépend pas de la date, ni de l'exactitude de l'horloge : seule l'horloge
-   de la BM8563 compte, et elle sert de référence à elle-même.
-2. Le jour suivant, INT tire PWR_TRIG : la carte démarre à froid (F1).
-3. Elle reconnaît ce démarrage (drapeau d'alarme levé, allumage et non
-   réveil de veille profonde, bouton marche non tenu), refait un
-   **rafraîchissement complet silencieux** de l'image d'extinction, note
-   l'événement dans le journal, réarme l'alarme et se rééteint.
-4. **Aucun son, aucune LED** : l'alarme de la BM8563 n'est jamais celle de la
-   minuterie. Le réveil de 24 h ne démarre aucun décompte et ne touche à aucun
-   état (seul le dernier programme est conservé, ERR-09). Règle de
-   vocabulaire et de comportement (Benoît, 2 décembre 2026) : la minuterie
-   **ne sonne jamais** à cause d'une alarme de la BM8563 quand aucun décompte
-   n'est en cours ; un allumage silencieux de nuit pour un rafraîchissement
-   n'est pas un problème. Les échéances d'une cuisson (fin, rappel) restent
-   gérées par la minuterie de l'ESP32 et ne passent jamais par la BM8563.
+**Composants.** `rtc_alarm` (registres de la BM8563, bus I²C injecté, sans
+matériel, testé avec une BM8563 simulée ; `coreink/rtc_bus_i2c.c` parle au
+bus), `refresh_log` (journal et motif, sans matériel ;
+`coreink/refresh_store_nvs.c` les garde en NVS ; `refresh_sequence.c`
+enchaîne les séquences ci-dessous), `boot_cause` (cause `BOOT_RTC_REFRESH`),
+`main` (appels, dessin et complet de l'écran d'arrêt dans `silent_refresh`).
 
 **Registres de la BM8563** (adresse 0x51, I²C sur GPIO 21 et 22 ; famille
 PCF8563, confirmé par F1, F2 et G) :
@@ -716,124 +696,103 @@ PCF8563, confirmé par F1, F2 et G) :
 | Secondes | 0x02 | bit 7 VL (heure non fiable) |
 | Alarme minute, heure, jour, jour de semaine | 0x09 à 0x0C | BCD ; le bit 7 AE à 1 désactive la comparaison de ce champ |
 
-Alarme quotidienne : minute et heure de l'extinction (AE à 0), jour et jour
-de semaine désactivés (AE à 1). Si VL est levé (batterie retirée), on règle
-d'abord une heure arbitraire : seule compte l'heure relative.
+**Heure de l'alarme : 24 h moins une minute.** L'alarme compare la minute et
+l'heure (AE à 0), jour et jour de semaine désactivés (AE à 1) : elle revient
+chaque jour. Elle est armée sur **la minute qui précède** celle de
+l'extinction, jamais sur la minute même : l'essai H (12 décembre 2026) a
+montré qu'une alarme armée sur la minute en cours se déclenche aussitôt
+(armée à 23:31:06, AF levé à 23:31:07, même résultat en fin de minute). Le
+complet a donc lieu entre 23 h 58 et 23 h 59 après l'extinction. La date et
+l'exactitude de l'horloge ne comptent pas : seule l'heure relative de la
+BM8563 sert. Pour l'essai, `CST_REFRESH_PERIOD_MIN` se réduit à la
+compilation (`-DCST_REFRESH_PERIOD_MIN=3`, ou `-DRETIMER_FAST_TIMINGS`) :
+l'alarme tombe alors à `minute + 3`, sur la minute entière (2 à 3 min plus
+tard).
 
-**Séquences** (chacune dans un composant sans matériel, avec le bus I²C
-injecté, pour la tester sur l'hôte, voir plus bas) :
+**Séquences.**
 
-- **À chaque démarrage, avant tout** : lire contrôle 2 et VL ; noter si AF
-  était levé ; **écrire les quatre registres d'alarme avec AE à 1** (alarme
-  désactivée), mettre AIE à 0, effacer AF ; relire pour vérifier que AF vaut 0
-  et que le GPIO 19 est à 1. Ainsi **aucune alarme n'est armée pendant la Veille,
-  un décompte ou une alerte** : l'alarme de 24 h ne peut pas gêner, et le
-  drapeau levé au premier démarrage après flashage est remis à zéro.
-- **Motif d'extinction** : à l'extinction, la carte écrit en NVS (qui survit
-  à la coupure, contrairement à la mémoire RTC de l'ESP32) un motif « éteinte
-  pour rafraîchissement » et la date d'échéance. Le désarmement des
-  démarrages normaux l'efface.
-- **Cause du démarrage** : l'état d'AF est lu **avant tout autre traitement**
-  (la cause du reset est « allumage » dans tous les cas : seul AF distingue le
-  réveil par l'alarme, essai F1). Le bouton marche (GPIO 27) a la priorité : s'il
-  est bas, démarrage normal, quoi qu'il en soit d'AF. Sinon :
-
-  | AF lu | Motif NVS | Conclusion | Action |
-  |---|---|---|---|
-  | 1 | « éteinte pour rafraîchissement » | réveil par l'alarme | mode silencieux (ci-dessous) |
-  | 0 | quelconque | bouton marche ou USB | démarrage normal ; désarmer l'alarme, effacer le motif |
-  | 1 | aucun | alarme égarée (reste d'un essai, premier démarrage après un flashage, heure déréglée) | effacer AF, désarmer, démarrage normal, anomalie au journal |
-
-  Sur USB, l'alarme levée pendant que la carte dort donne AF=1 avec le motif
-  au prochain appui : le bouton marche, tenu, a la priorité et la carte démarre
-  normalement ; cet appui d'allumage ne règle rien (EINK.md, section 14,
-  ÉTEINT → ZÉRO).
-- **Réveil par l'alarme (mode silencieux)** : un `silent_refresh()` dédié,
-  appelé tôt dans `app_main`, **n'initialise ni le buzzer, ni la LED, ni la
-  molette, ni la machine à états**. Il lit la tension de la batterie ;
-  initialise l'écran ; affiche l'écran d'arrêt en **complet**
-  (INK-20 le force au premier affichage après un démarrage à froid) ; met
-  l'écran en veille ; écrit une entrée de journal ; réarme l'alarme (séquence
-  d'extinction) ; puis `power_off`. En cas d'erreur de l'écran ou de l'I²C,
-  on rééteint quand même : un rafraîchissement raté ne doit pas laisser la
-  carte allumée.
+- **À chaque démarrage, avant tout** (`app_main`) : lire contrôle 2, VL et
+  l'heure (`rtc_alarm_read`) ; seul AF distingue un réveil par l'alarme d'un
+  allumage (la cause du reset est « allumage » dans les deux cas, F1).
+- **Cause du démarrage** (`boot_decide`) : réveil par l'alarme si AF est
+  levé, le motif « éteinte pour rafraîchissement » présent en NVS, le bouton
+  marche relâché, et s'il s'agit d'un **démarrage à froid** (une sortie de
+  veille profonde, donc sur USB, n'en est jamais un). Le bouton marche tenu a
+  la priorité : démarrage normal.
+- **Démarrage normal** (`refresh_on_normal_boot`) : désarmer (`rtc_alarm_disarm` : les quatre champs
+  d'alarme à AE, AIE à 0, AF effacé, puis relecture d'AF et du GPIO 19, trois
+  essais), effacer le motif, écrire le journal complet sur la console. Un AF
+  levé qui n'a pas servi est noté : « alarme sans motif » (reste d'un
+  essai, premier démarrage après un flashage), « alarme manquée » avec motif
+  (carte sur USB à l'échéance, ou bouton marche tenu). Écrire les registres
+  d'alarme à chaque démarrage, au lieu de supposer leur état, règle aussi
+  le drapeau levé constaté au premier démarrage après un flashage (F1).
+- **Extinction** (`refresh_on_power_off`, juste avant `power_off`) : si la batterie
+  dépasse `CST_BATTERY_10_MV` (3 750 mV, EINK.md, section 11), armer
+  (`rtc_alarm_arm` : champs d'alarme, AIE à 1 et AF à 0, puis relecture des
+  champs, d'AF et du GPIO 19, trois essais), écrire le motif et une entrée
+  « armée ». Si l'armement échoue, désarmer, noter l'anomalie et s'éteindre
+  quand même, sans rafraîchissement de 24 h. **Jamais d'extinction avec le
+  drapeau levé et AIE à 1** (F2). Sous le seuil : pas d'alarme, entrée
+  « batterie faible », pour ne pas vider la batterie par des
+  rafraîchissements.
+- **Réveil par l'alarme** (`silent_refresh`, appelé tôt dans `app_main`) :
+  n'initialise ni le buzzer, ni la LED, ni la saisie, ni la machine à états.
+  Il lit la batterie ; au-dessus du seuil, il dessine l'écran d'arrêt et
+  l'affiche en **complet**, puis met l'écran en veille ; `refresh_after_wake`
+  note « complet fait » (ou « batterie faible ») et réarme comme à
+  l'extinction ; puis `power_off`. Une erreur de l'écran n'empêche pas la réextinction : un
+  rafraîchissement raté ne doit pas laisser la carte allumée.
+- **Heure invalide** (VL levé : batterie retirée ou vidée) : `rtc_alarm_arm`
+  règle une heure arbitraire avant d'armer, puisque seule compte l'heure
+  relative, et l'entrée de journal porte « heure réglée ». La variante
+  prudente (ne pas armer et laisser l'écran vieillir) n'est pas retenue
+  (Benoît, 12 décembre 2026). Si VL reste levé malgré le réglage, l'alarme
+  n'est pas armée (armement impossible, noté).
 - **Durée du réveil** : au journal de l'essai F1 (160 MHz), l'écran est
   initialisé environ 0,45 s après le début de `app_main` et le complet se
-  termine vers 1,4 s : compter environ 2 s au total, bootloader compris. À
-  mesurer en courant (F5) ; seules ces 2 s toutes les 24 h comptent.
-- **Extinction** (dans `power`, avant la coupure) : écrire l'alarme ;
-  écrire contrôle 2 avec AIE à 1 et AF à 0 ; **relire** et vérifier que
-  AF vaut 0 et que le GPIO 19 est à 1. Si la relecture échoue après trois
-  tentatives, on n'arme pas l'alarme (AIE à 0, drapeau effacé s'il le peut),
-  on note l'anomalie au journal et on éteint quand même : sans alarme, la
-  carte s'éteint comme aujourd'hui, simplement sans rafraîchissement de 24 h.
-  **Jamais d'extinction avec le drapeau levé et AIE à 1** (F2).
-- **Batterie faible** : si la tension à l'allumage est sous le seuil de
-  3 750 mV (`CST_BATTERY_10_MV`, EINK.md, section 11), pas de rafraîchissement et pas de
-  réarmement ; la carte s'éteint, l'entrée de journal le dit. Évite de
-  décharger complètement une batterie pour un rafraîchissement.
-- **Sur USB**, `power_off` ne coupe rien (section 3) et le GPIO 19 n'est pas
-  un GPIO RTC : l'alarme ne réveille pas l'ESP32 en veille profonde. La
-  séquence est **la même** (on arme quand même, pour n'avoir qu'un chemin) mais
-  **rien ne se rafraîchit**. Le drapeau levé reste tel quel jusqu'à l'appui
-  suivant, qui le remet à zéro au démarrage.
-- **Alarme manquée** (carte alimentée par l'USB au moment de l'échéance) : au
-  démarrage suivant, la date d'échéance du motif NVS est dépassée ; on
-  démarre normalement, sans mode silencieux.
-- **Heure invalide** (bit VL levé : batterie retirée ou vidée) : on règle une
-  heure arbitraire avant d'armer, car seule compte l'heure relative à la
-  BM8563, et on note l'anomalie au journal. Variante plus prudente, à
-  trancher à l'implémentation : ne pas armer, et accepter que l'écran vieillisse.
+  termine vers 1,4 s : environ 2 s au total, bootloader compris. Coût estimé
+  (~2 s à ~40 mA) : de l'ordre de 0,03 mAh par jour, non mesuré (F5).
 
-**Journal des rafraîchissements** (INK-23, demande de Benoît du 30
-novembre 2026). Pratique : NVS d'Espressif répartit déjà l'usure des
-secteurs ; la documentation Espressif cite une endurance typique de 100 000
-cycles d'effacement par secteur, et l'exemple de sa FAQ (4 octets par minute
-pendant 10 ans) reste dans cette limite : **un événement par jour ne
-pose pas de problème d'usure**. Un tampon circulaire de 50 entrées couvre
-environ 50 jours (deux entrées par jour : extinction puis réveil) :
+**Journal des rafraîchissements** (INK-23, demande de Benoît du 30 novembre
+2026) :
 
-- espace de noms NVS `refresh`, clés `r00` à `r49` (une entrée de 16 octets
-  par clé), clé `next` (indice de la prochaine entrée) ; l'entrée la plus
-  ancienne est écrasée ;
-- une entrée : numéro de séquence (4 octets), date et heure de la BM8563
-  (6 octets : année à secondes en BCD), nature (alarme armée à l'extinction,
-  réveil par l'alarme, anomalie), tension de la batterie en mV (2 octets),
-  drapeaux (AF au démarrage, VL, vérification de l'armement, alarme non
-  armée) ;
-- **on journalise** les armements à l'extinction, les réveils par l'alarme
-  et les anomalies (VL levé, AF levé hors de tout réveil attendu, écriture
-  d'alarme échouée, batterie faible) ; **pas** les complets des alertes ni
-  les allumages ordinaires, trop fréquents ;
-- **affichage** : à chaque démarrage, le journal complet est écrit sur la
-  console série (comme `rtc_alarm` et l'application de décharge). Sur ta
-  carte, l'ouverture du port par le Mac la redémarre : il suffit d'ouvrir
-  `idf.py monitor` pour le lire. Pas de commande console : elle n'apporte rien
-  de plus et alourdit la carte ;
-- coût : quelques millisecondes d'écriture NVS, deux fois par jour.
+- **un seul blob NVS** (espace `refresh`, clé `log`) : tampon circulaire de 50
+  entrées de 16 octets, la plus ancienne écrasée, et le compteur d'entrées
+  écrites ; le motif d'extinction est la clé `motive`. Un blob plutôt que
+  50 clés : une seule écriture par entrée ;
+- une entrée : numéro de séquence, date et heure de la BM8563 (année à
+  secondes), nature (armée, complet fait, batterie faible au réveil, armement
+  impossible, extinction sans alarme pour batterie faible, alarme égarée,
+  alarme manquée), tension de la batterie en mV, drapeaux (AF levé, heure
+  réglée) ;
+- **on journalise** les armements, les réveils par l'alarme et les
+  anomalies ; **pas** les complets des alertes ni les allumages ordinaires,
+  trop fréquents. Deux à trois entrées par jour : 50 entrées couvrent environ
+  trois semaines ;
+- **usure** : NVS répartit l'usure des secteurs ; la documentation Espressif
+  cite une endurance typique de 100 000 cycles d'effacement par secteur, et
+  l'exemple de sa FAQ (4 octets par minute pendant 10 ans) reste dans cette
+  limite : quelques écritures par jour ne posent pas de problème ;
+- **lecture** : à chaque démarrage normal, le journal complet est écrit sur la
+  console série ; l'ouverture du port par le Mac redémarre la carte, il
+  suffit donc d'ouvrir `idf.py monitor`. Pas de commande console ;
+- **limite** : les dates ne sont pas réelles tant que la BM8563 n'est pas
+  mise à l'heure (aucun réglage n'est prévu) ; seuls les écarts entre
+  entrées comptent.
 
-**Tests.**
-
-- *Hôte* : un composant sans matériel (`rtc_alarm`, interface I²C courte)
-  avec une BM8563 simulée qui reproduit les trois comportements observés
-  (F1 : INT à 0 et AF levé à l'échéance ; F2 : drapeau levé et AIE à 1 : la
-  carte reste alimentée ; G : pas d'effet sur une carte allumée). Il couvre :
-  la classification de la cause du démarrage, le calcul de l'alarme à partir
-  de l'heure, la séquence d'armement et de vérification (y compris les échecs
-  d'écriture), le passage de 24 h simulé (le temps vient de la BM8563 simulée),
-  l'indice et le bouclage du tampon circulaire. Le test doit échouer sans la
-  logique correspondante (CLAUDE.md).
-- *Carte* : vérifications F1, F2, G et V de `verifications-carte.md`
-  (étape 9 de l'itération précédente) ; avec une période d'alarme réduite à une minute pour l'essai ; une
-  vérification de nuit (24 h réelles) à ajouter avec l'implémentation.
-
-**Risques et points à vérifier à l'implémentation.** Alarme armée dans la
-minute même de son heure (24 h plus tard, ou aussitôt ?) ; alarme avec
-AIE à 0 (secours) ; heure invalide (VL) au réveil ; consommation d'un réveil
-quotidien (~2 s à ~40 mA à 160 MHz, soit de l'ordre de 0,03 mAh par jour, à
-mesurer, essai F5) ; comportement si l'USB est branché pendant que la carte est
-éteinte (F7) ; plusieurs appuis sur Reset nécessaires après F2 : sans
-conséquence si le drapeau est toujours effacé avant l'extinction.
+**Tests.** Sur l'hôte : la BM8563 simulée reproduit F1 (INT à 0 et AF levé à
+l'échéance), F2 (drapeau levé et AIE à 1 : la carte reste alimentée) et G ;
+les tests couvrent la cause du démarrage, l'heure de l'alarme, l'armement et
+le désarmement avec relecture (échecs d'écriture, drapeau qui ne s'efface
+pas), l'heure invalide, le seuil de batterie, le tampon circulaire et les
+trois séquences (`test_refresh_sequence.c` : extinction, démarrage normal,
+deux réveils de suite par l'alarme). Le délai de 24 h lui-même ne se
+teste pas tel quel (PLAN.md) : sur la carte, période réduite à 3 min (essais
+S8). Les 24 h réelles sont observées par le journal après quelques jours
+d'usage en cuisine (décision de Benoît, 12 décembre 2026). Seuls le dessin
+et l'envoi de l'écran d'arrêt dans `silent_refresh` restent dans `main`,
+vérifiés par les essais S8.
 
 **Pourquoi effacer le drapeau à chaque démarrage** (rappel du 5 décembre
 2026). Tant que AF est levé, INT reste à 0 : (1) la carte ne peut pas se
@@ -842,27 +801,28 @@ et R38 tirent plusieurs centaines de µA (section 6) ; (3) un réveil suivant
 par le bouton serait pris pour un réveil par l'alarme. On lit donc AF pour
 connaître la cause du démarrage, puis on l'efface, quelle que soit la cause.
 
-**Cas limites sur USB, jamais essayés** (5 décembre 2026) :
+**Sur USB.** `power_off` ne coupe rien (section 3) et le GPIO 19 n'est pas un
+GPIO RTC : l'alarme ne réveille pas l'ESP32 en veille profonde. La séquence
+est **la même** (on arme quand même, pour n'avoir qu'un chemin) mais **rien
+ne se rafraîchit** ; le drapeau levé reste tel quel jusqu'à l'appui suivant,
+qui le note (« alarme manquée ») et l'efface (essai S8-6). Cas limites :
 
-- *Débrancher l'USB pendant l'extinction.* Sur USB, la carte ne peut pas se
-  couper : elle dort en veille profonde, maintien (GPIO 12) relâché. Au
-  débranchement, plus rien ne tient l'alimentation : elle devrait se couper.
-  Les essais N2 et N4 couvrent l'USB, pas ce débranchement : vérification à
-  ajouter.
-- *Alarme pendant l'extinction sur USB.* La carte n'étant pas coupée, l'alarme
-  ne la « rallume » pas ; si rien ne réveille l'ESP32 (seul le bouton marche
-  le fait aujourd'hui), AF reste levé et, au débranchement, la carte ne
-  pourrait pas se couper (F2) et consommerait. INT ne peut pas réveiller
-  cette veille profonde : le GPIO 19 n'est pas un GPIO RTC, et `ext0` n'accepte
-  que ceux-là (correction du 6 décembre 2026 d'une piste antérieure). Piste :
-  réveiller aussi cette veille profonde par la minuterie de l'ESP32, une fois
-  par 24 h, pour lire AF, l'effacer, réarmer et se rendormir. À vérifier.
+- *Débrancher l'USB pendant l'extinction* : l'écran d'arrêt reste, la carte
+  se coupe (essai S7-7). Le redémarrage observé au rebranchement sur le Mac
+  vient de l'ouverture du port série (RTS) ; sur un chargeur, la carte ne
+  redémarre pas.
+- *Rebrancher l'USB alors que AF est levé* (carte éteinte, motif présent) :
+  démarrage à froid, donc rafraîchissement silencieux, puis réextinction ;
+  le bouton marche rallume la carte. Non essayé.
+- *Alarme pendant l'extinction sur USB, puis débranchement sans appui* : AF
+  reste levé, la carte ne pourrait pas se couper (F2) et consommerait.
+  Piste : réveiller aussi cette veille profonde par la minuterie de l'ESP32,
+  une fois par 24 h, pour lire AF, l'effacer, réarmer et se rendormir. Non
+  réalisée.
 
-**Prérequis, dans l'ordre.** (1) La logique d'extinction (Veille, arrêt 30 min après la dernière action,
-puis extinction complète) : sans elle, la Veille actuelle dure
-indéfiniment en veille profonde, où la BM8563 ne réveille pas l'ESP32. (2) Les
-écrans et transitions revus : faits le 6 décembre 2026 (EINK.md, section 14).
-(3) Cette mise en œuvre.
+**Reste à observer.** Alarme avec AIE à 0 et drapeau levé (la carte devrait
+s'éteindre : secours si l'effacement échoue) ; consommation du réveil
+quotidien (F5) ; 24 h réelles (journal, après l'usage en cuisine).
 
 ## 5. Buzzer
 
@@ -881,7 +841,7 @@ courant sur batterie, mode par mode, tranchera (CLAUDE.md, point 6 des essais).
 | Poste | Courant ou puissance | Quand | Certitude |
 |---|---|---|---|
 | ESP32, veille profonde | ~10 µA, plus ~5 µA avec l'horloge 8MD256 | en Veille | fiche Espressif ; mesure à faire |
-| ESP32, veille légère | ~0,8 mA | pendant les décomptes | fiche Espressif ; mesure à faire |
+| ESP32, veille légère | ~0,8 mA | hors Veille (décompte, réglage, dépassement) | fiche Espressif ; mesure à faire |
 | ESP32, CPU actif à 160 MHz | ~40 à 50 mA (~25 à 30 mA à 80 MHz) | à chaque réveil, attentes d'écran | fiche Espressif ; non mesuré |
 | **Pont de mesure de la batterie** (R41 + R42 = 25,1 kΩ) | **~170 µA à 4,2 V**, ~150 µA à 3,7 V, ~130 µA à 3,3 V | **carte allumée seulement** (derrière Q4), veille profonde comprise ; rien carte éteinte | schéma (Benoît) + calcul |
 | R32 (100 kΩ) | ~42 µA à 4,2 V | tant que GPIO 12 est à 1 (maintien), donc aussi en veille profonde | schéma + calcul |
@@ -970,7 +930,8 @@ mécanisme pour les notes du buzzer (`signals`).
 
 Déjà en place : WiFi et Bluetooth jamais démarrés, veille légère entre deux
 changements d'affichage avec réveil par les boutons, veille profonde en Veille,
-écran jamais redessiné à l'identique. Les chiffres du pont de batterie, de R32
+extinction complète après CST-12, écran jamais redessiné à l'identique, LED
+d'alerte désactivée (EINK.md, INK-40). Les chiffres du pont de batterie, de R32
 et des planchers de veille sont dans le tableau ci-dessus ; le courant de repos
 des convertisseurs et les fuites du chargeur sont inconnus.
 

@@ -31,10 +31,10 @@ touche au matériel.
 
 | Niveau | Quoi | Où | Quand |
 |---|---|---|---|
-| Tests unitaires sur l'hôte | `constants`, `adjust`, `kitchen_timer`, `controller`, `render`, `input`, `eink_refresh` (la part sans matériel de `eink_display`) | Mac et CI | À chaque modification ; avant chaque commit. |
+| Tests unitaires sur l'hôte | `constants`, `adjust`, `kitchen_timer`, `controller`, `render`, `boot_cause`, et la part sans matériel de `input`, `eink_display` (`eink_refresh`), `rtc_alarm` (BM8563 simulée) et `refresh_log` | Mac et CI | À chaque modification ; avant chaque commit. |
 | Tests de scénario sur l'hôte | Séquences d'événements complètes (régler, démarrer, rappels, fin) avec une horloge simulée | Mac et CI | Idem. |
 | Compilation du firmware | Projet ESP-IDF complet | CI | À chaque pull request. |
-| Tests sur la carte | Pilotes `eink_display` (`coreink/`), `input`, `signals`, `power` | CoreInk, console série | À chaque modification d'un pilote. |
+| Tests sur la carte | Pilotes `eink_display` (`coreink/`), `input` (`coreink/`), `signals`, `power`, `rtc_alarm` (`coreink/`), stockage en NVS | CoreInk, console série | À chaque modification d'un pilote. |
 | Recette technique | Version complète, liste de contrôle | CoreInk | Avant chaque version d'essai. |
 
 ### 1.2 Tests sur l'hôte
@@ -64,6 +64,14 @@ touche au matériel.
   `ctest`), puis les PNG de `docs/ecrans/` avec `python3 tools/screens.py`
   (Pillow requis). Les deux jeux d'images vont dans la même pull request,
   pour que Benoît relise les écrans sans carte.
+- **Couverture** : mesurée à la demande, pas en CI, avec gcovr (`pip install
+  gcovr`) : `cmake -S test/host -B /tmp/cov -DRETIMER_SANITIZERS=OFF
+  -DCMAKE_C_FLAGS=--coverage -DCMAKE_EXE_LINKER_FLAGS=--coverage`, puis
+  `cmake --build /tmp/cov`, `ctest --test-dir /tmp/cov` et `gcovr -r .
+  /tmp/cov --filter components/`. Les lignes non couvertes sont des gardes
+  défensives, ou du code que les constantes actuelles désactivent : motif
+  d'alerte clignotant (CST-06, période 0) et éclat de la LED (INK-40). Ce que
+  `main` et les pilotes font encore se vérifie sur la carte.
 - **Qualité** : avertissements traités comme des erreurs (`-Wall -Wextra
   -Werror`), et AddressSanitizer et UndefinedBehaviorSanitizer activés sur
   l'hôte pour détecter les débordements et calculs indéfinis.
@@ -78,27 +86,35 @@ touche au matériel.
 
 ### 1.3 Tests sur la carte
 
-Pour les pilotes, on garde la pratique connue, en la structurant : une
-**application de test par pilote** (sous `test/board/`), avec des tests Unity
-qui s'affichent dans `idf.py monitor`, et des vérifications à l'œil ou à
-l'oreille quand l'automatisme n'est pas possible :
+Pour les pilotes, on garde la pratique connue, en la structurant : des
+**applications d'essai** sous `test/board/`, dont le résultat se lit dans
+`idf.py monitor` ou à l'œil et à l'oreille, et les vérifications datées de
+[verifications-carte.md](verifications-carte.md). Il y en a trois :
+`diagnostic` (une étape par pilote), `discharge` (décharge de la batterie pour
+calibrer l'indicateur, [mesures.md](mesures.md)) et `rtc_alarm` (alarme de la
+BM8563, essais F1, F2, G et H). Le firmware lui-même sert aux vérifications de
+chaque étape, au besoin avec des durées réduites (`RETIMER_FAST_TIMINGS`,
+`components/constants`). Ce qu'on vérifie par pilote :
 
 - `eink_display` : mise à jour partielle chaque seconde pendant une heure, puis
   observation des traces ; rafraîchissement complet ; inversion d'une zone ;
 - `input` : anti-rebond, répétition accélérée au maintien de la molette ;
 - `signals` : motifs de sonnerie (CST-05) ;
 - `power` : réveil par minuterie et par chacune des commandes, conservation
-  de l'état en mémoire RTC, et **mesure de la consommation** en veille et
-  éveillé (multimètre ou wattmètre USB), pour estimer l'autonomie.
+  de l'état en mémoire RTC, extinction complète sur batterie (3V3 à 0 V), et
+  **mesure de la consommation** en veille et éveillé (multimètre ou wattmètre
+  USB), pour estimer l'autonomie ;
+- `rtc_alarm` : armement, réveil de la carte éteinte, drapeau effacé avant
+  l'extinction.
 
-Plus tard, l'outil `pytest-embedded` d'Espressif peut lire la console
-automatiquement ; il ne vaut l'investissement que si les tests sur la carte se
-multiplient.
+Les tests Unity sur la carte n'ont pas été nécessaires jusqu'ici. Plus tard,
+l'outil `pytest-embedded` d'Espressif peut lire la console automatiquement ;
+il ne vaut l'investissement que si les tests sur la carte se multiplient.
 
 ### 1.4 Recette technique
 
 Liste de contrôle passée sur le CoreInk avant de remettre une version à
-l'essai : chaque transition du tableau ETA (ETA-10 à ETA-32), les cas d'erreur
+l'essai : chaque transition du tableau ETA (ETA-10 à ETA-33), les cas d'erreur
 (ERR-01 à ERR-09), un décompte court (PLG-03), un décompte long avec rappels,
 et une nuit en veille. Le résultat est noté dans la pull request de la version.
 

@@ -124,6 +124,21 @@ extern const size_t CST_ACCELERATION_COUNT;
 /* Anti-rebond des boutons. */
 #define CST_DEBOUNCE_MS 20
 
+/*
+ * Boucle du firmware (`main`) : périodes techniques, sans effet visible
+ * attendu sur l'usage.
+ * - CST_INPUT_PERIOD_MS : la tâche de saisie lit les boutons à ce pas, même
+ *   pendant une mise à jour de l'écran (~330 ms) : un cran donné pendant la
+ *   mise à jour n'est pas perdu (DEM-03, essai du 23 novembre 2026) ;
+ * - CST_HELD_POLL_PERIOD_MS : pas de la boucle principale tant qu'un bouton
+ *   est tenu (anti-rebond, répétition) : on reste éveillé ;
+ * - CST_MIN_SLEEP_MS : sous ce délai avant le prochain réveil, on attend
+ *   éveillé plutôt que de mettre l'ESP32 en veille.
+ */
+#define CST_INPUT_PERIOD_MS 5
+#define CST_HELD_POLL_PERIOD_MS 10
+#define CST_MIN_SLEEP_MS 20
+
 /* ---- Intervalles de rappel (docs/EINK.md, section 10) --------------- */
 
 /* Liste parcourue par le bouton sous la molette ; 0 = arrêt (ACQ-02). */
@@ -212,6 +227,12 @@ extern const size_t CST_END_RING_NOTE_COUNT;
  * rafraîchir l'écran) d'une minute à l'autre (INK-53).
  */
 #define CST_BATTERY_HYSTERESIS_MV 40
+
+/*
+ * La batterie se mesure au plus une fois par période, hors Veille (CMD-08) :
+ * sa charge ne change pas de façon visible en une minute.
+ */
+#define CST_BATTERY_PERIOD_MS (1 * MINUTE_MS)
 
 /*
  * Version d'essai sur la carte : -DRETIMER_FAST_TIMINGS (par exemple

@@ -63,7 +63,9 @@ Apple Silicon Macs, without Rosetta.
 Project documents (in French):
 
 - [SPEC.md](SPEC.md): the requirements, each with a stable identifier;
-- [docs/EINK.md](docs/EINK.md): how the e-ink display behaves, with numbered `INK-xx` requirements;
+- [docs/EINK.md](docs/EINK.md): how the e-ink display and the CoreInk controls behave, including the screen state machine, with numbered `INK-xx` requirements;
+- [docs/coreink.md](docs/coreink.md): CoreInk hardware notes and design decisions (sleep, power-off, 24-hour refresh);
+- [docs/verifications-carte.md](docs/verifications-carte.md): dated on-board checks and their results;
 - [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md): testing, field trials and versioning method;
 - [docs/PLAN.md](docs/PLAN.md): what remains to be done;
 - [CLAUDE.md](CLAUDE.md): working rules, hardware choice and software architecture;
@@ -93,13 +95,13 @@ The method is meant to keep the human in control:
 
 | Path | Content |
 |---|---|
-| `components/constants`, `adjust`, `kitchen_timer`, `controller`, `render` | Timer logic, input handling and screen rendering. Plain C11, no hardware dependency, unit-tested on the development machine. |
-| `components/input`, `eink_display`, `signals`, `power` | CoreInk drivers: buttons, e-ink display, buzzer, sleep and power. The display's choice between partial and full refresh (`eink_refresh`) has no hardware dependency and is unit-tested on the host. |
+| `components/constants`, `adjust`, `kitchen_timer`, `controller`, `render`, `boot_cause` | Timer logic (the screen state machine), screen rendering and boot-cause decision. Plain C11, no hardware dependency, unit-tested on the development machine. |
+| `components/input`, `eink_display`, `signals`, `power`, `program_store`, `rtc_alarm`, `refresh_log` | CoreInk drivers: buttons, e-ink display, buzzer, sleep and power-off, last program and 24-hour refresh log in flash, BM8563 clock alarm. Their logic (input events, partial or full refresh, alarm sequence, log) has no hardware dependency and is unit-tested on the host; the hardware part is in each `coreink/` folder or `*_nvs.c` file. |
 | `main/` | Firmware entry point: wires the components together. |
 | `test/host/` | Host unit tests (Unity, CMake), with reference screen images. |
 | `test/board/diagnostic/` | On-board diagnostic app, one step per driver. |
 | `test/board/discharge/` | Battery discharge app: drains the battery in a few hours and logs its voltage every minute, to calibrate the battery indicator thresholds. |
-| `test/board/rtc_alarm/` | Trial app for the BM8563 clock alarm (wake-up from power-off), used for the planned 24-hour full refresh. |
+| `test/board/rtc_alarm/` | Trial app for the BM8563 clock alarm (wake-up from power-off), used to design the 24-hour full refresh. |
 | `docs/` | Plan, hardware notes, on-board checklist, field-trial templates. |
 
 ## Building
@@ -128,8 +130,8 @@ python3 tools/coverage.py
 ```
 
 Each test is named after the requirement it checks (`test_ECH_05_…`).
-`tools/coverage.py` lists the requirements of SPEC.md part 1 that have no
-test. Screen tests compare the rendered images with `test/host/references/`;
+`tools/coverage.py` lists the requirements of SPEC.md part 1 and of
+docs/EINK.md that have no test. Screen tests compare the rendered images with `test/host/references/`;
 `python3 tools/screens.py` turns them into the PNG files of `docs/ecrans/`.
 
 GitHub Actions runs the host tests on macOS arm64 and builds the firmware on each pull request.
