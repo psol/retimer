@@ -391,7 +391,7 @@ Valeurs à placer dans les tables de constantes (GEN-06) :
 | CST-09 | Seuil de batterie faible | moins de 10 % (niveau le plus bas de CST-11) ; à ajuster selon l'alimentation retenue |
 | CST-10 | Durée du dépassement : chronomètre et alerte de fin avant le passage en Veille (ECH-09, ETA-28) | 10 min (1 h jusqu'au 6 décembre 2026) |
 | CST-11 | Niveaux de l'indicateur de batterie (CMD-08) | en charge, chargée, 66 %, 33 %, moins de 10 % ; seuils exacts entre les niveaux à définir selon la mesure de charge disponible (MAT-10) |
-| CST-12 | Délai de Veille avant l'Arrêt (ETA-29) | 30 min, à revoir pour l'autonomie |
+| CST-12 | Délai de Veille avant l'Arrêt (ETA-29) | 28 min, soit 30 min d'inactivité depuis la dernière action en ajoutant CST-02 ; à revoir pour l'autonomie |
 
 Comportements à trancher. Seules les questions à valider pendant les essais
 restent ici. Les questions de conception sont tranchées et passent en partie 1.

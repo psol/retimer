@@ -47,10 +47,10 @@
 #define CST_END_GIVE_UP_DELAY_MS (10 * MINUTE_MS)
 
 /*
- * CST-12 : délai de Veille avant l'Arrêt (ETA-29, INK-71). À revoir pour
- * l'autonomie.
+ * CST-12 : délai de Veille avant l'Arrêt (ETA-29, INK-71) : 28 min, soit 30
+ * min d'inactivité depuis ZÉRO avec CST-02. À revoir pour l'autonomie.
  */
-#define CST_SLEEP_TO_OFF_DELAY_MS (30 * MINUTE_MS)
+#define CST_SLEEP_TO_OFF_DELAY_MS (28 * MINUTE_MS)
 
 /*
  * INK-67 : niveaux du chronomètre de dépassement, sur le temps écoulé arrondi

@@ -391,7 +391,7 @@ Stratégie retenue (`power`) :
 - en **Décompte** et en **Dépassement** (alertes possibles, tous les boutons
   doivent agir aussitôt) : veille légère entre deux réveils programmés ;
 - en **Veille** (aucun décompte) : veille profonde, réveil par la molette haut
-  ou le bouton du rappel, et par la minuterie de l'ESP32 au bout de 30 min
+  ou le bouton du rappel, et par la minuterie de l'ESP32 au bout de 28 min
   (CST-12 de SPEC.md) pour l'extinction ; l'état tient dans la mémoire RTC ;
 - l'**extinction** (après la Veille, EINK.md, INK-71) finit par une veille
   profonde (section 3, « À retenir pour l'extinction ») ; le réveil
@@ -562,12 +562,12 @@ daté par la BM8563, gardé en flash (NVS) par l'application d'essai.
 ### Extinction automatique en Veille (décidée le 6 décembre 2026)
 
 Idée de Benoît (24 novembre 2026), affinée le 2 décembre 2026, décidée avec la
-machine à états le 6 décembre 2026 (SPEC.md, ETA-29 et CST-12 : 30 min ;
+machine à états le 6 décembre 2026 (SPEC.md, ETA-29 et CST-12 : 28 min, 30 min d'inactivité avec CST-02 ;
 EINK.md, section 14). Une minuterie de cuisine sert une fois par jour, voire
 une fois tous les deux jours.
 
-- **Logique retenue** : en dehors d'un décompte, 30 min de Veille (CST-12, à
-  revoir à l'usage), puis extinction ; la minuterie reste prête tant qu'on
+- **Logique retenue** : en dehors d'un décompte, 28 min de Veille (CST-12, soit 30 min
+  d'inactivité avec CST-02 ; à revoir à l'usage), puis extinction ; la minuterie reste prête tant qu'on
   cuisine (lancer une cuisson, la finir, préparer la suite) et s'endort quand
   on ne l'utilise plus, jusqu'à la cuisson du lendemain ou du surlendemain.
   À l'extinction, l'écran affiche l'écran d'arrêt (EINK.md, INK-69 : symbole de
@@ -590,7 +590,7 @@ une fois tous les deux jours.
   toutes les 24 h (INK-22), par l'alarme de la BM8563 : voir la section
   suivante. Un rafraîchissement en Veille n'a pas de sens, puisqu'elle dure
   moins d'une heure.
-- **Décisions d'ergonomie** (6 décembre 2026) : 30 min de Veille (CST-12) ;
+- **Décisions d'ergonomie** (6 décembre 2026) : 28 min de Veille (CST-12 ; 30 min d'inactivité en tout, décision du 12 décembre 2026) ;
   plus d'extinction manuelle (INK-71) ; seul le dernier programme survit à
   l'extinction (ERR-09).
 - **Mise en œuvre** (étape 7, 12 décembre 2026 ; non vérifiée sur la carte

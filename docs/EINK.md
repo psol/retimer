@@ -461,7 +461,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | liste du rappel | arrêt, 1, 2, 3, 5, 10, 15, 20, 30, 45, 60 min | section 10, PLG-02, INK-63 |
 | seuils du chronomètre de dépassement | précis sous 1 min, dizaine jusqu'à 5 min, minute jusqu'à 10 min, à essayer | INK-67 |
 | durée du chronomètre de dépassement | 10 min (CST-10 de SPEC.md) | INK-67 |
-| durée de la Veille avant l'arrêt | 30 min (CST-12 de SPEC.md) | INK-71 |
+| durée de la Veille avant l'arrêt | 28 min (CST-12 de SPEC.md), soit 30 min d'inactivité avec CST-02 | INK-71 |
 | seuil de batterie sous lequel la RTC n'est plus réarmée | 3 750 mV (niveau « moins de 10 % ») | INK-22 |
 | `CST_DISPLAY_PARTIALS_BEFORE_FULL` | 300 | INK-20 |
 | période du complet à l'arrêt (réveil par la RTC, carte éteinte sur batterie) | 24 h | INK-22 |
@@ -643,7 +643,7 @@ matériel aurait sa propre machine.*
   molette haut et le bouton R réveillent la carte de la veille profonde ; la
   molette bas, l'appui sur la molette et P ne la réveillent pas
   (docs/coreink.md, section 4). L'icône de batterie reste figée à sa dernière
-  valeur : sur 30 min de veille, la charge ne change pas de façon visible.
+  valeur : sur 28 min de veille, la charge ne change pas de façon visible.
 - **INK-69. Écran d'arrêt.** À l'arrêt, en N/B : `00:00` dans la zone de la
   globale, ni jauge ni batterie ; dans la zone du rappel, le symbole
   IEC 60417-5009 (« Standby ») à droite, comme les autres icônes de cette
@@ -736,7 +736,7 @@ stateDiagram-v2
     DEPASS --> REGLAGE : P
     DEPASS --> VEILLE : 10 min
     VEILLE --> ZERO : molette haut ou bouton R
-    VEILLE --> ETEINT : 30 min
+    VEILLE --> ETEINT : 28 min
 ```
 
 ### États
@@ -804,7 +804,7 @@ leurs transitions diffèrent (bouton R, sortie par G±, P ou le départ).
 | DÉPASSEMENT | P | Arrête le chronomètre, charge le dernier programme; sans programme mémorisé, `00:00` / `00:00` (INK-72) | RÉGLAGE |
 | DÉPASSEMENT | 10 min (CST-10) | Affiche `>10:00` | VEILLE |
 | VEILLE | Molette haut ou bouton R | Réveille seulement (INK-68) | ZÉRO |
-| VEILLE | 30 min (CST-12) | Écran d'arrêt ; RTC armée pour 24 h si la batterie est au-dessus du seuil (section 11) | ÉTEINT |
+| VEILLE | 28 min (CST-12) | Écran d'arrêt ; RTC armée pour 24 h si la batterie est au-dessus du seuil (section 11) | ÉTEINT |
 | Tout état | A hors RAPPEL, RAPPEL PRÉCIS et DÉPASSEMENT | Aucun effet (ACQ-05) | — |
 | Tout état | P hors des cas ci-dessus | Aucun effet | — |
 | Tout état allumé | Bouton marche maintenu | Aucun effet (INK-71) | — |

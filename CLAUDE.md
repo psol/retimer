@@ -202,7 +202,7 @@ Points de conception :
   de l'affichage, motif d'alerte) et appliqué par `power` (GEN-05) ;
 - veilles : hors VEILLE, l'ESP32 est en veille légère (RAM conservée, réveil
   par minuterie ou par commande) ; en VEILLE, il passe en veille profonde,
-  l'état tenant en mémoire RTC ; après 30 min de VEILLE, il s'éteint, et la
+  l'état tenant en mémoire RTC ; après 28 min de VEILLE (30 min d'inactivité), il s'éteint, et la
   BM8563 le rallume toutes les 24 h pour le rafraîchissement complet. Détail :
   `docs/coreink.md`, section 4, « Extinction automatique en Veille » et « Mise
   en œuvre future du complet de 24 h ».
