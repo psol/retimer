@@ -479,7 +479,7 @@ sur GitHub, compilée avec `-DRETIMER_FAST_TIMINGS` (`idf.py
 -DCMAKE_C_FLAGS=-DRETIMER_FAST_TIMINGS build`) : Veille après 15 s sans action
 (CST-02), dépassement de 20 s (CST-10), arrêt 60 s après la dernière action
 (CST-12), alarme du complet 3 min après l'extinction ; une version à durées
-réelles pour S8-7. Batterie, USB
+réelles n'est pas essayée : l'essai de 24 h réelles n'a pas lieu (décision de Benoît, 12/12/2026) ; le journal des rafraîchissements (INK-23) garde les heures d'armement et de réveil, relues après quelques jours d'usage en cuisine, à la fin des itérations. Batterie, USB
 débranché, journal lu sur la console au démarrage suivant. Questions à poser
 avant chaque essai : l'écran d'arrêt reste-t-il identique après le
 rafraîchissement ? la carte se rééteint-elle bien (3V3 à 0 V) ? le journal
@@ -494,7 +494,6 @@ dit-il ce qui s'est passé ?
 | S8-4 | Répéter S8-2 deux fois de suite, puis appuyer sur le bouton marche pendant la fenêtre éteinte. | Les cycles se répètent ; l'appui allume normalement à `00:00`, rien de réglé, pas de rafraîchissement silencieux. | OK (12/12/2026) : deux réveils (23:48:00, 23:51:00), complet fait, réarmés à chaque fois ; le bouton marche rallume à 00:00 sans programme, sans rafraîchissement silencieux ; batterie 4 276 à 4 306 mV. |
 | S8-5 | Seuil de batterie (`CST_BATTERY_10_MV`). | Couvert par un test sur l'hôte (`test_INK_22_low_battery_skips_refresh_and_rearm`) ; pas d'essai sur la carte : relever le seuil empêcherait aussi d'armer l'alarme à l'arrêt (même décision), donc le réveil avec batterie faible ne s'observerait pas, et on ne vide pas la batterie. | Retiré le 12/12/2026 (Benoît : pas de décharge pour un essai). |
 | S8-6 | Sur USB (câble branché), laisser l'arrêt, attendre plus que la période d'essai. | Rien ne se rafraîchit (la carte dort) ; le bouton marche rallume normalement ; journal : « alarme manquée ». | OK (12/12/2026, USB, d17b0d2) : écran immobile, pas de clignotement ; journal : alarme armée à 23:53:58, « alarme manquée (AF levé) » à 23:57:57 au rallumage, aucun complet entre les deux ; le bouton marche rallume à 00:00. |
-| S8-7 | **Nuit** : version à 24 h réelles, éteindre le soir, relire le lendemain. | Un complet silencieux à la minute attendue ; journal cohérent (dont la tension). À mesurer : consommation sur la nuit. | |
 
 ## Ce que les résultats changent
 
