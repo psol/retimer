@@ -405,16 +405,16 @@ qu'ils n'ont pas bougé. Au bout de CST-10, l'écran reste figé sur « >10:00 �
 
 | N° | Manipulation | Résultat attendu | Résultat |
 |---|---|---|---|
-| S4-1 | Globale 10 s sans rappel. À l'échéance, regarder l'écran. | Sonnerie de fin ; écran entier en B/N : `00:00` en haut, une cloche à gauche et `00:00`, `00:01`… à droite, une mise à jour par seconde. Un seul complet à l'entrée. La cloche est reconnaissable à 1 m, le chronomètre lisible. | |
-| S4-2 | Laisser tourner le chronomètre jusqu'à 1:10. | Précis jusqu'à `00:59`, puis `01:0-`, `01:1-` : une mise à jour toutes les 10 s (journal) ; jamais `01:00` avant la minute pleine. | |
-| S4-3 | Continuer jusqu'à 5:10. | `04:5-`, puis `05:--` à 5:00 pile ; une mise à jour par minute ensuite. | |
-| S4-4 | À 9:00, 9:50, puis 10:00. | `09:--` jusqu'à 9:59 ; à 10:00, `>10:00` lisible dans l'espace de droite, écran figé (B/N), pas de nouveau complet ; la carte entre en veille profonde. | |
-| S4-5 | Depuis la veille profonde de S4-4 : molette haut. | La carte se réveille et règle (comportement de l'étape 5 à venir : la lune et le retour à ZÉRO sans réglage). | |
-| S4-6 | Refaire S4-1, puis un appui sur la molette (A) pendant le chronomètre. | Retour à `00:00` / `00:00` en N/B (un complet à la sortie), sans rien régler. | |
-| S4-7 | Refaire S4-1, puis tenir la molette haut 2 s pendant le chronomètre. | Retour à ZÉRO à l'appui ; la valeur ne monte pas pendant que la molette est tenue (ETA-27) ; un nouvel appui règle. | |
-| S4-8 | Refaire S4-1, puis la molette bas, puis (nouvel essai) le bouton R. | Même retour à ZÉRO sans réglage dans les deux cas (R : pas de réglage lié). | |
-| S4-9 | Rappel sonnant, globale arrivant à l'échéance sans acquitter le rappel. | La fin sonne ; la zone du rappel devient cloche et chronomètre ; plus d'alerte de rappel (ECH-04). | |
-| S4-10 | Regarder la batterie pendant le dépassement. | L'icône de batterie reste affichée, en blanc sur noir (INK-70). | |
+| S4-1 | Globale 10 s sans rappel. À l'échéance, regarder l'écran. | Sonnerie de fin ; écran entier en B/N : `00:00` en haut, une cloche à gauche et `00:00`, `00:01`… à droite, une mise à jour par seconde. Un seul complet à l'entrée. La cloche est reconnaissable à 1 m, le chronomètre lisible. | OK (12/12/2026). |
+| S4-2 | Laisser tourner le chronomètre jusqu'à 1:10. | Précis jusqu'à `00:59`, puis `01:0-`, `01:1-` : une mise à jour toutes les 10 s (journal) ; jamais `01:00` avant la minute pleine. | OK (12/12/2026). |
+| S4-3 | Continuer jusqu'à 5:10. | `04:5-`, puis `05:--` à 5:00 pile ; une mise à jour par minute ensuite. | OK (12/12/2026). |
+| S4-4 | À 9:00, 9:50, puis 10:00. | `09:--` jusqu'à 9:59 ; à 10:00, `>10:00` lisible dans l'espace de droite, écran figé (B/N), pas de nouveau complet ; la carte entre en veille profonde. | OK (12/12/2026). |
+| S4-5 | Depuis la veille profonde de S4-4 : molette haut. | La carte se réveille et règle (comportement de l'étape 5 à venir : la lune et le retour à ZÉRO sans réglage). | Reporté à l'étape 5 (réveil de la Veille, lune). |
+| S4-6 | Refaire S4-1, puis un appui sur la molette (A) pendant le chronomètre. | Retour à `00:00` / `00:00` en N/B (un complet à la sortie), sans rien régler. | OK (12/12/2026). |
+| S4-7 | Refaire S4-1, puis tenir la molette haut 2 s pendant le chronomètre. | Retour à ZÉRO à l'appui ; la valeur ne monte pas pendant que la molette est tenue (ETA-27) ; un nouvel appui règle. | OK (12/12/2026) : journal : retour à ZÉRO à l'appui, molette tenue 3,7 s sans réglage, un seul complet, nouvel appui règle. |
+| S4-8 | Refaire S4-1, puis la molette bas, puis (nouvel essai) le bouton R. | Même retour à ZÉRO sans réglage dans les deux cas (R : pas de réglage lié). | OK (12/12/2026). |
+| S4-9 | Rappel sonnant, globale arrivant à l'échéance sans acquitter le rappel. | La fin sonne ; la zone du rappel devient cloche et chronomètre ; plus d'alerte de rappel (ECH-04). | OK (12/12/2026). |
+| S4-10 | Regarder la batterie pendant le dépassement. | L'icône de batterie reste affichée, en blanc sur noir (INK-70). | OK (12/12/2026). |
 
 ## Ce que les résultats changent
 
