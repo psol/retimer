@@ -85,6 +85,11 @@ uint32_t power_wake_button(void)
     }
 }
 
+bool power_woke_by_timer(void)
+{
+    return esp_sleep_get_wakeup_cause() == ESP_SLEEP_WAKEUP_TIMER;
+}
+
 int64_t power_now_ms(void)
 {
     /*

@@ -449,6 +449,30 @@ besoin : `idf.py erase-flash`, puis flasher).
 | S6-6 | Laisser la carte s'éteindre ou la débrancher (batterie et USB), la rallumer, puis P. | Le programme survit à l'extinction et à la coupure (ERR-09). | OK (12/12/2026) pour la veille profonde (2 min à zéro, réveil molette haut, P recharge le programme). Coupure complète d'alimentation non essayée (USB et batterie branchés) : le Reset de S6-5 couvre la relecture depuis la flash ; l'extinction réelle viendra à l'étape 7. |
 | S6-7 | En DÉMARRAGE (jauge visible, avant le départ), P ; puis P pendant le décompte (hors dépassement). | En DÉMARRAGE : le programme remplace les valeurs. En décompte : aucun effet. | OK (12/12/2026) : en DÉMARRAGE, P remplace 00:10 par 02:00 / 01:00 ; le second P pendant le décompte est sans effet (couvert aussi par les tests sur l'hôte). |
 
+## Étape 7 du plan (itération du 6 décembre 2026) : extinction automatique
+
+À observer : ETA-23, ETA-29, ETA-30, CST-12, INK-69, INK-71. Ne sont pas
+rejoués : la veille profonde et ses réveils par la molette haut et le bouton R
+(S5), le dernier programme (S6), l'extinction « sèche » par `power_off` (essais
+M7 et N1 à N4 de l'itération précédente, qui valent pour sa séquence). Flashage
+depuis une version poussée sur GitHub. Les durées sont réelles (2 min de ZÉRO,
+puis 30 min de VEILLE) ; une version d'essai à durées réduites ne se flashe pas
+sans l'accord de Benoît (consigne du 12 décembre 2026). Questions à poser
+avant chaque essai : l'écran d'arrêt est-il lisible de loin ? la flèche
+montre-t-elle bien le bouton marche ? l'écran garde-t-il l'image sans
+alimentation ?
+
+| N° | Manipulation | Résultat attendu | Résultat |
+|---|---|---|---|
+| S7-1 | Sur batterie seule (USB débranché), allumer, ne toucher à rien : 2 min de ZÉRO, puis 30 min de VEILLE. | À 2 min : VEILLE (lune). À 32 min : un complet, écran d'arrêt (`00:00`, symbole de veille, flèche vers la droite, pas de batterie) ; la carte est coupée (écran figé, plus de LED ni de journal). Journal : « arrêt ». | À faire. |
+| S7-2 | Depuis S7-1 : appuyer sur le bouton marche (celui sous la molette). | La carte démarre à froid sur `00:00` / `00:00`, **sans rien régler** (pas de réglage lié 1:00 / 2:00, pas de rappel) ; un complet. | À faire. |
+| S7-3 | Après S7-2, laisser 2 min + 30 min puis rallumer par le bouton marche, **en tenant 3 s** ; recommencer en relâchant aussitôt. | Même résultat ; tenir 3 s n'éteint pas (INK-71). | À faire. |
+| S7-4 | VEILLE (S5-1), réveiller par la molette haut ou R **avant** 30 min (par exemple à 20 min), puis ne plus toucher à rien. | Retour à ZÉRO ; l'arrêt n'a pas lieu à l'ancienne échéance (32 min) : il vient 2 min + 30 min après le réveil. | À faire. |
+| S7-5 | Dépassement : globale de 10 s, laisser sonner sans acquitter (10 min, puis VEILLE `>10:00`, puis 30 min). | VEILLE à 10 min, puis écran d'arrêt 30 min plus tard (le dernier affichage `>10:00` est remplacé par l'écran d'arrêt). | À faire. |
+| S7-6 | Sur USB (câble branché), refaire S7-1. | L'écran d'arrêt s'affiche ; la carte ne peut pas être coupée : elle dort. Le bouton marche la rallume à ZÉRO, sans rien régler. | À faire. |
+| S7-7 | Sur batterie, pendant l'extinction (après l'écran d'arrêt) : brancher puis débrancher l'USB. (Cas limite jamais essayé, coreink.md, section 4.) | À noter : la carte reste éteinte ou redémarre à ZÉRO ; dans les deux cas, le bouton marche la rallume à ZÉRO. | À faire. |
+| S7-8 | Programme mémorisé (S6-2), puis arrêt (S7-1), rallumage, P. | Le dernier programme survit à l'extinction complète (ERR-09, reprend S6-6 pour la coupure complète). | À faire. |
+
 ## Ce que les résultats changent
 
 | Si… | Alors… |

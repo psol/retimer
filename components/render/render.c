@@ -608,6 +608,65 @@ static void overrun_screen(render_image_t *im, const ktimer_view_t *view)
                 size);
 }
 
+/*
+ * INK-69 : symbole IEC 60417-5009 (« Standby ») : un anneau ouvert en haut,
+ * traversé par un trait vertical, de 44 points de diamètre, centré sur cx et
+ * cy.
+ */
+static void standby_symbol(render_image_t *im, int cx, int cy)
+{
+    const int outer = 22;
+    const int inner = 16;
+    const int half_gap = 5; /* demi-largeur de l'ouverture, en haut */
+    for (int dy = -outer; dy <= outer; dy++) {
+        for (int dx = -outer; dx <= outer; dx++) {
+            int d2 = dx * dx + dy * dy;
+            bool in_ring = d2 <= outer * outer && d2 >= inner * inner;
+            /* L'ouverture : le secteur du haut, dans l'axe du trait. */
+            bool in_gap = dy < 0 && dx >= -half_gap - 2 && dx <= half_gap + 2 &&
+                          -dy * 2 > -dx * 3 && -dy * 2 > dx * 3;
+            if (in_ring && !in_gap) {
+                plot(im, cx + dx, cy + dy, true);
+            }
+        }
+    }
+    rectangle(im, cx - 2, cy - outer - 2, 5, outer + 2); /* le trait */
+}
+
+/*
+ * INK-69 : flèche horizontale pointée vers la droite, vers le bouton marche
+ * (à droite de l'écran, à hauteur de la zone du rappel) : tige de 6 points
+ * d'épaisseur, de x0 à la pointe, qui touche le bord de l'écran.
+ */
+static void arrow_right(render_image_t *im, int x0, int cy)
+{
+    const int head = 18; /* longueur de la pointe */
+    const int tip = RENDER_WIDTH - 1;
+    rectangle(im, x0, cy - 3, tip - head - x0 + 1, 6);
+    for (int i = 0; i < head; i++) {
+        int half = 12 - i * 12 / head;
+        rectangle(im, tip - head + 1 + i, cy - half, 1, 2 * half + 1);
+    }
+}
+
+/*
+ * INK-69 : écran d'arrêt. « 00:00 » dans la zone de la globale, ni jauge ni
+ * batterie ; dans la zone du rappel, le symbole de veille et une flèche vers
+ * le bouton marche.
+ */
+static void off_screen(render_image_t *im)
+{
+    ktimer_view_t zero;
+    memset(&zero, 0, sizeof zero);
+    zero.total_level = LEVEL_PRECISE;
+    total_zone(im, &zero);
+    rectangle(im, 0, RENDER_SEPARATOR_Y, RENDER_WIDTH, 2);
+    int top = REMINDER_ZONE_Y;
+    int middle = top + (RENDER_HEIGHT - top) / 2;
+    standby_symbol(im, MARGIN + 24, middle);
+    arrow_right(im, MARGIN + 24 + 22 + 16, middle);
+}
+
 void render_message(render_image_t *im, const char *line1,
                     const char *line2, const render_options_t *options)
 {
@@ -646,6 +705,11 @@ void render_draw(render_image_t *im, const ktimer_view_t *view,
     case STATE_OVERRUN:
         overrun_screen(im, view);
         break;
+
+    case STATE_OFF:
+        off_screen(im);
+        finish(im, options); /* INK-70 : pas de batterie à l'arrêt */
+        return;
 
     case STATE_ZERO:
     case STATE_SETTING:

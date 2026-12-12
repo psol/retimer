@@ -593,6 +593,28 @@ une fois tous les deux jours.
 - **Décisions d'ergonomie** (6 décembre 2026) : 30 min de Veille (CST-12) ;
   plus d'extinction manuelle (INK-71) ; seul le dernier programme survit à
   l'extinction (ERR-09).
+- **Mise en œuvre** (étape 7, 12 décembre 2026 ; non vérifiée sur la carte
+  avant les essais S7) :
+  - la Veille est un état de la machine, avec sa propre fin de délai
+    (CST-12, `limit_ms`) ; `ktimer_next_wakeup` le rend à `main`, qui le passe
+    à `power_sleep` : la veille profonde est réveillée par la minuterie de
+    l'ESP32 à cet instant, au lieu de dormir sans limite. L'instant est
+    compté depuis l'entrée en Veille, y compris après un dépassement ;
+  - au réveil par la minuterie, `main` ne redessine pas (écran figé) tant que
+    la machine reste en Veille ; sinon la machine passe à ÉTEINT, `main`
+    dessine l'écran d'arrêt (complet : premier affichage après un réveil),
+    arrête le contrôleur d'écran puis appelle `power_off` ;
+  - la cause du démarrage est décidée avant la machine, dans le composant
+    sans matériel `boot_cause` : mise sous tension (ZÉRO), bouton (VEILLE ou
+    ÉTEINT : la machine reprend son état en mémoire RTC), minuterie. Sur
+    batterie, l'extinction coupe l'ESP32 : la mémoire RTC est perdue, le
+    bouton marche est un démarrage à froid, donc ZÉRO ; sur USB, la carte
+    dort avec la mémoire RTC, et le bouton marche (ext1) la réveille en
+    ÉTEINT : R ramène à ZÉRO sans régler (la machine ne tient que cette
+    ligne). Dans les deux cas, l'appui d'allumage est ignoré jusqu'à son
+    relâchement (`input_ignore_until_release`) ;
+  - un réveil de l'ESP32 par la minuterie quand la machine est déjà ÉTEINT
+    (réservé au rafraîchissement de 24 h, étape 8) rééteint la carte.
 
 ### Mémorisation du dernier programme (DEM-07)
 

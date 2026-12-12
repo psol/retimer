@@ -792,17 +792,20 @@ static void test_ETA_28_ECH_09_CST_10_overrun_gives_up_to_sleep(void)
     TEST_ASSERT_TRUE(view.end_alert && view.alert_inverted);
     TEST_ASSERT_TRUE(view.overrun_shown && view.overrun_expired);
     TEST_ASSERT_EQUAL_INT64(0, view.total_ms);
-    TEST_ASSERT_EQUAL_INT64(KTIMER_NEVER,
+    /* ETA-29 : le seul réveil est l'arrêt, CST-12 plus tard. */
+    TEST_ASSERT_EQUAL_INT64(end + CST_END_GIVE_UP_DELAY_MS +
+                                CST_SLEEP_TO_OFF_DELAY_MS,
                             ktimer_next_wakeup(&m, end + CST_END_GIVE_UP_DELAY_MS));
-    /* Plus tard, rien ne change (écran figé, sans réveil). */
-    look(end + H(2));
+    /* Plus tard, rien ne change (écran figé). */
+    int64_t later = end + CST_END_GIVE_UP_DELAY_MS + M(10);
+    look(later);
     TEST_ASSERT_TRUE(view.overrun_expired);
     /* INK-68 : le réveil de la Veille ramène à un ZÉRO propre, sans régler. */
-    press(KEV_TOTAL_UP, end + H(2));
+    press(KEV_TOTAL_UP, later);
     TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
     TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
     TEST_ASSERT_FALSE(m.overrun_gave_up);
-    look(end + H(2));
+    look(later);
     TEST_ASSERT_FALSE(view.end_alert);
     TEST_ASSERT_FALSE(view.overrun_shown);
 }
@@ -1354,6 +1357,9 @@ static int64_t make_state_at(ktimer_state_t s)
     case STATE_SLEEP:
         ktimer_power_on(&m, T0);
         return T0 + CST_INACTIVITY_DELAY_MS + S(1);
+    case STATE_OFF:
+        ktimer_power_on(&m, T0);
+        return T0 + CST_INACTIVITY_DELAY_MS + CST_SLEEP_TO_OFF_DELAY_MS + S(1);
     default:
         break;
     }
@@ -1387,11 +1393,13 @@ static const unsigned HAS_ROW[STATE_COUNT][KEV_INPUT_COUNT] = {
     [STATE_OVERRUN]         = {1, 1, 1, 1, 1, 0},
     /* INK-68 : seuls G+ (molette haut) et R réveillent */
     [STATE_SLEEP]           = {1, 0, 1, 0, 0, 0},
+    /* ETA-30 : seul le bouton marche (R) rallume */
+    [STATE_OFF]             = {0, 0, 1, 0, 0, 0},
 };
 
 static void test_INK_60_pairs_without_row_have_no_effect(void)
 {
-    for (int s = 0; s <= STATE_SLEEP; s++) {
+    for (int s = 0; s <= STATE_OFF; s++) {
         for (int e = 0; e < KEV_INPUT_COUNT; e++) {
             if (HAS_ROW[s][e]) {
                 continue;
@@ -1669,6 +1677,9 @@ static void test_ERR_08_state_after_power_loss(void)
 
 /* ---- VEILLE (INK-68) ----------------------------------------------------- */
 
+/* Un instant de la VEILLE atteinte depuis ZÉRO, avant l'arrêt (CST-12). */
+#define IN_SLEEP (T0 + CST_INACTIVITY_DELAY_MS + M(10))
+
 static void sleep_from_zero(void)
 {
     ktimer_power_on(&m, T0);
@@ -1680,21 +1691,23 @@ static void sleep_from_zero(void)
 static void test_INK_68_wheel_up_wakes_without_setting(void)
 {
     sleep_from_zero();
-    TEST_ASSERT_EQUAL_INT64(KTIMER_NEVER, ktimer_next_wakeup(&m, T0 + H(1)));
-    press(KEV_TOTAL_UP, T0 + H(1));
+    TEST_ASSERT_EQUAL_INT64(T0 + CST_INACTIVITY_DELAY_MS +
+                                CST_SLEEP_TO_OFF_DELAY_MS,
+                            ktimer_next_wakeup(&m, IN_SLEEP));
+    press(KEV_TOTAL_UP, IN_SLEEP);
     TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
     TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
     TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
     /* ZÉRO repart avec son délai d'inactivité (CST-02). */
-    TEST_ASSERT_EQUAL_INT64(T0 + H(1) + CST_INACTIVITY_DELAY_MS,
-                            ktimer_next_wakeup(&m, T0 + H(1)));
+    TEST_ASSERT_EQUAL_INT64(IN_SLEEP + CST_INACTIVITY_DELAY_MS,
+                            ktimer_next_wakeup(&m, IN_SLEEP));
 }
 
 /* INK-68 : le bouton R réveille seulement, sans entrer dans le réglage lié. */
 static void test_INK_68_reminder_button_wakes_without_linked_setting(void)
 {
     sleep_from_zero();
-    press(KEV_REMINDER, T0 + H(1));
+    press(KEV_REMINDER, IN_SLEEP);
     TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
     TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
     TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
@@ -1704,9 +1717,9 @@ static void test_INK_68_reminder_button_wakes_without_linked_setting(void)
 static void test_INK_68_next_gesture_acts_after_wake(void)
 {
     sleep_from_zero();
-    press(KEV_TOTAL_UP, T0 + H(1));
-    release(T0 + H(1) + 50); /* inutile : l'appui de réveil est ignoré */
-    press(KEV_TOTAL_UP, T0 + H(1) + S(1));
+    press(KEV_TOTAL_UP, IN_SLEEP);
+    release(IN_SLEEP + 50); /* inutile : l'appui de réveil est ignoré */
+    press(KEV_TOTAL_UP, IN_SLEEP + S(1));
     TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
     TEST_ASSERT_TRUE(m.total_ms > 0);
 }
@@ -1719,7 +1732,7 @@ static void test_INK_68_other_actions_do_not_wake(void)
                                KEV_RELEASED};
     for (size_t i = 0; i < sizeof others / sizeof others[0]; i++) {
         ktimer_t before = m;
-        press(others[i], T0 + H(1));
+        press(others[i], IN_SLEEP);
         TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
         TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
     }
@@ -1732,9 +1745,121 @@ static void test_INK_68_wakes_from_sleep_after_overrun(void)
     ktimer_advance(&m, start + M(1) + CST_END_GIVE_UP_DELAY_MS);
     TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
     TEST_ASSERT_TRUE(m.overrun_gave_up);
-    press(KEV_REMINDER, start + H(1));
+    press(KEV_REMINDER, start + M(1) + CST_END_GIVE_UP_DELAY_MS + M(10));
     TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
     TEST_ASSERT_FALSE(m.overrun_gave_up);
+}
+
+
+/* ---- Arrêt (ETA-23, ETA-29, ETA-30, INK-69, INK-71) ---------------------- */
+
+/* ETA-29, CST-12 : la VEILLE sans action pendant CST-12 mène à l'arrêt. */
+static void test_ETA_29_CST_12_sleep_goes_off_after_delay(void)
+{
+    sleep_from_zero();
+    int64_t entered = T0 + CST_INACTIVITY_DELAY_MS;
+    TEST_ASSERT_EQUAL_INT64(entered + CST_SLEEP_TO_OFF_DELAY_MS, m.limit_ms);
+    ktimer_advance(&m, entered + CST_SLEEP_TO_OFF_DELAY_MS - 1);
+    TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE, ktimer_advance(
+        &m, entered + CST_SLEEP_TO_OFF_DELAY_MS));
+    TEST_ASSERT_EQUAL(STATE_OFF, m.state);
+}
+
+/* ETA-29 : le délai court depuis l'entrée en VEILLE, après un dépassement aussi. */
+static void test_ETA_29_sleep_delay_counts_from_sleep_after_overrun(void)
+{
+    int64_t start = start_countdown(M(1), 0);
+    int64_t asleep = start + M(1) + CST_END_GIVE_UP_DELAY_MS;
+    ktimer_advance(&m, asleep);
+    TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
+    ktimer_advance(&m, asleep + CST_SLEEP_TO_OFF_DELAY_MS - 1);
+    TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
+    ktimer_advance(&m, asleep + CST_SLEEP_TO_OFF_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_OFF, m.state);
+}
+
+/* ETA-29 : un réveil tardif (minuterie de l'ESP32) atteint l'arrêt d'un coup. */
+static void test_ETA_29_late_wakeup_reaches_off(void)
+{
+    sleep_from_zero();
+    ktimer_advance(&m, T0 + H(5));
+    TEST_ASSERT_EQUAL(STATE_OFF, m.state);
+}
+
+/* ETA-29 : le réveil de la VEILLE avant CST-12 annule l'arrêt. */
+static void test_ETA_29_wake_before_delay_cancels_off(void)
+{
+    sleep_from_zero();
+    press(KEV_REMINDER, IN_SLEEP);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    /* À l'ancienne échéance, la minuterie est repartie : pas d'arrêt. */
+    ktimer_advance(&m, T0 + CST_INACTIVITY_DELAY_MS + CST_SLEEP_TO_OFF_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
+    TEST_ASSERT_EQUAL_INT64(IN_SLEEP + CST_INACTIVITY_DELAY_MS +
+                                CST_SLEEP_TO_OFF_DELAY_MS,
+                            m.limit_ms);
+}
+
+/* ETA-23, INK-69 : à l'arrêt, « 00:00 », ni jauge ni rappel ; aucun réveil. */
+static void test_ETA_23_INK_69_off_view_and_no_wakeup(void)
+{
+    int64_t t = make_state(STATE_OFF);
+    TEST_ASSERT_EQUAL(STATE_OFF, m.state);
+    look(t);
+    TEST_ASSERT_EQUAL(STATE_OFF, view.state);
+    TEST_ASSERT_EQUAL_INT64(0, view.total_ms);
+    TEST_ASSERT_EQUAL(REMINDER_OFF, view.reminder);
+    TEST_ASSERT_FALSE(view.gauge_shown);
+    TEST_ASSERT_FALSE(view.end_alert);
+    TEST_ASSERT_FALSE(view.overrun_shown);
+    TEST_ASSERT_EQUAL_INT64(KTIMER_NEVER, ktimer_next_wakeup(&m, t));
+    /* Rien ne bouge avec le temps. */
+    ktimer_t before = m;
+    ktimer_advance(&m, t + H(48));
+    TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
+}
+
+/* ETA-30 : le bouton marche (R) rallume : ZÉRO, rien n'est réglé. */
+static void test_ETA_30_power_button_turns_on_to_zero(void)
+{
+    int64_t t = make_state(STATE_OFF);
+    press(KEV_REMINDER, t + H(3));
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+    TEST_ASSERT_EQUAL_INT64(0, m.interval_ms); /* pas de réglage lié */
+    TEST_ASSERT_EQUAL_INT64(t + H(3) + CST_INACTIVITY_DELAY_MS, m.limit_ms);
+}
+
+/* ETA-30, ERR-09 : l'arrêt ne garde que le dernier programme. */
+static void test_ETA_30_ERR_09_off_keeps_only_last_program(void)
+{
+    int64_t start = start_countdown(M(1), M(1));
+    TEST_ASSERT_TRUE(m.program_valid);
+    ktimer_advance(&m, start + M(1) + CST_END_GIVE_UP_DELAY_MS +
+                           CST_SLEEP_TO_OFF_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_OFF, m.state);
+    TEST_ASSERT_TRUE(m.program_valid);
+    TEST_ASSERT_EQUAL_INT64(M(1), m.program_total_ms);
+    TEST_ASSERT_FALSE(m.overrun_gave_up);
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+}
+
+/*
+ * INK-71 : pas d'extinction manuelle ; seul l'arrêt automatique éteint. Un
+ * bouton ne mène jamais à ÉTEINT hors du délai de la VEILLE.
+ */
+static void test_INK_71_only_the_delay_leads_to_off(void)
+{
+    ktimer_event_t inputs[] = {KEV_TOTAL_UP, KEV_TOTAL_DOWN, KEV_REMINDER,
+                               KEV_ACKNOWLEDGE, KEV_PROGRAM, KEV_RELEASED};
+    for (int s = 0; s < STATE_OFF; s++) {
+        for (size_t e = 0; e < sizeof inputs / sizeof inputs[0]; e++) {
+            int64_t t = make_state((ktimer_state_t)s);
+            press(inputs[e], t);
+            TEST_ASSERT_NOT_EQUAL(STATE_OFF, m.state);
+        }
+    }
 }
 
 /* ---- Écran e-ink (docs/EINK.md) ----------------------------------------- */
@@ -1904,6 +2029,14 @@ int main(void)
     RUN_TEST(test_INK_68_next_gesture_acts_after_wake);
     RUN_TEST(test_INK_68_other_actions_do_not_wake);
     RUN_TEST(test_INK_68_wakes_from_sleep_after_overrun);
+    RUN_TEST(test_ETA_29_CST_12_sleep_goes_off_after_delay);
+    RUN_TEST(test_ETA_29_sleep_delay_counts_from_sleep_after_overrun);
+    RUN_TEST(test_ETA_29_late_wakeup_reaches_off);
+    RUN_TEST(test_ETA_29_wake_before_delay_cancels_off);
+    RUN_TEST(test_ETA_23_INK_69_off_view_and_no_wakeup);
+    RUN_TEST(test_ETA_30_power_button_turns_on_to_zero);
+    RUN_TEST(test_ETA_30_ERR_09_off_keeps_only_last_program);
+    RUN_TEST(test_INK_71_only_the_delay_leads_to_off);
     RUN_TEST(test_INK_30_no_blink_during_start_delay);
     RUN_TEST(test_INK_40_no_led_during_alerts);
     RUN_TEST(test_INK_42_inverted_alert_is_steady);

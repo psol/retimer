@@ -242,6 +242,18 @@ static uint32_t fx_to_zero(ktimer_t *m, const fx_ctx_t *c)
 /* ZÉRO sans action (CST-02) : VEILLE, dernier affichage figé (INK-68). */
 static uint32_t fx_to_sleep(ktimer_t *m, const fx_ctx_t *c)
 {
+    clear_all(m);
+    m->limit_ms = c->at + CST_SLEEP_TO_OFF_DELAY_MS; /* ETA-29 */
+    return SIGNAL_NONE;
+}
+
+/*
+ * VEILLE sans action pendant CST-12 : arrêt (ETA-23, ETA-29, INK-69). La
+ * carte s'éteint ensuite (`main`) ; rien n'est conservé que le dernier
+ * programme (ERR-09).
+ */
+static uint32_t fx_to_off(ktimer_t *m, const fx_ctx_t *c)
+{
     (void)c;
     clear_all(m);
     return SIGNAL_NONE;
@@ -364,9 +376,8 @@ static uint32_t fx_finish(ktimer_t *m, const fx_ctx_t *c)
  */
 static uint32_t fx_overrun_expire(ktimer_t *m, const fx_ctx_t *c)
 {
-    (void)c;
     m->overrun_gave_up = true;
-    m->limit_ms = KTIMER_NEVER;
+    m->limit_ms = c->at + CST_SLEEP_TO_OFF_DELAY_MS; /* ETA-29 */
     return SIGNAL_NONE;
 }
 
@@ -474,6 +485,7 @@ typedef struct {
 #define RP STATE_REMINDER_PRECISE
 #define OV STATE_OVERRUN
 #define SLP STATE_SLEEP
+#define OFF STATE_OFF
 
 /* La première ligne qui convient l'emporte. Table d'EINK.md, section 14. */
 static const transition_t TABLE[] = {
@@ -569,10 +581,18 @@ static const transition_t TABLE[] = {
      * veille profonde ; ce premier appui réveille seulement, sans rien régler
      * (INK-68). Les autres actions n'ont pas de ligne : la molette bas,
      * l'appui sur la molette et P ne réveillent pas la carte (coreink.md,
-     * section 4). La table de 30 min vers ÉTEINT vient à l'étape 7.
+     * section 4). Sans action pendant CST-12 : ÉTEINT (ETA-29).
      */
     {SLP, KEV_TOTAL_UP, NULL, fx_to_zero, Z},
     {SLP, KEV_REMINDER, NULL, fx_to_zero, Z},
+    {SLP, KEV_LIMIT, NULL, fx_to_off, OFF},
+
+    /*
+     * ÉTEINT : le bouton marche, qui est le bouton R, rallume la carte
+     * (ETA-30, INK-69) ; l'appui ne règle rien. Seul ce bouton réveille la
+     * carte éteinte (power_off) ; les autres actions n'ont pas de ligne.
+     */
+    {OFF, KEV_REMINDER, NULL, fx_to_zero, Z},
 };
 #define TABLE_SIZE (sizeof TABLE / sizeof TABLE[0])
 
@@ -587,6 +607,7 @@ static const transition_t TABLE[] = {
 #undef RP
 #undef OV
 #undef SLP
+#undef OFF
 
 static const transition_t *find_row(const ktimer_t *m, int64_t now,
                                     ktimer_event_t event, uint32_t repeat)
@@ -776,6 +797,11 @@ void ktimer_view(const ktimer_t *m, int64_t now,
         levels(m, now, &view->total_level, &view->reminder_level);
         break;
 
+    case STATE_OFF: /* INK-69 : « 00:00 », rien d'autre */
+        view->reminder = REMINDER_OFF;
+        view->reminder_ms = 0;
+        break;
+
     case STATE_OVERRUN: /* ETA-09 : « 00:00 », chronomètre (ECH-09) */
         view->end_alert = true;
         view->led_flash = is_led_flash(m->alert_start_ms, now);
@@ -904,13 +930,14 @@ int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now)
 
     int64_t t = KTIMER_NEVER;
     switch (m->state) {
-    case STATE_SLEEP:
+    case STATE_OFF: /* la carte est coupée */
     case STATE_SETTING: /* un bouton est tenu : la saisie réveille */
     case STATE_LINKED_SETTING:
     case STATE_COUNT:
         break;
 
     case STATE_ZERO:
+    case STATE_SLEEP: /* CST-12 : l'arrêt, réveil par la minuterie de l'ESP32 */
         t = m->limit_ms;
         break;
 

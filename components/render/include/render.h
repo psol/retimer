@@ -100,7 +100,8 @@ typedef struct {
 
 /*
  * Dessine l'écran correspondant à la vue. options peut être NULL : rendu
- * par défaut (bit à 1 = noir, sans négatif ni indicateur de batterie).
+ * par défaut (bit à 1 = noir, sans négatif ni indicateur de batterie). À l'arrêt
+ * (STATE_OFF), l'écran est celui d'INK-69, sans batterie.
  */
 void render_draw(render_image_t *image, const ktimer_view_t *view,
                  const render_options_t *options);
