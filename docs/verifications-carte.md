@@ -474,9 +474,12 @@ alimentation ?
 ### Étape 8 (itération en cours) : complet toutes les 24 h (INK-22, INK-23)
 
 Nouveau seulement : les essais F1, F2 et G de l'alarme ne sont pas rejoués.
-Version d'essai **à période réduite** : flasher depuis une version poussée
-sur GitHub, compilée avec `-DCST_REFRESH_PERIOD_MIN=3` (l'alarme sonne 3 min
-après l'armement) ; une version à 24 h réelles pour S8-5. Batterie, USB
+Version d'essai **à durées réduites** : flasher depuis une version poussée
+sur GitHub, compilée avec `-DRETIMER_FAST_TIMINGS` (`idf.py
+-DCMAKE_C_FLAGS=-DRETIMER_FAST_TIMINGS build`) : Veille après 15 s sans action
+(CST-02), dépassement de 20 s (CST-10), arrêt 60 s après la dernière action
+(CST-12), alarme du complet 3 min après l'extinction ; une version à durées
+réelles pour S8-7. Batterie, USB
 débranché, journal lu sur la console au démarrage suivant. Questions à poser
 avant chaque essai : l'écran d'arrêt reste-t-il identique après le
 rafraîchissement ? la carte se rééteint-elle bien (3V3 à 0 V) ? le journal
@@ -484,7 +487,7 @@ dit-il ce qui s'est passé ?
 
 | N° | Manipulation | Résultat attendu | Résultat |
 |---|---|---|---|
-| S8-1 | Allumer, laisser arriver l'arrêt (ou version à délais réduits), USB débranché, multimètre sur 3V3 / GND. | Écran d'arrêt ; 3V3 à 0 V. Au démarrage suivant, le journal contient « alarme armée ». | |
+| S8-1 | Allumer, laisser arriver l'arrêt (60 s avec la version d'essai), USB débranché, multimètre sur 3V3 / GND. | Écran d'arrêt ; 3V3 à 0 V. Au démarrage suivant, le journal contient « alarme armée ». | |
 | S8-2 | Attendre l'alarme (3 min après l'extinction). | La carte se rallume seule, **complet** de l'écran d'arrêt, sans son ni LED ; 3V3 revient à 0 V en moins de 5 s ; l'écran reste identique. | |
 | S8-3 | Relire le journal (bouton marche, ouvrir la console). | Entrées : armée, réveil par l'alarme (complet fait, batterie en mV), armée ; aucune anomalie. | |
 | S8-4 | Répéter S8-2 deux fois de suite, puis appuyer sur le bouton marche pendant la fenêtre éteinte. | Les cycles se répètent ; l'appui allume normalement à `00:00`, rien de réglé, pas de rafraîchissement silencieux. | |

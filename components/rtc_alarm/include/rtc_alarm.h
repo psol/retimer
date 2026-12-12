@@ -65,7 +65,7 @@ bool rtc_alarm_disarm(const rtc_bus_t *bus);
 
 /*
  * Heure et minute de l'alarme quotidienne armée à l'heure donnée pour qu'elle
- * sonne `period_min` minutes plus tard. Une période multiple de 24 h
+ * se déclenche (INT bas, sans aucun son) `period_min` minutes plus tard. Une période multiple de 24 h
  * donnerait la minute même de l'armement, dont on ne sait pas si l'alarme
  * revient aussitôt ou 24 h plus tard : on prend alors la minute précédente
  * (24 h moins une minute plus tard).

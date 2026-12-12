@@ -174,7 +174,7 @@ static void test_INK_22_arm_writes_alarm_and_verifies(void)
 }
 
 /*
- * INK-22 : 24 h écoulées. Carte éteinte à 21:30, l'alarme sonne à la minute
+ * INK-22 : 24 h écoulées. Carte éteinte à 21:30, l'alarme se déclenche à la minute
  * précédente, 23 h 59 plus tard, pas avant (temps simulé par la BM8563).
  */
 static void test_INK_22_alarm_fires_after_24_hours(void)
@@ -196,7 +196,7 @@ static void test_INK_22_alarm_fires_after_24_hours(void)
     TEST_ASSERT_FALSE(sim_int_high(&s)); /* INT bas : la carte se rallume */
 }
 
-/* INK-22 : période réduite pour l'essai sur la carte : l'alarme sonne à l'heure. */
+/* INK-22 : période réduite pour l'essai sur la carte : l'alarme se déclenche à l'heure. */
 static void test_INK_22_reduced_period_for_board_test(void)
 {
     sim_t s;
@@ -281,7 +281,7 @@ static void test_INK_22_disarm_clears_flag_and_alarm(void)
         TEST_ASSERT_EQUAL_UINT8(RTC_AE, s.reg[RTC_REG_ALARM + i]);
     }
     TEST_ASSERT_TRUE(sim_int_high(&s));
-    /* Désarmée, l'alarme ne sonne plus, même 24 h plus tard. */
+    /* Désarmée, l'alarme ne se déclenche plus, même 24 h plus tard. */
     for (int i = 0; i < 24 * 60; i++) {
         sim_tick_minute(&s);
     }
