@@ -131,6 +131,20 @@ static void test_INK_23_console_line(void)
     TEST_ASSERT_NOT_NULL(strstr(line, "4012 mV"));
 }
 
+/* INK-23 : l'extinction sans alarme (batterie faible) n'est pas un réveil. */
+static void test_INK_23_low_battery_not_armed_wording(void)
+{
+    mem_store_t m = {0};
+    refresh_store_t s = store_of(&m);
+    rtc_status_t t = at(12, 22);
+    refresh_log_record(&s, REFRESH_NOT_ARMED_LOW_BATTERY, &t, 0, 3700);
+    char line[128];
+    refresh_log_format(refresh_log_at(&m.log, 0), line, sizeof line);
+    TEST_ASSERT_NOT_NULL(strstr(line, "extinction sans alarme"));
+    TEST_ASSERT_NULL(strstr(line, "réveil"));
+    TEST_ASSERT_NOT_NULL(strstr(line, "2026-12-12"));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -139,5 +153,6 @@ int main(void)
     RUN_TEST(test_INK_23_keeps_last_50_entries);
     RUN_TEST(test_INK_23_missing_log_starts_empty);
     RUN_TEST(test_INK_23_console_line);
+    RUN_TEST(test_INK_23_low_battery_not_armed_wording);
     return UNITY_END();
 }

@@ -25,6 +25,7 @@ typedef enum {
     REFRESH_ARM_FAILED,        /* armement impossible : pas d'alarme */
     REFRESH_STRAY_ALARM,       /* AF levé sans motif d'extinction */
     REFRESH_MISSED_ALARM,      /* AF levé, motif présent, mais allumage voulu */
+    REFRESH_NOT_ARMED_LOW_BATTERY, /* extinction sans alarme : batterie faible */
     REFRESH_KIND_COUNT
 } refresh_kind_t;
 

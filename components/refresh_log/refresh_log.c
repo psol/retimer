@@ -39,6 +39,8 @@ static const char *kind_name(uint8_t kind)
     case REFRESH_ARM_FAILED: return "ANOMALIE armement impossible";
     case REFRESH_STRAY_ALARM: return "ANOMALIE alarme sans motif";
     case REFRESH_MISSED_ALARM: return "ANOMALIE alarme manquée";
+    case REFRESH_NOT_ARMED_LOW_BATTERY:
+        return "extinction sans alarme, batterie faible";
     default: return "inconnu";
     }
 }

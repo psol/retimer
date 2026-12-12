@@ -187,9 +187,11 @@ static void arm_refresh(void)
                                r == RTC_ARM_TIME_SET ? REFRESH_FLAG_TIME_SET : 0,
                                (uint16_t)mv);
         } else {
+            rtc_status_t at = {0};
             rtc_alarm_disarm(rtc_bus);
-            refresh_log_record(refresh_store, REFRESH_LOW_BATTERY, NULL, 0,
-                               (uint16_t)mv);
+            rtc_alarm_read(rtc_bus, &at); /* pour dater l'entrée */
+            refresh_log_record(refresh_store, REFRESH_NOT_ARMED_LOW_BATTERY,
+                               &at, 0, (uint16_t)mv);
         }
     }
     refresh_store->set_motive(refresh_store->ctx, armed);
