@@ -448,7 +448,7 @@ static void start_gauge(render_image_t *im, int filled, int steps)
  * Elle commence sous la bande libre (INK-52) ; les chiffres gardent la place
  * qu'ils avaient sous l'ancien libellé « TOTAL ».
  */
-static void total_zone(render_image_t *im, const ktimer_view_t *view)
+static int total_zone(render_image_t *im, const ktimer_view_t *view)
 {
     char t[10];
     render_format_duration(view->total_ms, view->total_level, t);
@@ -458,7 +458,9 @@ static void total_zone(render_image_t *im, const ktimer_view_t *view)
     int l = digits_text_width(t, size);
     int zone_top = RENDER_BAND_HEIGHT;
     int y = zone_top + (RENDER_SEPARATOR_Y - zone_top - size->height) / 2;
-    digits_text(im, (RENDER_WIDTH - l) / 2, y, t, size);
+    int x = (RENDER_WIDTH - l) / 2;
+    digits_text(im, x, y, t, size);
+    return x + l; /* abscisse après le dernier chiffre */
 }
 
 /*
@@ -643,12 +645,15 @@ static void off_screen(render_image_t *im)
     ktimer_view_t zero;
     memset(&zero, 0, sizeof zero);
     zero.total_level = LEVEL_PRECISE;
-    total_zone(im, &zero);
+    int digits_right = total_zone(im, &zero);
     rectangle(im, 0, RENDER_SEPARATOR_Y, RENDER_WIDTH, 2);
     int top = REMINDER_ZONE_Y;
     int middle = top + (RENDER_HEIGHT - top) / 2;
-    /* À droite, comme les autres icônes : près du bouton marche, sans flèche. */
-    standby_symbol(im, RENDER_WIDTH - MARGIN - 24, middle);
+    /*
+     * À droite, près du bouton marche, sans flèche, alignée sur le bord
+     * droit des chiffres de « 00:00 ».
+     */
+    standby_symbol(im, digits_right - 1 - 22, middle);
 }
 
 void render_message(render_image_t *im, const char *line1,
