@@ -629,7 +629,7 @@ matériel aurait sa propre machine.*
   s'affichent `00:59`, jamais `01:00` avant la minute pleine). Niveaux, seuils
   à essayer : précis sous 1 min, dizaine de 1 min à 5 min, minute de 5 min à
   10 min ; chaque seuil appartient au niveau qui commence (à 1:00 pile,
-  `01:0-`). Puis `>10:00` au bout de CST-10, et la minuterie passe en VEILLE. La cloche
+  `01:0-`). Puis `>10:00` au bout de CST-10, et la minuterie passe en VEILLE ; ce texte, plus long, s'affiche en chiffres légèrement plus petits que le chronomètre, ce qui aide à distinguer cet état des précédents (essai du 12 décembre 2026). La cloche
   (IEC 60417-5013, « Bell ») est plus parlante que le mot « FIN » quand des
   chiffres défilent à côté ; aucun symbole normalisé ne veut dire « temps
   écoulé ».
@@ -770,6 +770,7 @@ leurs transitions diffèrent (bouton R, sortie par G±, P ou le départ).
 | ZÉRO | G+ | Règle la globale | RÉGLAGE |
 | ZÉRO | R | Seule entrée du réglage lié : rappel 1:00, globale 2:00 (INK-63) | RÉGLAGE LIÉ |
 | ZÉRO | P | Charge le dernier programme; sans programme mémorisé, `00:00` / `00:00` (INK-72) | RÉGLAGE |
+| ZÉRO | G+ ou G−, répétition de la molette tenue (l'appui qui a ramené à ZÉRO, ETA-27) | Aucun effet | ZÉRO |
 | ZÉRO | G−, A | Aucun effet | ZÉRO |
 | ZÉRO | 2 min sans action (CST-02) | — | VEILLE |
 | RÉGLAGE | Répétition (molette tenue) | Règle | RÉGLAGE |

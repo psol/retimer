@@ -45,6 +45,19 @@ ktimer_level_t ktimer_level(int64_t remaining_ms, int64_t tens_above_ms,
     return LEVEL_PRECISE;
 }
 
+ktimer_level_t ktimer_overrun_level(int64_t elapsed_ms)
+{
+    /* Arrondi à la seconde inférieure : 59,7 s se lisent « 00:59 » (INK-67). */
+    int64_t floored = elapsed_ms - elapsed_ms % SECOND_MS;
+    if (floored >= CST_OVERRUN_MINUTES_FROM_MS) {
+        return LEVEL_MINUTES;
+    }
+    if (floored >= CST_OVERRUN_TENS_FROM_MS) {
+        return LEVEL_TENS;
+    }
+    return LEVEL_PRECISE;
+}
+
 /* Phase d'un motif clignotant : vrai pendant la seconde moitié. */
 static bool off_phase(int64_t start, int64_t period, int64_t now)
 {
@@ -136,7 +149,7 @@ static void clear_all(ktimer_t *m)
     m->end_ms = KTIMER_NEVER;
     m->reminder_ms = KTIMER_NEVER;
     m->suspended = false;
-    m->end_alert = false;
+    m->overrun_gave_up = false;
     m->limit_ms = KTIMER_NEVER;
     m->precise_until_ms = 0;
 }
@@ -167,8 +180,7 @@ static void prepare_adjust(ktimer_t *m, int64_t at)
 {
     if (is_countdown(m->state)) {
         suspend(m, at);
-    } else if (m->state == STATE_ZERO || m->state == STATE_IDLE ||
-               m->state == STATE_FINISHED) {
+    } else if (m->state == STATE_ZERO || m->state == STATE_IDLE) {
         clear_all(m);
     }
     m->limit_ms = KTIMER_NEVER;
@@ -227,7 +239,7 @@ static uint32_t fx_to_zero(ktimer_t *m, const fx_ctx_t *c)
     return SIGNAL_NONE;
 }
 
-/* ZÉRO, FINISHED sans action : Veille provisoire (étape 5). */
+/* ZÉRO sans action : Veille provisoire (étape 5). */
 static uint32_t fx_to_idle(ktimer_t *m, const fx_ctx_t *c)
 {
     (void)c;
@@ -261,7 +273,6 @@ static uint32_t fx_start(ktimer_t *m, const fx_ctx_t *c)
     m->end_ms = c->at + m->total_ms;
     restart_reminder(m, c->at);
     m->suspended = false;
-    m->end_alert = false;
     m->limit_ms = KTIMER_NEVER;
     m->precise_until_ms = c->at + CST_PRECISE_DISPLAY_MS; /* INK-10, INK-65 */
     return SIGNAL_NONE;
@@ -304,14 +315,30 @@ static uint32_t fx_acknowledge(ktimer_t *m, const fx_ctx_t *c)
     return SIGNAL_NONE;
 }
 
-/* ECH-02, ECH-04 : la fin sonne ; le rappel s'arrête (provisoire, étape 4). */
+/*
+ * ECH-02, ECH-04, ECH-09 : la fin sonne, le rappel s'arrête, le chronomètre
+ * part de zéro à l'échéance (et non au réveil, s'il est tardif).
+ */
 static uint32_t fx_finish(ktimer_t *m, const fx_ctx_t *c)
 {
-    m->end_alert = true;
     m->alert_start_ms = c->at;
+    m->end_ms = KTIMER_NEVER;
     m->reminder_ms = KTIMER_NEVER;
+    m->precise_until_ms = 0;
     m->limit_ms = c->at + CST_END_GIVE_UP_DELAY_MS; /* CST-10 */
     return SIGNAL_END_RING;
+}
+
+/*
+ * ETA-28 : CST-10 écoulé sans acquittement (l'usage normal, ECH-09) : Veille.
+ * Le dernier affichage reste, avec « >10:00 » (INK-67).
+ */
+static uint32_t fx_overrun_expire(ktimer_t *m, const fx_ctx_t *c)
+{
+    (void)c;
+    m->overrun_gave_up = true;
+    m->limit_ms = KTIMER_NEVER;
+    return SIGNAL_NONE;
 }
 
 /* ---- Gardes ------------------------------------------------------------- */
@@ -382,12 +409,11 @@ static bool g_precise_held(const guard_ctx_t *g)
     return g->m->precise_until_ms == KTIMER_NEVER;
 }
 
-/* OUV-07 (provisoire, étape 4). */
-static bool g_adjust_when_finished(const guard_ctx_t *g)
-{
-    (void)g;
-    return CST_OUV07_ADJUST_WHEN_FINISHED;
-}
+/*
+ * ETA-27 : l'appui qui a ramené à ZÉRO ne règle rien, répétitions de la
+ * molette tenue comprises : elles tombent en ZÉRO, où G+ règle.
+ */
+static bool g_repeat(const guard_ctx_t *g) { return g->repeat > 0; }
 
 /* ---- La table ----------------------------------------------------------- */
 
@@ -411,12 +437,14 @@ typedef struct {
 #define D STATE_COUNTDOWN
 #define R STATE_REMINDER
 #define RP STATE_REMINDER_PRECISE
-#define FIN STATE_FINISHED
+#define OV STATE_OVERRUN
 #define IDL STATE_IDLE
 
 /* La première ligne qui convient l'emporte. Table d'EINK.md, section 14. */
 static const transition_t TABLE[] = {
     /* ZÉRO (la Veille provisoire se comporte de même, voir find_row) */
+    {Z, KEV_TOTAL_UP, g_repeat, NULL, Z},
+    {Z, KEV_TOTAL_DOWN, g_repeat, NULL, Z},
     {Z, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {Z, KEV_REMINDER, NULL, fx_link_enter, LSET},
     {Z, KEV_LIMIT, NULL, fx_to_idle, IDL},
@@ -456,7 +484,7 @@ static const transition_t TABLE[] = {
     {DP, KEV_RELEASED, g_precise_held, fx_precise_release, DP},
     {DP, KEV_PRECISE_END, NULL, fx_precise_end, D},
     {DP, KEV_REMINDER_DUE, NULL, fx_reminder_due, RP},
-    {DP, KEV_TOTAL_DUE, NULL, fx_finish, FIN},
+    {DP, KEV_TOTAL_DUE, NULL, fx_finish, OV},
 
     /* DÉCOMPTE */
     {D, KEV_TOTAL_UP, g_total_precise, fx_adjust_total, SET},
@@ -466,7 +494,7 @@ static const transition_t TABLE[] = {
     {D, KEV_REMINDER, g_reminder_precise, fx_adjust_reminder, SET},
     {D, KEV_REMINDER, g_reminder_partial, fx_reveal, DP},
     {D, KEV_REMINDER_DUE, NULL, fx_reminder_due, R},
-    {D, KEV_TOTAL_DUE, NULL, fx_finish, FIN},
+    {D, KEV_TOTAL_DUE, NULL, fx_finish, OV},
 
     /* RAPPEL */
     {R, KEV_TOTAL_UP, g_total_precise, fx_adjust_total, SET},
@@ -475,7 +503,7 @@ static const transition_t TABLE[] = {
     {R, KEV_TOTAL_DOWN, g_total_partial, fx_reveal, RP},
     {R, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
     {R, KEV_ACKNOWLEDGE, NULL, fx_acknowledge, D},
-    {R, KEV_TOTAL_DUE, NULL, fx_finish, FIN},
+    {R, KEV_TOTAL_DUE, NULL, fx_finish, OV},
 
     /* RAPPEL PRÉCIS */
     {RP, KEV_TOTAL_UP, g_held_repeat, NULL, RP},
@@ -487,14 +515,15 @@ static const transition_t TABLE[] = {
     {RP, KEV_ACKNOWLEDGE, NULL, fx_acknowledge, DP},
     {RP, KEV_RELEASED, g_precise_held, fx_precise_release, RP},
     {RP, KEV_PRECISE_END, NULL, fx_precise_end, R},
-    {RP, KEV_TOTAL_DUE, NULL, fx_finish, FIN},
+    {RP, KEV_TOTAL_DUE, NULL, fx_finish, OV},
 
-    /* Terminé : provisoire jusqu'à l'étape 4 (DÉPASSEMENT). */
-    {FIN, KEV_TOTAL_UP, g_adjust_when_finished, fx_adjust_total, SET},
-    {FIN, KEV_TOTAL_DOWN, g_adjust_when_finished, fx_adjust_total, SET},
-    {FIN, KEV_REMINDER, g_adjust_when_finished, fx_link_enter, LSET},
-    {FIN, KEV_ACKNOWLEDGE, NULL, fx_to_zero, Z},
-    {FIN, KEV_LIMIT, NULL, fx_to_idle, IDL},
+    /* DÉPASSEMENT : A, G+, G−, R arrêtent le chronomètre sans régler (ACQ-10,
+     * ETA-27) ; P : étape 6. */
+    {OV, KEV_TOTAL_UP, NULL, fx_to_zero, Z},
+    {OV, KEV_TOTAL_DOWN, NULL, fx_to_zero, Z},
+    {OV, KEV_REMINDER, NULL, fx_to_zero, Z},
+    {OV, KEV_ACKNOWLEDGE, NULL, fx_to_zero, Z},
+    {OV, KEV_LIMIT, NULL, fx_overrun_expire, IDL},
 };
 #define TABLE_SIZE (sizeof TABLE / sizeof TABLE[0])
 
@@ -507,7 +536,7 @@ static const transition_t TABLE[] = {
 #undef D
 #undef R
 #undef RP
-#undef FIN
+#undef OV
 #undef IDL
 
 /*
@@ -631,7 +660,11 @@ void ktimer_view(const ktimer_t *m, int64_t now,
     view->reminder = (m->interval_ms > 0) ? REMINDER_SET : REMINDER_OFF;
     view->reminder_ms = m->interval_ms;
     view->reminder_alert = false;
-    view->end_alert = m->end_alert;
+    view->end_alert = false;
+    view->overrun_shown = false;
+    view->overrun_expired = false;
+    view->overrun_ms = 0;
+    view->overrun_level = LEVEL_PRECISE;
     view->alert_inverted = false;
     view->gauge_shown = false;
     view->gauge_filled = 0;
@@ -643,9 +676,20 @@ void ktimer_view(const ktimer_t *m, int64_t now,
 
     switch (m->state) {
     case STATE_ZERO:
+        view->reminder = REMINDER_OFF;
+        view->reminder_ms = 0;
+        break;
+
     case STATE_IDLE:
         view->reminder = REMINDER_OFF;
         view->reminder_ms = 0;
+        if (m->overrun_gave_up) {
+            /* ETA-28, INK-67 : le dernier affichage reste, « >10:00 ». */
+            view->end_alert = true;
+            view->alert_inverted = true;
+            view->overrun_shown = true;
+            view->overrun_expired = true;
+        }
         break;
 
     case STATE_SETTING:
@@ -683,12 +727,18 @@ void ktimer_view(const ktimer_t *m, int64_t now,
         levels(m, now, &view->total_level, &view->reminder_level);
         break;
 
-    case STATE_FINISHED: /* ETA-07 : « 00:00 » */
+    case STATE_OVERRUN: /* ETA-09 : « 00:00 », chronomètre (ECH-09) */
+        view->end_alert = true;
         view->led_flash = is_led_flash(m->alert_start_ms, now);
         view->reminder = REMINDER_OFF;
         view->reminder_ms = 0;
         view->alert_inverted = !off_phase(
             m->alert_start_ms, CST_END_ALERT_PERIOD_MS, now);
+        view->overrun_shown = true;
+        view->overrun_ms = now > m->alert_start_ms
+                               ? (now - m->alert_start_ms) / SECOND_MS * SECOND_MS
+                               : 0;
+        view->overrun_level = ktimer_overrun_level(view->overrun_ms);
         break;
 
     case STATE_COUNT:
@@ -780,6 +830,20 @@ static int64_t display_wakeup(int64_t deadline, int64_t now,
     return t;
 }
 
+/*
+ * INK-67 : prochain changement du texte du chronomètre. Le texte montre le
+ * temps écoulé arrondi à la seconde inférieure, à son niveau (1, 10 ou 60 s) :
+ * il change à chaque multiple de l'unité. Un changement de niveau tombe
+ * toujours sur un multiple de l'unité du niveau précédent (1 min = 6 × 10 s,
+ * 5 min = 5 × 60 s).
+ */
+static int64_t overrun_next_change(const ktimer_t *m, int64_t now,
+                                   ktimer_level_t level)
+{
+    int64_t unit = level_unit(level) * SECOND_MS;
+    return next_multiple(m->alert_start_ms, unit, now);
+}
+
 int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now)
 {
     ktimer_t copy = *m;
@@ -836,8 +900,10 @@ int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now)
         }
         break;
 
-    case STATE_FINISHED:
+    case STATE_OVERRUN:
         t = m->limit_ms;
+        /* INK-67 : le chronomètre change à chaque seconde, dizaine ou minute. */
+        t = min64(t, overrun_next_change(m, now, view.overrun_level));
         t = min64(t, next_phase(m->alert_start_ms,
                                 CST_END_ALERT_PERIOD_MS, now));
         if (CST_ALERT_LED) {

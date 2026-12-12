@@ -40,8 +40,20 @@
 /* CST-02 : délai d'inactivité en réglage avant la veille (ETA-12, ERR-01). */
 #define CST_INACTIVITY_DELAY_MS (2 * MINUTE_MS)
 
-/* CST-10 : délai d'abandon de l'alerte de fin non acquittée (ERR-03, ETA-21). */
-#define CST_END_GIVE_UP_DELAY_MS (1 * HOUR_MS)
+/*
+ * CST-10 : durée du dépassement, chronomètre et alerte de fin, avant le
+ * passage en Veille (ECH-09, ETA-28).
+ */
+#define CST_END_GIVE_UP_DELAY_MS (10 * MINUTE_MS)
+
+/*
+ * INK-67 : niveaux du chronomètre de dépassement, sur le temps écoulé arrondi
+ * à la seconde inférieure : précis sous le premier seuil, dizaine
+ * (« 01:0- ») du premier seuil au second, minute (« 05:-- ») ensuite ; chaque
+ * seuil appartient au niveau qui commence. Seuils à essayer.
+ */
+#define CST_OVERRUN_TENS_FROM_MS (1 * MINUTE_MS)
+#define CST_OVERRUN_MINUTES_FROM_MS (5 * MINUTE_MS)
 
 /* ---- Pas de réglage (REG-02, REG-04, CST-03) ---------------------------- */
 
@@ -86,14 +98,6 @@ extern const size_t CST_ACCELERATION_COUNT;
 /* Liste parcourue par le bouton sous la molette ; 0 = arrêt (ACQ-02). */
 extern const int64_t CST_REMINDER_INTERVALS_MS[];
 extern const size_t CST_REMINDER_INTERVAL_COUNT;
-
-/* ---- Comportements à valider en essai (OUV) ----------------------------- */
-
-/*
- * OUV-07 / ETA-20 : en Terminé, une action de réglage acquitte l'alerte de
- * fin et commence un nouveau réglage. A priori oui.
- */
-#define CST_OUV07_ADJUST_WHEN_FINISHED true
 
 /* ---- Affichage (CMD-05, MAT-04, CST-07, CST-08) ------------------------- */
 

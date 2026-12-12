@@ -196,7 +196,24 @@ static int digits_text_width(const char *text,
     return l;
 }
 
-/* Dessine « 12:34 », « 1:05:00 », « 12:3- » ou « 12:-- » ; x est le bord gauche. */
+/* « > » : deux traits obliques qui se rejoignent au milieu de la hauteur. */
+static void greater_than(render_image_t *im, int x, int y,
+                         const digit_size_t *t)
+{
+    int top = y + t->height / 5;
+    int bottom = y + t->height - 1 - t->height / 5;
+    int middle = (top + bottom) / 2;
+    int run = t->width - t->thickness;
+    for (int yy = top; yy <= bottom; yy++) {
+        int d = yy <= middle ? yy - top : bottom - yy;
+        rectangle(im, x + d * run / (middle - top), yy, t->thickness, 1);
+    }
+}
+
+/*
+ * Dessine « 12:34 », « 1:05:00 », « 12:3- », « 12:-- » ou « >10:00 » ; x est
+ * le bord gauche.
+ */
 static void digits_text(render_image_t *im, int x, int y, const char *text,
                         const digit_size_t *t)
 {
@@ -206,6 +223,8 @@ static void digits_text(render_image_t *im, int x, int y, const char *text,
             digit(im, x, y, SEGMENTS[c - '0'], t);
         } else if (c == '-') {
             digit(im, x, y, SG, t);
+        } else if (c == '>') {
+            greater_than(im, x, y, t);
         } else if (c == ':') {
             int side = t->thickness;
             int cx = x + (t->colon - side) / 2;
@@ -481,6 +500,48 @@ static void reminder_zone(render_image_t *im, const ktimer_view_t *view)
     }
 }
 
+/*
+ * INK-66 : cloche (IEC 60417-5013, « Bell ») à la place du libellé « RAPPEL » :
+ * bouton, dôme, jupe évasée, bord et battant, sur 40 × 42 points, centrée
+ * horizontalement sur cx et verticalement sur cy.
+ */
+static void bell(render_image_t *im, int cx, int cy)
+{
+    int top = cy - 21;
+    /* Bouton. */
+    for (int dy = -3; dy <= 3; dy++) {
+        for (int dx = -3; dx <= 3; dx++) {
+            if (dx * dx + dy * dy <= 10) {
+                plot(im, cx + dx, top + 3 + dy, true);
+            }
+        }
+    }
+    /* Dôme : demi-ellipse de 14 de demi-largeur sur 20 de haut. */
+    int base = top + 24;
+    for (int y = top + 4; y <= base; y++) {
+        int dy = base - y;
+        for (int dx = -14; dx <= 14; dx++) {
+            if (dx * dx * 400 + dy * dy * 196 <= 14 * 14 * 400) {
+                plot(im, cx + dx, y, true);
+            }
+        }
+    }
+    /* Jupe évasée, puis bord. */
+    for (int y = base + 1; y <= base + 7; y++) {
+        int half = 14 + (y - base) / 2;
+        rectangle(im, cx - half, y, 2 * half + 1, 1);
+    }
+    rectangle(im, cx - 19, base + 8, 39, 2);
+    /* Battant. */
+    for (int dy = -4; dy <= 4; dy++) {
+        for (int dx = -4; dx <= 4; dx++) {
+            if (dx * dx + dy * dy <= 17) {
+                plot(im, cx + dx, base + 14 + dy, true);
+            }
+        }
+    }
+}
+
 static void idle_screen(render_image_t *im)
 {
     /* MAT-12, ETA-08 : l'e-ink garde ce message sans consommer. */
@@ -491,12 +552,36 @@ static void idle_screen(render_image_t *im)
     text_centered(im, REMINDER_ZONE_Y + 40, "RÉGLER", 2);
 }
 
-static void finished_screen(render_image_t *im, const ktimer_view_t *view)
+/*
+ * ETA-09, INK-66, INK-67 : la globale à « 00:00 », une cloche à la place du
+ * libellé du rappel et le chronomètre de dépassement à la place de sa valeur ;
+ * « >10:00 » une fois CST-10 écoulé. L'inversion de tout l'écran vient de
+ * render_draw (INK-41).
+ */
+static void overrun_screen(render_image_t *im, const ktimer_view_t *view)
 {
-    /* ETA-07 : « 00:00 ». */
     total_zone(im, view);
     rectangle(im, 0, RENDER_SEPARATOR_Y, RENDER_WIDTH, 2);
-    text_centered(im, REMINDER_ZONE_Y + 20, "FIN", 5);
+    int top = REMINDER_ZONE_Y;
+    int middle = top + (RENDER_HEIGHT - top) / 2;
+    int value_left = MARGIN + text_width("RAPPEL", 2) + 8; /* comme le rappel */
+    bell(im, MARGIN + (value_left - 8 - MARGIN) / 2, middle);
+
+    char t[12];
+    if (view->overrun_expired) {
+        char digits[10];
+        render_format_duration(CST_END_GIVE_UP_DELAY_MS, LEVEL_PRECISE,
+                               digits);
+        snprintf(t, sizeof t, ">%s", digits);
+    } else {
+        render_format_duration(view->overrun_ms, view->overrun_level, t);
+    }
+    const digit_size_t *size =
+        size_for(t, REMINDER_SIZES, SIZE_COUNT(REMINDER_SIZES),
+                 RENDER_WIDTH - MARGIN - value_left);
+    int l = digits_text_width(t, size);
+    digits_text(im, RENDER_WIDTH - MARGIN - l, middle - size->height / 2, t,
+                size);
 }
 
 void render_message(render_image_t *im, const char *line1,
@@ -524,11 +609,15 @@ void render_draw(render_image_t *im, const ktimer_view_t *view,
 
     switch (view->state) {
     case STATE_IDLE:
-        idle_screen(im);
+        if (view->overrun_shown) {
+            overrun_screen(im, view); /* ETA-28 : le dernier affichage reste */
+        } else {
+            idle_screen(im);
+        }
         break;
 
-    case STATE_FINISHED:
-        finished_screen(im, view);
+    case STATE_OVERRUN:
+        overrun_screen(im, view);
         break;
 
     case STATE_ZERO:
@@ -552,8 +641,8 @@ void render_draw(render_image_t *im, const ktimer_view_t *view,
         break;
     }
 
-    /* CMD-08 : hors de la Veille seulement (ETA-01). */
-    if (options != NULL && view->state != STATE_IDLE) {
+    /* CMD-08 : hors de la Veille seulement (ETA-01), sauf son dernier dépassement. */
+    if (options != NULL && (view->state != STATE_IDLE || view->overrun_shown)) {
         battery_indicator(im, options->battery);
     }
 

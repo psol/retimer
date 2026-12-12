@@ -51,7 +51,7 @@ static ktimer_view_t alert_view(bool reminder, bool end, bool inverted)
 {
     ktimer_view_t v;
     memset(&v, 0, sizeof v);
-    v.state = end ? STATE_FINISHED : STATE_COUNTDOWN;
+    v.state = end ? STATE_OVERRUN : STATE_COUNTDOWN;
     v.reminder_alert = reminder;
     v.end_alert = end;
     v.alert_inverted = inverted;

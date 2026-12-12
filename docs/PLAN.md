@@ -139,7 +139,7 @@ presque entièrement sur l'hôte ; 5 à 8 demandent la carte ; 9 met CLAUDE.md
   - Carte (nouveau seulement) : jauge au relâchement (molette tenue, bouton R
     tenu) ; suspension visible pendant un réglage en décompte ; réglage lié.
 
-- [ ] **4. Dépassement et chronomètre**. ECH-09, ETA-09, ETA-22, ETA-24 à
+- [x] **4. Dépassement et chronomètre**. ECH-09, ETA-09, ETA-22, ETA-24 à
   ETA-28, ACQ-10, CST-10, INK-66, INK-67, INK-70.
   - Remplace l'état Terminé : sonnerie de fin, écran entier en B/N, `00:00`,
     cloche et chronomètre dans la zone du rappel, niveaux du chronomètre ;

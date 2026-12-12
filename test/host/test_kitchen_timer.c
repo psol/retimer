@@ -29,6 +29,8 @@ static ktimer_view_t view;
 void setUp(void) { ktimer_init(&m); }
 void tearDown(void) {}
 
+static int64_t make_state(ktimer_state_t s); /* plus bas : la table */
+
 static void look(int64_t t) { ktimer_view(&m, t, &view); }
 
 static uint32_t press_n(ktimer_event_t e, int64_t t, uint32_t repeat)
@@ -414,7 +416,7 @@ static void test_ETA_31_MOD_01_MOD_05_DEM_06_adjust_suspends_then_resumes(void)
 }
 
 /* ETA-18, ACQ-01 : ramener la globale à zéro en décompte arrête tout. */
-static void test_ETA_18_ACQ_01_total_to_zero_stops_all(void)
+static void test_ETA_25_ACQ_01_total_to_zero_stops_all(void)
 {
     int64_t start = start_countdown(S(5), 0);
     int64_t t = start + S(1);
@@ -599,59 +601,223 @@ static void test_INK_73_precise_total_adjusts_at_once(void)
 
 /* ---- Fin, rappel, acquittement ------------------------------------------ */
 
-/* ETA-17, ECH-02 : sonnerie de fin, alerte de fin, « 00:00 » (étape 4 : DÉPASSEMENT). */
-static void test_ETA_17_ECH_02_ETA_07_end_of_countdown(void)
+/*
+ * ETA-24, ECH-02, ETA-22 : l'échéance de la globale sonne la fin et mène au
+ * DÉPASSEMENT, dont le chronomètre part de zéro.
+ */
+static void test_ETA_22_ETA_24_ECH_02_ECH_09_end_of_countdown_starts_overrun(void)
 {
     int64_t start_value = start_countdown(M(1), 0);
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE,
                              ktimer_advance(&m, start_value + M(1) - 1));
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_END_RING,
                              ktimer_advance(&m, start_value + M(1)));
-    TEST_ASSERT_EQUAL(STATE_FINISHED, m.state);
+    TEST_ASSERT_EQUAL(STATE_OVERRUN, m.state);
     look(start_value + M(1));
-    TEST_ASSERT_TRUE(view.end_alert);
-    TEST_ASSERT_EQUAL_INT64(0, view.total_ms);
+    TEST_ASSERT_TRUE(view.end_alert && view.alert_inverted);
+    TEST_ASSERT_TRUE(view.overrun_shown);
+    TEST_ASSERT_FALSE(view.overrun_expired);
+    TEST_ASSERT_EQUAL_INT64(0, view.total_ms); /* ETA-09 : « 00:00 » */
+    TEST_ASSERT_EQUAL_INT64(0, view.overrun_ms);
+    TEST_ASSERT_EQUAL(REMINDER_OFF, view.reminder);
     /* Une seule sonnerie (GEN-04). */
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE,
                              ktimer_advance(&m, start_value + M(2)));
 }
 
-/* ETA-19, ACQ-04 : le bouton acquitte la fin et ramène à ZÉRO. */
-static void test_ETA_19_ACQ_04_acknowledge_end(void)
+/* ECH-09 : un réveil tardif ne retarde pas le chronomètre, il part de l'échéance. */
+static void test_ECH_09_chronometer_starts_at_the_deadline(void)
 {
     int64_t start_value = start_countdown(M(1), 0);
-    ktimer_advance(&m, start_value + M(1));
-    press(KEV_ACKNOWLEDGE, start_value + M(1) + S(3));
-    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
-    TEST_ASSERT_FALSE(m.end_alert);
+    int64_t end = start_value + M(1);
+    ktimer_advance(&m, end + S(7));
+    TEST_ASSERT_EQUAL(STATE_OVERRUN, m.state);
+    look(end + S(7) + 300);
+    TEST_ASSERT_EQUAL_INT64(S(7), view.overrun_ms);
 }
 
-/* ETA-20, OUV-07 : en Terminé, régler acquitte la fin et repart de zéro. */
-static void test_ETA_20_OUV_07_adjust_when_finished(void)
-{
-    int64_t start_value = start_countdown(M(1), 0);
-    ktimer_advance(&m, start_value + M(1));
-    int64_t t = start_value + M(1) + S(2);
-    press(KEV_TOTAL_UP, t);
-    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
-    TEST_ASSERT_FALSE(m.end_alert);
-    TEST_ASSERT_EQUAL_INT64(adjust_total(0, ADJUST_UP, 0), m.total_ms);
-    TEST_ASSERT_FALSE(m.suspended);
-}
-
-/* ETA-21, ERR-03 : alerte de fin abandonnée après CST-10. */
-static void test_ETA_21_ERR_03_end_alert_gives_up(void)
+/*
+ * ECH-09, INK-67 : le chronomètre est arrondi à la seconde inférieure
+ * (59,7 s se lisent 00:59, jamais 01:00).
+ */
+static void test_ECH_09_INK_67_chronometer_rounds_down(void)
 {
     int64_t start_value = start_countdown(M(1), 0);
     int64_t end = start_value + M(1);
     ktimer_advance(&m, end);
-    TEST_ASSERT_TRUE(ktimer_next_wakeup(&m, end + 1) <=
-                     end + CST_END_GIVE_UP_DELAY_MS);
+    look(end + 999);
+    TEST_ASSERT_EQUAL_INT64(0, view.overrun_ms);
+    look(end + S(1));
+    TEST_ASSERT_EQUAL_INT64(S(1), view.overrun_ms);
+    look(end + S(59) + 700);
+    TEST_ASSERT_EQUAL_INT64(S(59), view.overrun_ms);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.overrun_level);
+}
+
+/*
+ * INK-67 : niveaux du chronomètre : précis sous 1 min, dizaine de 1 min à
+ * 5 min, minute de 5 min à 10 min ; chaque seuil appartient au niveau qui
+ * commence.
+ */
+static void test_INK_67_chronometer_levels(void)
+{
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, ktimer_overrun_level(0));
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, ktimer_overrun_level(M(1) - 1));
+    TEST_ASSERT_EQUAL(LEVEL_TENS, ktimer_overrun_level(M(1)));
+    TEST_ASSERT_EQUAL(LEVEL_TENS, ktimer_overrun_level(M(5) - 1));
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, ktimer_overrun_level(M(5)));
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, ktimer_overrun_level(M(10) - 1));
+
+    int64_t start_value = start_countdown(M(1), 0);
+    int64_t end = start_value + M(1);
+    ktimer_advance(&m, end);
+    look(end + S(59) + 900);
+    TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.overrun_level);
+    look(end + M(1));
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.overrun_level);
+    look(end + M(5) - 1);
+    TEST_ASSERT_EQUAL(LEVEL_TENS, view.overrun_level);
+    look(end + M(5));
+    TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.overrun_level);
+}
+
+/* GEN-05, INK-67 : un réveil à chaque changement du chronomètre, et pas plus. */
+static void test_INK_67_GEN_05_chronometer_wakeups(void)
+{
+    int64_t start_value = start_countdown(M(1), 0);
+    int64_t end = start_value + M(1);
+    ktimer_advance(&m, end);
+    /* Précis : chaque seconde, depuis l'échéance. */
+    TEST_ASSERT_EQUAL_INT64(end + S(1), ktimer_next_wakeup(&m, end + 10));
+    TEST_ASSERT_EQUAL_INT64(end + S(31), ktimer_next_wakeup(&m, end + S(30)));
+    /* Dizaine : toutes les 10 s. */
+    TEST_ASSERT_EQUAL_INT64(end + M(1) + S(10),
+                            ktimer_next_wakeup(&m, end + M(1) + S(3)));
+    /* Minute : toutes les minutes. */
+    TEST_ASSERT_EQUAL_INT64(end + M(6),
+                            ktimer_next_wakeup(&m, end + M(5) + S(20)));
+    /* Après le dernier changement, la fin du dépassement (CST-10). */
+    TEST_ASSERT_EQUAL_INT64(end + CST_END_GIVE_UP_DELAY_MS,
+                            ktimer_next_wakeup(&m, end + M(9) + S(1)));
+}
+
+/*
+ * ECH-04, ETA-24 : l'échéance de la globale pendant une alerte de rappel
+ * mène aussi au DÉPASSEMENT, depuis les quatre états de décompte.
+ */
+static void test_ETA_24_overrun_from_every_countdown_state(void)
+{
+    ktimer_state_t states[] = {STATE_COUNTDOWN_PRECISE, STATE_COUNTDOWN,
+                               STATE_REMINDER, STATE_REMINDER_PRECISE};
+    for (size_t i = 0; i < sizeof states / sizeof states[0]; i++) {
+        make_state(states[i]);
+        TEST_ASSERT_EQUAL_UINT32(SIGNAL_END_RING,
+                                 ktimer_advance(&m, m.end_ms));
+        TEST_ASSERT_EQUAL(STATE_OVERRUN, m.state);
+        TEST_ASSERT_EQUAL_INT64(KTIMER_NEVER, m.reminder_ms);
+    }
+}
+
+/*
+ * ACQ-10, ETA-26, ETA-27 : A, G+, G− ou R arrêtent le chronomètre et ramènent
+ * à ZÉRO, minuteries à zéro, sans rien régler.
+ */
+static void test_ACQ_10_ETA_26_ETA_27_any_action_returns_to_zero(void)
+{
+    ktimer_event_t actions[] = {KEV_ACKNOWLEDGE, KEV_TOTAL_UP, KEV_TOTAL_DOWN,
+                                KEV_REMINDER};
+    for (size_t i = 0; i < sizeof actions / sizeof actions[0]; i++) {
+        int64_t start_value = start_countdown(M(1), 0);
+        int64_t end = start_value + M(1);
+        ktimer_advance(&m, end);
+        press(actions[i], end + S(3));
+        TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+        TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+        TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+        TEST_ASSERT_FALSE(m.suspended);
+        TEST_ASSERT_EQUAL_INT64(end + S(3) + CST_INACTIVITY_DELAY_MS,
+                                ktimer_next_wakeup(&m, end + S(3)));
+        look(end + S(3));
+        TEST_ASSERT_FALSE(view.end_alert);
+        TEST_ASSERT_FALSE(view.overrun_shown);
+        /* Le relâchement qui suit ne règle rien non plus. */
+        release(end + S(4));
+        TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    }
+}
+
+/*
+ * ETA-27 : la molette tenue (répétitions) qui a ramené à ZÉRO ne règle rien :
+ * le test échoue si les répétitions tombent en ZÉRO, où G+ règle.
+ */
+static void test_ETA_27_held_wheel_does_not_adjust_after_overrun(void)
+{
+    int64_t start_value = start_countdown(M(1), 0);
+    int64_t end = start_value + M(1);
+    ktimer_advance(&m, end);
+    press_n(KEV_TOTAL_UP, end + S(3), 0);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    for (uint32_t r = 1; r <= 5; r++) {
+        press_n(KEV_TOTAL_UP, end + S(3) + r * 150, r);
+        TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+        TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+    }
+    press_n(KEV_TOTAL_DOWN, end + S(4), 1);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    release(end + S(5));
+    /* Un nouvel appui règle normalement. */
+    press(KEV_TOTAL_UP, end + S(6));
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+}
+
+/*
+ * ETA-28, ECH-09, CST-10 : sans acquittement pendant CST-10, la minuterie
+ * passe en Veille ; le dernier affichage reste, avec « >10:00 ».
+ */
+static void test_ETA_28_ECH_09_CST_10_overrun_gives_up_to_sleep(void)
+{
+    int64_t start_value = start_countdown(M(1), 0);
+    int64_t end = start_value + M(1);
+    ktimer_advance(&m, end);
     ktimer_advance(&m, end + CST_END_GIVE_UP_DELAY_MS - 1);
-    TEST_ASSERT_EQUAL(STATE_FINISHED, m.state);
-    ktimer_advance(&m, end + CST_END_GIVE_UP_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_OVERRUN, m.state);
+    look(end + CST_END_GIVE_UP_DELAY_MS - 1);
+    TEST_ASSERT_FALSE(view.overrun_expired);
+    TEST_ASSERT_EQUAL_INT64(CST_END_GIVE_UP_DELAY_MS - SECOND_MS,
+                            view.overrun_ms);
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE,
+                             ktimer_advance(&m, end + CST_END_GIVE_UP_DELAY_MS));
     TEST_ASSERT_EQUAL(STATE_IDLE, m.state);
-    TEST_ASSERT_FALSE(m.end_alert);
+    look(end + CST_END_GIVE_UP_DELAY_MS);
+    TEST_ASSERT_TRUE(view.end_alert && view.alert_inverted);
+    TEST_ASSERT_TRUE(view.overrun_shown && view.overrun_expired);
+    TEST_ASSERT_EQUAL_INT64(0, view.total_ms);
+    TEST_ASSERT_EQUAL_INT64(KTIMER_NEVER,
+                            ktimer_next_wakeup(&m, end + CST_END_GIVE_UP_DELAY_MS));
+    /* Plus tard, rien ne change (écran figé, sans réveil). */
+    look(end + H(2));
+    TEST_ASSERT_TRUE(view.overrun_expired);
+    /* Le réveil de la Veille repart d'un réglage propre. */
+    press(KEV_TOTAL_UP, end + H(2));
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_FALSE(m.overrun_gave_up);
+    look(end + H(2));
+    TEST_ASSERT_FALSE(view.end_alert);
+    TEST_ASSERT_FALSE(view.overrun_shown);
+}
+
+/*
+ * ETA-28 : en Veille après un dépassement, ZÉRO atteint de la même façon
+ * qu'avant (Veille sans dépassement) ne montre pas « >10:00 ».
+ */
+static void test_ETA_28_sleep_after_zero_has_no_overrun_picture(void)
+{
+    ktimer_power_on(&m, T0);
+    ktimer_advance(&m, T0 + CST_INACTIVITY_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_IDLE, m.state);
+    look(T0 + CST_INACTIVITY_DELAY_MS);
+    TEST_ASSERT_FALSE(view.overrun_shown);
+    TEST_ASSERT_FALSE(view.end_alert);
 }
 
 /* ECH-01, ETA-15 : sonnerie de rappel une fois, puis alerte persistante. */
@@ -731,9 +897,9 @@ static void test_ECH_03_ECH_04_end_during_reminder_alert(void)
     TEST_ASSERT_EQUAL(STATE_REMINDER, m.state);
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_END_RING,
                              ktimer_advance(&m, start_value + M(10)));
-    TEST_ASSERT_EQUAL(STATE_FINISHED, m.state);
-    TEST_ASSERT_TRUE(m.end_alert);
+    TEST_ASSERT_EQUAL(STATE_OVERRUN, m.state);
     look(start_value + M(10));
+    TEST_ASSERT_TRUE(view.end_alert);
     TEST_ASSERT_EQUAL(REMINDER_OFF, view.reminder);
     TEST_ASSERT_FALSE(view.reminder_alert);
 }
@@ -1000,10 +1166,10 @@ static void test_INK_06_levels_only_in_countdown(void)
     TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
 
-    /* Fin. */
+    /* Fin : le chronomètre a ses propres niveaux (INK-06, INK-67). */
     ktimer_advance(&m, start_value + H(1));
     look(start_value + H(1) + S(1));
-    TEST_ASSERT_EQUAL(STATE_FINISHED, view.state);
+    TEST_ASSERT_EQUAL(STATE_OVERRUN, view.state);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
 }
@@ -1179,6 +1345,11 @@ static int64_t make_state_at(ktimer_state_t s)
         ktimer_advance(&m, start + S(5));
         return start + S(6);
     }
+    case STATE_OVERRUN: {
+        int64_t start = start_countdown(M(1), 0);
+        ktimer_advance(&m, start + M(1));
+        return start + M(1) + S(2);
+    }
     default:
         break;
     }
@@ -1200,7 +1371,7 @@ static int64_t make_state(ktimer_state_t s)
  */
 static const unsigned HAS_ROW[STATE_COUNT][KEV_INPUT_COUNT] = {
     /*                      G+ G− R  A  P  rel */
-    [STATE_ZERO]            = {1, 0, 1, 0, 0, 0},
+    [STATE_ZERO]            = {1, 1, 1, 0, 0, 0}, /* G− : répétition seule */
     [STATE_SETTING]         = {1, 1, 1, 0, 0, 1},
     [STATE_STARTING]        = {1, 1, 1, 0, 0, 0},
     [STATE_LINKED_SETTING]  = {1, 1, 0, 0, 0, 1},
@@ -1209,11 +1380,12 @@ static const unsigned HAS_ROW[STATE_COUNT][KEV_INPUT_COUNT] = {
     [STATE_COUNTDOWN]       = {1, 1, 1, 0, 0, 0},
     [STATE_REMINDER]        = {1, 1, 1, 1, 0, 0},
     [STATE_REMINDER_PRECISE] = {1, 1, 1, 1, 0, 1},
+    [STATE_OVERRUN]         = {1, 1, 1, 1, 0, 0},
 };
 
 static void test_INK_60_pairs_without_row_have_no_effect(void)
 {
-    for (int s = 0; s <= STATE_REMINDER_PRECISE; s++) {
+    for (int s = 0; s <= STATE_OVERRUN; s++) {
         for (int e = 0; e < KEV_INPUT_COUNT; e++) {
             if (HAS_ROW[s][e]) {
                 continue;
@@ -1251,7 +1423,7 @@ static void test_INK_61_release_in_countdown_has_no_effect(void)
 /* P : sans effet jusqu'à l'étape 6 du plan (dernier programme). */
 static void test_program_button_has_no_effect_before_step_6(void)
 {
-    for (int s = 0; s <= STATE_REMINDER_PRECISE; s++) {
+    for (int s = 0; s <= STATE_OVERRUN; s++) {
         int64_t t = make_state((ktimer_state_t)s);
         ktimer_t before = m;
         press(KEV_PROGRAM, t);
@@ -1267,7 +1439,8 @@ static void test_program_button_has_no_effect_before_step_6(void)
 static void test_INK_60_state_survives_a_memory_copy(void)
 {
     ktimer_state_t states[] = {STATE_COUNTDOWN, STATE_REMINDER,
-                               STATE_STARTING, STATE_LINKED_STARTING};
+                               STATE_STARTING, STATE_LINKED_STARTING,
+                               STATE_OVERRUN};
     for (size_t i = 0; i < sizeof states / sizeof states[0]; i++) {
         int64_t t = make_state(states[i]);
         /* Un décompte suspendu, en cours de réglage, par-dessus. */
@@ -1412,7 +1585,7 @@ int main(void)
     RUN_TEST(test_REG_05_total_down_lowers_reminder);
     RUN_TEST(test_ERR_06_bounded_values);
     RUN_TEST(test_ETA_31_MOD_01_MOD_05_DEM_06_adjust_suspends_then_resumes);
-    RUN_TEST(test_ETA_18_ACQ_01_total_to_zero_stops_all);
+    RUN_TEST(test_ETA_25_ACQ_01_total_to_zero_stops_all);
     RUN_TEST(test_MOD_06_reminder_restarts_from_resume);
     RUN_TEST(test_MOD_05_reminder_also_waits_for_resume);
     RUN_TEST(test_ECH_07_reminder_restart_beyond_end_goes_to_zero);
@@ -1423,10 +1596,16 @@ int main(void)
     RUN_TEST(test_INK_73_R_with_reminder_off_adjusts_at_once);
     RUN_TEST(test_INK_73_R_with_partial_reminder_reveals);
     RUN_TEST(test_INK_73_precise_total_adjusts_at_once);
-    RUN_TEST(test_ETA_17_ECH_02_ETA_07_end_of_countdown);
-    RUN_TEST(test_ETA_19_ACQ_04_acknowledge_end);
-    RUN_TEST(test_ETA_20_OUV_07_adjust_when_finished);
-    RUN_TEST(test_ETA_21_ERR_03_end_alert_gives_up);
+    RUN_TEST(test_ETA_22_ETA_24_ECH_02_ECH_09_end_of_countdown_starts_overrun);
+    RUN_TEST(test_ECH_09_chronometer_starts_at_the_deadline);
+    RUN_TEST(test_ECH_09_INK_67_chronometer_rounds_down);
+    RUN_TEST(test_INK_67_chronometer_levels);
+    RUN_TEST(test_INK_67_GEN_05_chronometer_wakeups);
+    RUN_TEST(test_ETA_24_overrun_from_every_countdown_state);
+    RUN_TEST(test_ACQ_10_ETA_26_ETA_27_any_action_returns_to_zero);
+    RUN_TEST(test_ETA_27_held_wheel_does_not_adjust_after_overrun);
+    RUN_TEST(test_ETA_28_ECH_09_CST_10_overrun_gives_up_to_sleep);
+    RUN_TEST(test_ETA_28_sleep_after_zero_has_no_overrun_picture);
     RUN_TEST(test_ECH_01_ETA_15_reminder_deadline);
     RUN_TEST(test_ECH_01_reminder_deadline_during_precise_time);
     RUN_TEST(test_ECH_06_ERR_02_no_restart_without_ack);
