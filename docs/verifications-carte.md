@@ -508,9 +508,9 @@ s'éteint-elle, à l'heure ? le journal dit-il la même chose qu'aux essais S8 ?
 
 | N° | Manipulation | Résultat attendu | Résultat |
 |---|---|---|---|
-| T9-1 | Sur USB, journal ouvert. Régler `00:10`, laisser sonner sans acquitter ; après la lune, molette haut. | Dépassement, puis `>10:00` et la lune au bout de 20 s (journal « veille profonde ») ; la molette haut réveille seulement, `00:00` / `00:00`. | |
-| T9-2 | Sur batterie, USB débranché : ne plus toucher. | Écran d'arrêt 60 s après la dernière action ; environ 3 min plus tard, un complet seul, sans son, puis la carte se rééteint. | |
-| T9-3 | Bouton marche, puis ouvrir la console. | Rallumage à `00:00` ; journal : « alarme armée », « réveil par l'alarme, complet fait », « alarme armée », sans anomalie. | |
+| T9-1 | Sur USB, journal ouvert. Régler `00:10`, laisser sonner sans acquitter ; après la lune, molette haut. | Dépassement, puis `>10:00` et la lune au bout de 20 s (journal « veille profonde ») ; la molette haut réveille seulement, `00:00` / `00:00`. | OK le 12/12/2026 (version 018dc4b, durées réduites) : sonnerie à 23:35:30, veille profonde à 23:35:50, réveil à 23:35:52 sur `00:00` / `00:00` ; 4 306 mV. |
+| T9-2 | Sur batterie, USB débranché : ne plus toucher. | Écran d'arrêt 60 s après la dernière action ; environ 3 min plus tard, un complet seul, sans son, puis la carte se rééteint. | OK le 12/12/2026 (version 018dc4b, durées réduites) : écran d'arrêt puis complet seul 3 min après, sans son ; journal : alarme armée (4 286 mV), réveil par l'alarme et complet fait, alarme réarmée. |
+| T9-3 | Bouton marche, puis ouvrir la console. | Rallumage à `00:00` ; journal : « alarme armée », « réveil par l'alarme, complet fait », « alarme armée », sans anomalie. | OK le 12/12/2026 : rallumage à `00:00`, séquence attendue au journal, 4 296 mV. Une « alarme manquée » plus ancienne (carte à l'arrêt sur USB avant T9-1) est le cas connu de S8-6, pas un défaut. |
 
 ## Ce que les résultats changent
 
