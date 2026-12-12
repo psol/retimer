@@ -683,9 +683,9 @@ l'ESP32 et ne passent jamais par la BM8563.
 **Composants.** `rtc_alarm` (registres de la BM8563, bus I²C injecté, sans
 matériel, testé avec une BM8563 simulée ; `coreink/rtc_bus_i2c.c` parle au
 bus), `refresh_log` (journal et motif, sans matériel ;
-`coreink/refresh_store_nvs.c` les garde en NVS), `boot_cause` (cause
-`BOOT_RTC_REFRESH`), `main` (`arm_refresh` à l'extinction, `silent_refresh`
-au réveil par l'alarme).
+`coreink/refresh_store_nvs.c` les garde en NVS ; `refresh_sequence.c`
+enchaîne les séquences ci-dessous), `boot_cause` (cause `BOOT_RTC_REFRESH`),
+`main` (appels, dessin et complet de l'écran d'arrêt dans `silent_refresh`).
 
 **Registres de la BM8563** (adresse 0x51, I²C sur GPIO 21 et 22 ; famille
 PCF8563, confirmé par F1, F2 et G) :
@@ -719,7 +719,7 @@ tard).
   marche relâché, et s'il s'agit d'un **démarrage à froid** (une sortie de
   veille profonde, donc sur USB, n'en est jamais un). Le bouton marche tenu a
   la priorité : démarrage normal.
-- **Démarrage normal** : désarmer (`rtc_alarm_disarm` : les quatre champs
+- **Démarrage normal** (`refresh_on_normal_boot`) : désarmer (`rtc_alarm_disarm` : les quatre champs
   d'alarme à AE, AIE à 0, AF effacé, puis relecture d'AF et du GPIO 19, trois
   essais), effacer le motif, écrire le journal complet sur la console. Un AF
   levé qui n'a pas servi est noté : « alarme sans motif » (reste d'un
@@ -727,7 +727,7 @@ tard).
   (carte sur USB à l'échéance, ou bouton marche tenu). Écrire les registres
   d'alarme à chaque démarrage, au lieu de supposer leur état, règle aussi
   le drapeau levé constaté au premier démarrage après un flashage (F1).
-- **Extinction** (`arm_refresh`, juste avant `power_off`) : si la batterie
+- **Extinction** (`refresh_on_power_off`, juste avant `power_off`) : si la batterie
   dépasse `CST_BATTERY_10_MV` (3 750 mV, EINK.md, section 11), armer
   (`rtc_alarm_arm` : champs d'alarme, AIE à 1 et AF à 0, puis relecture des
   champs, d'AF et du GPIO 19, trois essais), écrire le motif et une entrée
@@ -739,14 +739,16 @@ tard).
 - **Réveil par l'alarme** (`silent_refresh`, appelé tôt dans `app_main`) :
   n'initialise ni le buzzer, ni la LED, ni la saisie, ni la machine à états.
   Il lit la batterie ; au-dessus du seuil, il dessine l'écran d'arrêt et
-  l'affiche en **complet**, puis met l'écran en veille ; il note « complet
-  fait » (ou « batterie faible »), réarme comme à l'extinction, puis
-  `power_off`. Une erreur de l'écran n'empêche pas la réextinction : un
+  l'affiche en **complet**, puis met l'écran en veille ; `refresh_after_wake`
+  note « complet fait » (ou « batterie faible ») et réarme comme à
+  l'extinction ; puis `power_off`. Une erreur de l'écran n'empêche pas la réextinction : un
   rafraîchissement raté ne doit pas laisser la carte allumée.
 - **Heure invalide** (VL levé : batterie retirée ou vidée) : `rtc_alarm_arm`
   règle une heure arbitraire avant d'armer, puisque seule compte l'heure
   relative, et l'entrée de journal porte « heure réglée ». La variante
-  prudente (ne pas armer et laisser l'écran vieillir) n'a pas été retenue.
+  prudente (ne pas armer et laisser l'écran vieillir) n'est pas retenue
+  (Benoît, 12 décembre 2026). Si VL reste levé malgré le réglage, l'alarme
+  n'est pas armée (armement impossible, noté).
 - **Durée du réveil** : au journal de l'essai F1 (160 MHz), l'écran est
   initialisé environ 0,45 s après le début de `app_main` et le complet se
   termine vers 1,4 s : environ 2 s au total, bootloader compris. Coût estimé
@@ -782,13 +784,15 @@ tard).
 **Tests.** Sur l'hôte : la BM8563 simulée reproduit F1 (INT à 0 et AF levé à
 l'échéance), F2 (drapeau levé et AIE à 1 : la carte reste alimentée) et G ;
 les tests couvrent la cause du démarrage, l'heure de l'alarme, l'armement et
-le désarmement avec relecture (échecs d'écriture compris), l'heure invalide,
-le seuil de batterie et le tampon circulaire. Le délai de 24 h lui-même ne se
+le désarmement avec relecture (échecs d'écriture, drapeau qui ne s'efface
+pas), l'heure invalide, le seuil de batterie, le tampon circulaire et les
+trois séquences (`test_refresh_sequence.c` : extinction, démarrage normal,
+deux réveils de suite par l'alarme). Le délai de 24 h lui-même ne se
 teste pas tel quel (PLAN.md) : sur la carte, période réduite à 3 min (essais
 S8). Les 24 h réelles sont observées par le journal après quelques jours
-d'usage en cuisine (décision de Benoît, 12 décembre 2026). La séquence de
-`main` (`arm_refresh`, `silent_refresh`) n'a pas de test sur l'hôte : elle
-enchaîne des fonctions testées, et elle est couverte par les essais S8.
+d'usage en cuisine (décision de Benoît, 12 décembre 2026). Seuls le dessin
+et l'envoi de l'écran d'arrêt dans `silent_refresh` restent dans `main`,
+vérifiés par les essais S8.
 
 **Pourquoi effacer le drapeau à chaque démarrage** (rappel du 5 décembre
 2026). Tant que AF est levé, INT reste à 0 : (1) la carte ne peut pas se

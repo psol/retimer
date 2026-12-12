@@ -64,6 +64,14 @@ touche au matériel.
   `ctest`), puis les PNG de `docs/ecrans/` avec `python3 tools/screens.py`
   (Pillow requis). Les deux jeux d'images vont dans la même pull request,
   pour que Benoît relise les écrans sans carte.
+- **Couverture** : mesurée à la demande, pas en CI, avec gcovr (`pip install
+  gcovr`) : `cmake -S test/host -B /tmp/cov -DRETIMER_SANITIZERS=OFF
+  -DCMAKE_C_FLAGS=--coverage -DCMAKE_EXE_LINKER_FLAGS=--coverage`, puis
+  `cmake --build /tmp/cov`, `ctest --test-dir /tmp/cov` et `gcovr -r .
+  /tmp/cov --filter components/`. Les lignes non couvertes sont des gardes
+  défensives, ou du code que les constantes actuelles désactivent : motif
+  d'alerte clignotant (CST-06, période 0) et éclat de la LED (INK-40). Ce que
+  `main` et les pilotes font encore se vérifie sur la carte.
 - **Qualité** : avertissements traités comme des erreurs (`-Wall -Wextra
   -Werror`), et AddressSanitizer et UndefinedBehaviorSanitizer activés sur
   l'hôte pour détecter les débordements et calculs indéfinis.

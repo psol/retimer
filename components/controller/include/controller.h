@@ -128,4 +128,23 @@ void controller_shown(controller_t *c, int64_t shown_ms);
 int64_t controller_next_wakeup(const controller_t *c, const ktimer_t *m,
                                int64_t input_wakeup);
 
+/* Comment attendre le prochain réveil (controller_wait). */
+typedef enum {
+    WAIT_AWAKE, /* réveil trop proche : attendre éveillé */
+    WAIT_LIGHT_SLEEP, /* veille légère : toutes les commandes réveillent */
+    WAIT_DEEP_SLEEP,  /* veille profonde : écran figé, mémoire RTC seule */
+} controller_wait_t;
+
+/*
+ * Choisit l'attente jusqu'à `wakeup` (controller_next_wakeup) : éveillé si
+ * le réveil tombe dans moins de CST_MIN_SLEEP_MS (ou est déjà passé) ;
+ * sinon veille profonde en VEILLE seulement (INK-68, MAT-12 : l'écran garde
+ * la lune sans consommer, la minuterie de l'ESP32 réveille pour l'arrêt,
+ * ETA-29), veille légère dans tous les autres états, pour que toutes les
+ * commandes réveillent (P, molette bas et appui compris, docs/coreink.md,
+ * section 4). À l'arrêt (ÉTEINT), `main` éteint la carte avant d'attendre.
+ */
+controller_wait_t controller_wait(ktimer_state_t state, int64_t now,
+                                  int64_t wakeup);
+
 #endif /* CONTROLLER_H */

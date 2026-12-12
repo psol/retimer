@@ -150,3 +150,12 @@ int64_t controller_next_wakeup(const controller_t *c, const ktimer_t *m,
     int64_t wakeup = ktimer_next_wakeup(m, c->shown_ms);
     return input_wakeup < wakeup ? input_wakeup : wakeup;
 }
+
+controller_wait_t controller_wait(ktimer_state_t state, int64_t now,
+                                  int64_t wakeup)
+{
+    if (wakeup - now < CST_MIN_SLEEP_MS) {
+        return WAIT_AWAKE;
+    }
+    return state == STATE_SLEEP ? WAIT_DEEP_SLEEP : WAIT_LIGHT_SLEEP;
+}
