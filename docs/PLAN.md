@@ -199,7 +199,7 @@ presque entièrement sur l'hôte ; 5 à 8 demandent la carte ; 9 met CLAUDE.md
     réduite en essai) ; débranchement de l'USB pendant l'extinction (cas limite
     jamais essayé, `docs/coreink.md`, section 4).
 
-- [ ] **8. Rafraîchissement complet toutes les 24 h** (INK-22, INK-23).
+- [x] **8. Rafraîchissement complet toutes les 24 h** (INK-22, INK-23).
   Reportée le 2 décembre 2026 jusqu'à la logique d'extinction (étape 7) ; la
   mise en œuvre est décrite dans `docs/coreink.md`, section 4 (« Mise en
   œuvre future du complet de 24 h »), avec l'effacement du drapeau à chaque
