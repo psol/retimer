@@ -61,9 +61,6 @@ NOT_ON_HOST = {
 
 # Exigences pas encore implémentées, avec l'étape qui les attend (docs/PLAN.md).
 SPEC_NOT_YET = {
-    "ETA-23": "étape 7 (extinction automatique)",
-    "ETA-29": "étape 7 (extinction automatique)",
-    "ETA-30": "étape 7 (extinction automatique)",
 }
 
 # ---- Exceptions de docs/EINK.md ------------------------------------------
@@ -85,7 +82,6 @@ INK_BOARD_ONLY = {
 INK_NOT_YET = {
     "INK-22": "étape 8 (complet toutes les 24 h)",
     "INK-23": "étape 8 (journal des rafraîchissements de 24 h)",
-    "INK-69": "étape 7 (écran d'arrêt)",
 }
 
 PREFIXES = "GEN|CMD|PLG|REG|DEM|ECH|MOD|ACQ|ETA|ERR|HP"

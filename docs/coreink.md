@@ -49,7 +49,7 @@ Sources en fin de fiche.
   détaillée de la mise en œuvre future (section 4, « Mise en œuvre future du
   complet de 24 h »).
 - 06/12/2026 : machine à états des écrans (EINK.md, section 14) : extinction
-  automatique après 30 min de Veille, plus d'extinction manuelle, premier
+  automatique après 30 min d'inactivité (Veille comprise), plus d'extinction manuelle, premier
   appui au réveil qui réveille seulement, dernier programme en NVS (bouton
   GPIO 5) ; on reste sur le CoreInk (CLAUDE.md) ; correction de la piste du
   réveil par INT sur USB (GPIO 19 n'est pas un GPIO RTC).
@@ -391,8 +391,8 @@ Stratégie retenue (`power`) :
 - en **Décompte** et en **Dépassement** (alertes possibles, tous les boutons
   doivent agir aussitôt) : veille légère entre deux réveils programmés ;
 - en **Veille** (aucun décompte) : veille profonde, réveil par la molette haut
-  ou le bouton du rappel, et par la minuterie de l'ESP32 au bout de 30 min
-  (CST-12 de SPEC.md) pour l'extinction ; l'état tient dans la mémoire RTC ;
+  ou le bouton du rappel, et par la minuterie de l'ESP32 à l'instant de l'arrêt
+  (30 min après la dernière action, CST-12 de SPEC.md) pour l'extinction ; l'état tient dans la mémoire RTC ;
 - l'**extinction** (après la Veille, EINK.md, INK-71) finit par une veille
   profonde (section 3, « À retenir pour l'extinction ») ; le réveil
   quotidien par la BM8563 depuis l'extinction (complet de 24 h, INK-22) est
@@ -562,16 +562,16 @@ daté par la BM8563, gardé en flash (NVS) par l'application d'essai.
 ### Extinction automatique en Veille (décidée le 6 décembre 2026)
 
 Idée de Benoît (24 novembre 2026), affinée le 2 décembre 2026, décidée avec la
-machine à états le 6 décembre 2026 (SPEC.md, ETA-29 et CST-12 : 30 min ;
+machine à états le 6 décembre 2026 (SPEC.md, ETA-29 et CST-12 : 30 min d'inactivité depuis la dernière action ;
 EINK.md, section 14). Une minuterie de cuisine sert une fois par jour, voire
 une fois tous les deux jours.
 
-- **Logique retenue** : en dehors d'un décompte, 30 min de Veille (CST-12, à
-  revoir à l'usage), puis extinction ; la minuterie reste prête tant qu'on
+- **Logique retenue** : en dehors d'un décompte, 30 min d'inactivité (CST-12, Veille
+  comprise ; à revoir à l'usage), puis extinction ; la minuterie reste prête tant qu'on
   cuisine (lancer une cuisson, la finir, préparer la suite) et s'endort quand
   on ne l'utilise plus, jusqu'à la cuisson du lendemain ou du surlendemain.
-  À l'extinction, l'écran affiche l'écran d'arrêt (EINK.md, INK-69 : flèche
-  vers le bouton qui rallume et symbole de veille ; l'écran le garde sans
+  À l'extinction, l'écran affiche l'écran d'arrêt (EINK.md, INK-69 : symbole de
+  veille près du bouton qui rallume ; l'écran le garde sans
   alimentation) et la carte est coupée
   (GPIO 12 à 0, puis veille profonde : section 3, « À retenir pour
   l'extinction »), au lieu de la veille profonde sans limite d'aujourd'hui.
@@ -590,9 +590,33 @@ une fois tous les deux jours.
   toutes les 24 h (INK-22), par l'alarme de la BM8563 : voir la section
   suivante. Un rafraîchissement en Veille n'a pas de sens, puisqu'elle dure
   moins d'une heure.
-- **Décisions d'ergonomie** (6 décembre 2026) : 30 min de Veille (CST-12) ;
+- **Décisions d'ergonomie** (6 décembre 2026) : 30 min d'inactivité depuis la dernière action (CST-12, qui englobe CST-02 ; décision du 12 décembre 2026) ;
   plus d'extinction manuelle (INK-71) ; seul le dernier programme survit à
   l'extinction (ERR-09).
+- **Mise en œuvre** (étape 7, 12 décembre 2026 ; non vérifiée sur la carte
+  avant les essais S7) :
+  - la Veille est un état de la machine, avec sa propre fin de délai
+    (CST-12, `limit_ms`) ; `ktimer_next_wakeup` le rend à `main`, qui le passe
+    à `power_sleep` : la veille profonde est réveillée par la minuterie de
+    l'ESP32 à cet instant, au lieu de dormir sans limite. L'instant est
+    CST-12 après la dernière action, ou après l'échéance de la globale
+    après un dépassement : CST-12 englobe le délai qui précède la Veille
+    (CST-02, CST-10), qui n'est que retranché à sa durée ;
+  - au réveil par la minuterie, `main` ne redessine pas (écran figé) tant que
+    la machine reste en Veille ; sinon la machine passe à ÉTEINT, `main`
+    dessine l'écran d'arrêt (complet : premier affichage après un réveil),
+    arrête le contrôleur d'écran puis appelle `power_off` ;
+  - la cause du démarrage est décidée avant la machine, dans le composant
+    sans matériel `boot_cause` : mise sous tension (ZÉRO), bouton (VEILLE ou
+    ÉTEINT : la machine reprend son état en mémoire RTC), minuterie. Sur
+    batterie, l'extinction coupe l'ESP32 : la mémoire RTC est perdue, le
+    bouton marche est un démarrage à froid, donc ZÉRO ; sur USB, la carte
+    dort avec la mémoire RTC, et le bouton marche (ext1) la réveille en
+    ÉTEINT : R ramène à ZÉRO sans régler (la machine ne tient que cette
+    ligne). Dans les deux cas, l'appui d'allumage est ignoré jusqu'à son
+    relâchement (`input_ignore_until_release`) ;
+  - un réveil de l'ESP32 par la minuterie quand la machine est déjà ÉTEINT
+    (réservé au rafraîchissement de 24 h, étape 8) rééteint la carte.
 
 ### Mémorisation du dernier programme (DEM-07)
 
@@ -806,7 +830,7 @@ connaître la cause du démarrage, puis on l'efface, quelle que soit la cause.
   réveiller aussi cette veille profonde par la minuterie de l'ESP32, une fois
   par 24 h, pour lire AF, l'effacer, réarmer et se rendormir. À vérifier.
 
-**Prérequis, dans l'ordre.** (1) La logique d'extinction (Veille de 30 min,
+**Prérequis, dans l'ordre.** (1) La logique d'extinction (Veille, arrêt 30 min après la dernière action,
 puis extinction complète) : sans elle, la Veille actuelle dure
 indéfiniment en veille profonde, où la BM8563 ne réveille pas l'ESP32. (2) Les
 écrans et transitions revus : faits le 6 décembre 2026 (EINK.md, section 14).

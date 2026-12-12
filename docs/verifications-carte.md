@@ -449,6 +449,28 @@ besoin : `idf.py erase-flash`, puis flasher).
 | S6-6 | Laisser la carte s'éteindre ou la débrancher (batterie et USB), la rallumer, puis P. | Le programme survit à l'extinction et à la coupure (ERR-09). | OK (12/12/2026) pour la veille profonde (2 min à zéro, réveil molette haut, P recharge le programme). Coupure complète d'alimentation non essayée (USB et batterie branchés) : le Reset de S6-5 couvre la relecture depuis la flash ; l'extinction réelle viendra à l'étape 7. |
 | S6-7 | En DÉMARRAGE (jauge visible, avant le départ), P ; puis P pendant le décompte (hors dépassement). | En DÉMARRAGE : le programme remplace les valeurs. En décompte : aucun effet. | OK (12/12/2026) : en DÉMARRAGE, P remplace 00:10 par 02:00 / 01:00 ; le second P pendant le décompte est sans effet (couvert aussi par les tests sur l'hôte). |
 
+## Étape 7 du plan (itération du 6 décembre 2026) : extinction automatique
+
+À observer : ETA-23, ETA-29, ETA-30, ETA-33, CST-12, INK-69, INK-71. Ne sont pas
+rejoués : la veille profonde et ses réveils par la molette haut et le bouton R
+(S5), le dernier programme (S6), l'extinction « sèche » par `power_off` (essais
+M7 et N1 à N4 de l'itération précédente, qui valent pour sa séquence). Flashage
+depuis une version poussée sur GitHub. Les durées sont réelles (2 min de ZÉRO,
+puis 28 min de VEILLE : l'arrêt vient 30 min après la dernière action, CST-12) ; une version d'essai à durées réduites ne se flashe pas
+sans l'accord de Benoît (consigne du 12 décembre 2026). Questions à poser
+avant chaque essai : l'écran d'arrêt est-il lisible de loin ? le symbole
+à droite, près du bouton marche, dit-il bien que ce bouton rallume ? l'écran garde-t-il l'image sans
+alimentation ?
+
+| N° | Manipulation | Résultat attendu | Résultat |
+|---|---|---|---|
+| S7-1 | **Cycle sur batterie** (USB débranché, allumé par le bouton marche). Régler 00:10 sans rappel, laisser sonner et ne pas acquitter ; poser les pointes du multimètre sur 3V3 / GND (vérifier environ 3,3 V allumée) ; ne plus toucher à rien. | Fin du décompte : sonnerie, cloche et chronomètre ; à 10 min `>10:00` et la lune (VEILLE, S7-5) ; **30 min après la fin du décompte** : un complet, écran d'arrêt (`00:00`, symbole de veille à droite, pas de batterie), net et lisible de loin, LED éteinte ; **3V3 à 0 V** (coupure complète, ETA-23). | À faire (le 0 V du 12/12/2026 était mesuré aux mauvaises bornes : sans valeur). |
+| S7-2 | Depuis S7-1 (carte éteinte) : bouton marche, appui bref. | Démarrage à froid : passage par le noir, `00:00` / `00:00` ; 3V3 revient à 3,3 V ; rien de réglé (ETA-30). | OK (12/12/2026) : rallumage normal, rien de réglé (carte rallumée une première fois après un arrêt non mesuré). |
+| S7-3 | Dans la foulée de S7-2 (ou de S7-1) : bouton marche **tenu 3 s**, carte éteinte ; puis P (bouton au-dessus de l'écran). | La carte s'allume à `00:00` sans s'éteindre pendant le maintien, rien ne se règle (INK-71). P recharge le programme 00:10 : il a survécu à l'extinction complète (ERR-09, DEM-07). | À faire, avec S7-1 (fusion des anciens S7-3 et S7-8). |
+| S7-4 | Réveil de la VEILLE avant l'arrêt, ZÉRO : repoussé de 30 min (ETA-33, cas e) ; commande sans effet en ZÉRO (ETA-33, S7-9). | Couverts par des tests sur l'hôte (`test_ETA_33_*`) ; pas d'essai sur la carte (aucun mécanisme matériel nouveau). | Retiré le 12/12/2026 (Benoît : trop long, fusion des essais proches). |
+| S7-6 | Sur USB (câble branché), laisser le cycle d'arrêt (30 min depuis le dernier geste), avec le journal lu par le Mac. | L'écran d'arrêt s'affiche, journal « arrêt » ; la carte ne peut pas être coupée : elle dort. Le bouton marche la rallume à ZÉRO, sans rien régler. | À faire. |
+| S7-7 | Carte éteinte après S7-1 (sur batterie), brancher puis débrancher l'USB. (Cas limite jamais essayé, coreink.md, section 4.) | À noter : la carte reste éteinte ou redémarre à ZÉRO ; dans les deux cas, le bouton marche la rallume à ZÉRO. | À faire, à la fin de S7-1. |
+
 ## Ce que les résultats changent
 
 | Si… | Alors… |

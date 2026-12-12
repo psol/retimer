@@ -360,7 +360,7 @@ static void test_INK_68_wake_button_returns_to_zero_after_rtc_copy(void)
         controller_init(&c);
 
         controller_result_t r;
-        TEST_ASSERT_TRUE(controller_wake(&c, &m, buttons[i], T0 + M(30), &r));
+        TEST_ASSERT_TRUE(controller_wake(&c, &m, buttons[i], T0 + M(20), &r));
         TEST_ASSERT_EQUAL(STATE_SLEEP, r.before);
         TEST_ASSERT_EQUAL(STATE_ZERO, r.after);
         TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
