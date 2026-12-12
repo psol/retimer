@@ -5,6 +5,10 @@
 
 boot_cause_t boot_decide(const boot_info_t *info)
 {
+    if (!info->woke_from_deep_sleep && info->alarm_flag &&
+        info->off_for_refresh && !info->power_button_held) {
+        return BOOT_RTC_REFRESH; /* INK-22 */
+    }
     if (!info->woke_from_deep_sleep || !info->state_valid) {
         return BOOT_POWER_ON; /* ERR-08, ERR-09 */
     }

@@ -33,6 +33,9 @@ uint32_t power_wake_button(void);
 /* Vrai si la minuterie de l'ESP32 a réveillé la carte de la veille profonde. */
 bool power_woke_by_timer(void);
 
+/* Vrai si le bouton marche est enfoncé (démarrage : priorité sur l'alarme). */
+bool power_button_held(void);
+
 /* Horloge monotone en millisecondes, qui continue pendant la veille. */
 int64_t power_now_ms(void);
 

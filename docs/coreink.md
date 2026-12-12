@@ -396,7 +396,7 @@ Stratégie retenue (`power`) :
 - l'**extinction** (après la Veille, EINK.md, INK-71) finit par une veille
   profonde (section 3, « À retenir pour l'extinction ») ; le réveil
   quotidien par la BM8563 depuis l'extinction (complet de 24 h, INK-22) est
-  décrit plus bas (« Mise en œuvre future du complet de 24 h ») ; sa
+  décrit plus bas (« Mise en œuvre du complet de 24 h ») ; sa
   faisabilité est vérifiée (essai F1).
 
 Si la veille légère consomme trop pendant les décomptes, deux pistes : lire le
@@ -630,9 +630,36 @@ une fois tous les deux jours.
   écritures par jour, NVS répartit les écritures sur ses pages).
 - Lecture au démarrage, à froid comme au réveil.
 
-### Mise en œuvre future du complet de 24 h (INK-22) : décrite, non implémentée
+### Mise en œuvre du complet de 24 h (INK-22, INK-23) : étape 8, 12 décembre 2026
 
-**Décision (Benoît, 2 décembre 2026).** On n'implémente pas maintenant. Les
+**Écarts de la mise en œuvre (étape 8, 12 décembre 2026 ; essais S8 à faire
+sur la carte).**
+
+- Composants : `rtc_alarm` (registres de la BM8563, bus I²C injecté, sans
+  matériel, testé avec une BM8563 simulée ; `coreink/rtc_bus_i2c.c` parle au
+  bus), `refresh_log` (journal, sans matériel ; `coreink/refresh_store_nvs.c`
+  garde le journal et le motif en NVS), `boot_cause` (cause `BOOT_RTC_REFRESH`),
+  `main` (`silent_refresh`, `arm_refresh`).
+- Heure de l'alarme : **24 h moins une minute** après l'armement (la minute
+  précédente), jamais la minute même, pour éviter le cas limite « aussitôt ou
+  24 h plus tard » ci-dessous. Pour l'essai, `CST_REFRESH_PERIOD_MIN` se
+  réduit à la compilation (`-DCST_REFRESH_PERIOD_MIN=3`) : alarme à `heure + 3 min`.
+- Journal : **un seul blob NVS** de 50 entrées de 16 octets (espace
+  « refresh », clé `log`), au lieu des clés `r00` à `r49` ; le motif est la
+  clé `motive`. Date de la BM8563 (année à secondes). À l'extinction,
+  `arm_refresh` écrit une entrée « armée » ; au réveil par l'alarme, « complet
+  fait » puis « armée » : deux à trois entrées par jour.
+- Cause du démarrage : AF levé, motif présent, bouton marche relâché, et
+  **démarrage à froid** (une sortie de veille profonde, donc sur USB, n'est
+  jamais un rafraîchissement). Le journal complet est écrit sur la console à
+  chaque démarrage normal.
+- Limites : sur USB, rien ne réveille la carte (INK-22 ne s'y applique pas) ;
+  un rebranchement de l'USB pendant que AF est levé (carte éteinte, motif
+  présent) démarre à froid un rafraîchissement silencieux, puis la carte se
+  rééteint : le bouton marche la rallume. Le réveil de 24 h sur USB par la
+  minuterie de l'ESP32 reste une piste, non réalisée.
+
+**Décision (Benoît, 2 décembre 2026).** On n'implémentait pas encore. Les
 essais F1, F2 et G montrent que c'est faisable, ce qui nourrit la réflexion sur
 l'endormissement (Veille puis extinction, voir ci-dessous). Le complet de 24 h est
 à réaliser **après** la mise en place d'une logique d'extinction. Cette section

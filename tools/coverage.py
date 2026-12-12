@@ -80,8 +80,6 @@ INK_BOARD_ONLY = {
 
 # Besoins pas encore implémentés, avec ce qui les attend (docs/PLAN.md).
 INK_NOT_YET = {
-    "INK-22": "étape 8 (complet toutes les 24 h)",
-    "INK-23": "étape 8 (journal des rafraîchissements de 24 h)",
 }
 
 PREFIXES = "GEN|CMD|PLG|REG|DEM|ECH|MOD|ACQ|ETA|ERR|HP"

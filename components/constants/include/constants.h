@@ -193,4 +193,17 @@ extern const size_t CST_END_RING_NOTE_COUNT;
  */
 #define CST_BATTERY_HYSTERESIS_MV 40
 
+/* ---- Complet toutes les 24 h (INK-22, INK-23) ---------------------------- */
+
+/*
+ * Période du réveil par l'alarme de la BM8563, carte éteinte (INK-22). Une
+ * version d'essai la réduit à quelques minutes à la compilation
+ * (-DCST_REFRESH_PERIOD_MIN=3) ; la valeur par défaut est celle du besoin.
+ */
+#ifndef CST_REFRESH_PERIOD_MIN
+#define CST_REFRESH_PERIOD_MIN (24 * 60)
+#endif
+/* INK-23 : nombre d'entrées gardées du journal des rafraîchissements. */
+#define CST_REFRESH_LOG_ENTRIES 50
+
 #endif /* CONSTANTS_H */

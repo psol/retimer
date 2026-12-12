@@ -40,7 +40,7 @@ set(LOGIC_INCLUDES "")
 # eink_display : seul eink_refresh.c est à la racine du composant, le pilote
 # est dans coreink/ (même découpage que input).
 foreach(component constants adjust kitchen_timer input render controller boot_cause
-        eink_display)
+        eink_display rtc_alarm refresh_log)
   file(GLOB _sources ${COMPONENTS}/${component}/*.c)
   list(APPEND LOGIC_SOURCES ${_sources})
   list(APPEND LOGIC_INCLUDES ${COMPONENTS}/${component}/include)
