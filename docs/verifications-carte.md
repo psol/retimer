@@ -392,6 +392,7 @@ dépassement ni de lune) sont ceux des étapes 4 à 6.
 | S3-6 | Décompte en cours sous 2 min, appuyer sur la molette haut. | La valeur se règle tout de suite, le temps cesse de s'écouler ; la jauge au relâchement, puis le décompte reprend de la valeur réglée. | |
 | S3-7 | Décompte à plus de 20 min, un cran de molette. | Les secondes apparaissent (15 s après le relâchement), sans régler ni suspendre ; un second appui règle. | |
 | S3-8 | Rappel sonnant (alerte), un cran de molette (globale en niveau partiel), puis A. | Les secondes apparaissent, l'alerte reste ; A l'acquitte. | |
+| S3-9 | Depuis ZÉRO, plusieurs chiquenaudes rapides sur la molette (haut puis bas). | La valeur change sans que la barre reste affichée ; une seconde après la dernière, la barre apparaît vide, puis monte d'un cran par seconde ; le décompte part 4 s après le relâchement. | |
 
 ## Ce que les résultats changent
 

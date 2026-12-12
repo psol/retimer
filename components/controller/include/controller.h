@@ -29,6 +29,7 @@ typedef struct {
     int64_t shown_ms;
     /* INK-62 : un réglage a eu lieu depuis la dernière image dessinée. */
     bool set_since_shown;
+    bool gauge_lag; /* jauge en retard d'une seconde (INK-62) */
 } controller_t;
 
 typedef struct {

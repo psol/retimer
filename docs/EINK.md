@@ -589,7 +589,7 @@ matériel aurait sa propre machine.*
   tenu (RÉGLAGE). Au relâchement, elle apparaît vide, puis gagne un cran par
   seconde (INK-33) jusqu'au départ ou à la reprise du décompte. Elle termine
   chaque réglage, y compris pendant un décompte, qui est alors suspendu
-  (DEM-06, MOD-05). Un appui plus bref qu'une mise à jour de l'écran (environ 0,3 s) est montré lui aussi : la nouvelle valeur est dessinée sans jauge, et la jauge revient avec son premier cran une seconde après le relâchement, sans dessin supplémentaire (essai du 12 décembre 2026). Remplace INK-35 et INK-37.
+  (DEM-06, MOD-05). Un appui plus bref qu'une mise à jour de l'écran (environ 0,3 s) remet lui aussi la jauge à zéro : la nouvelle valeur est dessinée sans jauge, qui apparaît vide une seconde après le relâchement puis suit son cours. Remplace INK-35 et INK-37.
 - **INK-63. Réglage lié.** Depuis ZÉRO (00:00 / 00:00), le bouton R suffit
   pour régler les deux minuteries : tant qu'on n'appuie que sur R, chaque
   appui monte le rappel d'un cran de la liste (section 10) et règle la

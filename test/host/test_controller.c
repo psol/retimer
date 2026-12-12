@@ -142,7 +142,8 @@ static void test_INK_73_second_gesture_after_reveal_adjusts(void)
 /*
  * INK-62 : appui et relâchement entiers pendant une mise à jour de l'écran,
  * traités ensemble : la valeur est dessinée sans jauge ; la jauge revient au
- * réveil prévu une seconde après le relâchement, avec son premier cran.
+ * réveil prévu une seconde après le relâchement, vide, puis monte d'un cran par
+ * seconde (retard d'une seconde, départ inchangé).
  * Sans le masque, l'image montrait la nouvelle valeur avec la jauge vide.
  */
 static void test_INK_62_quick_tap_draws_value_without_gauge(void)
@@ -160,6 +161,10 @@ static void test_INK_62_quick_tap_draws_value_without_gauge(void)
     look(T0 + S(1));
     controller_mask_gauge(&c, &view);
     TEST_ASSERT_TRUE(view.gauge_shown);
+    TEST_ASSERT_EQUAL_INT(0, view.gauge_filled); /* vide, un cran plus tard */
+    controller_shown(&c, T0 + S(1));
+    look(T0 + S(2));
+    controller_mask_gauge(&c, &view);
     TEST_ASSERT_EQUAL_INT(1, view.gauge_filled);
 }
 
@@ -167,10 +172,12 @@ static void test_INK_62_quick_tap_draws_value_without_gauge(void)
 static void test_INK_62_gauge_not_masked_without_adjustment(void)
 {
     press(EV_TOTAL_PLUS, 0, T0);
-    press(EV_RELEASED, 0, T0);
     look(T0);
-    controller_mask_gauge(&c, &view); /* image dessinée */
-    look(T0 + S(2));
+    controller_mask_gauge(&c, &view); /* image de l'appui */
+    press(EV_RELEASED, 0, T0 + 500);
+    look(T0 + 500);
+    controller_mask_gauge(&c, &view); /* image du relâchement */
+    look(T0 + 500 + S(2));
     controller_mask_gauge(&c, &view);
     TEST_ASSERT_TRUE(view.gauge_shown);
     TEST_ASSERT_EQUAL_INT(2, view.gauge_filled);

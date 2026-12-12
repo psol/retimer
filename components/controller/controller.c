@@ -7,6 +7,7 @@ void controller_init(controller_t *c)
 {
     c->shown_ms = 0;
     c->set_since_shown = false;
+    c->gauge_lag = false;
 }
 
 /* Action abstraite de la saisie → événement de la machine. */
@@ -37,6 +38,7 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
     r.after = m->state;
     if (r.after == STATE_SETTING || r.after == STATE_LINKED_SETTING) {
         c->set_since_shown = true;
+        c->gauge_lag = false;
     }
     return r;
 }
@@ -44,7 +46,13 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
 void controller_mask_gauge(controller_t *c, ktimer_view_t *view)
 {
     if (c->set_since_shown) {
+        /* INK-62 : réglage non montré (appui plus bref qu'une mise à jour) :
+         * la jauge n'est pas dessinée, elle reviendra vide une seconde plus
+         * tard puis suivra avec une seconde de retard. */
+        c->gauge_lag = view->gauge_shown;
         view->gauge_shown = false;
+    } else if (c->gauge_lag && view->gauge_shown && view->gauge_filled > 0) {
+        view->gauge_filled--;
     }
     c->set_since_shown = false;
 }
