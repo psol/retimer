@@ -123,6 +123,9 @@ static void show_screen(int64_t now)
         .polarity = DISPLAY_POLARITY,
     };
     render_draw(&image, &view, &options);
+    ESP_LOGI(TAG, "dessin état %d globale %lld ms jauge %d/%d", (int)view.state,
+             (long long)view.total_ms, view.gauge_shown ? view.gauge_filled : -1,
+             view.gauge_steps);
     /*
      * Complet au premier affichage (allumage, réveil de la veille profonde),
      * à la sortie de la Veille, aux alertes inversées et après
