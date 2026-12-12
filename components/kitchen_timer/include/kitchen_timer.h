@@ -34,6 +34,7 @@ typedef enum {
     STATE_REMINDER_PRECISE, /* RAPPEL PRÉCIS */
     STATE_OVERRUN,         /* DÉPASSEMENT : sonnerie de fin, chronomètre */
     STATE_SLEEP,           /* VEILLE : dernier affichage figé, lune (INK-68) */
+    STATE_OFF,             /* ÉTEINT : écran d'arrêt (INK-69), carte coupée */
     STATE_COUNT
 } ktimer_state_t;
 
@@ -104,6 +105,7 @@ typedef struct {
      * ZÉRO : fin du délai d'inactivité (CST-02).
      * DÉMARRAGE, DÉMARRAGE LIÉ : fin du délai de démarrage (CST-01).
      * DÉPASSEMENT : fin du délai du dépassement (CST-10).
+     * VEILLE : fin du délai avant l'arrêt (CST-12, ETA-29).
      */
     int64_t limit_ms;
     /* Démarrage : instant du relâchement (remplissage de la jauge). */
@@ -222,7 +224,7 @@ void ktimer_view(const ktimer_t *m, int64_t now,
  * Instant du prochain réveil nécessaire (GEN-05, INK-17) : échéance, délai,
  * cran de la jauge de démarrage (INK-36), changement du texte affiché ou du
  * niveau de l'une des deux minuteries, fin de la précision temporaire, phase
- * d'un motif. KTIMER_NEVER en Veille.
+ * d'un motif. En Veille, l'arrêt (CST-12) ; KTIMER_NEVER à l'arrêt.
  */
 int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now);
 

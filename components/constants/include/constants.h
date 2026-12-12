@@ -47,6 +47,19 @@
 #define CST_END_GIVE_UP_DELAY_MS (10 * MINUTE_MS)
 
 /*
+ * CST-12 : délai d'inactivité avant l'Arrêt (ETA-29, INK-71), compté depuis
+ * la dernière action, ou depuis l'échéance de la globale après un
+ * dépassement. Il englobe le délai qui précède la Veille : la Veille dure
+ * CST-12 moins CST-02 (28 min) depuis ZÉRO, CST-12 moins CST-10 (20 min)
+ * depuis un dépassement ; changer CST-02 ou CST-10 change la Veille, pas
+ * l'instant de l'arrêt. À revoir pour l'autonomie.
+ */
+#define CST_OFF_DELAY_MS (30 * MINUTE_MS)
+_Static_assert(CST_OFF_DELAY_MS > CST_INACTIVITY_DELAY_MS &&
+                   CST_OFF_DELAY_MS > CST_END_GIVE_UP_DELAY_MS,
+               "CST-12 doit dépasser CST-02 et CST-10 (ETA-29)");
+
+/*
  * INK-67 : niveaux du chronomètre de dépassement, sur le temps écoulé arrondi
  * à la seconde inférieure : précis sous le premier seuil, dizaine
  * (« 01:0- ») du premier seuil au second, minute (« 05:-- ») ensuite ; chaque

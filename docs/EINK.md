@@ -461,7 +461,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | liste du rappel | arrêt, 1, 2, 3, 5, 10, 15, 20, 30, 45, 60 min | section 10, PLG-02, INK-63 |
 | seuils du chronomètre de dépassement | précis sous 1 min, dizaine jusqu'à 5 min, minute jusqu'à 10 min, à essayer | INK-67 |
 | durée du chronomètre de dépassement | 10 min (CST-10 de SPEC.md) | INK-67 |
-| durée de la Veille avant l'arrêt | 30 min (CST-12 de SPEC.md) | INK-71 |
+| délai d'inactivité avant l'arrêt | 30 min depuis la dernière action (CST-12 de SPEC.md) ; Veille de 28 min après ZÉRO, de 20 min après un dépassement | INK-71 |
 | seuil de batterie sous lequel la RTC n'est plus réarmée | 3 750 mV (niveau « moins de 10 % ») | INK-22 |
 | `CST_DISPLAY_PARTIALS_BEFORE_FULL` | 300 | INK-20 |
 | période du complet à l'arrêt (réveil par la RTC, carte éteinte sur batterie) | 24 h | INK-22 |
@@ -531,7 +531,7 @@ Faites le 6 décembre 2026, avec la machine à états (section 14) :
 - **ECH-09**, **ETA-22**, **ETA-09**, **ETA-24** à **ETA-28**, **ACQ-10**,
   **ERR-10**, **CST-10** (chronomètre de dépassement à la place de l'état
   Terminé ; OUV-07 tranché) ;
-- **ETA-23**, **ETA-29**, **ETA-30**, **CST-12** (arrêt automatique) ;
+- **ETA-23**, **ETA-29**, **ETA-30**, **ETA-33**, **CST-12** (arrêt automatique) ;
 - **ETA-31**, **ETA-32** (modification et dernier programme dans les
   transitions) ;
 - **ERR-08** remplacé par **ERR-09** (le dernier programme survit à l'arrêt) ;
@@ -618,8 +618,8 @@ matériel aurait sa propre machine.*
 - **INK-66. Zone du rappel multifonction.** Sous la globale, la zone du rappel
   montre, selon l'état : le rappel (« RAPPEL » et son temps restant, INK-50) ;
   en DÉPASSEMENT, une **cloche** et le chronomètre (INK-67) ; en VEILLE, un
-  **croissant de lune** (INK-68) ; à l'arrêt, une
-  flèche vers le bouton marche et le symbole de veille (INK-69). La globale
+  **croissant de lune** (INK-68) ; à l'arrêt, le
+  symbole de veille (INK-69). La globale
   reste toujours en haut.
 - **INK-67. Dépassement.** À l'échéance de la globale, avec la sonnerie de
   fin (CST-05), tout l'écran passe en B/N (INK-41) : la globale affiche
@@ -643,11 +643,12 @@ matériel aurait sa propre machine.*
   molette haut et le bouton R réveillent la carte de la veille profonde ; la
   molette bas, l'appui sur la molette et P ne la réveillent pas
   (docs/coreink.md, section 4). L'icône de batterie reste figée à sa dernière
-  valeur : sur 30 min de veille, la charge ne change pas de façon visible.
+  valeur : sur 28 min de veille, la charge ne change pas de façon visible.
 - **INK-69. Écran d'arrêt.** À l'arrêt, en N/B : `00:00` dans la zone de la
-  globale, ni jauge ni batterie ; dans la zone du rappel, une flèche à hauteur
-  du bouton marche, qui pointe vers lui, avec le symbole IEC 60417-5009
-  (« Standby ») dans la flèche ou à côté. On retient 5009 plutôt que 5010
+  globale, ni jauge ni batterie ; dans la zone du rappel, le symbole
+  IEC 60417-5009 (« Standby ») à droite, comme les autres icônes de cette
+  zone, donc près du bouton marche : sans flèche, la place suffit à dire que
+  ce bouton rallume (décision de Benoît, 12 décembre 2026). On retient 5009 plutôt que 5010
   (marche et arrêt complet) : l'horloge reste alimentée et rallume la carte
   pour le complet de 24 h (INK-22), et le bouton ne sert qu'à rallumer. Le
   symbole ne change pas sur USB. Cet écran est celui que rafraîchit INK-22.
@@ -656,8 +657,8 @@ matériel aurait sa propre machine.*
   DÉCOMPTE, RAPPEL, RAPPEL PRÉCIS et DÉPASSEMENT (en B/N avec l'écran) ; figée en VEILLE (INK-68) ; absente à l'arrêt (INK-69).
 - **INK-71. Pas d'extinction manuelle.** Maintenir le bouton marche n'éteint
   plus la carte : en cuisine, une fois la cuisson finie, on sert le plat, on
-  n'éteint pas la minuterie. L'arrêt est automatique, après CST-12 en VEILLE
-  (ETA-29). Les durées de veille seront revues pour l'autonomie.
+  n'éteint pas la minuterie. L'arrêt est automatique, CST-12 après la dernière action
+  (ETA-29), donc 28 min de VEILLE après ZÉRO. Les durées de veille seront revues pour l'autonomie.
 - **INK-72. Dernier programme (P).** Le bouton au-dessus de l'écran recharge
   le dernier programme (DEM-07) en ZÉRO, en DÉMARRAGE et en DÉMARRAGE LIÉ
   avant tout départ, et en DÉPASSEMENT ; sans programme mémorisé, il ramène
@@ -735,7 +736,7 @@ stateDiagram-v2
     DEPASS --> REGLAGE : P
     DEPASS --> VEILLE : 10 min
     VEILLE --> ZERO : molette haut ou bouton R
-    VEILLE --> ETEINT : 30 min
+    VEILLE --> ETEINT : 30 min après la dernière action
 ```
 
 ### États
@@ -770,8 +771,8 @@ leurs transitions diffèrent (bouton R, sortie par G±, P ou le départ).
 | ZÉRO | G+ | Règle la globale | RÉGLAGE |
 | ZÉRO | R | Seule entrée du réglage lié : rappel 1:00, globale 2:00 (INK-63) | RÉGLAGE LIÉ |
 | ZÉRO | P | Charge le dernier programme; sans programme mémorisé, `00:00` / `00:00` (INK-72) | RÉGLAGE |
-| ZÉRO | G+ ou G−, répétition de la molette tenue (l'appui qui a ramené à ZÉRO, ETA-27) | Aucun effet | ZÉRO |
-| ZÉRO | G−, A | Aucun effet | ZÉRO |
+| ZÉRO | G+ ou G−, répétition de la molette tenue (l'appui qui a ramené à ZÉRO, ETA-27) | Aucun effet, sauf le délai d'inactivité, relancé (ETA-33) | ZÉRO |
+| ZÉRO | G−, A | Aucun effet, sauf le délai d'inactivité, relancé (ETA-33) | ZÉRO |
 | ZÉRO | 2 min sans action (CST-02) | — | VEILLE |
 | RÉGLAGE | Répétition (molette tenue) | Règle | RÉGLAGE |
 | RÉGLAGE | R | Règle le rappel, règle normale (INK-64) ; jamais de réglage lié (INK-63) | RÉGLAGE |
@@ -803,7 +804,7 @@ leurs transitions diffèrent (bouton R, sortie par G±, P ou le départ).
 | DÉPASSEMENT | P | Arrête le chronomètre, charge le dernier programme; sans programme mémorisé, `00:00` / `00:00` (INK-72) | RÉGLAGE |
 | DÉPASSEMENT | 10 min (CST-10) | Affiche `>10:00` | VEILLE |
 | VEILLE | Molette haut ou bouton R | Réveille seulement (INK-68) | ZÉRO |
-| VEILLE | 30 min (CST-12) | Écran d'arrêt ; RTC armée pour 24 h si la batterie est au-dessus du seuil (section 11) | ÉTEINT |
+| VEILLE | 30 min après la dernière action (CST-12) | Écran d'arrêt ; RTC armée pour 24 h si la batterie est au-dessus du seuil (section 11) | ÉTEINT |
 | Tout état | A hors RAPPEL, RAPPEL PRÉCIS et DÉPASSEMENT | Aucun effet (ACQ-05) | — |
 | Tout état | P hors des cas ci-dessus | Aucun effet | — |
 | Tout état allumé | Bouton marche maintenu | Aucun effet (INK-71) | — |

@@ -12,6 +12,7 @@
 #include <stdio.h>
 #include <string.h>
 
+#include "boot_cause.h"
 #include "constants.h"
 #include "controller.h"
 #include "eink_display.h"
@@ -188,8 +189,19 @@ void app_main(void)
 {
     power_init(); /* maintenir l'alimentation avant tout */
 
-    bool resumed = power_woke_from_deep_sleep() &&
-                   rtc.signature == SIGNATURE;
+    /*
+     * Cause du démarrage, décidée avant la machine (boot_cause) : mise sous
+     * tension (ZÉRO), bouton, ou minuterie de l'ESP32 (CST-12).
+     */
+    boot_info_t boot = {
+        .woke_from_deep_sleep = power_woke_from_deep_sleep(),
+        .state_valid = rtc.signature == SIGNATURE,
+        .saved_state = rtc.timer.state,
+        .wake_button = power_wake_button(),
+        .wake_timer = power_woke_by_timer(),
+    };
+    boot_cause_t cause = boot_decide(&boot);
+    bool resumed = cause != BOOT_POWER_ON;
     program_store = program_store_nvs_init();
     if (!resumed) {
         /* ERR-08, ERR-09 : allumage ou coupure, on repart de ZÉRO. */
@@ -200,7 +212,8 @@ void app_main(void)
         controller_load_program(&rtc.timer, program_store);
         ESP_LOGI(TAG, "Retimer : allumage");
     } else {
-        ESP_LOGI(TAG, "Retimer : réveil de veille profonde");
+        ESP_LOGI(TAG, "Retimer : réveil de veille profonde (%s)",
+                 cause == BOOT_BUTTON ? "bouton" : "minuterie");
     }
 
     controller_init(&controller);
@@ -216,13 +229,14 @@ void app_main(void)
 
     input_event_t events[8];
     size_t n = 0;
-    if (resumed) {
+    if (cause == BOOT_BUTTON) {
         /*
-         * INK-68 : le bouton qui a réveillé la carte réveille seulement. La
+         * INK-68, ETA-30 : le bouton qui a réveillé la carte réveille seulement. La
          * machine passe de VEILLE à ZÉRO, et l'appui, encore tenu, est
-         * ignoré jusqu'à son relâchement : le geste suivant agit.
+         * ignoré jusqu'à son relâchement : le geste suivant agit. De même
+         * à l'Arrêt : le bouton marche rallume la carte sans rien régler.
          */
-        uint32_t button = power_wake_button();
+        uint32_t button = boot.wake_button;
         controller_result_t woke;
         if (controller_wake(&controller, &rtc.timer, button,
                             power_now_ms(), &woke)) {
@@ -256,10 +270,28 @@ void app_main(void)
         controller_save_program(&rtc.timer, due, program_store); /* DEM-07 */
         signals |= due;
 
-        measure_battery(now);
-        show_screen(now);
-        controller_shown(&controller, now);
-        ring(signals);
+        if (cause == BOOT_TIMER && rtc.timer.state == STATE_SLEEP) {
+            /*
+             * Réveil de la Veille avant l'arrêt (réveil un peu tôt) : l'écran
+             * est figé (INK-68), il n'y a rien à redessiner, ni à mesurer.
+             */
+            controller_shown(&controller, now);
+        } else {
+            measure_battery(now);
+            show_screen(now);
+            controller_shown(&controller, now);
+            ring(signals);
+        }
+
+        if (rtc.timer.state == STATE_OFF) {
+            /*
+             * ETA-23, INK-69 : l'écran d'arrêt est affiché ; la carte
+             * s'éteint, ou dort sur USB, jusqu'au bouton marche (ETA-30).
+             */
+            ESP_LOGI(TAG, "arrêt");
+            eink_sleep();
+            power_off(); /* ne revient pas */
+        }
 
         /* Tant qu'un bouton est tenu, on reste éveillé et on scrute. */
         if (input_pending()) {
@@ -279,10 +311,14 @@ void app_main(void)
         int64_t wakeup =
             controller_next_wakeup(&controller, &rtc.timer, input_wakeup);
 
-        if (rtc.timer.state == STATE_SLEEP) {
-            /* INK-68, MAT-12 : l'écran garde le dernier affichage, avec la lune, sans consommer. */
+        if (rtc.timer.state == STATE_SLEEP && wakeup - now >= MIN_SLEEP_WAIT_MS) {
+            /*
+             * INK-68, MAT-12 : l'écran garde le dernier affichage, avec la
+             * lune, sans consommer. La minuterie de l'ESP32 réveille la
+             * carte au bout de CST-12, pour l'arrêt (ETA-29).
+             */
             eink_sleep();
-            power_sleep(INT64_MAX, POWER_DEEP_SLEEP); /* ne revient pas */
+            power_sleep(wakeup, POWER_DEEP_SLEEP); /* ne revient pas */
         }
         if (wakeup - now < MIN_SLEEP_WAIT_MS) {
             int64_t delay = wakeup - now;

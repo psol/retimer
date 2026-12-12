@@ -864,7 +864,50 @@ static void test_INK_52_free_band_at_the_top(void)
     }
 }
 
-/* Écran d'extinction (bouton du rappel maintenu, docs/EINK.md, section 10). */
+static void check_formats(bool message_screen);
+
+/*
+ * INK-69, ETA-23 : écran d'arrêt : « 00:00 » dans la zone de la globale, ni
+ * jauge ni batterie ; dans la zone du rappel, le symbole de veille, à droite,
+ * près du bouton marche.
+ */
+static void test_ETA_23_INK_69_off_screen(void)
+{
+    options.battery = BATTERY_FULL;
+    m.state = STATE_OFF;
+    draw(T0);
+    TEST_ASSERT_EQUAL(STATE_OFF, view.state);
+    snapshot("19_off_screen");
+    check_formats(false);
+    /* INK-70 : pas d'icône de batterie à l'arrêt, même mesurée. */
+    TEST_ASSERT_EQUAL_DOUBLE(0.0, darkness(0, RENDER_BAND_HEIGHT - 1));
+    /* Pas d'alerte inversée. */
+    TEST_ASSERT_FALSE(render_is_inverted(&view));
+    /* Le symbole de veille est à droite, à hauteur de la zone du rappel (près
+     * du bouton marche) ; la moitié gauche de la zone est libre, sans flèche. */
+    int top = RENDER_SEPARATOR_Y + 2;
+    long right = 0, left = 0;
+    for (int y = top; y < RENDER_HEIGHT; y++) {
+        for (int x = 0; x < RENDER_WIDTH; x++) {
+            (x >= RENDER_WIDTH / 2 ? &right : &left)[0] +=
+                render_pixel(&image, x, y);
+        }
+    }
+    TEST_ASSERT_TRUE(right > 300);
+    TEST_ASSERT_EQUAL(0, left);
+    /* « 00:00 » : la zone de la globale est la même que celle de ZÉRO. */
+    render_image_t off = image;
+    m.state = STATE_ZERO;
+    draw(T0);
+    for (int y = RENDER_BAND_HEIGHT; y < RENDER_SEPARATOR_Y; y++) {
+        for (int x = 0; x < RENDER_WIDTH; x++) {
+            TEST_ASSERT_EQUAL(render_pixel(&image, x, y),
+                              render_pixel(&off, x, y));
+        }
+    }
+}
+
+/* Écran de message (applications de diagnostic) : deux lignes centrées. */
 static void test_power_off_screen(void)
 {
     render_message(&image, "RETIMER", "ÉTEINT", NULL);
@@ -987,6 +1030,7 @@ int main(void)
     RUN_TEST(test_CMD_08_INK_70_battery_frozen_in_sleep);
     RUN_TEST(test_CMD_08_INK_52_battery_in_every_state);
     RUN_TEST(test_PLG_01_24_h_fit_on_screen);
+    RUN_TEST(test_ETA_23_INK_69_off_screen);
     RUN_TEST(test_power_off_screen);
     RUN_TEST(test_INK_18_polarity_and_negative_are_bitwise_complements);
     RUN_TEST(test_INK_50_layout_without_total_label);

@@ -30,6 +30,9 @@ bool power_woke_from_deep_sleep(void);
  */
 uint32_t power_wake_button(void);
 
+/* Vrai si la minuterie de l'ESP32 a réveillé la carte de la veille profonde. */
+bool power_woke_by_timer(void);
+
 /* Horloge monotone en millisecondes, qui continue pendant la veille. */
 int64_t power_now_ms(void);
 
@@ -44,7 +47,7 @@ void power_sleep(int64_t wakeup_ms, power_mode_t mode);
 uint32_t power_battery_mv(void);
 
 /*
- * Extinction complète (GPIO 12 à 0), sortie série libérée, puis veille
+ * Extinction (ETA-23, INK-69) : GPIO 12 à 0, sortie série libérée, puis veille
  * profonde réveillée par le bouton marche. Ne rend pas la main. À appeler
  * bouton relâché. Sur USB, la carte reste alimentée et dort jusqu'à l'appui.
  */
