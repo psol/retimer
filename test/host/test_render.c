@@ -886,7 +886,7 @@ static void test_ETA_23_INK_69_off_screen(void)
     /* La flèche est à hauteur de la zone du rappel (le bouton marche) et ne
      * touche pas le bord de l'écran : une marge libre à droite. */
     int middle = RENDER_SEPARATOR_Y + 2 + (RENDER_HEIGHT - RENDER_SEPARATOR_Y - 2) / 2;
-    TEST_ASSERT_TRUE(render_pixel(&image, RENDER_WIDTH - 12, middle));
+    TEST_ASSERT_TRUE(render_pixel(&image, RENDER_WIDTH - 24, middle));
     for (int y = RENDER_SEPARATOR_Y + 2; y < RENDER_HEIGHT; y++) {
         for (int x = RENDER_WIDTH - 6; x < RENDER_WIDTH; x++) {
             TEST_ASSERT_FALSE(render_pixel(&image, x, y));
