@@ -487,6 +487,7 @@ dit-il ce qui s'est passé ?
 
 | N° | Manipulation | Résultat attendu | Résultat |
 |---|---|---|---|
+| S8-0 | **Avant tout**, application `rtc_alarm` (essai H, bouton marche) : armer l'alarme quotidienne sur la minute en cours, observer 3 min ; à faire deux fois, vers la seconde 05 puis vers la seconde 55 d'une minute. | Le journal dit si AF se lève aussitôt, à la minute suivante, ou jamais en 3 min (donc 24 h plus tard). Tranche si « 24 h moins une minute » (`rtc_alarm_target`) est nécessaire. | |
 | S8-1 | Allumer, laisser arriver l'arrêt (60 s avec la version d'essai), USB débranché, multimètre sur 3V3 / GND. | Écran d'arrêt ; 3V3 à 0 V. Au démarrage suivant, le journal contient « alarme armée ». | |
 | S8-2 | Attendre l'alarme (3 min après l'extinction). | La carte se rallume seule, **complet** de l'écran d'arrêt, sans son ni LED ; 3V3 revient à 0 V en moins de 5 s ; l'écran reste identique. | |
 | S8-3 | Relire le journal (bouton marche, ouvrir la console). | Entrées : armée, réveil par l'alarme (complet fait, batterie en mV), armée ; aucune anomalie. | |
