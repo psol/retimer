@@ -612,16 +612,16 @@ une fois tous les deux jours.
     après un dépassement : CST-12 englobe le délai qui précède la Veille
     (CST-02, CST-10), qui n'est que retranché à sa durée ;
   - au réveil par la minuterie, `main` ne redessine pas (écran figé) tant que
-    la machine reste en Veille ; sinon la machine passe à ÉTEINT, `main`
+    la machine reste en Veille ; sinon la machine passe à ARRÊT, `main`
     dessine l'écran d'arrêt (complet : premier affichage après un réveil),
     arrête le contrôleur d'écran puis appelle `power_off` ;
   - la cause du démarrage est décidée avant la machine, dans le composant
     sans matériel `boot_cause` : mise sous tension (ZÉRO), bouton (VEILLE ou
-    ÉTEINT : la machine reprend son état en mémoire RTC), minuterie. Sur
+    ARRÊT : la machine reprend son état en mémoire RTC), minuterie. Sur
     batterie, l'extinction coupe l'ESP32 : la mémoire RTC est perdue, le
     bouton marche est un démarrage à froid, donc ZÉRO ; sur USB, la carte
     dort avec la mémoire RTC, et le bouton marche (ext1) la réveille en
-    ÉTEINT : R ramène à ZÉRO sans régler (la machine ne tient que cette
+    ARRÊT : R ramène à ZÉRO sans régler (la machine ne tient que cette
     ligne). Dans les deux cas, l'appui d'allumage est ignoré jusqu'à son
     relâchement (`input_ignore_until_release`) ;
   - le rafraîchissement de 24 h ne passe pas par la machine : un réveil par

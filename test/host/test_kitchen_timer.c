@@ -1870,7 +1870,7 @@ static void test_ETA_30_ERR_09_off_keeps_only_last_program(void)
 
 /*
  * INK-71 : pas d'extinction manuelle ; seul l'arrêt automatique éteint. Un
- * bouton ne mène jamais à ÉTEINT hors du délai de la VEILLE.
+ * bouton ne mène jamais à ARRÊT hors du délai de la VEILLE.
  */
 static void test_INK_71_only_the_delay_leads_to_off(void)
 {

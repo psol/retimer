@@ -45,7 +45,7 @@ typedef struct {
 
 /*
  * Décide la cause. L'état en mémoire RTC n'est repris que s'il est celui
- * d'une veille profonde (VEILLE ou ÉTEINT) : sinon la mémoire est sans
+ * d'une veille profonde (VEILLE ou ARRÊT) : sinon la mémoire est sans
  * rapport avec ce réveil, et la carte repart de ZÉRO.
  */
 boot_cause_t boot_decide(const boot_info_t *info);

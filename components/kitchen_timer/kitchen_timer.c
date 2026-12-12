@@ -586,14 +586,14 @@ static const transition_t TABLE[] = {
      * veille profonde ; ce premier appui réveille seulement, sans rien régler
      * (INK-68). Les autres actions n'ont pas de ligne : la molette bas,
      * l'appui sur la molette et P ne réveillent pas la carte (coreink.md,
-     * section 4). Sans action pendant CST-12 : ÉTEINT (ETA-29).
+     * section 4). Sans action pendant CST-12 : ARRÊT (ETA-29).
      */
     {SLP, KEV_TOTAL_UP, NULL, fx_to_zero, Z},
     {SLP, KEV_REMINDER, NULL, fx_to_zero, Z},
     {SLP, KEV_LIMIT, NULL, fx_to_off, OFF},
 
     /*
-     * ÉTEINT : le bouton marche, qui est le bouton R, rallume la carte
+     * ARRÊT : le bouton marche, qui est le bouton R, rallume la carte
      * (ETA-30, INK-69) ; l'appui ne règle rien. Seul ce bouton réveille la
      * carte éteinte (power_off) ; les autres actions n'ont pas de ligne.
      */

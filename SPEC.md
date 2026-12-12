@@ -292,15 +292,23 @@ Par l'appui sur la molette :
 
 ## 9. États
 
+Six états décrivent la minuterie du point de vue de l'utilisateur. Sur le
+CoreInk, chacun est réalisé par un ou plusieurs états de la machine à états
+des écrans (docs/EINK.md, section 14), qui détaille geste par geste ce que
+font les commandes et ce que montre l'écran. La correspondance entre les deux
+est donnée au début de cette section 14, avec les mêmes noms (Veille et
+VEILLE, Arrêt et ARRÊT…), et ses transitions sont les seules de la
+minuterie (voir « Transitions » ci-dessous).
+
 | Id | État | Description | Microcontrôleur |
 |---|---|---|---|
 | ETA-01 | Veille | Aucun décompte en cours, aucune alerte. | Éteint ; réveillé par la molette vers le haut ou le bouton du rappel (docs/EINK.md, INK-68). |
-| ETA-02 | Réglage | Aucun décompte en cours, ou décompte suspendu (MOD-05) ; l'utilisateur agit sur les commandes. | Éveillé. |
-| ETA-03 | Démarrage imminent | Délai de démarrage en cours, l'affichage signale le démarrage imminent (DEM-02). | Éveillé. |
+| ETA-02 | Réglage | Aucun décompte en cours, ou décompte suspendu (MOD-05) : l'utilisateur agit sur les commandes, ou les minuteries sont à zéro et attendent un réglage. | Éveillé pendant l'action ; éteint à zéro, réveillé par une commande ou par le délai d'inactivité. |
+| ETA-03 | Démarrage imminent | Délai de démarrage en cours, l'affichage signale le démarrage imminent (DEM-02). | Éteint entre deux mises à jour de l'affichage ; réveillé aussi par une action de l'utilisateur. |
 | ETA-04 | Décompte | Les minuteries décomptent. L'alerte de rappel peut être active. | Éteint entre deux réveils programmés (échéance, prochain changement de la valeur affichée de l'une des deux minuteries, motif d'alerte) ; réveillé aussi par une action de l'utilisateur (molette, boutons). |
 | ~~ETA-05~~ | ~~Terminé~~ | Remplacé par ETA-22 (6 décembre 2026). | |
 | ETA-22 | Dépassement | La minuterie globale est arrivée à zéro ; le chronomètre de dépassement tourne (ECH-09). Seule l'alerte de fin est active (ECH-04). | Réveillé selon le besoin de l'affichage du chronomètre, et par une action de l'utilisateur (molette, boutons). |
-| ETA-23 | Arrêt | Appareil éteint après une longue inactivité (ETA-29). | Hors tension ; rallumé par le bouton marche (bouton du rappel). |
+| ETA-23 | Arrêt | Appareil éteint après une longue inactivité (ETA-29). | Hors tension ; rallumé par le bouton marche (bouton du rappel), et brièvement, sans son, par l'horloge pour entretenir l'écran (docs/EINK.md, INK-22). |
 
 - **ETA-06.** L'alerte de rappel n'est pas un état à part : c'est un indicateur
   qui ne peut être actif qu'en Décompte.
@@ -312,32 +320,17 @@ Par l'appui sur la molette :
 - **ETA-08.** En Veille, l'écran garde le dernier affichage, marqué d'un
   symbole de sommeil (docs/EINK.md, INK-68).
 
-Transitions :
+Transitions : elles sont décrites une seule fois, dans la table des
+transitions de la machine à états des écrans (docs/EINK.md, section 14).
+Chaque ligne de cette table qui réalise une transition entre deux des six
+états ci-dessus porte l'identifiant `ETA` correspondant : ETA-10 à ETA-16 et
+ETA-24 à ETA-32 (déplacés de SPEC.md le 12 décembre 2026, mêmes
+identifiants). ~~ETA-17~~ à ~~ETA-21~~, retirés le 6 décembre 2026 avec
+l'état Terminé, sont remplacés par ETA-24 à ETA-28.
 
-| Id | Depuis | Événement | Vers |
-|---|---|---|---|
-| ETA-10 | Veille | Molette vers le haut ou bouton du rappel | Réglage |
-| ETA-11 | Réglage | Commandes relâchées, minuterie globale non nulle | Démarrage imminent |
-| ETA-12 | Réglage | Aucune action pendant le délai d'inactivité, minuterie globale nulle | Veille |
-| ETA-13 | Démarrage imminent | Action de réglage | Réglage |
-| ETA-14 | Démarrage imminent | Fin du délai de démarrage | Décompte |
-| ETA-15 | Décompte | Échéance de la minuterie rappel | Décompte (sonnerie, alerte de rappel active) |
-| ETA-16 | Décompte | Acquittement de l'alerte de rappel | Décompte (minuterie rappel relancée, sauf après ACQ-02 ; à zéro dans le cas d'ECH-07) |
-| ~~ETA-17~~ | ~~Décompte~~ | Remplacé par ETA-24. | |
-| ~~ETA-18~~ | ~~Décompte~~ | Remplacé par ETA-25. | |
-| ~~ETA-19~~ | ~~Terminé~~ | Remplacé par ETA-26. | |
-| ~~ETA-20~~ | ~~Terminé~~ | Remplacé par ETA-27 (OUV-07 tranché). | |
-| ~~ETA-21~~ | ~~Terminé~~ | Remplacé par ETA-28. | |
-| ETA-24 | Décompte | Échéance de la minuterie globale | Dépassement (sonnerie, alerte de fin active, chronomètre parti de zéro) |
-| ETA-25 | Décompte | Minuterie globale ramenée à zéro (ACQ-01) | Réglage, minuteries à zéro ; puis Veille après le délai d'inactivité (ERR-01) |
-| ETA-26 | Dépassement | Acquittement de l'alerte de fin | Réglage, minuteries à zéro (ACQ-10) |
-| ETA-27 | Dépassement | Molette ou bouton du rappel | Réglage, minuteries à zéro : l'action arrête le chronomètre et ne règle rien |
-| ETA-28 | Dépassement | Aucun acquittement pendant CST-10 (l'usage normal, ECH-09) | Veille (le chronomètre s'arrête en indiquant qu'au moins CST-10 s'est écoulé) |
-| ETA-29 | Veille | Aucune action jusqu'à CST-12 après la dernière action (CST-12 englobe CST-02 ou CST-10) | Arrêt |
-| ETA-30 | Arrêt | Bouton marche (bouton du rappel) | Réglage, minuteries à zéro |
-| ETA-31 | Décompte | Action de réglage | Réglage, décompte suspendu (MOD-05) ; il reprend après le délai de démarrage (ETA-11, ETA-14) |
-| ETA-32 | Dépassement, ou Réglage et Démarrage imminent sans décompte suspendu | Commande « dernier programme » (DEM-07) | Réglage, dernier programme chargé (minuteries à zéro s'il n'y en a pas) ; puis, à la fin de l'action, Démarrage imminent (ETA-11), ou Veille après le délai d'inactivité si la globale est nulle (ETA-12) |
-| ETA-33 | Tout état hors Décompte | Aucune interaction pendant CST-12 (30 min) | Arrêt, en passant par la Veille (ETA-12, ETA-28, ETA-29). Cas ci-dessous. |
+- **ETA-33. Arrêt par inactivité.** Hors Décompte, sans aucune interaction
+  pendant CST-12 (30 min), la minuterie passe à l'Arrêt, en passant par la
+  Veille (ETA-12, ETA-28, ETA-29). Cas ci-dessous.
 
 **Cas de l'arrêt par inactivité (ETA-33).** Une interaction est une commande actionnée par l'utilisateur ; l'échéance de la globale en est une, car elle sonne et affiche. Le délai CST-12 se compte depuis la dernière interaction, et la Veille n'en est que le reste du délai (CST-12 moins CST-02 ou CST-10) :
 

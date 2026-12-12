@@ -13,6 +13,10 @@ ignorées. Une exigence pas encore implémentée figure dans SPEC_NOT_YET avec
 l'étape de docs/PLAN.md qui l'attend ; comme pour INK_NOT_YET, une exigence
 encore listée alors qu'un test la cite fait échouer le script.
 
+Les transitions ETA-10 à ETA-32 de SPEC.md sont dans la table des
+transitions de docs/EINK.md, section 14 : les identifiants ETA cités dans
+cette table comptent comme des exigences de la partie 1.
+
 Pour docs/EINK.md, les besoins sont les lignes « - **INK-xx.** » (les besoins
 barrés, « - ~~**INK-xx.**~~ », sont ignorés). Un besoin sans test doit figurer
 dans l'une des trois listes d'exceptions ci-dessous, avec sa raison. La liste
@@ -84,6 +88,12 @@ part1 = spec.split("# Partie 2")[0]
 # Identifiants définis : en gras, ou en première colonne d'un tableau.
 ids = set(re.findall(r"(?<!~~)\*\*((?:%s)-\d\d)\b" % PREFIXES, part1))
 ids |= set(re.findall(r"^\|\s*((?:%s)-\d\d)\s*\|" % PREFIXES, part1, re.M))
+# Les transitions ETA-10 à ETA-32 sont dans la table des transitions de
+# docs/EINK.md, section 14 (SPEC.md, section 9) : chaque identifiant ETA cité
+# dans cette table est une exigence comme celles de la partie 1.
+eink = args.eink.read_text(encoding="utf-8")
+transitions = eink.split("### Transitions", 1)[-1]
+ids |= set(re.findall(r"\b(ETA-\d\d)\b", transitions))
 
 tests = ""
 for f in sorted((root / "test/host").glob("test_*.c")):
@@ -97,7 +107,7 @@ missing = sorted(i for i in ids if i not in covered and i not in NOT_ON_HOST
 spec_stale = sorted(i for i in SPEC_NOT_YET if i in covered)
 spec_unknown = sorted(i for i in {**NOT_ON_HOST, **SPEC_NOT_YET}
                       if i not in ids)
-print(f"{len(ids)} exigences en partie 1 : {len(ids & covered)} testées sur "
+print(f"{len(ids)} exigences en partie 1 et transitions : {len(ids & covered)} testées sur "
       f"l'hôte, {len(elsewhere - covered)} vérifiées ailleurs, "
       f"{len((ids & SPEC_NOT_YET.keys()) - covered)} pas encore implémentées.")
 failed = False
@@ -117,7 +127,6 @@ if not (missing or spec_stale or spec_unknown):
 
 # ---- docs/EINK.md -------------------------------------------------------
 
-eink = args.eink.read_text(encoding="utf-8")
 ink_ids = set(re.findall(r"^- \*\*(INK-\d\d)\.", eink, re.M))
 ink_covered = {m.replace("_", "-")
                for m in re.findall(r"(?<![A-Z])INK_\d\d(?!\d)", tests)}

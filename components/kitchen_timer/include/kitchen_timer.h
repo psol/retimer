@@ -34,7 +34,7 @@ typedef enum {
     STATE_REMINDER_PRECISE, /* RAPPEL PRÉCIS */
     STATE_OVERRUN,         /* DÉPASSEMENT : sonnerie de fin, chronomètre */
     STATE_SLEEP,           /* VEILLE : dernier affichage figé, lune (INK-68) */
-    STATE_OFF,             /* ÉTEINT : écran d'arrêt (INK-69), carte coupée */
+    STATE_OFF,             /* ARRÊT : écran d'arrêt (INK-69), carte coupée */
     STATE_COUNT
 } ktimer_state_t;
 
