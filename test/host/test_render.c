@@ -1,5 +1,5 @@
 /*
- * Tests du composant rendu : CMD-05, DEM-02, MAT-04, ETA-07, ERR-07, et les
+ * Tests du composant rendu : CMD-05, DEM-02, MAT-04, ETA-09, ERR-07, et les
  * niveaux d'affichage (INK-01 à INK-05, INK-16), la jauge de démarrage
  * (INK-32 à INK-38) et les alertes à l'écran (INK-41) de docs/EINK.md.
  *
@@ -413,14 +413,65 @@ static void test_ECH_07_spent_reminder_shows_off(void)
     snapshot("08_reminder_spent");
 }
 
-/* ETA-07, ECH-02, INK-41 : alerte de fin, tout l'écran inversé, « 00:00 ». */
-static void test_ETA_07_INK_41_end_alert_inverted_screen(void)
+/* Globale d'une minute arrivée à l'échéance : DÉPASSEMENT, à `after` de là. */
+static int64_t overrun_at(int64_t after)
 {
     int64_t start_value = start_countdown(M(1), 0);
     ktimer_advance(&m, start_value + M(1));
-    draw(start_value + M(1) + S(5));
-    snapshot("09_end_alert");
+    return start_value + M(1) + after;
+}
+
+/*
+ * ETA-09, ECH-02, INK-41, INK-66, INK-67 : dépassement, tout l'écran inversé,
+ * « 00:00 », cloche et chronomètre à la place du rappel.
+ */
+static void test_ETA_09_INK_41_INK_66_overrun_screen(void)
+{
+    draw(overrun_at(S(5)));
+    snapshot("09_overrun_precise");
+    TEST_ASSERT_TRUE(render_is_inverted(&view));
     TEST_ASSERT_TRUE(darkness(0, RENDER_HEIGHT - 1) > 0.6);
+}
+
+/* INK-67 : chronomètre aux trois niveaux, arrondi à la seconde inférieure. */
+static void test_INK_67_chronometer_screens(void)
+{
+    draw(overrun_at(M(2) + S(37)));
+    snapshot("09b_overrun_tens");
+    draw(overrun_at(M(7) + S(12)));
+    snapshot("09c_overrun_minutes");
+}
+
+/* ETA-28, INK-67 : au bout de CST-10, le dernier affichage reste, « >10:00 ». */
+static void test_ETA_28_INK_67_overrun_expired_screen(void)
+{
+    int64_t t = overrun_at(CST_END_GIVE_UP_DELAY_MS);
+    draw(t);
+    TEST_ASSERT_EQUAL(STATE_IDLE, view.state);
+    TEST_ASSERT_TRUE(view.overrun_expired);
+    snapshot("09d_overrun_expired");
+    TEST_ASSERT_TRUE(render_is_inverted(&view));
+}
+
+/* INK-66 : la cloche remplace le libellé « RAPPEL », qui n'est plus dessiné. */
+static void test_INK_66_bell_replaces_the_reminder_label(void)
+{
+    int64_t start_value = start_countdown(M(1), 0);
+    draw(start_value + S(30));
+    render_image_t countdown = image;
+    ktimer_advance(&m, start_value + M(1));
+    draw(start_value + M(1) + S(5));
+    /* Hors inversion, la zone de gauche n'a pas le même dessin. */
+    int differing = 0;
+    for (int y = RENDER_SEPARATOR_Y + 2; y < RENDER_HEIGHT; y++) {
+        for (int x = 0; x < 80; x++) {
+            differing += render_pixel(&countdown, x, y) ==
+                         render_pixel(&image, x, y);
+        }
+    }
+    /* Inversé : presque tous les points diffèrent, sauf ceux où cloche et
+     * libellé se recouvrent par hasard. */
+    TEST_ASSERT_TRUE(differing < 80 * 70 / 4);
 }
 
 /* PLG-03 : décompte court sans rappel. */
@@ -568,7 +619,7 @@ static void test_CMD_08_INK_52_battery_in_every_state_but_idle(void)
 
     ktimer_advance(&m, start_value + M(10));
     draw(start_value + M(10));
-    TEST_ASSERT_EQUAL(STATE_FINISHED, view.state);
+    TEST_ASSERT_EQUAL(STATE_OVERRUN, view.state);
     /* Écran inversé (INK-41) : l'icône l'est aussi, deux segments blancs. */
     TEST_ASSERT_TRUE(render_is_inverted(&view));
     int inside = (BATTERY_INSIDE_X1 - BATTERY_INSIDE_X0 + 1) *
@@ -639,8 +690,11 @@ static void test_INK_16_INK_17_wakeups_match_text_changes(void)
     int64_t start_value = start_countdown(H(1) + M(5), M(12));
     int64_t t = start_value;
     int wakeups = 0;
-    while (m.state != STATE_FINISHED) {
+    for (;;) {
         ktimer_advance(&m, t);
+        if (m.state == STATE_OVERRUN) {
+            break; /* le chronomètre a ses propres réveils (INK-67) */
+        }
         if (m.state == STATE_REMINDER || m.state == STATE_REMINDER_PRECISE) {
             ktimer_event(&m, t + 700, KEV_ACKNOWLEDGE, 0); /* retard de l'appui */
             t += 700;
@@ -870,7 +924,10 @@ int main(void)
     RUN_TEST(test_CMD_05_countdown_over_one_hour);
     RUN_TEST(test_ECH_01_INK_41_reminder_alert_inverted_zone);
     RUN_TEST(test_ECH_07_spent_reminder_shows_off);
-    RUN_TEST(test_ETA_07_INK_41_end_alert_inverted_screen);
+    RUN_TEST(test_ETA_09_INK_41_INK_66_overrun_screen);
+    RUN_TEST(test_INK_67_chronometer_screens);
+    RUN_TEST(test_ETA_28_INK_67_overrun_expired_screen);
+    RUN_TEST(test_INK_66_bell_replaces_the_reminder_label);
     RUN_TEST(test_PLG_03_short_countdown_without_reminder);
     RUN_TEST(test_CMD_08_INK_53_ERR_07_battery_levels);
     RUN_TEST(test_CMD_08_no_icon_when_level_unknown);

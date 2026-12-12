@@ -41,13 +41,13 @@ const int64_t CST_REMINDER_INTERVALS_MS[] = {
 };
 const size_t CST_REMINDER_INTERVAL_COUNT = COUNT_OF(CST_REMINDER_INTERVALS_MS);
 
-/* CST-05 : rappel, trois bips (0,75 s). */
+/* CST-05 : rappel, trois bips (0,6 s). */
 const cst_note_t CST_REMINDER_RING[] = {
     {2700, 120}, {0, 120}, {2700, 120}, {0, 120}, {2700, 120},
 };
 const size_t CST_REMINDER_RING_NOTE_COUNT = COUNT_OF(CST_REMINDER_RING);
 
-/* CST-05 : fin, deux groupes de trois bips (1,8 s), pour la distinguer. */
+/* CST-05 : fin, deux groupes de trois bips (1,44 s), pour la distinguer. */
 const cst_note_t CST_END_RING[] = {
     {2700, 120}, {0, 80}, {2700, 120}, {0, 80}, {2700, 120}, {0, 400},
     {2700, 120}, {0, 80}, {2700, 120}, {0, 80}, {2700, 120},

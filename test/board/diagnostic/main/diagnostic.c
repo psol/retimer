@@ -149,7 +149,7 @@ static void step_display(void)
     ESP_LOGI(TAG, "écran : alerte de fin (écran inversé)");
     ktimer_view_t view;
     memset(&view, 0, sizeof view);
-    view.state = STATE_FINISHED;
+    view.state = STATE_OVERRUN;
     view.end_alert = true;
     view.alert_inverted = true;
     draw_view(&view);

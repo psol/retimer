@@ -32,8 +32,8 @@ typedef enum {
     STATE_COUNTDOWN,       /* DÉCOMPTE */
     STATE_REMINDER,        /* RAPPEL */
     STATE_REMINDER_PRECISE, /* RAPPEL PRÉCIS */
-    /* Provisoires : remplacés aux étapes 4 (DÉPASSEMENT) et 5 (VEILLE). */
-    STATE_FINISHED,
+    STATE_OVERRUN,         /* DÉPASSEMENT : sonnerie de fin, chronomètre */
+    /* Provisoire : remplacé à l'étape 5 (VEILLE). */
     STATE_IDLE,            /* Veille */
     STATE_COUNT
 } ktimer_state_t;
@@ -88,13 +88,21 @@ typedef struct {
      * relâchement, la jauge puis la reprise remplacent le départ.
      */
     bool suspended;
-    bool end_alert;
-    /* Instant de début de l'alerte en cours (motifs d'alerte). */
+    /*
+     * Veille atteinte au bout du dépassement (CST-10) : le dernier affichage
+     * reste, avec « >10:00 » (INK-67).
+     */
+    bool overrun_gave_up;
+    /*
+     * Instant de début de l'alerte en cours (motifs d'alerte) ; en
+     * DÉPASSEMENT, instant de l'échéance de la globale : le chronomètre de
+     * dépassement part de là (ECH-09).
+     */
     int64_t alert_start_ms;
     /*
      * ZÉRO : fin du délai d'inactivité (CST-02).
      * DÉMARRAGE, DÉMARRAGE LIÉ : fin du délai de démarrage (CST-01).
-     * Terminé : fin du délai d'abandon de l'alerte de fin (CST-10).
+     * DÉPASSEMENT : fin du délai du dépassement (CST-10).
      */
     int64_t limit_ms;
     /* Démarrage : instant du relâchement (remplissage de la jauge). */
@@ -134,7 +142,18 @@ typedef struct {
     /* REMINDER_SET : intervalle ; REMINDER_RUNNING : temps restant. */
     int64_t reminder_ms;
     bool reminder_alert;
+    /* Dépassement (ECH-09), y compris en Veille après CST-10 : tout l'écran inversé. */
     bool end_alert;
+    /*
+     * ECH-09, INK-67 : chronomètre de dépassement, à la place du rappel.
+     * overrun_ms : temps écoulé depuis l'échéance, arrondi à la seconde
+     * inférieure ; overrun_level : son niveau (INK-67) ; overrun_expired :
+     * CST-10 est écoulé, le chronomètre indique « >10:00 ».
+     */
+    bool overrun_shown;
+    bool overrun_expired;
+    int64_t overrun_ms;
+    ktimer_level_t overrun_level;
     /* Phase d'un motif d'alerte clignotant (CST-06) : zone inversée ou non. */
     bool alert_inverted;
     /*
@@ -192,6 +211,13 @@ void ktimer_view(const ktimer_t *m, int64_t now,
  * d'un motif. KTIMER_NEVER en Veille.
  */
 int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now);
+
+/*
+ * INK-67 : niveau du chronomètre de dépassement pour le temps écoulé donné,
+ * arrondi à la seconde inférieure : précis sous CST_OVERRUN_TENS_FROM_MS,
+ * dizaine sous CST_OVERRUN_MINUTES_FROM_MS, minute ensuite.
+ */
+ktimer_level_t ktimer_overrun_level(int64_t elapsed_ms);
 
 /*
  * INK-05 : niveau d'une minuterie à qui il reste remaining_ms, d'après ses

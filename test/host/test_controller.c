@@ -88,7 +88,7 @@ static void test_ECH_02_signals_are_returned(void)
     int64_t start = fixture_countdown(&m, T0, M(1), 0);
     controller_result_t r = press(EV_RELEASED, 0, start + M(1));
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_END_RING, r.signals);
-    TEST_ASSERT_EQUAL(STATE_FINISHED, r.after);
+    TEST_ASSERT_EQUAL(STATE_OVERRUN, r.after);
 }
 
 /*

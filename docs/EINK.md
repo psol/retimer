@@ -770,6 +770,7 @@ leurs transitions diffèrent (bouton R, sortie par G±, P ou le départ).
 | ZÉRO | G+ | Règle la globale | RÉGLAGE |
 | ZÉRO | R | Seule entrée du réglage lié : rappel 1:00, globale 2:00 (INK-63) | RÉGLAGE LIÉ |
 | ZÉRO | P | Charge le dernier programme; sans programme mémorisé, `00:00` / `00:00` (INK-72) | RÉGLAGE |
+| ZÉRO | G+ ou G−, répétition de la molette tenue (l'appui qui a ramené à ZÉRO, ETA-27) | Aucun effet | ZÉRO |
 | ZÉRO | G−, A | Aucun effet | ZÉRO |
 | ZÉRO | 2 min sans action (CST-02) | — | VEILLE |
 | RÉGLAGE | Répétition (molette tenue) | Règle | RÉGLAGE |

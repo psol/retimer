@@ -61,15 +61,6 @@ NOT_ON_HOST = {
 
 # Exigences pas encore implémentées, avec l'étape qui les attend (docs/PLAN.md).
 SPEC_NOT_YET = {
-    "ECH-09": "étape 4 (chronomètre de dépassement)",
-    "ACQ-10": "étape 4 (dépassement)",
-    "ETA-09": "étape 4 (dépassement)",
-    "ETA-22": "étape 4 (dépassement)",
-    "ETA-24": "étape 4 (dépassement)",
-    "ETA-25": "étape 4 (dépassement)",
-    "ETA-26": "étape 4 (dépassement)",
-    "ETA-27": "étape 4 (dépassement)",
-    "ETA-28": "étape 4 (dépassement)",
     "DEM-07": "étape 6 (dernier programme)",
     "CMD-09": "étape 6 (dernier programme)",
     "ERR-09": "étape 6 (dernier programme)",
@@ -98,8 +89,6 @@ INK_BOARD_ONLY = {
 INK_NOT_YET = {
     "INK-22": "étape 8 (complet toutes les 24 h)",
     "INK-23": "étape 8 (journal des rafraîchissements de 24 h)",
-    "INK-66": "étapes 4 et 5 (zone du rappel multifonction)",
-    "INK-67": "étape 4 (dépassement)",
     "INK-68": "étape 5 (veille assumée)",
     "INK-69": "étape 7 (écran d'arrêt)",
     "INK-70": "étape 5 (batterie par état)",
