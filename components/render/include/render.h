@@ -1,8 +1,9 @@
 /*
  * Construction de l'image à afficher (CMD-05) : temps restants à leur
  * niveau d'affichage (MAT-04, docs/EINK.md, INK-01 à INK-05), alertes
- * inversées, jauge du démarrage imminent (DEM-02, INK-32), indicateur de
- * batterie faible (ERR-07).
+ * inversées, jauge du démarrage imminent (DEM-02, INK-32), cloche et
+ * chronomètre du dépassement (INK-67), lune de la Veille (INK-68), écran
+ * d'arrêt (INK-69), indicateur de batterie (CMD-08, INK-53).
  *
  * L'image est un tampon 1 bit, dessiné directement au format attendu par
  * l'écran (polarité des points, négatif), donné par les options : le pilote

@@ -6,8 +6,8 @@
  * la minuterie, sonner, dessiner, afficher, puis dormir jusqu'au prochain
  * réveil (GEN-05).
  *
- * Vérifié sur la carte les 23 et 24 novembre 2026
- * (docs/verifications-carte.md, soirées 1 et 2).
+ * Vérifié sur la carte les 23 et 24 novembre 2026 (soirées 1 et 2), puis à
+ * chaque étape qui le touche (docs/verifications-carte.md).
  */
 #include <stdio.h>
 #include <string.h>
