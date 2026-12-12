@@ -102,7 +102,7 @@ static void test_ETA_23_ETA_29_ETA_30_sleep_off_on_cycle(void)
     boot_info_t b = woke(rtc.state, 0, true);
     TEST_ASSERT_EQUAL(BOOT_TIMER, boot_decide(&b));
     m = rtc;
-    int64_t at = T0 + CST_INACTIVITY_DELAY_MS + CST_SLEEP_TO_OFF_DELAY_MS;
+    int64_t at = T0 + CST_OFF_DELAY_MS;
     ktimer_advance(&m, at);
     TEST_ASSERT_EQUAL(STATE_OFF, m.state);
 

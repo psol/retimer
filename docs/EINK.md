@@ -461,7 +461,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | liste du rappel | arrêt, 1, 2, 3, 5, 10, 15, 20, 30, 45, 60 min | section 10, PLG-02, INK-63 |
 | seuils du chronomètre de dépassement | précis sous 1 min, dizaine jusqu'à 5 min, minute jusqu'à 10 min, à essayer | INK-67 |
 | durée du chronomètre de dépassement | 10 min (CST-10 de SPEC.md) | INK-67 |
-| durée de la Veille avant l'arrêt | 28 min (CST-12 de SPEC.md), soit 30 min d'inactivité avec CST-02 | INK-71 |
+| délai d'inactivité avant l'arrêt | 30 min depuis la dernière action (CST-12 de SPEC.md) ; Veille de 28 min après ZÉRO, de 20 min après un dépassement | INK-71 |
 | seuil de batterie sous lequel la RTC n'est plus réarmée | 3 750 mV (niveau « moins de 10 % ») | INK-22 |
 | `CST_DISPLAY_PARTIALS_BEFORE_FULL` | 300 | INK-20 |
 | période du complet à l'arrêt (réveil par la RTC, carte éteinte sur batterie) | 24 h | INK-22 |
@@ -657,8 +657,8 @@ matériel aurait sa propre machine.*
   DÉCOMPTE, RAPPEL, RAPPEL PRÉCIS et DÉPASSEMENT (en B/N avec l'écran) ; figée en VEILLE (INK-68) ; absente à l'arrêt (INK-69).
 - **INK-71. Pas d'extinction manuelle.** Maintenir le bouton marche n'éteint
   plus la carte : en cuisine, une fois la cuisson finie, on sert le plat, on
-  n'éteint pas la minuterie. L'arrêt est automatique, après CST-12 en VEILLE
-  (ETA-29). Les durées de veille seront revues pour l'autonomie.
+  n'éteint pas la minuterie. L'arrêt est automatique, CST-12 après la dernière action
+  (ETA-29), donc 28 min de VEILLE après ZÉRO. Les durées de veille seront revues pour l'autonomie.
 - **INK-72. Dernier programme (P).** Le bouton au-dessus de l'écran recharge
   le dernier programme (DEM-07) en ZÉRO, en DÉMARRAGE et en DÉMARRAGE LIÉ
   avant tout départ, et en DÉPASSEMENT ; sans programme mémorisé, il ramène
@@ -736,7 +736,7 @@ stateDiagram-v2
     DEPASS --> REGLAGE : P
     DEPASS --> VEILLE : 10 min
     VEILLE --> ZERO : molette haut ou bouton R
-    VEILLE --> ETEINT : 28 min
+    VEILLE --> ETEINT : 30 min après la dernière action
 ```
 
 ### États
@@ -804,7 +804,7 @@ leurs transitions diffèrent (bouton R, sortie par G±, P ou le départ).
 | DÉPASSEMENT | P | Arrête le chronomètre, charge le dernier programme; sans programme mémorisé, `00:00` / `00:00` (INK-72) | RÉGLAGE |
 | DÉPASSEMENT | 10 min (CST-10) | Affiche `>10:00` | VEILLE |
 | VEILLE | Molette haut ou bouton R | Réveille seulement (INK-68) | ZÉRO |
-| VEILLE | 28 min (CST-12) | Écran d'arrêt ; RTC armée pour 24 h si la batterie est au-dessus du seuil (section 11) | ÉTEINT |
+| VEILLE | 30 min après la dernière action (CST-12) | Écran d'arrêt ; RTC armée pour 24 h si la batterie est au-dessus du seuil (section 11) | ÉTEINT |
 | Tout état | A hors RAPPEL, RAPPEL PRÉCIS et DÉPASSEMENT | Aucun effet (ACQ-05) | — |
 | Tout état | P hors des cas ci-dessus | Aucun effet | — |
 | Tout état allumé | Bouton marche maintenu | Aucun effet (INK-71) | — |

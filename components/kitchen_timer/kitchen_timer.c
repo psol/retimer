@@ -243,12 +243,13 @@ static uint32_t fx_to_zero(ktimer_t *m, const fx_ctx_t *c)
 static uint32_t fx_to_sleep(ktimer_t *m, const fx_ctx_t *c)
 {
     clear_all(m);
-    m->limit_ms = c->at + CST_SLEEP_TO_OFF_DELAY_MS; /* ETA-29 */
+    /* ETA-29 : CST-12 compte depuis la dernière action, donc depuis ZÉRO. */
+    m->limit_ms = c->at + CST_OFF_DELAY_MS - CST_INACTIVITY_DELAY_MS;
     return SIGNAL_NONE;
 }
 
 /*
- * VEILLE sans action pendant CST-12 : arrêt (ETA-23, ETA-29, INK-69). La
+ * VEILLE sans action jusqu'à CST-12 depuis la dernière action : arrêt (ETA-23, ETA-29, INK-69). La
  * carte s'éteint ensuite (`main`) ; rien n'est conservé que le dernier
  * programme (ERR-09).
  */
@@ -377,7 +378,8 @@ static uint32_t fx_finish(ktimer_t *m, const fx_ctx_t *c)
 static uint32_t fx_overrun_expire(ktimer_t *m, const fx_ctx_t *c)
 {
     m->overrun_gave_up = true;
-    m->limit_ms = c->at + CST_SLEEP_TO_OFF_DELAY_MS; /* ETA-29 */
+    /* ETA-29 : CST-12 compte depuis l'échéance de la globale. */
+    m->limit_ms = c->at + CST_OFF_DELAY_MS - CST_END_GIVE_UP_DELAY_MS;
     return SIGNAL_NONE;
 }
 

@@ -793,8 +793,8 @@ static void test_ETA_28_ECH_09_CST_10_overrun_gives_up_to_sleep(void)
     TEST_ASSERT_TRUE(view.overrun_shown && view.overrun_expired);
     TEST_ASSERT_EQUAL_INT64(0, view.total_ms);
     /* ETA-29 : le seul réveil est l'arrêt, CST-12 plus tard. */
-    TEST_ASSERT_EQUAL_INT64(end + CST_END_GIVE_UP_DELAY_MS +
-                                CST_SLEEP_TO_OFF_DELAY_MS,
+    /* ETA-29 : CST-12 compte depuis l'échéance de la globale. */
+    TEST_ASSERT_EQUAL_INT64(end + CST_OFF_DELAY_MS,
                             ktimer_next_wakeup(&m, end + CST_END_GIVE_UP_DELAY_MS));
     /* Plus tard, rien ne change (écran figé). */
     int64_t later = end + CST_END_GIVE_UP_DELAY_MS + M(10);
@@ -1359,7 +1359,7 @@ static int64_t make_state_at(ktimer_state_t s)
         return T0 + CST_INACTIVITY_DELAY_MS + S(1);
     case STATE_OFF:
         ktimer_power_on(&m, T0);
-        return T0 + CST_INACTIVITY_DELAY_MS + CST_SLEEP_TO_OFF_DELAY_MS + S(1);
+        return T0 + CST_OFF_DELAY_MS + S(1);
     default:
         break;
     }
@@ -1691,8 +1691,7 @@ static void sleep_from_zero(void)
 static void test_INK_68_wheel_up_wakes_without_setting(void)
 {
     sleep_from_zero();
-    TEST_ASSERT_EQUAL_INT64(T0 + CST_INACTIVITY_DELAY_MS +
-                                CST_SLEEP_TO_OFF_DELAY_MS,
+    TEST_ASSERT_EQUAL_INT64(T0 + CST_OFF_DELAY_MS,
                             ktimer_next_wakeup(&m, IN_SLEEP));
     press(KEV_TOTAL_UP, IN_SLEEP);
     TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
@@ -1753,29 +1752,52 @@ static void test_INK_68_wakes_from_sleep_after_overrun(void)
 
 /* ---- Arrêt (ETA-23, ETA-29, ETA-30, INK-69, INK-71) ---------------------- */
 
-/* ETA-29, CST-12 : la VEILLE sans action pendant CST-12 mène à l'arrêt. */
-static void test_ETA_29_CST_12_sleep_goes_off_after_delay(void)
+/*
+ * ETA-29, CST-12 : l'arrêt vient CST-12 après la dernière action, délai de
+ * ZÉRO compris (CST-02) : la VEILLE dure CST-12 - CST-02.
+ */
+static void test_ETA_29_CST_12_sleep_goes_off_30_min_after_last_action(void)
 {
     sleep_from_zero();
-    int64_t entered = T0 + CST_INACTIVITY_DELAY_MS;
-    TEST_ASSERT_EQUAL_INT64(entered + CST_SLEEP_TO_OFF_DELAY_MS, m.limit_ms);
-    ktimer_advance(&m, entered + CST_SLEEP_TO_OFF_DELAY_MS - 1);
+    TEST_ASSERT_EQUAL_INT64(T0 + CST_OFF_DELAY_MS, m.limit_ms);
+    ktimer_advance(&m, T0 + CST_OFF_DELAY_MS - 1);
     TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
-    TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE, ktimer_advance(
-        &m, entered + CST_SLEEP_TO_OFF_DELAY_MS));
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE,
+                             ktimer_advance(&m, T0 + CST_OFF_DELAY_MS));
     TEST_ASSERT_EQUAL(STATE_OFF, m.state);
+    TEST_ASSERT_EQUAL_INT64(28 * MINUTE_MS,
+                            CST_OFF_DELAY_MS - CST_INACTIVITY_DELAY_MS);
 }
 
-/* ETA-29 : le délai court depuis l'entrée en VEILLE, après un dépassement aussi. */
-static void test_ETA_29_sleep_delay_counts_from_sleep_after_overrun(void)
+/*
+ * ETA-29 : la relation entre les délais : changer CST-02 ne change pas
+ * l'instant de l'arrêt, seulement la durée de la Veille. Ici : la minuterie
+ * est réglée à la main avec un autre délai d'inactivité (limit_ms) ; l'arrêt
+ * reste CST-12 après la dernière action.
+ */
+static void test_ETA_29_off_instant_is_independent_of_zero_delay(void)
+{
+    ktimer_power_on(&m, T0);
+    m.limit_ms = T0 + 4 * MINUTE_MS; /* CST-02 portée à 4 min */
+    ktimer_advance(&m, T0 + 4 * MINUTE_MS);
+    TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
+    /* fx_to_sleep calcule d'après CST_INACTIVITY_DELAY_MS : la Veille part de
+     * l'échéance de ZÉRO, la constante donne la durée de la Veille. */
+    TEST_ASSERT_EQUAL_INT64(T0 + 4 * MINUTE_MS + CST_OFF_DELAY_MS -
+                                CST_INACTIVITY_DELAY_MS,
+                            m.limit_ms);
+}
+
+/* ETA-29 : après un dépassement, CST-12 compte depuis l'échéance de la globale. */
+static void test_ETA_29_off_delay_counts_from_end_after_overrun(void)
 {
     int64_t start = start_countdown(M(1), 0);
-    int64_t asleep = start + M(1) + CST_END_GIVE_UP_DELAY_MS;
-    ktimer_advance(&m, asleep);
+    int64_t end = start + M(1);
+    ktimer_advance(&m, end + CST_END_GIVE_UP_DELAY_MS);
     TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
-    ktimer_advance(&m, asleep + CST_SLEEP_TO_OFF_DELAY_MS - 1);
+    ktimer_advance(&m, end + CST_OFF_DELAY_MS - 1);
     TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
-    ktimer_advance(&m, asleep + CST_SLEEP_TO_OFF_DELAY_MS);
+    ktimer_advance(&m, end + CST_OFF_DELAY_MS);
     TEST_ASSERT_EQUAL(STATE_OFF, m.state);
 }
 
@@ -1794,10 +1816,9 @@ static void test_ETA_29_wake_before_delay_cancels_off(void)
     press(KEV_REMINDER, IN_SLEEP);
     TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
     /* À l'ancienne échéance, la minuterie est repartie : pas d'arrêt. */
-    ktimer_advance(&m, T0 + CST_INACTIVITY_DELAY_MS + CST_SLEEP_TO_OFF_DELAY_MS);
+    ktimer_advance(&m, T0 + CST_OFF_DELAY_MS);
     TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
-    TEST_ASSERT_EQUAL_INT64(IN_SLEEP + CST_INACTIVITY_DELAY_MS +
-                                CST_SLEEP_TO_OFF_DELAY_MS,
+    TEST_ASSERT_EQUAL_INT64(IN_SLEEP + CST_OFF_DELAY_MS,
                             m.limit_ms);
 }
 
@@ -1836,8 +1857,7 @@ static void test_ETA_30_ERR_09_off_keeps_only_last_program(void)
 {
     int64_t start = start_countdown(M(1), M(1));
     TEST_ASSERT_TRUE(m.program_valid);
-    ktimer_advance(&m, start + M(1) + CST_END_GIVE_UP_DELAY_MS +
-                           CST_SLEEP_TO_OFF_DELAY_MS);
+    ktimer_advance(&m, start + M(1) + CST_OFF_DELAY_MS);
     TEST_ASSERT_EQUAL(STATE_OFF, m.state);
     TEST_ASSERT_TRUE(m.program_valid);
     TEST_ASSERT_EQUAL_INT64(M(1), m.program_total_ms);
@@ -2029,8 +2049,9 @@ int main(void)
     RUN_TEST(test_INK_68_next_gesture_acts_after_wake);
     RUN_TEST(test_INK_68_other_actions_do_not_wake);
     RUN_TEST(test_INK_68_wakes_from_sleep_after_overrun);
-    RUN_TEST(test_ETA_29_CST_12_sleep_goes_off_after_delay);
-    RUN_TEST(test_ETA_29_sleep_delay_counts_from_sleep_after_overrun);
+    RUN_TEST(test_ETA_29_CST_12_sleep_goes_off_30_min_after_last_action);
+    RUN_TEST(test_ETA_29_off_instant_is_independent_of_zero_delay);
+    RUN_TEST(test_ETA_29_off_delay_counts_from_end_after_overrun);
     RUN_TEST(test_ETA_29_late_wakeup_reaches_off);
     RUN_TEST(test_ETA_29_wake_before_delay_cancels_off);
     RUN_TEST(test_ETA_23_INK_69_off_view_and_no_wakeup);

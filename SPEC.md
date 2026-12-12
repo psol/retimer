@@ -294,7 +294,7 @@ Par le capteur « mains sales », s'il est présent :
 | ETA-04 | Décompte | Les minuteries décomptent. L'alerte de rappel peut être active. | Éteint entre deux réveils programmés (échéance, prochain changement de la valeur affichée de l'une des deux minuteries, motif d'alerte) ; réveillé aussi par une action de l'utilisateur (encodeur, bouton, capteur). |
 | ~~ETA-05~~ | ~~Terminé~~ | Remplacé par ETA-22 (6 décembre 2026). | |
 | ETA-22 | Dépassement | La minuterie globale est arrivée à zéro ; le chronomètre de dépassement tourne (ECH-09). Seule l'alerte de fin est active (ECH-04). | Réveillé selon le besoin de l'affichage du chronomètre, et par une action de l'utilisateur (encodeur, bouton, capteur). |
-| ETA-23 | Arrêt | Appareil éteint après une Veille prolongée (ETA-29). | Hors tension ; rallumé par la commande de mise en marche. |
+| ETA-23 | Arrêt | Appareil éteint après une longue inactivité (ETA-29). | Hors tension ; rallumé par la commande de mise en marche. |
 
 - **ETA-06.** L'alerte de rappel n'est pas un état à part : c'est un indicateur
   qui ne peut être actif qu'en Décompte.
@@ -327,7 +327,7 @@ Transitions :
 | ETA-26 | Dépassement | Acquittement de l'alerte de fin | Réglage, minuteries à zéro (ACQ-10) |
 | ETA-27 | Dépassement | Rotation d'un encodeur | Réglage, minuteries à zéro : la rotation arrête le chronomètre et ne règle rien |
 | ETA-28 | Dépassement | Aucun acquittement pendant CST-10 (l'usage normal, ECH-09) | Veille (le chronomètre s'arrête en indiquant qu'au moins CST-10 s'est écoulé) |
-| ETA-29 | Veille | Aucune action pendant le délai avant l'arrêt (CST-12) | Arrêt |
+| ETA-29 | Veille | Aucune action jusqu'à CST-12 après la dernière action (CST-12 englobe CST-02 ou CST-10) | Arrêt |
 | ETA-30 | Arrêt | Commande de mise en marche | Réglage, minuteries à zéro |
 | ETA-31 | Décompte | Rotation d'un encodeur | Réglage, décompte suspendu (MOD-05) ; il reprend après le délai de démarrage (ETA-11, ETA-14) |
 | ETA-32 | Dépassement, ou Réglage et Démarrage imminent sans décompte suspendu | Commande « dernier programme » (DEM-07) | Réglage, dernier programme chargé (minuteries à zéro s'il n'y en a pas) ; puis, à la fin de l'action, Démarrage imminent (ETA-11), ou Veille après le délai d'inactivité si la globale est nulle (ETA-12) |
@@ -391,7 +391,7 @@ Valeurs à placer dans les tables de constantes (GEN-06) :
 | CST-09 | Seuil de batterie faible | moins de 10 % (niveau le plus bas de CST-11) ; à ajuster selon l'alimentation retenue |
 | CST-10 | Durée du dépassement : chronomètre et alerte de fin avant le passage en Veille (ECH-09, ETA-28) | 10 min (1 h jusqu'au 6 décembre 2026) |
 | CST-11 | Niveaux de l'indicateur de batterie (CMD-08) | en charge, chargée, 66 %, 33 %, moins de 10 % ; seuils exacts entre les niveaux à définir selon la mesure de charge disponible (MAT-10) |
-| CST-12 | Délai de Veille avant l'Arrêt (ETA-29) | 28 min, soit 30 min d'inactivité depuis la dernière action en ajoutant CST-02 ; à revoir pour l'autonomie |
+| CST-12 | Délai d'inactivité avant l'Arrêt (ETA-29), compté depuis la dernière action (depuis l'échéance de la globale après un dépassement). Il englobe le délai qui précède la Veille (CST-02, CST-10) : la Veille dure CST-12 moins ce délai | 30 min, soit une Veille de 28 min après ZÉRO (20 min après un dépassement) ; à revoir pour l'autonomie |
 
 Comportements à trancher. Seules les questions à valider pendant les essais
 restent ici. Les questions de conception sont tranchées et passent en partie 1.
