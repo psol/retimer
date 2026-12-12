@@ -270,11 +270,40 @@ static void restart_reminder(ktimer_t *m, int64_t at)
  */
 static uint32_t fx_start(ktimer_t *m, const fx_ctx_t *c)
 {
+    uint32_t signals = SIGNAL_NONE;
+    /*
+     * DEM-07 : mémorisé au premier départ, pas à la reprise d'un décompte
+     * suspendu ; signalé seulement si le programme a changé (usure de la
+     * flash). Lu avant restart_reminder, qui peut mettre le rappel à zéro.
+     */
+    if (!m->suspended &&
+        (!m->program_valid || m->program_total_ms != m->total_ms ||
+         m->program_interval_ms != m->interval_ms)) {
+        m->program_valid = true;
+        m->program_total_ms = m->total_ms;
+        m->program_interval_ms = m->interval_ms;
+        signals |= SIGNAL_PROGRAM_CHANGED;
+    }
     m->end_ms = c->at + m->total_ms;
     restart_reminder(m, c->at);
     m->suspended = false;
     m->limit_ms = KTIMER_NEVER;
     m->precise_until_ms = c->at + CST_PRECISE_DISPLAY_MS; /* INK-10, INK-65 */
+    return signals;
+}
+
+/*
+ * DEM-07, INK-72 : charge le dernier programme ; sans programme, les deux
+ * minuteries à zéro. Arrête au passage le chronomètre du dépassement.
+ */
+static uint32_t fx_load_program(ktimer_t *m, const fx_ctx_t *c)
+{
+    (void)c;
+    clear_all(m);
+    if (m->program_valid) {
+        m->total_ms = m->program_total_ms;
+        m->interval_ms = m->program_interval_ms;
+    }
     return SIGNAL_NONE;
 }
 
@@ -415,6 +444,12 @@ static bool g_precise_held(const guard_ctx_t *g)
  */
 static bool g_repeat(const guard_ctx_t *g) { return g->repeat > 0; }
 
+/* INK-72 : P agit avant tout départ, pas sur un décompte suspendu. */
+static bool g_not_suspended(const guard_ctx_t *g)
+{
+    return !g->m->suspended;
+}
+
 /* ---- La table ----------------------------------------------------------- */
 
 typedef bool (*guard_fn)(const guard_ctx_t *);
@@ -447,6 +482,7 @@ static const transition_t TABLE[] = {
     {Z, KEV_TOTAL_DOWN, g_repeat, NULL, Z},
     {Z, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {Z, KEV_REMINDER, NULL, fx_link_enter, LSET},
+    {Z, KEV_PROGRAM, NULL, fx_load_program, SET},
     {Z, KEV_LIMIT, NULL, fx_to_sleep, SLP},
 
     /* RÉGLAGE */
@@ -460,6 +496,7 @@ static const transition_t TABLE[] = {
     {ST, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {ST, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
     {ST, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
+    {ST, KEV_PROGRAM, g_not_suspended, fx_load_program, SET},
     {ST, KEV_LIMIT, NULL, fx_start, DP},
 
     /* RÉGLAGE LIÉ */
@@ -472,6 +509,7 @@ static const transition_t TABLE[] = {
     {LST, KEV_REMINDER, g_linked_continues, fx_link_next, LSET},
     {LST, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {LST, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
+    {LST, KEV_PROGRAM, NULL, fx_load_program, SET},
     {LST, KEV_LIMIT, NULL, fx_start, DP},
 
     /* DÉCOMPTE PRÉCIS */
@@ -518,7 +556,8 @@ static const transition_t TABLE[] = {
     {RP, KEV_TOTAL_DUE, NULL, fx_finish, OV},
 
     /* DÉPASSEMENT : A, G+, G−, R arrêtent le chronomètre sans régler (ACQ-10,
-     * ETA-27) ; P : étape 6. */
+     * ETA-27) ; P le arrête et charge le dernier programme (INK-72). */
+    {OV, KEV_PROGRAM, NULL, fx_load_program, SET},
     {OV, KEV_TOTAL_UP, NULL, fx_to_zero, Z},
     {OV, KEV_TOTAL_DOWN, NULL, fx_to_zero, Z},
     {OV, KEV_REMINDER, NULL, fx_to_zero, Z},
@@ -597,6 +636,16 @@ void ktimer_init(ktimer_t *m)
     m->state = STATE_ZERO;
     m->alert_start_ms = 0;
     m->last_action_ms = 0;
+    m->program_valid = false; /* DEM-07 : aucun programme mémorisé */
+    m->program_total_ms = 0;
+    m->program_interval_ms = 0;
+}
+
+void ktimer_set_program(ktimer_t *m, int64_t total_ms, int64_t interval_ms)
+{
+    m->program_valid = total_ms > 0;
+    m->program_total_ms = total_ms > 0 ? total_ms : 0;
+    m->program_interval_ms = total_ms > 0 ? interval_ms : 0;
 }
 
 void ktimer_power_on(ktimer_t *m, int64_t now)

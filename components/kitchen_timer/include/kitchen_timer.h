@@ -47,7 +47,7 @@ typedef enum {
     KEV_TOTAL_DOWN,   /* G− */
     KEV_REMINDER,     /* R */
     KEV_ACKNOWLEDGE,  /* A */
-    KEV_PROGRAM,      /* P (étape 6 : sans effet pour l'instant) */
+    KEV_PROGRAM,      /* P : dernier programme (DEM-07) */
     KEV_RELEASED,     /* plus aucun bouton enfoncé */
     KEV_INPUT_COUNT,
     /* Échéances internes. */
@@ -63,6 +63,8 @@ enum {
     SIGNAL_NONE = 0,
     SIGNAL_REMINDER_RING = 1u << 0, /* ECH-01 */
     SIGNAL_END_RING = 1u << 1,      /* ECH-02 */
+    /* DEM-07 : le dernier programme a changé, à écrire en flash (ERR-09). */
+    SIGNAL_PROGRAM_CHANGED = 1u << 2,
 };
 
 /*
@@ -111,6 +113,13 @@ typedef struct {
      * tant que le bouton de la révélation est tenu (INK-61).
      */
     int64_t precise_until_ms;
+    /*
+     * DEM-07 : dernier programme, mémorisé au premier départ de chaque
+     * décompte (pas à la reprise). Faux : aucun programme, P ramène à zéro.
+     */
+    bool program_valid;
+    int64_t program_total_ms;
+    int64_t program_interval_ms;
 } ktimer_t;
 
 /*
@@ -174,6 +183,12 @@ typedef struct {
     /* CST-06 : instant d'un éclat de la LED, en complément d'une alerte. */
     bool led_flash;
 } ktimer_view_t;
+
+/*
+ * DEM-07, ERR-09 : fixe le dernier programme lu en flash au démarrage. Sans
+ * programme, ne pas l'appeler (`total_ms` nul : aucun programme).
+ */
+void ktimer_set_program(ktimer_t *m, int64_t total_ms, int64_t interval_ms);
 
 /* ZÉRO, sans délai d'inactivité (tests, reprise). Voir ktimer_power_on. */
 void ktimer_init(ktimer_t *m);

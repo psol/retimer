@@ -14,6 +14,7 @@
 
 #define S(x) ((int64_t)(x) * SECOND_MS)
 #define M(x) ((int64_t)(x) * MINUTE_MS)
+#define H(x) ((int64_t)(x) * HOUR_MS)
 
 #define T0 ((int64_t)1000000)
 
@@ -381,6 +382,101 @@ static void test_INK_68_other_buttons_do_not_wake(void)
     }
 }
 
+/* ---- Dernier programme en flash (DEM-07, ERR-09) -------------------------- */
+
+/* Stockage simulé : une « flash » en mémoire, qui compte les écritures. */
+typedef struct {
+    bool valid;
+    int64_t total_ms, interval_ms;
+    int writes;
+} fake_flash_t;
+
+static bool fake_load(void *ctx, int64_t *total_ms, int64_t *interval_ms)
+{
+    fake_flash_t *f = ctx;
+    *total_ms = f->total_ms;
+    *interval_ms = f->interval_ms;
+    return f->valid;
+}
+
+static void fake_save(void *ctx, int64_t total_ms, int64_t interval_ms)
+{
+    fake_flash_t *f = ctx;
+    f->valid = true;
+    f->total_ms = total_ms;
+    f->interval_ms = interval_ms;
+    f->writes++;
+}
+
+/* Un départ avec le stockage simulé : réglage, relâchement, délai. */
+static void start_with_store(const program_store_t *store, int64_t t)
+{
+    controller_result_t r = press(EV_TOTAL_PLUS, 0, t);
+    for (uint32_t i = 1; i < 40; i++) { /* molette tenue : plusieurs minutes */
+        r = press(EV_TOTAL_PLUS, i, t + (int64_t)i);
+    }
+    controller_save_program(&m, r.signals, store);
+    r = press(EV_RELEASED, 0, t + 10);
+    controller_save_program(&m, r.signals, store);
+    uint32_t due = ktimer_advance(&m, t + 10 + CST_START_DELAY_MS);
+    controller_save_program(&m, due, store);
+}
+
+/* DEM-07 : écrit au premier départ, pas à la reprise ni au même programme. */
+static void test_DEM_07_program_written_at_first_start_only(void)
+{
+    fake_flash_t flash = {0};
+    program_store_t store = {&flash, fake_load, fake_save};
+    controller_load_program(&m, &store);
+    TEST_ASSERT_FALSE(m.program_valid);
+    start_with_store(&store, T0);
+    TEST_ASSERT_EQUAL(1, flash.writes);
+    TEST_ASSERT_EQUAL_INT64(m.program_total_ms, flash.total_ms);
+    /* Suspendu par un réglage, puis repris : pas d'écriture. */
+    int64_t t = T0 + 10 + CST_START_DELAY_MS + S(2);
+    controller_result_t r = press(EV_TOTAL_PLUS, 0, t);
+    controller_save_program(&m, r.signals, &store);
+    r = press(EV_RELEASED, 0, t + 10);
+    controller_save_program(&m, r.signals, &store);
+    uint32_t due = ktimer_advance(&m, t + 10 + CST_START_DELAY_MS);
+    controller_save_program(&m, due, &store);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+    TEST_ASSERT_EQUAL(1, flash.writes);
+}
+
+/* ERR-09 : après une coupure, le programme relu est celui de P. */
+static void test_ERR_09_program_survives_power_loss(void)
+{
+    fake_flash_t flash = {0};
+    program_store_t store = {&flash, fake_load, fake_save};
+    controller_load_program(&m, &store);
+    start_with_store(&store, T0);
+    int64_t total = m.program_total_ms;
+    int64_t interval = m.program_interval_ms;
+    TEST_ASSERT_TRUE(total > 0);
+
+    ktimer_power_on(&m, T0 + H(5)); /* coupure : tout est perdu en RAM */
+    TEST_ASSERT_FALSE(m.program_valid);
+    controller_load_program(&m, &store);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    press(EV_LAST_PROGRAM, 0, T0 + H(5) + S(1));
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(total, m.total_ms);
+    TEST_ASSERT_EQUAL_INT64(interval, m.interval_ms);
+}
+
+/* ERR-09 : flash vide, P ramène à 00:00 / 00:00. */
+static void test_ERR_09_empty_flash_gives_no_program(void)
+{
+    fake_flash_t flash = {0};
+    program_store_t store = {&flash, fake_load, fake_save};
+    ktimer_power_on(&m, T0);
+    controller_load_program(&m, &store);
+    press(EV_LAST_PROGRAM, 0, T0 + S(1));
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+    TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -400,5 +496,8 @@ int main(void)
     RUN_TEST(test_GEN_05_INK_13_J2_wakeup_counted_from_shown_image);
     RUN_TEST(test_INK_68_wake_button_returns_to_zero_after_rtc_copy);
     RUN_TEST(test_INK_68_other_buttons_do_not_wake);
+    RUN_TEST(test_DEM_07_program_written_at_first_start_only);
+    RUN_TEST(test_ERR_09_program_survives_power_loss);
+    RUN_TEST(test_ERR_09_empty_flash_gives_no_program);
     return UNITY_END();
 }

@@ -432,6 +432,23 @@ Flashage depuis une version poussée sur GitHub.
 | S5-6 | Depuis une veille : molette bas, appui sur la molette, P. | La carte ne se réveille pas (limite du matériel, coreink.md section 4) ; l'écran ne change pas. | OK (12/12/2026) : molette bas, appui et P ne réveillent pas ; lune inchangée ; aucun réveil au journal. |
 | S5-7 | Tenir la molette haut 3 s depuis une veille. | Un seul réveil, aucun réglage pendant que la molette est tenue ; le cran suivant règle. | OK (12/12/2026) à l'œil : un seul réveil, rien de réglé pendant que la molette est tenue, le cran suivant règle `00:05`. |
 
+## Étape 6 du plan (itération du 6 décembre 2026) : dernier programme
+
+À observer : DEM-07, CMD-09, ERR-09, ETA-32, INK-72 (mémorisation en NVS).
+Ne sont pas rejoués : sonnerie, jauge, veille. Flashage depuis une version
+poussée sur GitHub. Carte neuve ou NVS vide pour S6-1 (effacer la flash si
+besoin : `idf.py erase-flash`, puis flasher).
+
+| N° | Manipulation | Résultat attendu | Résultat |
+|---|---|---|---|
+| S6-1 | Carte à NVS vide : appuyer sur P (bouton au-dessus de l'écran) en ZÉRO. | Aucun programme : `00:00` / `00:00`, retour à ZÉRO au relâchement ; aucun écran de jauge. | À faire |
+| S6-2 | Régler 00:20 avec un rappel de 5 s (ou un programme court), laisser partir le décompte, puis arrêter par la molette bas jusqu'à ZÉRO. Appuyer sur P. | Le programme réglé revient (globale et rappel), la jauge part au relâchement, puis le décompte repart (ETA-32). Journal : une ligne « dernier programme mémorisé » au premier départ. | À faire |
+| S6-3 | Pendant un décompte, régler la globale (suspension), laisser reprendre. | Pas de nouvelle ligne « dernier programme mémorisé » (reprise, pas premier départ). | À faire |
+| S6-4 | Laisser finir un décompte (dépassement), puis P. | Le chronomètre s'arrête, le dernier programme revient, la jauge part : la gaufre suivante en un appui. | À faire |
+| S6-5 | Appuyer sur Reset, puis P en ZÉRO. | Le programme survit au Reset (ERR-09). | À faire |
+| S6-6 | Laisser la carte s'éteindre ou la débrancher (batterie et USB), la rallumer, puis P. | Le programme survit à l'extinction et à la coupure (ERR-09). | À faire |
+| S6-7 | En DÉMARRAGE (jauge visible, avant le départ), P ; puis P pendant le décompte (hors dépassement). | En DÉMARRAGE : le programme remplace les valeurs. En décompte : aucun effet. | À faire |
+
 ## Ce que les résultats changent
 
 | Si… | Alors… |

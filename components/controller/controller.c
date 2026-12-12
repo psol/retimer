@@ -74,6 +74,22 @@ void controller_mask_gauge(controller_t *c, ktimer_view_t *view)
     c->set_since_shown = false;
 }
 
+void controller_load_program(ktimer_t *m, const program_store_t *store)
+{
+    int64_t total_ms = 0, interval_ms = 0;
+    if (store->load(store->ctx, &total_ms, &interval_ms)) {
+        ktimer_set_program(m, total_ms, interval_ms);
+    }
+}
+
+void controller_save_program(const ktimer_t *m, uint32_t signals,
+                             const program_store_t *store)
+{
+    if ((signals & SIGNAL_PROGRAM_CHANGED) && m->program_valid) {
+        store->save(store->ctx, m->program_total_ms, m->program_interval_ms);
+    }
+}
+
 const cst_note_t *controller_ring(uint32_t signals, size_t *count)
 {
     if (signals & SIGNAL_END_RING) {
