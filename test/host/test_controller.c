@@ -139,6 +139,56 @@ static void test_INK_73_second_gesture_after_reveal_adjusts(void)
     TEST_ASSERT_TRUE(m.interval_ms != interval);
 }
 
+/*
+ * INK-62 : appui et relâchement entiers pendant une mise à jour de l'écran,
+ * traités ensemble : la valeur est dessinée sans jauge ; la jauge revient au
+ * réveil prévu une seconde après le relâchement, avec son premier cran.
+ * Sans le masque, l'image montrait la nouvelle valeur avec la jauge vide.
+ */
+static void test_INK_62_quick_tap_draws_value_without_gauge(void)
+{
+    press(EV_TOTAL_PLUS, 0, T0);
+    press(EV_RELEASED, 0, T0);
+    look(T0);
+    TEST_ASSERT_TRUE(view.gauge_shown);
+    controller_mask_gauge(&c, &view);
+    TEST_ASSERT_FALSE(view.gauge_shown);
+    TEST_ASSERT_TRUE(view.total_ms > 0);
+    controller_shown(&c, T0);
+    /* Aucun dessin en plus : le prochain réveil est le cran à 1 s. */
+    TEST_ASSERT_EQUAL_INT64(T0 + S(1), controller_next_wakeup(&c, &m, INT64_MAX));
+    look(T0 + S(1));
+    controller_mask_gauge(&c, &view);
+    TEST_ASSERT_TRUE(view.gauge_shown);
+    TEST_ASSERT_EQUAL_INT(1, view.gauge_filled);
+}
+
+/* INK-62 : sans réglage depuis la dernière image, la jauge n'est pas masquée. */
+static void test_INK_62_gauge_not_masked_without_adjustment(void)
+{
+    press(EV_TOTAL_PLUS, 0, T0);
+    press(EV_RELEASED, 0, T0);
+    look(T0);
+    controller_mask_gauge(&c, &view); /* image dessinée */
+    look(T0 + S(2));
+    controller_mask_gauge(&c, &view);
+    TEST_ASSERT_TRUE(view.gauge_shown);
+    TEST_ASSERT_EQUAL_INT(2, view.gauge_filled);
+}
+
+/* INK-62 : réglage tenu, image dessinée en RÉGLAGE, puis relâché : jauge vide. */
+static void test_INK_62_gauge_empty_after_a_drawn_press(void)
+{
+    press(EV_NEXT_REMINDER, 0, T0);
+    look(T0);
+    controller_mask_gauge(&c, &view); /* image de l'appui (sans jauge) */
+    press(EV_RELEASED, 0, T0 + 500);
+    look(T0 + 500);
+    controller_mask_gauge(&c, &view);
+    TEST_ASSERT_TRUE(view.gauge_shown);
+    TEST_ASSERT_EQUAL_INT(0, view.gauge_filled);
+}
+
 /* ---- Sonnerie, batterie, réveil ----------------------------------------- */
 
 /* ECH-01, ECH-02 : la sonnerie de fin l'emporte sur celle du rappel. */
@@ -285,6 +335,9 @@ int main(void)
     RUN_TEST(test_ECH_02_signals_are_returned);
     RUN_TEST(test_INK_15_INK_73_E18_held_reveal_does_not_adjust);
     RUN_TEST(test_INK_73_second_gesture_after_reveal_adjusts);
+    RUN_TEST(test_INK_62_quick_tap_draws_value_without_gauge);
+    RUN_TEST(test_INK_62_gauge_not_masked_without_adjustment);
+    RUN_TEST(test_INK_62_gauge_empty_after_a_drawn_press);
     RUN_TEST(test_ECH_02_end_ring_wins);
     RUN_TEST(test_CMD_08_ERR_07_battery_level_thresholds);
     RUN_TEST(test_CMD_08_INK_53_battery_level_hysteresis);

@@ -118,6 +118,7 @@ static void show_screen(int64_t now)
 {
     ktimer_view_t view;
     ktimer_view(&rtc.timer, now, &view);
+    controller_mask_gauge(&controller, &view); /* INK-62 */
     render_options_t options = {
         .battery = battery,
         .polarity = DISPLAY_POLARITY,

@@ -27,6 +27,8 @@
 typedef struct {
     /* Instant pour lequel l'image affichée a été calculée (controller_shown). */
     int64_t shown_ms;
+    /* INK-62 : un réglage a eu lieu depuis la dernière image dessinée. */
+    bool set_since_shown;
 } controller_t;
 
 typedef struct {
@@ -43,6 +45,18 @@ void controller_init(controller_t *c);
  */
 controller_result_t controller_apply(controller_t *c, ktimer_t *m,
                                      const input_event_t *ev, int64_t now);
+
+/*
+ * INK-62 : un appui bref peut commencer et finir pendant une mise à jour de
+ * l'écran (environ 0,3 s) ; les deux événements sont alors traités ensemble,
+ * et l'image montrerait la nouvelle valeur avec la jauge, sans que la jauge
+ * ait jamais disparu. Si un réglage a eu lieu depuis la dernière image,
+ * retire la jauge de `view` : la valeur est dessinée seule, et la jauge
+ * revient avec son premier cran, au réveil déjà prévu une seconde après le
+ * relâchement. Aucun dessin en plus (consommation). À appeler une fois par
+ * image, avant le rendu.
+ */
+void controller_mask_gauge(controller_t *c, ktimer_view_t *view);
 
 /*
  * Sonnerie à jouer pour les signaux reçus (la fin l'emporte sur le rappel),

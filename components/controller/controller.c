@@ -6,6 +6,7 @@
 void controller_init(controller_t *c)
 {
     c->shown_ms = 0;
+    c->set_since_shown = false;
 }
 
 /* Action abstraite de la saisie → événement de la machine. */
@@ -31,11 +32,21 @@ static ktimer_event_t to_event(input_type_t type)
 controller_result_t controller_apply(controller_t *c, ktimer_t *m,
                                      const input_event_t *ev, int64_t now)
 {
-    (void)c;
     controller_result_t r = {SIGNAL_NONE, m->state, m->state};
     r.signals = ktimer_event(m, now, to_event(ev->type), ev->repeat);
     r.after = m->state;
+    if (r.after == STATE_SETTING || r.after == STATE_LINKED_SETTING) {
+        c->set_since_shown = true;
+    }
     return r;
+}
+
+void controller_mask_gauge(controller_t *c, ktimer_view_t *view)
+{
+    if (c->set_since_shown) {
+        view->gauge_shown = false;
+    }
+    c->set_since_shown = false;
 }
 
 const cst_note_t *controller_ring(uint32_t signals, size_t *count)
