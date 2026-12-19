@@ -1,7 +1,7 @@
 /*
  * Tests du composant minuterie : la machine à états de docs/EINK.md, section
  * 14 (INK-60 à INK-73) et les besoins de SPEC.md qu'elle réalise (ETA, DEM,
- * ECH, MOD, ACQ, ERR), avec les niveaux d'affichage (INK-01 à INK-17, INK-30,
+ * ECH, MOD, ACQ, ERR), avec les niveaux d'affichage (INK-01 à INK-16, INK-30,
  * INK-40, INK-42).
  * Le temps est simulé : chaque test fixe lui-même « maintenant ». Les tests
  * des transitions passent par les gestes (ktimer_event) ; les mises en place
@@ -1122,11 +1122,13 @@ static void test_INK_04_reminder_never_coarser_than_total(void)
 }
 
 /*
- * INK-04, INK-17 : globale précise, rappel décalé d'une demi-seconde sur la
+ * INK-04 : globale précise, rappel décalé d'une demi-seconde sur la
  * grille de la globale (acquitté 500 ms après l'échéance) : le rappel, en
- * précis, réveille à ses propres changements de seconde.
+ * précis, réveille à ses propres changements de seconde. Comportement de
+ * l'exigence retirée (docs/identifiants-retires.md), contraire à INK-74
+ * (minuteries synchronisées) : test à réécrire à l'étape 3 de docs/PLAN.md.
  */
-static void test_INK_04_INK_17_precise_reminder_wakes_on_its_own_seconds(void)
+static void test_INK_04_precise_reminder_wakes_on_its_own_seconds(void)
 {
     int64_t start_value = start_countdown(M(3), M(1));
     ktimer_advance(&m, start_value + M(1));
@@ -1255,10 +1257,10 @@ static void test_GEN_05_wakeup_each_second_at_precise_level(void)
 }
 
 /*
- * INK-17 : réveil au changement de niveau, de minute à dizaine (globale à
+ * INK-05, GEN-05 : réveil au changement de niveau, de minute à dizaine (globale à
  * 20:00) et de dizaine à précis (globale à 2:00, rappel à 0:20).
  */
-static void test_INK_17_wakeup_on_level_change(void)
+static void test_INK_05_GEN_05_wakeup_on_level_change(void)
 {
     /*
      * Reste 20:10 : « 20:-- » jusqu'à 20:00 inclus, puis « 19:5- » à 19:59,
@@ -1282,10 +1284,10 @@ static void test_INK_17_wakeup_on_level_change(void)
 }
 
 /*
- * INK-17 : chaque minuterie contribue à son rythme. Globale en minute
+ * GEN-05 : chaque minuterie contribue à son rythme. Globale en minute
  * (prochain changement dans 41 s), rappel en dizaine (dans 1 s).
  */
-static void test_INK_17_each_timer_contributes(void)
+static void test_GEN_05_each_timer_contributes(void)
 {
     int64_t start_value = start_countdown(H(1), M(5));
     /* Rappel 4:40 « 04:4- » ; « 04:3- » à 4:39. */
@@ -2151,15 +2153,15 @@ int main(void)
     RUN_TEST(test_INK_05_CST_08_reminder_levels);
     RUN_TEST(test_INK_05_level_function);
     RUN_TEST(test_INK_04_reminder_never_coarser_than_total);
-    RUN_TEST(test_INK_04_INK_17_precise_reminder_wakes_on_its_own_seconds);
+    RUN_TEST(test_INK_04_precise_reminder_wakes_on_its_own_seconds);
     RUN_TEST(test_INK_06_levels_only_in_countdown);
     RUN_TEST(test_INK_10_INK_13_precise_at_start_then_level);
     RUN_TEST(test_INK_65_precise_15_s_after_resume);
     RUN_TEST(test_INK_16_GEN_05_wakeup_each_minute_at_minute_level);
     RUN_TEST(test_INK_16_wakeup_every_ten_seconds_at_tens_level);
     RUN_TEST(test_GEN_05_wakeup_each_second_at_precise_level);
-    RUN_TEST(test_INK_17_wakeup_on_level_change);
-    RUN_TEST(test_INK_17_each_timer_contributes);
+    RUN_TEST(test_INK_05_GEN_05_wakeup_on_level_change);
+    RUN_TEST(test_GEN_05_each_timer_contributes);
     RUN_TEST(test_GEN_05_CST_06_wakeup_for_led_flashes);
     RUN_TEST(test_INK_60_pairs_without_row_have_no_effect);
     RUN_TEST(test_INK_60_internal_events_are_not_inputs);

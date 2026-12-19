@@ -96,28 +96,33 @@ cuisine et leurs suites.
     10 min ; réglage à la molette aussi réactif qu'avant.
 
 - [ ] **3. Au plus une mise à jour de l'écran par seconde** (`kitchen_timer`).
-  - Constat (19 décembre 2026) : aucun test ne le garantit, et le test
-    `test_INK_04_INK_17_precise_reminder_wakes_on_its_own_seconds` vérifie
-    même le contraire : un rappel acquitté 500 ms après une seconde pleine de
-    la globale réveille à ses propres secondes, soit deux réveils et deux
-    mises à jour par seconde quand les deux minuteries sont précises.
-    Simulation d'une séance (60 min, rappel de 5 min, acquittement 5,5 s
-    après chaque sonnerie) : 42 mises à jour à moins d'une seconde de la
-    précédente, et ~10 % de partiels en plus qu'avec des acquittements
+  INK-74, qui remplace INK-17 le 19 décembre 2026 (décision de Benoît) : les
+  deux minuteries toujours synchronisées, au plus une mise à jour par seconde
+  hors geste de l'utilisateur. INK-74 est dans `INK_NOT_YET` de
+  `tools/coverage.py` jusqu'à cette étape.
+  - Constat (19 décembre 2026) : aucun test ne le garantissait, et l'ancien
+    `test_INK_04_INK_17_precise_reminder_wakes_on_its_own_seconds` (devenu
+    `test_INK_04_precise_reminder_wakes_on_its_own_seconds` au retrait
+    d'INK-17) vérifie le contraire : un rappel acquitté 500 ms après une
+    seconde pleine de la globale réveille à ses propres secondes, soit deux
+    réveils et deux mises à jour par seconde quand les deux minuteries sont
+    précises. Simulation d'une séance (60 min, rappel de 5 min, acquittement
+    5,5 s après chaque sonnerie) : 42 mises à jour à moins d'une seconde de
+    la précédente, et ~10 % de partiels en plus qu'avec des acquittements
     tombant sur la grille de la globale.
   - Caler les échéances du rappel sur la grille des secondes de la globale
-    (piste 6 de `docs/coreink.md`, section 6) : après un acquittement ou une
-    reprise, le rappel repart de l'instant de l'appui arrondi sur cette
-    grille (écart de moins d'une seconde, ECH-05 et MOD-06 inchangés à la
-    seconde près). INK-17 dit aujourd'hui que chaque minuterie contribue
-    indépendamment : sa formulation est à revoir avec l'accord de Benoît
-    (« au plus une mise à jour par seconde »).
+    quand il repart (acquittement, reprise, modification) : écart de moins
+    d'une seconde, compatible avec ECH-05 et MOD-06.
   - Tests sur l'hôte, qui échouent sur le code actuel : le test ci-dessus
-    réécrit (un seul réveil par seconde) ; un test qui rejoue une séance
-    entière avec des acquittements et des réglages à des instants quelconques
-    (au milliseconde près) et vérifie qu'aucun réveil qui change l'image ne
-    suit le précédent de moins d'une seconde, hors action de l'utilisateur
-    (un réglage redessine aussitôt).
+    réécrit pour INK-74 (secondes simultanées, un seul réveil par seconde) ;
+    un test qui rejoue une séance entière avec des acquittements et des
+    réglages à des instants quelconques (à la milliseconde) et vérifie
+    qu'aucun réveil qui change l'image ne suit le précédent de moins d'une
+    seconde, hors geste de l'utilisateur. Les tests renommés au retrait
+    d'INK-17 (`test_INK_05_GEN_05_wakeup_on_level_change`,
+    `test_GEN_05_each_timer_contributes`,
+    `test_INK_16_GEN_05_wakeups_match_text_changes`) citent INK-74 s'ils le
+    vérifient. Retirer INK-74 de `INK_NOT_YET`.
   - Carte : rien de nouveau (journal : plus de deux « mise à jour » dans la
     même seconde pendant les 20 dernières secondes d'un rappel).
 

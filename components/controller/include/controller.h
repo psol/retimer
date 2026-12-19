@@ -116,7 +116,7 @@ battery_level_t controller_battery_level(battery_level_t previous,
 void controller_shown(controller_t *c, int64_t shown_ms);
 
 /*
- * Prochain réveil (GEN-05, INK-17) : le plus proche de la minuterie et de la
+ * Prochain réveil (GEN-05, INK-16) : le plus proche de la minuterie et de la
  * saisie. Les changements d'affichage sont comptés depuis l'image affichée,
  * pas depuis l'heure présente : un changement survenu pendant la mise à
  * jour de l'écran (environ 330 ms) n'est pas sauté. Le résultat peut donc

@@ -979,10 +979,11 @@ section 1) ; la 4 n'est pas entreprise.
    novembre 2026) : après un acquittement, le rappel repart de l'instant de
    l'appui (ECH-05), décalé de quelques centaines de millisecondes sur la
    grille des secondes de la globale. Les deux minuteries changent alors
-   d'affichage à des instants différents (INK-17) : jusqu'à deux mises à jour
+   d'affichage à des instants différents : jusqu'à deux mises à jour
    de l'écran (et deux réveils) par seconde au lieu d'une, seulement quand
    les deux sont précises. **Retenue** le 19 décembre 2026 (demande de
-   Benoît : au plus une mise à jour par seconde, garantie par un test) :
+   Benoît : au plus une mise à jour par seconde, garantie par un test ;
+   INK-74 remplace INK-17) :
    avec des acquittements à des instants quelconques, la simulation d'une
    séance donne ~10 % de partiels en plus et 42 mises à jour à moins d'une
    seconde de la précédente.
