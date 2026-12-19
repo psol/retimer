@@ -948,7 +948,7 @@ Constats du code lors de l'étude :
 
 Demande de Benoît (24 novembre 2026), reprise par l'étude du 14 décembre
 2026 ci-dessus, **non mesurée**. Décisions de Benoît du 19 décembre 2026 :
-les pistes 1 à 3 sont réalisées sans campagne de mesure (PLAN.md,
+les pistes 1 à 3 et 6 sont réalisées sans campagne de mesure (PLAN.md,
 section 1) ; la 4 n'est pas entreprise.
 
 1. **Veille légère de l'ESP32 pendant que l'écran se met à jour** :
@@ -981,8 +981,11 @@ section 1) ; la 4 n'est pas entreprise.
    grille des secondes de la globale. Les deux minuteries changent alors
    d'affichage à des instants différents (INK-17) : jusqu'à deux mises à jour
    de l'écran (et deux réveils) par seconde au lieu d'une, seulement quand
-   les deux sont précises. Gain faible d'après l'étude ; reste noté
-   (PLAN.md, section 3).
+   les deux sont précises. **Retenue** le 19 décembre 2026 (demande de
+   Benoît : au plus une mise à jour par seconde, garantie par un test) :
+   avec des acquittements à des instants quelconques, la simulation d'une
+   séance donne ~10 % de partiels en plus et 42 mises à jour à moins d'une
+   seconde de la précédente.
 
 Écartées par l'étude du 14 décembre 2026 : réduire le nombre de partiels en
 changeant les niveaux d'affichage (un changement de besoin, ~-6 % aujourd'hui

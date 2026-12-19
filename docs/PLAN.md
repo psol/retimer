@@ -35,7 +35,7 @@ qu'elle implémente.
 
 Itération ouverte le 19 décembre 2026, à la suite de l'étude du 14 décembre
 2026 (`docs/coreink.md`, section 6, « Pistes d'optimisation de la
-consommation ») : elle réalise les trois pistes retenues par Benoît, puis
+consommation ») : elle réalise les pistes retenues par Benoît, puis
 reprend les essais en cuisine et leurs suites, qui n'étaient pas réalisés.
 La précédente itération (machine à états des écrans) est réalisée et
 effacée (historique : `git log`) ; ses étapes portaient d'autres numéros,
@@ -49,14 +49,15 @@ qu'elle couvrait et qu'un test sur l'hôte ne suffit pas, et on le dit dans
 la pull request.
 
 **Pas de campagne de mesure** (décision de Benoît, 19 décembre 2026) : les
-trois pistes se justifient par l'étude ; chaque étape vérifie sur la carte
+pistes se justifient par l'étude ; chaque étape vérifie sur la carte
 qu'elle ne dégrade ni l'affichage ni la réactivité. Une mesure du courant
 (wattmètre USB, par exemple) reste bienvenue si elle est facile, mais
 n'est pas une condition pour cocher une étape. Le passage à 80 MHz n'est
 pas entrepris (`docs/coreink.md`, section 7).
 
 Ordre : les étapes 1 et 2 touchent le pilote de l'écran et `power` ; la 3
-le journal ; 4 et 5 sont les essais en cuisine et leurs suites.
+la machine (sans matériel) ; la 4 le journal ; 5 et 6 sont les essais en
+cuisine et leurs suites.
 
 - [ ] **1. Veille légère pendant la mise à jour de l'écran** (`power`,
   `eink_display`, `main`).
@@ -94,7 +95,33 @@ le journal ; 4 et 5 sont les essais en cuisine et leurs suites.
     pas de traces ni de perte de contraste sur un décompte d'au moins
     10 min ; réglage à la molette aussi réactif qu'avant.
 
-- [ ] **3. Journal série désactivable** (`main`, composants, `sdkconfig`).
+- [ ] **3. Au plus une mise à jour de l'écran par seconde** (`kitchen_timer`).
+  - Constat (19 décembre 2026) : aucun test ne le garantit, et le test
+    `test_INK_04_INK_17_precise_reminder_wakes_on_its_own_seconds` vérifie
+    même le contraire : un rappel acquitté 500 ms après une seconde pleine de
+    la globale réveille à ses propres secondes, soit deux réveils et deux
+    mises à jour par seconde quand les deux minuteries sont précises.
+    Simulation d'une séance (60 min, rappel de 5 min, acquittement 5,5 s
+    après chaque sonnerie) : 42 mises à jour à moins d'une seconde de la
+    précédente, et ~10 % de partiels en plus qu'avec des acquittements
+    tombant sur la grille de la globale.
+  - Caler les échéances du rappel sur la grille des secondes de la globale
+    (piste 6 de `docs/coreink.md`, section 6) : après un acquittement ou une
+    reprise, le rappel repart de l'instant de l'appui arrondi sur cette
+    grille (écart de moins d'une seconde, ECH-05 et MOD-06 inchangés à la
+    seconde près). INK-17 dit aujourd'hui que chaque minuterie contribue
+    indépendamment : sa formulation est à revoir avec l'accord de Benoît
+    (« au plus une mise à jour par seconde »).
+  - Tests sur l'hôte, qui échouent sur le code actuel : le test ci-dessus
+    réécrit (un seul réveil par seconde) ; un test qui rejoue une séance
+    entière avec des acquittements et des réglages à des instants quelconques
+    (au milliseconde près) et vérifie qu'aucun réveil qui change l'image ne
+    suit le précédent de moins d'une seconde, hors action de l'utilisateur
+    (un réglage redessine aussitôt).
+  - Carte : rien de nouveau (journal : plus de deux « mise à jour » dans la
+    même seconde pendant les 20 dernières secondes d'un rappel).
+
+- [ ] **4. Journal série désactivable** (`main`, composants, `sdkconfig`).
   - Un seul réglage coupe tout le journal : les écritures passent déjà
     presque toutes par `ESP_LOGx` (journal d'ESP-IDF) ; les quatre `printf`
     de `refresh_store_nvs_print` (journal INK-23) y passent aussi. Le niveau
@@ -112,13 +139,13 @@ le journal ; 4 et 5 sont les essais en cuisine et leurs suites.
     complète (décompte, rappel, fin, Veille, extinction) sans différence de
     comportement ; console muette après la ROM.
 
-- [ ] **4. Essais d'utilisation, tour suivant.** Quelques jours en cuisine
-  (DEVELOPMENT.md, section 2), avec la nouvelle machine et les étapes 1 à 3.
+- [ ] **5. Essais d'utilisation, tour suivant.** Quelques jours en cuisine
+  (DEVELOPMENT.md, section 2), avec la nouvelle machine et les étapes 1 à 4.
   Livrable : rapport d'essai. À observer en particulier : la cloche et la
   lune, la jauge au relâchement, la suspension pendant un réglage, le
   réglage lié, la durée de la Veille, la réactivité de l'écran et de la
   molette.
-- [ ] **5. Correctifs.** Tri du rapport, corrections, constantes, évolutions
+- [ ] **6. Correctifs.** Tri du rapport, corrections, constantes, évolutions
   de SPEC.md avec l'accord de Benoît (DEVELOPMENT.md, section 3).
 
 ## 2. Étapes reportées
@@ -150,11 +177,6 @@ l'itération précédente.
   jeux de valeurs choisis au bouton au-dessus de l'écran ou par la console
   série, avec un journal de chaque essai. Puis une soirée dédiée pour choisir
   les valeurs.
-- **Consommation, reste** : aligner le rappel sur la seconde de la globale
-  (remarque du 29 novembre 2026 : jusqu'à deux mises à jour par seconde
-  quand les deux minuteries sont précises ; au plus une par seconde). Gain
-  faible d'après l'étude du 14 décembre 2026 (`docs/coreink.md`, section 6) ;
-  les autres pistes sont en section 1 ou écartées (80 MHz).
 - **Délai de démarrage** (ajustement, CST) : porté à 4 s avec la jauge
   (itération précédente) ; à réévaluer en essai, car il reste court pour régler plusieurs
   minutes.
