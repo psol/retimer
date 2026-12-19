@@ -136,7 +136,9 @@ outil qui dépend de Rosetta doit être considéré comme cassé.
   `macos-arm64` : compilateur `xtensa-esp-elf`, gdb, `openocd-esp32`.
 - **esptool v5** pour le flashage, natif arm64 (paquet Python, ou archive
   `macos-arm64`).
-- **Langage : C (C11).** La logique métier n'utilise que la bibliothèque
+- **Langage : C (C11).** Python, adapté au prototype, est exclu : la V2
+  vise une gestion fine de l'énergie qui demande un langage compilé de bas
+  niveau. La logique métier n'utilise que la bibliothèque
   standard, pour rester portable vers une autre plateforme (Zephyr sur nRF52,
   Pico SDK, STM32).
 - **Débogage** : journaux série (`idf.py monitor`). L'ESP32-PICO-D4 du CoreInk

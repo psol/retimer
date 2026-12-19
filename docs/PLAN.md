@@ -35,12 +35,13 @@ qu'elle implémente.
 
 Itération ouverte le 19 décembre 2026, à la suite de l'étude du 14 décembre
 2026 (`docs/coreink.md`, section 6, « Pistes d'optimisation de la
-consommation ») : elle réalise les pistes retenues par Benoît, puis
-reprend les essais en cuisine et leurs suites, qui n'étaient pas réalisés.
-La précédente itération (machine à états des écrans) est réalisée et
-effacée (historique : `git log`) ; ses étapes portaient d'autres numéros,
-d'où les renvois « étape 4 », « étape 9 » de `verifications-carte.md`,
-qui désignent l'ancienne numérotation.
+consommation »). Ses quatre premières étapes (veille légère pendant la mise
+à jour de l'écran, contrôleur de l'écran endormi, au plus une mise à jour
+par seconde, journal série désactivable) sont réalisées et effacées
+(historique : `git log`). L'audit de qualité du 19 décembre 2026 y a
+ajouté le retrait du code mort ; viennent ensuite les essais en cuisine et
+leurs suites. Les renvois « étape 4 », « étape 9 » de
+`verifications-carte.md` désignent la numérotation de plans précédents.
 
 **Ne pas refaire ce qui est déjà validé** (demande de Benoît, 6 décembre
 2026). Chaque étape ne vérifie sur la carte que ce qu'elle change ou ajoute ;
@@ -48,113 +49,27 @@ une vérification ancienne n'est reprise que si l'étape touche le code
 qu'elle couvrait et qu'un test sur l'hôte ne suffit pas, et on le dit dans
 la pull request.
 
-**Pas de campagne de mesure** (décision de Benoît, 19 décembre 2026) : les
-pistes se justifient par l'étude ; chaque étape vérifie sur la carte
-qu'elle ne dégrade ni l'affichage ni la réactivité. Une mesure du courant
-(wattmètre USB, par exemple) reste bienvenue si elle est facile, mais
-n'est pas une condition pour cocher une étape. Le passage à 80 MHz n'est
-pas entrepris (`docs/coreink.md`, section 7).
+- [ ] **1. Retirer le code mort des alertes** (`kitchen_timer`, `constants`,
+  `signals`, `main`, tests). Les alertes sont fixes (CST-06, sans
+  clignotement) et la LED est désactivée (INK-40), mais le code qui les
+  ferait clignoter ou briller reste, désactivé par les constantes :
+  `off_phase` et `CST_REMINDER_ALERT_PERIOD_MS`, `CST_END_ALERT_PERIOD_MS` ;
+  `is_led_flash`, `led_flash` de `ktimer_view_t`, `CST_ALERT_LED*`,
+  `signals_led` et l'éclat de la LED dans `main.c` ; les réveils qui en
+  dépendent dans `ktimer_next_wakeup`. Les besoins ne changent pas :
+  INK-30, INK-40 et INK-42 gardent leurs tests (sans clignotement, sans
+  LED, alerte fixe) ; le test ignoré
+  `test_GEN_05_CST_06_wakeup_for_led_flashes` disparaît. `signals_init`
+  continue d'éteindre la LED au démarrage.
+  - Carte : une séance courte (rappel, fin) sans différence visible.
 
-Ordre : les étapes 1 et 2 touchent le pilote de l'écran et `power` ; la 3
-la machine (sans matériel) ; la 4 le journal ; 5 et 6 sont les essais en
-cuisine et leurs suites.
-
-- [x] **1. Veille légère pendant la mise à jour de l'écran** (`power`,
-  `eink_display`, `main`).
-  - Mise en œuvre décidée le 24 novembre 2026 (`docs/coreink.md`, section 6) :
-    `power` offre `power_wait_until(broche, niveau, délai max)`, veille
-    légère jusqu'au changement de la broche ou au délai ; le pilote de
-    l'écran ne connaît pas `power` et reçoit la fonction d'attente à
-    l'initialisation (`eink_config_t`), avec une attente simple par défaut ;
-    `main` fait le branchement. `wait_ready()` l'appelle à la place de sa
-    boucle `vTaskDelay(2 ms)`.
-  - Les boutons réveillent aussi cette veille légère : la tâche de saisie doit
-    continuer à prendre un cran donné pendant une mise à jour (DEM-03,
-    défaut du 23 novembre 2026, essai L5).
-  - Tests sur l'hôte : ce qui peut sortir du pilote (choix de l'attente,
-    délai de garde) ; le reste est sur la carte.
-  - Carte (nouveau seulement) : durée des partiels et des complets
-    inchangée (journal : ~325 ms et ~650 ms) ; aucun cran perdu en tournant
-    la molette pendant une mise à jour ; P et le bouton R pris pendant une
-    mise à jour.
-
-- [x] **2. Contrôleur de l'écran endormi entre deux mises à jour**
-  (`eink_display`).
-  - Aujourd'hui, le contrôleur reste allumé (pompes de charge comprises)
-    pendant tout le décompte : il n'est éteint que par `eink_sleep()`, avant
-    la veille profonde ou l'extinction. Après chaque mise à jour, l'éteindre ;
-    avant la suivante, le rallumer.
-  - Deux niveaux possibles (`docs/coreink.md`, section 6) : extinction des
-    pompes de charge (`CMD_POWER_OFF`, registres conservés, rallumage par
-    `CMD_POWER_ON`), ou sommeil profond (`CMD_DEEP_SLEEP`, qui demande une
-    réinitialisation et la séquence d'initialisation complète, dont une
-    attente de 160 ms). On retient le plus profond dont le délai ajouté reste
-    imperceptible ; à défaut, l'extinction des pompes de charge.
-  - Les attentes de BUSY ajoutées passent par l'attente de l'étape 1.
-  - Carte (nouveau seulement) : délai ajouté à chaque mise à jour (journal),
-    pas de traces ni de perte de contraste sur un décompte d'au moins
-    10 min ; réglage à la molette aussi réactif qu'avant.
-
-- [x] **3. Au plus une mise à jour de l'écran par seconde** (`kitchen_timer`).
-  INK-74, qui remplace INK-17 le 19 décembre 2026 (décision de Benoît) : les
-  deux minuteries toujours synchronisées, au plus une mise à jour par seconde
-  hors geste de l'utilisateur. INK-74 est dans `INK_NOT_YET` de
-  `tools/coverage.py` jusqu'à cette étape.
-  - Constat (19 décembre 2026) : aucun test ne le garantissait, et l'ancien
-    `test_INK_04_INK_17_precise_reminder_wakes_on_its_own_seconds` (devenu
-    `test_INK_04_precise_reminder_wakes_on_its_own_seconds` au retrait
-    d'INK-17) vérifie le contraire : un rappel acquitté 500 ms après une
-    seconde pleine de la globale réveille à ses propres secondes, soit deux
-    réveils et deux mises à jour par seconde quand les deux minuteries sont
-    précises. Simulation d'une séance (60 min, rappel de 5 min, acquittement
-    5,5 s après chaque sonnerie) : 42 mises à jour à moins d'une seconde de
-    la précédente, et ~10 % de partiels en plus qu'avec des acquittements
-    tombant sur la grille de la globale.
-  - Caler les échéances du rappel sur la grille des secondes de la globale
-    quand il repart (acquittement, reprise, modification) : écart de moins
-    d'une seconde, compatible avec ECH-05 et MOD-06.
-  - Tests sur l'hôte, qui échouent sur le code actuel : le test ci-dessus
-    réécrit pour INK-74 (secondes simultanées, un seul réveil par seconde) ;
-    un test qui rejoue une séance entière avec des acquittements et des
-    réglages à des instants quelconques (à la milliseconde) et vérifie
-    qu'aucun réveil qui change l'image ne suit le précédent de moins d'une
-    seconde, hors geste de l'utilisateur. Les tests renommés au retrait
-    d'INK-17 (`test_INK_05_GEN_05_wakeup_on_level_change`,
-    `test_GEN_05_each_timer_contributes`,
-    `test_INK_16_GEN_05_wakeups_match_text_changes`) citent INK-74 s'ils le
-    vérifient. Retirer INK-74 de `INK_NOT_YET`.
-  - Carte : rien de nouveau (journal : plus de deux « mise à jour » dans la
-    même seconde pendant les 20 dernières secondes d'un rappel).
-
-- [x] **4. Journal série désactivable** (`main`, composants, `sdkconfig`).
-  - Un seul réglage coupe tout le journal : les écritures passent déjà
-    presque toutes par `ESP_LOGx` (journal d'ESP-IDF) ; les `printf`
-    de `refresh_store_nvs_print` (journal INK-23), qui échappaient au
-    niveau, passent aussi par `ESP_LOGI`. Le niveau
-    se choisit par la configuration d'ESP-IDF, sans modifier le code : par
-    défaut, journal actif (développement) ; un fragment `sdkconfig.quiet`
-    (`CONFIG_LOG_DEFAULT_LEVEL_NONE`, `CONFIG_BOOTLOADER_LOG_LEVEL_NONE`)
-    donne la version sans journal, construite à partir du même commit
-    poussé (règle de flashage).
-  - Tri des traces de diagnostic (demande de Benoît, 19 décembre 2026) :
-    la ligne « dessin état… » de `main.c` et la trace « relâché » sont
-    retirées ; les traces utiles aux essais restent.
-  - Documenter dans `DEVELOPMENT.md` la commande de construction des deux
-    versions et le piège du fichier `sdkconfig` déjà généré (à supprimer
-    pour changer de version) ; ajouter la version sans journal à la CI.
-  - Les messages de la ROM au démarrage à froid ne dépendent pas de ce
-    réglage (ESP32 d'origine) : ils restent, à chaque allumage seulement.
-  - Carte (nouveau seulement) : version sans journal flashée, une séance
-    complète (décompte, rappel, fin, Veille, extinction) sans différence de
-    comportement ; console muette après la ROM.
-
-- [ ] **5. Essais d'utilisation, tour suivant.** Quelques jours en cuisine
-  (DEVELOPMENT.md, section 2), avec la nouvelle machine et les étapes 1 à 4.
-  Livrable : rapport d'essai. À observer en particulier : la cloche et la
+- [ ] **2. Essais d'utilisation, tour suivant.** Quelques jours en cuisine
+  (DEVELOPMENT.md, section 2), avec la nouvelle machine et les économies
+  d'énergie. Livrable : rapport d'essai. À observer en particulier : la cloche et la
   lune, la jauge au relâchement, la suspension pendant un réglage, le
   réglage lié, la durée de la Veille, la réactivité de l'écran et de la
   molette.
-- [ ] **6. Correctifs.** Tri du rapport, corrections, constantes, évolutions
+- [ ] **3. Correctifs.** Tri du rapport, corrections, constantes, évolutions
   de SPEC.md avec l'accord de Benoît (DEVELOPMENT.md, section 3).
 
 ## 2. Étapes reportées
@@ -184,6 +99,7 @@ l'itération précédente.
   globale et relance un décompte, sans lancer aucun rappel. Piste de
   Benoît : un état de la machine où le bouton du rappel est ignoré dans
   cette configuration.
+
 **Critères de sortie** des essais : aucun défaut bloquant ou gênant ouvert, les
 OUV et CST concernés tranchés, les points d'observation du CoreInk renseignés.
 Il n'y a plus de bilan matériel : on reste sur le CoreInk (CLAUDE.md, « Choix

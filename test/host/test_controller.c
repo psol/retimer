@@ -217,7 +217,7 @@ static void test_ECH_02_end_ring_wins(void)
 }
 
 /*
- * CMD-08, CST-11 : niveau selon la tension, depuis un niveau inconnu (premier
+ * CMD-08, INK-53 : niveau selon la tension, depuis un niveau inconnu (premier
  * affichage) ; 0 = mesure impossible, pas d'icône. Sous CST_BATTERY_10_MV :
  * batterie faible (ERR-07, CST-09).
  */

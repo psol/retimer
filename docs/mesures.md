@@ -3,7 +3,7 @@
 Copie brute du journal de la décharge lancée le 29 novembre 2026 vers 23 h 20
 et relevée sur USB le 30 novembre 2026 à 6 h 30 (application
 `test/board/discharge`, vérification M6 de `docs/verifications-carte.md`).
-Sert à calibrer les seuils de l'indicateur de batterie (CST-11,
+Sert à calibrer les seuils de l'indicateur de batterie (INK-53,
 `docs/EINK.md`, section 12).
 
 ## Paramètres du test
@@ -42,7 +42,7 @@ par ESP-IDF), qui lit environ 2,5 % trop haut (4,30 V sur USB pour 4,2 V).
 - **Fin de courbe.** La tension tombe vite sous 3,7 V : 3 737 mV à la
   160e minute, 3 230 mV à la 175e.
 
-## Analyse : seuils de l'indicateur (CST-11)
+## Analyse : seuils de l'indicateur (INK-53)
 
 La durée totale (175 min, jusqu'à 3 300 mV au repos) vaut 100 % ; la
 consommation est à peu près constante. Tension au repos :

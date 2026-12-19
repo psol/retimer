@@ -127,7 +127,7 @@ limites :
 | CMD-05 | Écran e-ink | Montrer le temps restant de la minuterie globale, en haut, et de la minuterie rappel, en dessous, à côté des commandes qui les règlent ; signaler l'imminence du démarrage ; porter les alertes (CMD-07) et l'indicateur de batterie (CMD-08, ERR-07). Un décompte lointain s'affiche avec moins de précision. Détail : docs/EINK.md. |
 | CMD-06 | Buzzer | Émettre la sonnerie : plusieurs bips brefs sur 1 à 2 s, et non une tonalité continue. |
 | CMD-07 | Alertes à l'écran | Signaux visuels persistants jusqu'à l'acquittement, portés par l'écran ; l'alerte de rappel et l'alerte de fin sont distinguables (docs/EINK.md, INK-40 à INK-43). |
-| CMD-08 | Indicateur de batterie | Montrer l'état de la batterie sous la forme d'une icône classique de batterie qui se vide, sans aucun chiffre, seul le remplissage de l'icône variant. États : en charge, chargée, 66 %, 33 %, moins de 10 % (voir CST-11). Mis à jour seulement hors de la Veille (ETA-01) ; figé en Veille, absent à l'Arrêt (docs/EINK.md, INK-70). Le niveau « moins de 10 % » vaut indicateur de batterie faible (ERR-07). |
+| CMD-08 | Indicateur de batterie | Montrer l'état de la batterie par un indicateur, dont le niveau le plus bas vaut indicateur de batterie faible (ERR-07). Mis à jour seulement hors de la Veille (ETA-01) ; figé en Veille, absent à l'Arrêt. Niveaux et dessin : docs/EINK.md, INK-53 et INK-70. |
 | CMD-09 | Bouton au-dessus de l'écran | Recharger le dernier programme d'un seul geste (DEM-07). |
 
 ## 3. Plages de réglage
@@ -339,7 +339,7 @@ Seules les commandes qui réveillent l'appareil comptent en Veille (ETA-29) : un
 | ERR-02 | Échéance de rappel jamais acquittée | Pas de nouvelle sonnerie de rappel ; l'alerte de rappel continue jusqu'à son acquittement ou jusqu'à la fin du décompte (ECH-04). |
 | ERR-04 | Appui sur la molette sans échéance en attente | Aucun effet. |
 | ERR-06 | Réglage au-delà des plages | La valeur reste bloquée au minimum ou au maximum. |
-| ERR-07 | Batterie faible | Un indicateur s'affiche (le niveau « moins de 10 % » de CMD-08) ; la minuterie n'interrompt jamais un décompte en cours tant que la batterie le permet (seuil : voir CST-09). |
+| ERR-07 | Batterie faible | Un indicateur s'affiche (le niveau le plus bas de l'indicateur de CMD-08) ; la minuterie n'interrompt jamais un décompte en cours tant que la batterie le permet (seuil : voir CST-09). |
 | ERR-09 | Coupure d'alimentation pendant un décompte, ou Arrêt | Seul le dernier programme (DEM-07) est conservé : au retour du courant, la minuterie redémarre comme à l'allumage de l'appareil, minuteries à zéro. |
 
 ## 11. Hors périmètre de cette version
@@ -375,10 +375,9 @@ Valeurs à placer dans les tables de constantes (GEN-06) :
 | CST-05 | Motif de la sonnerie | rappel : trois bips de 120 ms séparés de 120 ms (0,6 s) ; fin : deux groupes de trois bips de 120 ms séparés de 80 ms, 400 ms entre les groupes (1,44 s) ; une seule fois, sans répétition ; 2,7 kHz sur le CoreInk. Retenu tel quel après les essais. |
 | CST-06 | Motifs des alertes | rappel : zone du rappel inversée ; fin : écran entier inversé ; sans clignotement (docs/EINK.md, INK-41, INK-67) |
 | CST-07 | Rafraîchissement de l'affichage en décompte | à chaque changement de la valeur affichée, selon son niveau de précision (docs/EINK.md, INK-16 à INK-19) |
-| CST-08 | Seuils de passage entre les niveaux d'affichage (si affichage réduit) | valeurs retenues (docs/EINK.md, INK-05) : globale précis jusqu'à 2 min, dizaine jusqu'à 20 min, minute au-delà ; rappel précis jusqu'à 20 s, dizaine jusqu'à 10 min, minute au-delà |
-| CST-09 | Seuil de batterie faible | moins de 10 % (niveau le plus bas de CST-11) ; tension retenue : docs/EINK.md, section 11 |
+| CST-08 | Seuils de passage entre les niveaux d'affichage | valeurs retenues (docs/EINK.md, INK-05) : globale précis jusqu'à 2 min, dizaine jusqu'à 20 min, minute au-delà ; rappel précis jusqu'à 20 s, dizaine jusqu'à 10 min, minute au-delà |
+| CST-09 | Seuil de batterie faible | moins de 10 % (niveau le plus bas de l'indicateur, docs/EINK.md, INK-53) ; tension retenue : docs/EINK.md, section 11 |
 | CST-10 | Durée du dépassement : chronomètre et alerte de fin avant le passage en Veille (ECH-09, ETA-28) | 10 min |
-| CST-11 | Niveaux de l'indicateur de batterie (CMD-08) | en charge, chargée, 66 %, 33 %, moins de 10 % ; seuils en tension : docs/EINK.md, section 11 (INK-53) |
 | CST-12 | Délai d'inactivité avant l'Arrêt (ETA-29), compté depuis la dernière action (depuis l'échéance de la globale après un dépassement). Il englobe le délai qui précède la Veille (CST-02, CST-10) : la Veille dure CST-12 moins ce délai | 30 min, soit une Veille de 28 min après ZÉRO (20 min après un dépassement) ; à revoir pour l'autonomie |
 
 Comportements à trancher. Seules les questions à valider pendant les essais

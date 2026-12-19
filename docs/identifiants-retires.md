@@ -35,6 +35,7 @@ Règles :
 | ACQ-07 | Le capteur guide l'utilisateur à l'écran par un retour visuel progressif | 12 décembre 2026 | Hors périmètre : HP-04. |
 | ACQ-08 | Un geste abandonné n'acquitte rien | 12 décembre 2026 | Hors périmètre : HP-04. |
 | ACQ-09 | Le capteur n'est actif qu'en alerte | 12 décembre 2026 | Hors périmètre : HP-04. |
+| CST-11 | Niveaux de l'indicateur de batterie : en charge, chargée, 66 %, 33 %, moins de 10 % | 19 décembre 2026 | CMD-08 ne demande plus qu'un indicateur ; ses niveaux sont décrits dans EINK.md, INK-53. |
 | ETA-05 | État Terminé | 6 décembre 2026 | ETA-22 (Dépassement). |
 | ETA-07 | En Terminé, l'affichage indique « 00:00 », l'alerte de fin est portée par les indicateurs d'alerte | 6 décembre 2026 | ETA-09. |
 | ETA-17 | Décompte → Terminé à l'échéance de la globale | 6 décembre 2026 | ETA-24. |

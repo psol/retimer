@@ -359,11 +359,11 @@ forme).
   batterie (INK-53), à la même hauteur que la jauge.
 - **INK-53. Indicateur de batterie.** Quand l'information est disponible (CMD-08),
   l'écran affiche, en haut à droite comme sur un téléphone, une icône classique
-  de batterie dont seul le remplissage varie, sans chiffre. Le CoreInk ne lit
-  que la tension de la batterie, pas l'état du chargeur (docs/coreink.md,
-  section 3) : l'icône a donc quatre niveaux, tirés de la tension (pleine,
-  66 %, 33 %, moins de 10 %), et pas les niveaux « en charge » et « chargée »
-  de CMD-08. Sur USB, la tension lue est celle de la charge : l'icône se
+  de batterie dont seul le remplissage varie, sans chiffre. Elle a quatre
+  niveaux, tirés de la tension de la batterie : pleine, 66 %, 33 % et moins
+  de 10 % (seuils : section 11). Le CoreInk ne lit pas l'état du chargeur
+  (docs/coreink.md, section 3) : pas de niveau « en charge » ni
+  « chargée ». Sur USB, la tension lue est celle de la charge : l'icône se
   remplit à mesure. Le niveau « moins de 10 % » est l'icône vide (batterie
   faible, ERR-07). Les états où elle est affichée sont dans INK-70. Comme l'e-ink
   garde l'image, elle n'est mise à jour que lorsque le niveau change, jamais à
@@ -431,7 +431,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | entrées du journal des rafraîchissements | 50 | INK-23 |
 | `CST_START_DELAY_MS` | 4 s (CST-01 de SPEC.md), soit 3 crans | INK-33 |
 | `CST_ALERT_LED` | `false` | INK-40 |
-| `CST_BATTERY_66_MV`, `CST_BATTERY_33_MV`, `CST_BATTERY_10_MV` | 4 000, 3 830, 3 750 mV mesurés, calibrés sur une décharge (docs/mesures.md) | INK-53, CST-09, CST-11 |
+| `CST_BATTERY_66_MV`, `CST_BATTERY_33_MV`, `CST_BATTERY_10_MV` | 4 000, 3 830, 3 750 mV mesurés, calibrés sur une décharge (docs/mesures.md) | INK-53, CST-09 |
 | `CST_BATTERY_HYSTERESIS_MV` | 40 mV | INK-53 |
 
 ## 12. Points ouverts et à observer

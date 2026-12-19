@@ -220,10 +220,10 @@ extern const size_t CST_END_RING_NOTE_COUNT;
 #define CST_ALERT_LED_PERIOD_MS (4 * SECOND_MS)
 #define CST_ALERT_LED_FLASH_MS 30
 
-/* ---- Batterie (CMD-08, CST-09, CST-11, ERR-07) -------------------------- */
+/* ---- Batterie (CMD-08, CST-09, INK-53, ERR-07) -------------------------- */
 
 /*
- * CST-11 : seuils entre les niveaux de l'indicateur, en millivolts mesurés
+ * INK-53 : seuils entre les niveaux de l'indicateur, en millivolts mesurés
  * (power_battery_mv). Le CoreInk ne lit que la tension (docs/coreink.md,
  * section 3) : pas d'état « en charge » ni « chargée ».
  *

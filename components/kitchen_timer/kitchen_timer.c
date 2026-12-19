@@ -584,8 +584,9 @@ static const transition_t TABLE[] = {
     {RP, KEV_PRECISE_END, NULL, fx_precise_end, R},
     {RP, KEV_TOTAL_DUE, NULL, fx_finish, OV},
 
-    /* DÉPASSEMENT : A, G+, G−, R arrêtent le chronomètre sans régler (ACQ-10,
-     * ETA-27) ; P le arrête et charge le dernier programme (INK-72). */
+    /* DÉPASSEMENT : A acquitte la fin (ACQ-10, ETA-26) ; G+, G−, R arrêtent
+     * le chronomètre sans régler (ETA-27) ; P l'arrête et charge le dernier
+     * programme (INK-72). */
     {OV, KEV_PROGRAM, NULL, fx_load_program, SET},
     {OV, KEV_TOTAL_UP, NULL, fx_to_zero, Z},
     {OV, KEV_TOTAL_DOWN, NULL, fx_to_zero, Z},
