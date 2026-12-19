@@ -78,7 +78,7 @@ cuisine et leurs suites.
     la molette pendant une mise à jour ; P et le bouton R pris pendant une
     mise à jour.
 
-- [ ] **2. Contrôleur de l'écran endormi entre deux mises à jour**
+- [x] **2. Contrôleur de l'écran endormi entre deux mises à jour**
   (`eink_display`).
   - Aujourd'hui, le contrôleur reste allumé (pompes de charge comprises)
     pendant tout le décompte : il n'est éteint que par `eink_sleep()`, avant

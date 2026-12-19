@@ -151,7 +151,8 @@ controller_wait_t controller_wait(ktimer_state_t state, int64_t now,
                                   int64_t wakeup);
 
 /*
- * Repos de l'écran (GEN-05 ; docs/coreink.md, section 6, piste 2) : les
+ * Repos de l'écran (GEN-05 ; docs/coreink.md, section 6, piste 2), simple
+ * délai d'inactivité (l'état des pompes n'est suivi que par le pilote) : les
  * pompes de charge du contrôleur, allumées par une mise à jour, restent
  * allumées tant que l'utilisateur manipule (le rallumage retarde chaque
  * mise à jour) et s'éteignent CST_DISPLAY_REST_DELAY_MS après la dernière

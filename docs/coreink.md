@@ -1063,6 +1063,21 @@ contrôleur à remonter ses hautes tensions. Éteindre les pompes après chaque
 mise à jour, comme dans la première version de l'étape, retardait donc
 chaque cran de molette de 40 à 55 % : d'où le repos au calme seulement.
 
+Variantes écartées (Benoît, 19 décembre 2026) : allumer ou éteindre les
+pompes selon l'état de la machine (réglage, démarrage, précis : allumées ;
+ailleurs : éteintes) gagnerait moins de 2 % des rallumages, laisserait des
+trous (ZÉRO dure 2 min ; un réglage juste après un acquittement paierait le
+rallumage) et mettrait un détail de l'écran dans la machine de
+`kitchen_timer`, qui ne connaît pas le matériel. **Hypothèse non évaluée** : ne
+pas éteindre les pompes quand la mise à jour suivante tombe dans moins de
+~1,5 s (le prochain réveil est déjà connu de `controller_display_rest`)
+éviterait ~40 % des rallumages d'une séance, mais les laisserait allumées à
+vide ~6 min par heure. Ni l'énergie d'un rallumage ni le courant à vide des
+pompes ne sont publiés : le bilan peut être neutre, positif ou négatif.
+Faute de données, et de temps et de matériel pour les mesurer, elle n'a pas
+été faite ; aucun gain de réactivité n'est à en attendre (mises à jour
+automatiques, que personne n'attend).
+
 Pourquoi pas le sommeil profond entre deux mises à jour : d'après la fiche du
 JD79653A, pompes éteintes et sommeil profond sont tous deux au plus ~1,5 µA
 (tableau ci-dessus), soit moins de 0,2 % du plancher de la veille légère

@@ -553,8 +553,8 @@ rallumage (~130 à 180 ms) ? l'image reste-t-elle aussi nette au bout de
 
 | N° | Manipulation | Résultat attendu | Résultat |
 |---|---|---|---|
-| C2-4 | Allumer ; régler `12:00` cran par cran, en maintien, et par appuis courts sur la molette et sur R ; lancer. | Image correcte ; pendant le réglage, partiels ~325 ms, « dont rallumage 0 ms » (sauf le premier geste après un calme) ; aucune action en trop. | |
-| C2-5 | Laisser tourner au moins 10 min sans rien toucher (jusqu'à la fin si possible : complet de l'alerte inversée) ; regarder l'écran de près au début et à la fin. | À partir de 10 s après le dernier geste, partiels ~455 à 500 ms (rallumage) ; ni traces ni perte de contraste ; aucun « BUSY toujours actif » ; complet de l'alerte propre. | |
+| C2-4 | Allumer ; régler `12:00` cran par cran, en maintien, et par appuis courts sur la molette et sur R ; lancer. | Image correcte ; pendant le réglage, partiels ~325 ms, « dont rallumage 0 ms » (sauf le premier geste après un calme) ; aucune action en trop. | OK le 19/12/2026 (553777a, USB) : complet d'allumage 966 ms dont 318 ms de rallumage ; pendant le réglage, partiels de 322 à 324 ms sans rallumage, sauf le premier geste après un calme (457 ms, dont 133) ; chaque impulsion brève = un cran, maintien et accélération normaux (montée à 14:00, retour à 12:00), aucun événement en double ; rappel lancé par P. Benoît : fluide à l'usage. |
+| C2-5 | Laisser tourner au moins 10 min sans rien toucher (jusqu'à la fin si possible : complet de l'alerte inversée) ; regarder l'écran de près au début et à la fin. | À partir de 10 s après le dernier geste, partiels ~455 à 500 ms (rallumage) ; ni traces ni perte de contraste ; aucun « BUSY toujours actif » ; complet de l'alerte propre. | OK le 19/12/2026 : au calme, partiels de 455 à 514 ms (rallumage) ; aucun « BUSY toujours actif », aucune erreur ; Benoît : écran resté bien lisible tout le temps. Vu au passage : deux mises à jour par seconde quand le rappel tourne (secondes décalées sur la globale), objet de l'étape 3 (INK-74). |
 
 ## Ce que les résultats changent
 
