@@ -119,6 +119,20 @@ battery_level_t controller_battery_level(battery_level_t previous,
 void controller_shown(controller_t *c, int64_t shown_ms);
 
 /*
+ * INK-74 : après un affichage (ou une sonnerie, qui bloque la boucle plus
+ * d'une seconde), le prochain changement d'affichage peut être déjà passé et
+ * le suivant tomber moins d'une seconde plus tard : redessiner deux fois de
+ * suite pour deux valeurs distantes de moins d'une seconde coûterait deux
+ * mises à jour. On saute alors la première : `shown_ms` devient `now`, et le
+ * prochain dessin montre la valeur la plus récente, au plus une seconde plus
+ * tard. Un retard d'au plus CST_COALESCE_LATE_MS n'est pas sauté (la
+ * sonnerie de rappel, 0,6 s, affiche chaque seconde). À appeler quand aucune saisie n'attend (sinon elle est traitée tout
+ * de suite). Rend vrai si le dessin de rattrapage est sauté. Un changement
+ * isolé (fin du temps précis, essai J2) n'est jamais sauté.
+ */
+bool controller_coalesce(controller_t *c, const ktimer_t *m, int64_t now);
+
+/*
  * Prochain réveil (GEN-05, INK-16) : le plus proche de la minuterie et de la
  * saisie. Les changements d'affichage sont comptés depuis l'image affichée,
  * pas depuis l'heure présente : un changement survenu pendant la mise à

@@ -292,6 +292,98 @@ static void test_CMD_08_INK_53_battery_level_hysteresis(void)
                       controller_battery_level(BATTERY_LOW, CST_BATTERY_10_MV));
 }
 
+/*
+ * INK-74 : la sonnerie bloque la boucle plus d'une seconde (1,4 s) ; sans
+ * rattrapage sauté, le dessin en retard est suivi d'un autre 0,6 s plus tard
+ * (doublons vus sur la carte, essai du 19 décembre 2026). Boucle de `main`
+ * rejouée : mise à jour de 457 ms, sonnerie bloquante, acquittements à des
+ * instants quelconques. Hors geste, deux dessins se suivent à au moins 1 s.
+ */
+static void test_INK_74_coalesce_after_blocking_ring(void)
+{
+    for (int offset = 0; offset < 1000; offset += 37) {
+        ktimer_init(&m);
+        controller_init(&c);
+        int64_t start = fixture_countdown(&m, T0 + offset, M(6), M(1));
+        int64_t now = start;
+        int64_t previous = 0;
+        int64_t ack_at = 0;
+        int gestures = 0;
+        bool previous_was_reminder_ring = false;
+        int64_t ring_due = KTIMER_NEVER;
+        int64_t ack_at_ring = 0;
+        int after_gesture = 2; /* le geste et le dessin qui le suit */
+        while (now < start + M(6) + S(15)) {
+            uint32_t signals = ktimer_advance(&m, now);
+            if (ack_at != 0 && now >= ack_at) {
+                press(EV_ACKNOWLEDGE, 0, now);
+                press(EV_RELEASED, 0, now);
+                ack_at = 0;
+                after_gesture = 2;
+                gestures++;
+            }
+            /* Dessin à `now`. */
+            if (previous != 0 && after_gesture == 0) {
+                /* Au plus 250 ms de retard toléré : 750 ms d'écart minimum. */
+                TEST_ASSERT_TRUE_MESSAGE(
+                    now - previous >= S(1) - CST_COALESCE_LATE_MS,
+                    "deux dessins à moins d'une seconde");
+                if (previous_was_reminder_ring && ring_due != KTIMER_NEVER &&
+                    ring_due < ack_at_ring) {
+                    /* Le changement suivant n'est pas sauté (rappel). */
+                    TEST_ASSERT_TRUE_MESSAGE(
+                        now - ring_due <= CST_COALESCE_LATE_MS,
+                        "seconde sautée après la sonnerie de rappel");
+                }
+            }
+            if (after_gesture > 0) {
+                after_gesture--;
+            }
+            previous_was_reminder_ring = false;
+            previous = now;
+            controller_shown(&c, now);
+            now += 457;
+            if (signals & SIGNAL_END_RING) {
+                now += 1440; /* la sonnerie de fin bloque la boucle */
+            }
+            if (signals & SIGNAL_REMINDER_RING) {
+                /* Écran de rappel : un complet (780 ms), puis la sonnerie. */
+                now += 780 - 457;
+                for (size_t i = 0; i < CST_REMINDER_RING_NOTE_COUNT; i++) {
+                    now += CST_REMINDER_RING[i].duration_ms;
+                }
+                previous_was_reminder_ring = true;
+                ring_due = ktimer_next_wakeup(&m, previous);
+                ack_at = now + 3000 + offset * 7; /* acquitté plus tard */
+                ack_at_ring = ack_at;
+            }
+            controller_coalesce(&c, &m, now);
+            int64_t wakeup = controller_next_wakeup(&c, &m, INT64_MAX);
+            if (ack_at != 0 && ack_at < wakeup) {
+                wakeup = ack_at;
+            }
+            if (wakeup > now) {
+                now = wakeup;
+            }
+        }
+        TEST_ASSERT_TRUE(gestures >= 3);
+    }
+}
+
+/* INK-74, essai J2 : un changement isolé en retard n'est pas sauté. */
+static void test_INK_74_coalesce_keeps_isolated_change(void)
+{
+    int64_t start = fixture_countdown(&m, T0, M(36), 0);
+    int64_t t = start + S(20) + 400;
+    ktimer_advance(&m, t);
+    press(EV_TOTAL_PLUS, 0, t);
+    press(EV_RELEASED, 0, t + 50);
+    int64_t shown = t + 50 + CST_PRECISE_DISPLAY_MS - 100;
+    controller_shown(&c, shown);
+    TEST_ASSERT_FALSE(controller_coalesce(&c, &m, shown + 330));
+    TEST_ASSERT_EQUAL_INT64(shown, c.shown_ms);
+}
+
 /* GEN-05 : le réveil le plus proche, de la minuterie ou de la saisie. */
 static void test_GEN_05_next_wakeup_is_earliest(void)
 {
@@ -572,6 +664,8 @@ int main(void)
     RUN_TEST(test_CMD_08_ERR_07_battery_level_thresholds);
     RUN_TEST(test_CMD_08_INK_53_battery_level_hysteresis);
     RUN_TEST(test_GEN_05_next_wakeup_is_earliest);
+    RUN_TEST(test_INK_74_coalesce_after_blocking_ring);
+    RUN_TEST(test_INK_74_coalesce_keeps_isolated_change);
     RUN_TEST(test_GEN_05_INK_13_J2_wakeup_counted_from_shown_image);
     RUN_TEST(test_INK_68_wake_button_returns_to_zero_after_rtc_copy);
     RUN_TEST(test_INK_68_other_buttons_do_not_wake);

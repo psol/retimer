@@ -558,10 +558,28 @@ rallumage (~130 à 180 ms) ? l'image reste-t-elle aussi nette au bout de
 
 ## Étape 3 du plan (itération consommation) : une mise à jour par seconde
 
-Testé sur l'hôte (séance entière, `test_kitchen_timer.c`). Rien de nouveau
-sur la carte ; à regarder au passage dans le journal d'un essai : plus de deux
-« mise à jour » dans la même seconde pendant les 20 dernières secondes d'un
-rappel (INK-74).
+Testé sur l'hôte (séance entière, `test_kitchen_timer.c`). Essais du
+19/12/2026, version avec journal (globale 6:00, rappel 1 min, acquittements
+brefs et longs, puis un tour sans acquitter) :
+
+- Premier passage : écarts réguliers de 1,000 à 1,005 s, mais des doublons
+  (deux mises à jour à 0,6 s l'une de l'autre) après chaque sonnerie. Cause,
+  trouvée avec des traces temporaires : la sonnerie bloque la boucle plus
+  d'une seconde, le dessin en retard est suivi d'un autre sur l'ancienne
+  grille. Corrigé par `controller_coalesce` (dessin de rattrapage sauté
+  quand le suivant tombe moins d'une seconde plus tard), testé sur l'hôte
+  (`test_INK_74_coalesce_after_blocking_ring`).
+- Les « trous » de 6 à 10 s sans mise à jour pendant un décompte sont les
+  niveaux d'affichage (dizaine, minute), pas un défaut.
+- Essai 1c (028b76b) : plus aucun doublon autour des sonneries, mais la
+  seconde de la sonnerie de rappel est sautée (dessin complet de 650 à
+  780 ms plus 0,6 s de sonnerie : retard de 250 à 380 ms). Suite, décidée
+  avec Benoît : sonnerie de rappel raccourcie à deux bips (0,32 s, CST-05),
+  retard de 100 ms au plus, toléré (`CST_COALESCE_LATE_MS` = 250 ms) : le
+  rappel affiche chaque seconde. La sonnerie de fin (1,44 s) saute une
+  seconde (le chronomètre démarre alors).
+- Après la correction : à refaire au prochain essai sur la carte, avec le
+  même protocole.
 
 ## Étape 4 du plan (itération consommation) : journal série désactivable
 

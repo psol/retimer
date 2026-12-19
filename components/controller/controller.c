@@ -148,6 +148,23 @@ void controller_shown(controller_t *c, int64_t shown_ms)
     c->shown_ms = shown_ms;
 }
 
+bool controller_coalesce(controller_t *c, const ktimer_t *m, int64_t now)
+{
+    int64_t first = ktimer_next_wakeup(m, c->shown_ms);
+    if (first == KTIMER_NEVER || first > now) {
+        return false; /* rien en retard */
+    }
+    if (now - first <= CST_COALESCE_LATE_MS) {
+        return false; /* à peine en retard : on affiche cette seconde */
+    }
+    int64_t second = ktimer_next_wakeup(m, now);
+    if (second == KTIMER_NEVER || second - first > SECOND_MS) {
+        return false; /* changement isolé : on le dessine (essai J2) */
+    }
+    c->shown_ms = now;
+    return true;
+}
+
 int64_t controller_next_wakeup(const controller_t *c, const ktimer_t *m,
                                int64_t input_wakeup)
 {

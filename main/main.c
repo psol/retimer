@@ -397,6 +397,13 @@ void app_main(void)
             continue;
         }
 
+        /*
+         * INK-74 : la sonnerie bloque la boucle plus d'une seconde ; sans
+         * cela, le dessin en retard serait suivi d'un autre moins d'une
+         * seconde plus tard (controller_coalesce).
+         */
+        controller_coalesce(&controller, &rtc.timer, power_now_ms());
+
         now = power_now_ms();
         xSemaphoreTake(input_lock, portMAX_DELAY);
         int64_t input_wakeup = input_next_wakeup(&input);
