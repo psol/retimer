@@ -556,6 +556,49 @@ rallumage (~130 à 180 ms) ? l'image reste-t-elle aussi nette au bout de
 | C2-4 | Allumer ; régler `12:00` cran par cran, en maintien, et par appuis courts sur la molette et sur R ; lancer. | Image correcte ; pendant le réglage, partiels ~325 ms, « dont rallumage 0 ms » (sauf le premier geste après un calme) ; aucune action en trop. | OK le 19/12/2026 (553777a, USB) : complet d'allumage 966 ms dont 318 ms de rallumage ; pendant le réglage, partiels de 322 à 324 ms sans rallumage, sauf le premier geste après un calme (457 ms, dont 133) ; chaque impulsion brève = un cran, maintien et accélération normaux (montée à 14:00, retour à 12:00), aucun événement en double ; rappel lancé par P. Benoît : fluide à l'usage. |
 | C2-5 | Laisser tourner au moins 10 min sans rien toucher (jusqu'à la fin si possible : complet de l'alerte inversée) ; regarder l'écran de près au début et à la fin. | À partir de 10 s après le dernier geste, partiels ~455 à 500 ms (rallumage) ; ni traces ni perte de contraste ; aucun « BUSY toujours actif » ; complet de l'alerte propre. | OK le 19/12/2026 : au calme, partiels de 455 à 514 ms (rallumage) ; aucun « BUSY toujours actif », aucune erreur ; Benoît : écran resté bien lisible tout le temps. Vu au passage : deux mises à jour par seconde quand le rappel tourne (secondes décalées sur la globale), objet de l'étape 3 (INK-74). |
 
+## Étape 3 du plan (itération consommation) : une mise à jour par seconde
+
+Testé sur l'hôte (séance entière, `test_kitchen_timer.c`). Essais du
+19/12/2026, version avec journal (globale 6:00, rappel 1 min, acquittements
+brefs et longs, puis un tour sans acquitter) :
+
+- Premier passage : écarts réguliers de 1,000 à 1,005 s, mais des doublons
+  (deux mises à jour à 0,6 s l'une de l'autre) après chaque sonnerie. Cause,
+  trouvée avec des traces temporaires : la sonnerie bloque la boucle plus
+  d'une seconde, le dessin en retard est suivi d'un autre sur l'ancienne
+  grille. Corrigé par `controller_coalesce` (dessin de rattrapage sauté
+  quand le suivant tombe moins d'une seconde plus tard), testé sur l'hôte
+  (`test_INK_74_coalesce_after_blocking_ring`).
+- Les « trous » de 6 à 10 s sans mise à jour pendant un décompte sont les
+  niveaux d'affichage (dizaine, minute), pas un défaut.
+- Essai 1c (028b76b) : plus aucun doublon autour des sonneries, mais la
+  seconde de la sonnerie de rappel est sautée (dessin complet de l'alerte,
+  650 à 780 ms, plus 0,6 s de sonnerie : retard de 250 à 380 ms).
+- Essai 1d (115b0f0, sonnerie raccourcie à deux bips) : plus de seconde
+  sautée au rappel, mais Benoît préfère les trois bips (les deux sonneries
+  « marquent moins »). Suite : sonnerie à trois bips, différée d'une seconde
+  (`controller_defer_ring`) : l'alerte est dessinée seule au passage de
+  l'échéance, puis la sonnerie part au passage suivant, avant le dessin
+  partiel (retard de 100 ms au plus, toléré par `CST_COALESCE_LATE_MS`).
+  La sonnerie de fin (1,44 s) saute toujours une seconde (le chronomètre
+  démarre).
+- Essai 1e (bb749e7, journal) : OK le 19/12/2026. Aucun écart inférieur à
+  0,75 s hors geste sur 285 mises à jour ; une sonnerie par alerte ; la
+  globale sonne à 00:00 (0,2 s de délai, le dessin de fin d'abord). Benoît :
+  la sonnerie décalée demande de s'y habituer, mais c'est cohérent et moins
+  perturbant qu'une seconde perdue ; écran de rappel correct. Les paires de
+  lignes à la même milliseconde du journal sont des artefacts du script de
+  capture (lecture par paquets), pas des doublons.
+
+## Étape 4 du plan (itération consommation) : journal série désactivable
+
+Une seule manipulation, avec la version sans journal (`sdkconfig.quiet`,
+DEVELOPMENT.md, section 1.5) construite à partir du commit poussé.
+
+| N° | Manipulation | Résultat attendu | Résultat |
+|---|---|---|---|
+| C4-1 | Flasher la version sans journal, console série ouverte ; allumer (coupure complète). Séance : décompte avec rappel, fin, Veille, extinction. | Après les messages de la ROM, plus aucune ligne, y compris à la relecture du journal INK-23 ; aucune différence de comportement. | OK le 19/12/2026 (bb749e7, version sans journal, globale 3:00, rappel 1 min, 14 min jusqu'à la Veille) : aucun octet reçu sur la console pendant tout ce temps. Non observés : les messages de la ROM d'un démarrage à froid (capture manquée), l'extinction (même réglage, validée avec journal à l'étape 7). Reset : Benoît a vu l'écran 00:00 après un appui, comportement qu'il juge normal. |
+
 ## Ce que les résultats changent
 
 | Si… | Alors… |

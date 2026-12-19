@@ -1,0 +1,6 @@
+# Version sans journal : à ajouter à sdkconfig.defaults (docs/DEVELOPMENT.md,
+# section 1.5). Coupe la console série : tout ce que le firmware écrit passe
+# par le journal d'ESP-IDF, dont le niveau se règle ici, en un seul endroit.
+# Les messages de la ROM au démarrage à froid restent.
+CONFIG_LOG_DEFAULT_LEVEL_NONE=y
+CONFIG_BOOTLOADER_LOG_LEVEL_NONE=y

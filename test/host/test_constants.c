@@ -96,6 +96,21 @@ static void test_CMD_06_CST_05_rings(void)
     check_ring(CST_END_RING, CST_END_RING_NOTE_COUNT);
 }
 
+/*
+ * INK-74 : la sonnerie de rappel part au passage qui suit le dessin complet
+ * de l'alerte, avant un dessin partiel (513 ms au plus après une sonnerie) ;
+ * le retard sur la seconde suivante reste dans la tolérance de
+ * controller_coalesce, sinon elle est sautée.
+ */
+static void test_INK_74_reminder_ring_fits_in_a_second(void)
+{
+    int total = 0;
+    for (size_t i = 0; i < CST_REMINDER_RING_NOTE_COUNT; i++) {
+        total += CST_REMINDER_RING[i].duration_ms;
+    }
+    TEST_ASSERT_TRUE(total + 513 - SECOND_MS <= CST_COALESCE_LATE_MS);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -105,5 +120,6 @@ int main(void)
     RUN_TEST(test_REG_03_CST_04_acceleration);
     RUN_TEST(test_PLG_02_reminder_intervals);
     RUN_TEST(test_CMD_06_CST_05_rings);
+    RUN_TEST(test_INK_74_reminder_ring_fits_in_a_second);
     return UNITY_END();
 }

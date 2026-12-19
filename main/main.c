@@ -92,11 +92,9 @@ static const render_polarity_t DISPLAY_POLARITY =
 /* Applique un événement de saisie à la minuterie (composant controller). */
 static uint32_t apply(const input_event_t *ev, int64_t now)
 {
-    /* Tracés pour les essais sur la carte. */
+    /* Trace pour les essais sur la carte. */
     if (ev->type == EV_LAST_PROGRAM) {
         ESP_LOGI(TAG, "P (dernier programme)");
-    } else if (ev->type == EV_RELEASED) {
-        ESP_LOGI(TAG, "relâché");
     }
     controller_result_t r = controller_apply(&controller, &rtc.timer, ev, now);
     controller_save_program(&rtc.timer, r.signals, program_store); /* DEM-07 */
@@ -139,9 +137,6 @@ static void show_screen(int64_t now)
         .polarity = DISPLAY_POLARITY,
     };
     render_draw(&image, &view, &options);
-    ESP_LOGI(TAG, "dessin état %d globale %lld ms jauge %d/%d", (int)view.state,
-             (long long)view.total_ms, view.gauge_shown ? view.gauge_filled : -1,
-             view.gauge_steps);
     /*
      * Complet au premier affichage (allumage, réveil de la veille profonde),
      * à la sortie de la Veille, aux alertes inversées et après
@@ -371,6 +366,13 @@ void app_main(void)
         uint32_t due = ktimer_advance(&rtc.timer, now);
         controller_save_program(&rtc.timer, due, program_store); /* DEM-07 */
         signals |= due;
+        /*
+         * INK-74 : la sonnerie de rappel part au passage suivant l'alerte
+         * (une seconde plus tard), avant le dessin partiel : le dessin
+         * complet de l'alerte et la sonnerie ne s'additionnent plus.
+         */
+        signals = controller_defer_ring(&controller, signals, now);
+        uint32_t deferred_ring = controller_due_ring(&controller, now);
 
         if (cause == BOOT_TIMER && rtc.timer.state == STATE_SLEEP) {
             /*
@@ -380,6 +382,7 @@ void app_main(void)
             controller_shown(&controller, now);
         } else {
             measure_battery(now);
+            ring(deferred_ring);
             show_screen(now);
             controller_shown(&controller, now);
             ring(signals);
@@ -401,6 +404,13 @@ void app_main(void)
             vTaskDelay(pdMS_TO_TICKS(CST_HELD_POLL_PERIOD_MS));
             continue;
         }
+
+        /*
+         * INK-74 : la sonnerie bloque la boucle plus d'une seconde ; sans
+         * cela, le dessin en retard serait suivi d'un autre moins d'une
+         * seconde plus tard (controller_coalesce).
+         */
+        controller_coalesce(&controller, &rtc.timer, power_now_ms());
 
         now = power_now_ms();
         xSemaphoreTake(input_lock, portMAX_DELAY);

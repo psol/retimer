@@ -121,6 +121,31 @@ l'essai : chaque transition du tableau ETA (ETA-10 à ETA-33), les cas d'erreur
 (ERR-01 à ERR-09), un décompte court (PLG-03), un décompte long avec rappels,
 et une nuit en veille. Le résultat est noté dans la pull request de la version.
 
+### 1.5 Journal série : version de développement et version sans journal
+
+Tout ce que le firmware écrit sur la console passe par le journal d'ESP-IDF
+(`ESP_LOGx`, y compris la relecture du journal INK-23) : le niveau se règle
+donc en un seul endroit, sans toucher au code. Un journal qui n'écrit rien
+évite de réveiller l'UART et économise un peu d'énergie.
+
+- **Développement** (par défaut, journal actif, `sdkconfig.defaults`) :
+  `idf.py build`.
+- **Sans journal** (`sdkconfig.quiet`, niveau « aucun » pour le programme et
+  le chargeur de démarrage), construite à partir du même commit poussé :
+
+  ```
+  idf.py -B build-quiet -D SDKCONFIG=build-quiet/sdkconfig \
+         -D "SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.quiet" build
+  ```
+
+- Piège : `sdkconfig` est généré au premier `idf.py build` et ne relit plus
+  les fichiers `sdkconfig.defaults*` ensuite. Pour changer de version dans un
+  même dossier de construction, supprimer son `sdkconfig` (d'où le fichier
+  et le dossier séparés ci-dessus).
+- Les messages de la ROM de l'ESP32 au démarrage à froid ne dépendent pas de
+  ce réglage : ils restent, à chaque allumage seulement.
+- Tout nouveau message passe par `ESP_LOGx`, jamais par `printf`.
+
 ## 2. Tests d'usage (essais d'utilisation)
 
 Les tests d'usage vérifient que **ce que dit SPEC.md convient en cuisine**. Ils

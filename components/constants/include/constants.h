@@ -147,6 +147,14 @@ extern const size_t CST_ACCELERATION_COUNT;
  */
 #define CST_DISPLAY_REST_DELAY_MS 10000
 
+/*
+ * INK-74 : retard toléré d'un dessin après une échéance, au-delà duquel on
+ * le saute s'il serait suivi d'un autre moins d'une seconde plus tard
+ * (controller_coalesce). En dessous, on dessine : une seconde affichée de
+ * plus vaut mieux qu'une seconde sautée (rappel : 60 ms de retard).
+ */
+#define CST_COALESCE_LATE_MS 250
+
 /* ---- Intervalles de rappel (docs/EINK.md, section 10) --------------- */
 
 /* Liste parcourue par le bouton sous la molette ; 0 = arrêt (ACQ-02). */

@@ -84,19 +84,22 @@ const refresh_store_t *refresh_store_nvs_get(void)
     return &store;
 }
 
+/*
+ * Passe par le journal d'ESP-IDF et non par printf : le niveau de journal
+ * (sdkconfig.quiet) coupe alors aussi cette sortie.
+ */
 void refresh_store_nvs_print(void)
 {
     static refresh_log_t log;
     if (!load_log(NULL, &log)) {
-        printf("---- JOURNAL DES RAFRAICHISSEMENTS : vide ----\n");
+        ESP_LOGI(TAG, "---- JOURNAL DES RAFRAICHISSEMENTS : vide ----");
         return;
     }
-    printf("\n---- DEBUT DU JOURNAL DES RAFRAICHISSEMENTS ----\n");
+    ESP_LOGI(TAG, "---- DEBUT DU JOURNAL DES RAFRAICHISSEMENTS ----");
     for (size_t i = 0; i < refresh_log_count(&log); i++) {
         char line[128];
         refresh_log_format(refresh_log_at(&log, i), line, sizeof line);
-        printf("%s\n", line);
+        ESP_LOGI(TAG, "%s", line);
     }
-    printf("---- FIN DU JOURNAL DES RAFRAICHISSEMENTS ----\n\n");
-    fflush(stdout);
+    ESP_LOGI(TAG, "---- FIN DU JOURNAL DES RAFRAICHISSEMENTS ----");
 }

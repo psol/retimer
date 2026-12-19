@@ -10,6 +10,8 @@ void controller_init(controller_t *c)
     c->gauge_lag = false;
     c->input_ms = 0;
     c->input_seen = false;
+    c->ring_pending = SIGNAL_NONE;
+    c->ring_at_ms = 0;
 }
 
 /* Action abstraite de la saisie → événement de la machine. */
@@ -38,6 +40,7 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
     controller_result_t r = {SIGNAL_NONE, m->state, m->state};
     c->input_ms = now;
     c->input_seen = true;
+    c->ring_pending = SIGNAL_NONE; /* un geste annule la sonnerie en attente */
     r.signals = ktimer_event(m, now, to_event(ev->type), ev->repeat);
     r.after = m->state;
     if (r.after == STATE_SETTING || r.after == STATE_LINKED_SETTING) {
@@ -148,10 +151,50 @@ void controller_shown(controller_t *c, int64_t shown_ms)
     c->shown_ms = shown_ms;
 }
 
+uint32_t controller_defer_ring(controller_t *c, uint32_t signals, int64_t now)
+{
+    if ((signals & SIGNAL_REMINDER_RING) && !(signals & SIGNAL_END_RING)) {
+        c->ring_pending = SIGNAL_REMINDER_RING;
+        c->ring_at_ms = now + SECOND_MS;
+        signals &= ~(uint32_t)SIGNAL_REMINDER_RING;
+    }
+    return signals;
+}
+
+uint32_t controller_due_ring(controller_t *c, int64_t now)
+{
+    if (c->ring_pending != SIGNAL_NONE && now >= c->ring_at_ms) {
+        uint32_t due = c->ring_pending;
+        c->ring_pending = SIGNAL_NONE;
+        return due;
+    }
+    return SIGNAL_NONE;
+}
+
+bool controller_coalesce(controller_t *c, const ktimer_t *m, int64_t now)
+{
+    int64_t first = ktimer_next_wakeup(m, c->shown_ms);
+    if (first == KTIMER_NEVER || first > now) {
+        return false; /* rien en retard */
+    }
+    if (now - first <= CST_COALESCE_LATE_MS) {
+        return false; /* à peine en retard : on affiche cette seconde */
+    }
+    int64_t second = ktimer_next_wakeup(m, now);
+    if (second == KTIMER_NEVER || second - first > SECOND_MS) {
+        return false; /* changement isolé : on le dessine (essai J2) */
+    }
+    c->shown_ms = now;
+    return true;
+}
+
 int64_t controller_next_wakeup(const controller_t *c, const ktimer_t *m,
                                int64_t input_wakeup)
 {
     int64_t wakeup = ktimer_next_wakeup(m, c->shown_ms);
+    if (c->ring_pending != SIGNAL_NONE && c->ring_at_ms < wakeup) {
+        wakeup = c->ring_at_ms; /* sonnerie différée (INK-74) */
+    }
     return input_wakeup < wakeup ? input_wakeup : wakeup;
 }
 

@@ -268,13 +268,25 @@ static uint32_t fx_arm_start(ktimer_t *m, const fx_ctx_t *c)
     return SIGNAL_NONE;
 }
 
-/* ECH-05, MOD-06 : le rappel repart de `at`. ECH-07 : sinon, à zéro. */
+/*
+ * ECH-05, MOD-06 : le rappel repart de `at`. ECH-07 : sinon, à zéro.
+ * INK-74 : l'échéance est calée sur la grille des secondes de la globale
+ * (celle de sa fin), à moins d'une seconde avant `at + intervalle` : les
+ * deux minuteries changent de seconde au même instant, d'où une seule mise
+ * à jour par seconde.
+ */
 static void restart_reminder(ktimer_t *m, int64_t at)
 {
     if (m->interval_ms > 0 && at + m->interval_ms >= m->end_ms) {
         m->interval_ms = 0; /* ECH-07, comme ACQ-02 */
     }
-    m->reminder_ms = m->interval_ms > 0 ? at + m->interval_ms : KTIMER_NEVER;
+    if (m->interval_ms <= 0) {
+        m->reminder_ms = KTIMER_NEVER;
+        return;
+    }
+    int64_t target = at + m->interval_ms;
+    int64_t gap = m->end_ms - target; /* > 0 d'après ECH-07 */
+    m->reminder_ms = m->end_ms - ((gap + 999) / 1000) * 1000;
 }
 
 /*

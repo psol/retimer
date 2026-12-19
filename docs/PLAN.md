@@ -95,7 +95,7 @@ cuisine et leurs suites.
     pas de traces ni de perte de contraste sur un décompte d'au moins
     10 min ; réglage à la molette aussi réactif qu'avant.
 
-- [ ] **3. Au plus une mise à jour de l'écran par seconde** (`kitchen_timer`).
+- [x] **3. Au plus une mise à jour de l'écran par seconde** (`kitchen_timer`).
   INK-74, qui remplace INK-17 le 19 décembre 2026 (décision de Benoît) : les
   deux minuteries toujours synchronisées, au plus une mise à jour par seconde
   hors geste de l'utilisateur. INK-74 est dans `INK_NOT_YET` de
@@ -126,15 +126,19 @@ cuisine et leurs suites.
   - Carte : rien de nouveau (journal : plus de deux « mise à jour » dans la
     même seconde pendant les 20 dernières secondes d'un rappel).
 
-- [ ] **4. Journal série désactivable** (`main`, composants, `sdkconfig`).
+- [x] **4. Journal série désactivable** (`main`, composants, `sdkconfig`).
   - Un seul réglage coupe tout le journal : les écritures passent déjà
-    presque toutes par `ESP_LOGx` (journal d'ESP-IDF) ; les quatre `printf`
-    de `refresh_store_nvs_print` (journal INK-23) y passent aussi. Le niveau
+    presque toutes par `ESP_LOGx` (journal d'ESP-IDF) ; les `printf`
+    de `refresh_store_nvs_print` (journal INK-23), qui échappaient au
+    niveau, passent aussi par `ESP_LOGI`. Le niveau
     se choisit par la configuration d'ESP-IDF, sans modifier le code : par
     défaut, journal actif (développement) ; un fragment `sdkconfig.quiet`
     (`CONFIG_LOG_DEFAULT_LEVEL_NONE`, `CONFIG_BOOTLOADER_LOG_LEVEL_NONE`)
     donne la version sans journal, construite à partir du même commit
     poussé (règle de flashage).
+  - Tri des traces de diagnostic (demande de Benoît, 19 décembre 2026) :
+    la ligne « dessin état… » de `main.c` et la trace « relâché » sont
+    retirées ; les traces utiles aux essais restent.
   - Documenter dans `DEVELOPMENT.md` la commande de construction des deux
     versions et le piège du fichier `sdkconfig` déjà généré (à supprimer
     pour changer de version) ; ajouter la version sans journal à la CI.
@@ -158,13 +162,6 @@ cuisine et leurs suites.
 Aucune pour l'instant. Une étape de la section 1 qui ne peut pas être
 réalisée vient ici, avec l'accord de Benoît.
 
-- [ ] **Nettoyer les journaux de diagnostic**, après la fin de toutes les
-  itérations : retirer de `main/main.c` la ligne « dessin état… » (une ligne
-  par dessin, ajoutée pour les essais de la machine à états) et les autres traces de
-  diagnostic devenues inutiles. Un journal n'ajoute aucun dessin ; il reste
-  jusque-là pour les essais. La version sans journal (section 1, étape 3)
-  ne dispense pas de ce tri : il allège la version de développement.
-
 ## 3. Évolutions et ajustements déjà notés
 
 Notés pendant les vérifications sur la carte (soirée 1, 23 novembre 2026), à
@@ -187,10 +184,6 @@ l'itération précédente.
   globale et relance un décompte, sans lancer aucun rappel. Piste de
   Benoît : un état de la machine où le bouton du rappel est ignoré dans
   cette configuration.
-- **Délai de démarrage** (ajustement, CST) : porté à 4 s avec la jauge
-  (itération précédente) ; à réévaluer en essai, car il reste court pour régler plusieurs
-  minutes.
-
 **Critères de sortie** des essais : aucun défaut bloquant ou gênant ouvert, les
 OUV et CST concernés tranchés, les points d'observation du CoreInk renseignés.
 Il n'y a plus de bilan matériel : on reste sur le CoreInk (CLAUDE.md, « Choix

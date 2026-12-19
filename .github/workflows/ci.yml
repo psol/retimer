@@ -58,6 +58,13 @@ jobs:
           idf.py set-target esp32
           idf.py build
           idf.py size
+      - name: Compiler la version sans journal
+        shell: bash
+        run: |
+          . $IDF_PATH/export.sh
+          idf.py -B build-quiet -D SDKCONFIG=build-quiet/sdkconfig \
+            -D "SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.quiet" build
+          grep -q "CONFIG_LOG_DEFAULT_LEVEL_NONE=y" build-quiet/sdkconfig
       - name: Binaire
         uses: actions/upload-artifact@v4
         with:
