@@ -227,7 +227,7 @@ Benoît, 29/11/2026).
 - Sur USB, la mesure de la batterie donne 4,29 à 4,33 V (carte, 23/11/2026).
 - **Mesure de la batterie** : ADC1 canal 7 (GPIO 35), atténuation 11 dB,
   V_bat = V_adc × 25,1 / 5,1 (code M5Unified, cohérent avec R41 et R42 du
-  schéma). Seuils de l'indicateur (CST-09, CST-11) : calibrés sur une seule
+  schéma). Seuils de l'indicateur (CST-09, INK-53) : calibrés sur une seule
   décharge accélérée (docs/mesures.md), voir docs/EINK.md, sections 11 et 12. Schéma lu par Benoît le 24/11/2026 : **R41 (20 kΩ)** de la sortie de Q4 (donc carte allumée seulement) à
   GPIO 35, **R42 (5,1 kΩ)** de GPIO 35 à la masse, **C30 (1 µF)** en
   parallèle. Le pont est derrière Q4 : sous tension seulement carte allumée (voir 6 pour son coût).

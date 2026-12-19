@@ -1,7 +1,7 @@
 /*
  * Décharge du CoreInk : vide la batterie en quelques heures et note sa
  * tension chaque minute, pour calibrer les seuils de l'indicateur de
- * batterie (CST-11 ; point d'attention de docs/EINK.md, section 12).
+ * batterie (INK-53 ; point d'attention de docs/EINK.md, section 12).
  *
  * Mode d'emploi (docs/verifications-carte.md, étape 8, M6) :
  *   1. batterie chargée, flasher sur USB ; au démarrage, l'application

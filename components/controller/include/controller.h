@@ -105,7 +105,7 @@ void controller_save_program(const ktimer_t *m, uint32_t signals,
 const cst_note_t *controller_ring(uint32_t signals, size_t *count);
 
 /*
- * CMD-08, CST-11 : niveau de l'indicateur de batterie pour la tension
+ * CMD-08, INK-53 : niveau de l'indicateur de batterie pour la tension
  * mesurée, sachant le niveau affiché jusque-là (`previous`). Un niveau
  * descend dès que la tension passe sous son seuil ; il ne remonte qu'au-dessus
  * du seuil plus CST_BATTERY_HYSTERESIS_MV. 0 mV veut dire « mesure
