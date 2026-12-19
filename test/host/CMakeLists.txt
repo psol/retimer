@@ -37,8 +37,8 @@ target_link_options(unity PUBLIC ${SANITIZERS})
 # Composants sans dépendance au matériel.
 set(LOGIC_SOURCES "")
 set(LOGIC_INCLUDES "")
-# eink_display : seul eink_refresh.c est à la racine du composant, le pilote
-# est dans coreink/ (même découpage que input).
+# eink_display : eink_refresh.c, eink_wait.c et eink_controller.c sont à la
+# racine du composant, le pilote est dans coreink/ (même découpage que input).
 foreach(component constants adjust kitchen_timer input render controller boot_cause
         eink_display rtc_alarm refresh_log)
   file(GLOB _sources ${COMPONENTS}/${component}/*.c)

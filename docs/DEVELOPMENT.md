@@ -31,7 +31,7 @@ touche au matériel.
 
 | Niveau | Quoi | Où | Quand |
 |---|---|---|---|
-| Tests unitaires sur l'hôte | `constants`, `adjust`, `kitchen_timer`, `controller`, `render`, `boot_cause`, et la part sans matériel de `input`, `eink_display` (`eink_refresh`), `rtc_alarm` (BM8563 simulée) et `refresh_log` | Mac et CI | À chaque modification ; avant chaque commit. |
+| Tests unitaires sur l'hôte | `constants`, `adjust`, `kitchen_timer`, `controller`, `render`, `boot_cause`, et la part sans matériel de `input`, `eink_display` (`eink_refresh`, `eink_wait`, `eink_controller` avec contrôleur simulé), `rtc_alarm` (BM8563 simulée) et `refresh_log` | Mac et CI | À chaque modification ; avant chaque commit. |
 | Tests de scénario sur l'hôte | Séquences d'événements complètes (régler, démarrer, rappels, fin) avec une horloge simulée | Mac et CI | Idem. |
 | Compilation du firmware | Projet ESP-IDF complet | CI | À chaque pull request. |
 | Tests sur la carte | Pilotes `eink_display` (`coreink/`), `input` (`coreink/`), `signals`, `power`, `rtc_alarm` (`coreink/`), stockage en NVS | CoreInk, console série | À chaque modification d'un pilote. |

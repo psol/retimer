@@ -6,6 +6,7 @@
  * quelle, en mise à jour partielle ou en rafraîchissement complet selon
  * l'ordre reçu. Le choix (compteur de partiels, complet au réveil et aux
  * alertes) est fait par eink_refresh.h, testé sur l'hôte (INK-20, INK-21).
+ * Les séquences de commandes sont dans eink_controller.h, testé sur l'hôte.
  *
  * Seul l'écran GDEW0154M09 (contrôleur JD79653A) des CoreInk fabriqués
  * avant fin 2024 est géré : c'est celui de la carte de Benoît.
@@ -16,12 +17,9 @@
 #include <stdbool.h>
 #include <stdint.h>
 
+#include "eink_controller.h" /* EINK_WIDTH, EINK_HEIGHT, EINK_SIZE */
 #include "eink_refresh.h"
 #include "eink_wait.h"
-
-#define EINK_WIDTH 200
-#define EINK_HEIGHT 200
-#define EINK_SIZE (EINK_WIDTH / 8 * EINK_HEIGHT)
 
 /*
  * Polarité des points attendue par le contrôleur : sur le JD79653A, un bit à
@@ -30,7 +28,7 @@
 #define EINK_ONE_IS_WHITE true
 
 /*
- * Initialise le bus et l'écran. known_image : l'image que l'écran montre déjà
+ * Initialise le bus et l'écran. À appeler une fois par démarrage. known_image : l'image que l'écran montre déjà
  * (réveil de veille profonde, l'image e-ink est restée), qui sert d'ancienne
  * image à la mise à jour suivante ; sinon NULL, et l'appelant doit demander
  * un complet. config : l'attente de BUSY (eink_config_t), que `main` branche
@@ -47,7 +45,10 @@ bool eink_init(const uint8_t *known_image, const eink_config_t *config);
 void eink_show(const uint8_t *image, const uint8_t *negative,
                eink_update_t kind);
 
-/* Met le contrôleur en veille ; l'image reste affichée. */
+/*
+ * Met le contrôleur en sommeil profond, avant la veille profonde de l'ESP32
+ * ou l'extinction ; l'image reste affichée.
+ */
 void eink_sleep(void);
 
 #endif /* EINK_DISPLAY_H */
