@@ -958,7 +958,7 @@ section 1) ; la 4 n'est pas entreprise.
    **retenue**, ~-55 % d'une séance. Remplacer la boucle de `wait_ready()`
    par un réveil sur BUSY à 1 (ou par un bouton, pour que la saisie reste
    lue pendant la mise à jour) et `esp_light_sleep_start()`, par
-   `power_wait_until` (décision ci-dessous). La durée de la mise à jour est
+   `power` (décision ci-dessous). La durée de la mise à jour est
    fixée par la forme d'onde de l'écran, pas par le processeur : elle ne
    change pas.
 2. **Endormir le contrôleur de l'écran** après chaque mise à jour pendant le
@@ -1003,14 +1003,24 @@ niveau « dizaine » du rappel jusqu'à 10 min (CST-08 inchangé). C'est le seui
 où « ce n'est plus très long » pour une cuisson courte ; après la veille légère
 de la piste 1, le gain d'un niveau plus grossier est faible.
 
-**Réalisation de la piste 1** (étape 1 du plan, 19 décembre 2026) :
-`power_wait_until(broche, niveau, délai)` dort en veille légère (réveil par la
-broche, le délai ou une commande). Tant qu'une commande est enfoncée, elle ne
-dort pas et cède la main à la tâche de saisie (lecture toutes les 5 ms, pas
-d'interruption pendant l'appui) ; une commande relâchée réveille au prochain
-appui. Le pilote reçoit la fonction dans `eink_config_t` (`eink_wait.h`) ;
-sans elle, il scrute BUSY toutes les 2 ms. Si BUSY est déjà relâché, on ne
-dort pas.
+**Réalisation de la piste 1** (étape 1 du plan, 19 décembre 2026, corrigée
+le même jour) : l'attente de BUSY (`eink_wait.c`, testée sur l'hôte) dort en
+veille légère par `power_light_sleep(broche, niveau, délai)` (réveil par la
+broche, le délai ou une commande), et reboucle jusqu'à BUSY relâché. Elle ne
+dort pas, et cède la main à la tâche de saisie (lecture toutes les 5 ms),
+tant qu'une commande est enfoncée **ou que l'anti-rebond n'a pas tranché**
+(`stay_awake`, branché par `main` sur `power_buttons_pressed` et
+`input_busy`) ; ensuite, une commande réveille au prochain appui. Le pilote
+reçoit ces deux fonctions dans `eink_config_t` (`eink_wait.h`) ; sans elles,
+il scrute BUSY. Si BUSY est déjà relâché, on ne dort pas.
+
+Correctif du 19 décembre 2026 (essai C2) : la première version ne regardait
+que les broches des boutons. Une commande relâchée, elle se rendormait alors
+que l'anti-rebond, qui mesure le temps écoulé entre deux lectures, n'avait
+pas tranché ; la saisie ne lisait plus les boutons qu'aux réveils, et deux
+rebonds réveillant la carte à plus de 20 ms (CST_DEBOUNCE_MS) d'écart
+pouvaient compter un second appui. La boucle principale, elle, attendait
+déjà la fin de l'anti-rebond (`input_busy`) avant la veille légère.
 
 **Décision d'implémentation (Benoît, 24 novembre 2026), obligatoire** : toute
 mise en veille passe par `power`, qui reste le seul module à appeler les

@@ -64,7 +64,15 @@ static controller_t controller;
 /* Choix partiel ou complet de l'écran (RAM ordinaire, INK-20, INK-21). */
 static eink_refresh_t refresh;
 /* L'écran attend BUSY en veille légère (docs/coreink.md, section 6). */
-static const eink_config_t eink_config = {.wait = power_wait_until};
+static bool input_settling(void);
+/*
+ * Veille légère pendant les mises à jour de l'écran (étape 1), sauf tant
+ * que la saisie a besoin de lire les boutons (eink_wait.h).
+ */
+static const eink_config_t eink_config = {
+    .sleep = power_light_sleep,
+    .stay_awake = input_settling,
+};
 static render_image_t image;
 /* DEM-07 : dernier programme en flash (NVS). */
 static const program_store_t *program_store;
@@ -223,6 +231,24 @@ static void input_task(void *arg)
         }
         vTaskDelay(pdMS_TO_TICKS(CST_INPUT_PERIOD_MS));
     }
+}
+
+/*
+ * Une commande enfoncée, ou l'anti-rebond pas encore tranché : la tâche de
+ * saisie doit lire les boutons à son pas, sans veille entre deux lectures.
+ */
+static bool input_settling(void)
+{
+    if (power_buttons_pressed()) {
+        return true;
+    }
+    if (input_lock == NULL) {
+        return false; /* pas encore de saisie (complet silencieux, INK-22) */
+    }
+    xSemaphoreTake(input_lock, portMAX_DELAY);
+    bool busy = input_busy(&input);
+    xSemaphoreGive(input_lock);
+    return busy;
 }
 
 /* Un bouton tenu, ou des événements pas encore traités. */

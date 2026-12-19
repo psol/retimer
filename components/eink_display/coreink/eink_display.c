@@ -54,28 +54,27 @@ static void send(bool data, const uint8_t *bytes, size_t n)
     ESP_ERROR_CHECK(spi_device_polling_transmit(spi, &t));
 }
 
-/* Attente simple par scrutation, sans veille : par défaut. */
-static bool poll_wait(int pin, int level, uint32_t timeout_ms)
-{
-    int64_t start = esp_timer_get_time();
-    while (gpio_get_level((gpio_num_t)pin) != level) {
-        if (esp_timer_get_time() - start > (int64_t)timeout_ms * 1000) {
-            return false;
-        }
-        vTaskDelay(pdMS_TO_TICKS(2));
-    }
-    return true;
-}
-
-static eink_wait_fn wait_fn = poll_wait;
-
 static int read_pin(int pin) { return gpio_get_level((gpio_num_t)pin); }
+
+static int64_t now_ms(void) { return esp_timer_get_time() / 1000; }
+
+/* Pause courte : la tâche de saisie, plus prioritaire, lit les boutons. */
+static void yield(void) { vTaskDelay(1); }
+
+static const eink_wait_hw_t wait_hw = {
+    .read = read_pin,
+    .now_ms = now_ms,
+    .yield = yield,
+};
+
+/* Veille et maintien éveillé reçus de `main` (eink_init). */
+static eink_config_t wait_config;
 
 /* BUSY est actif à l'état BAS sur ce contrôleur. */
 static bool bus_wait_ready(void *ctx)
 {
     (void)ctx;
-    if (!eink_wait_busy_released(wait_fn, read_pin, PIN_BUSY)) {
+    if (!eink_wait_busy_released(&wait_config, &wait_hw, PIN_BUSY)) {
         ESP_LOGW(TAG, "BUSY toujours actif après %d ms", EINK_BUSY_TIMEOUT_MS);
         return false;
     }
@@ -159,8 +158,11 @@ static void init_bus(void)
 
 bool eink_init(const uint8_t *known_image, const eink_config_t *config)
 {
-    wait_fn = (config != NULL && config->wait != NULL) ? config->wait
-                                                       : poll_wait;
+    if (config != NULL) {
+        wait_config = *config;
+    } else {
+        wait_config = (eink_config_t){0};
+    }
     init_bus();
     eink_ctrl_init(&ctrl, &ctrl_bus);
     eink_ctrl_power_on(&ctrl);
