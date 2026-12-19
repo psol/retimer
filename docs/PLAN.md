@@ -59,7 +59,7 @@ Ordre : les étapes 1 et 2 touchent le pilote de l'écran et `power` ; la 3
 la machine (sans matériel) ; la 4 le journal ; 5 et 6 sont les essais en
 cuisine et leurs suites.
 
-- [ ] **1. Veille légère pendant la mise à jour de l'écran** (`power`,
+- [x] **1. Veille légère pendant la mise à jour de l'écran** (`power`,
   `eink_display`, `main`).
   - Mise en œuvre décidée le 24 novembre 2026 (`docs/coreink.md`, section 6) :
     `power` offre `power_wait_until(broche, niveau, délai max)`, veille
