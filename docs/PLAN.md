@@ -95,7 +95,7 @@ cuisine et leurs suites.
     pas de traces ni de perte de contraste sur un décompte d'au moins
     10 min ; réglage à la molette aussi réactif qu'avant.
 
-- [ ] **3. Au plus une mise à jour de l'écran par seconde** (`kitchen_timer`).
+- [x] **3. Au plus une mise à jour de l'écran par seconde** (`kitchen_timer`).
   INK-74, qui remplace INK-17 le 19 décembre 2026 (décision de Benoît) : les
   deux minuteries toujours synchronisées, au plus une mise à jour par seconde
   hors geste de l'utilisateur. INK-74 est dans `INK_NOT_YET` de

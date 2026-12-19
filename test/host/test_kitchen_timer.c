@@ -7,6 +7,7 @@
  * des transitions passent par les gestes (ktimer_event) ; les mises en place
  * d'autres tests posent l'état directement (fixtures.h).
  */
+#include <stdbool.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -1122,23 +1123,85 @@ static void test_INK_04_reminder_never_coarser_than_total(void)
 }
 
 /*
- * INK-04 : globale précise, rappel décalé d'une demi-seconde sur la
- * grille de la globale (acquitté 500 ms après l'échéance) : le rappel, en
- * précis, réveille à ses propres changements de seconde. Comportement de
- * l'exigence retirée (docs/identifiants-retires.md), contraire à INK-74
- * (minuteries synchronisées) : test à réécrire à l'étape 3 de docs/PLAN.md.
+ * INK-04, INK-74 : globale précise, rappel acquitté 500 ms après une seconde
+ * pleine de la globale : les deux minuteries changent de seconde ensemble,
+ * un seul réveil par seconde.
  */
-static void test_INK_04_precise_reminder_wakes_on_its_own_seconds(void)
+static void test_INK_04_INK_74_precise_reminder_shares_the_seconds_of_total(void)
 {
     int64_t start_value = start_countdown(M(3), M(1));
     ktimer_advance(&m, start_value + M(1));
+    /* Acquitté 500 ms après une seconde pleine de la globale (ECH-05). */
     press(KEV_ACKNOWLEDGE, start_value + M(1) + 500);
     int64_t t = start_value + M(1) + S(1); /* globale 1:59 */
     look(t);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
-    TEST_ASSERT_EQUAL_INT64(t + 500, ktimer_next_wakeup(&m, t));
+    /* Un seul réveil par seconde, sur les secondes des deux minuteries. */
+    TEST_ASSERT_EQUAL_INT64(t + S(1), ktimer_next_wakeup(&m, t));
     TEST_ASSERT_EQUAL_INT64(t + S(1), ktimer_next_wakeup(&m, t + 500));
+    /* Écart du rappel avec l'acquittement : moins d'une seconde (ECH-05). */
+    int64_t gap = m.reminder_ms - (start_value + M(1) + 500 + M(1));
+    TEST_ASSERT_TRUE(gap <= 0 && gap > -S(1));
+    TEST_ASSERT_EQUAL_INT64(0, (m.end_ms - m.reminder_ms) % S(1));
+}
+
+/*
+ * INK-74 : séance entière (60 min, rappel de 5 min) avec acquittements et
+ * réglages à des instants quelconques, à la milliseconde : après un geste
+ * (affiché aussitôt), aucun réveil ne suit le précédent de moins d'une
+ * seconde.
+ */
+static void test_INK_74_session_has_at_most_one_update_per_second(void)
+{
+    uint32_t rnd = 12345;
+    for (int session = 0; session < 20; session++) {
+        ktimer_init(&m);
+        int64_t t0 = T0 + session * 137;
+        int64_t start_value = fixture_countdown(&m, t0, H(1), M(5));
+        int64_t now = start_value;
+        int64_t last_update = start_value;
+        int64_t next_gesture = 0;
+        bool after_gesture = false;
+        int wakeups = 0;
+        while ((m.state == STATE_COUNTDOWN || m.state == STATE_COUNTDOWN_PRECISE ||
+                m.state == STATE_REMINDER || m.state == STATE_REMINDER_PRECISE) &&
+               wakeups < 100000) {
+            int64_t wake = ktimer_next_wakeup(&m, now);
+            if (wake == KTIMER_NEVER) {
+                break;
+            }
+            if (next_gesture != 0 && next_gesture < wake) {
+                /* Geste (acquittement) à un instant quelconque. */
+                ktimer_advance(&m, next_gesture);
+                press(KEV_ACKNOWLEDGE, next_gesture);
+                release(next_gesture);
+                now = next_gesture;
+                last_update = now; /* affiché aussitôt */
+                after_gesture = true;
+                next_gesture = 0;
+                continue;
+            }
+            ktimer_advance(&m, wake);
+            /* Le réveil qui suit un geste est exempté : le geste a été
+             * affiché à un instant quelconque, la grille ne s'y plie pas. */
+            if (!after_gesture) {
+                TEST_ASSERT_TRUE_MESSAGE(
+                    wake - last_update >= S(1),
+                    "deux mises à jour à moins d'une seconde");
+            }
+            after_gesture = false;
+            last_update = wake;
+            now = wake;
+            wakeups++;
+            if (m.alert_start_ms == wake && m.reminder_ms == KTIMER_NEVER) {
+                /* Sonnerie du rappel : acquitté entre 1 et 9 s plus tard. */
+                rnd = rnd * 1103515245u + 12345u;
+                next_gesture = wake + S(1) + (int64_t)((rnd >> 8) % 8000);
+            }
+        }
+        TEST_ASSERT_TRUE(wakeups > 100);
+    }
 }
 
 /*
@@ -2153,7 +2216,8 @@ int main(void)
     RUN_TEST(test_INK_05_CST_08_reminder_levels);
     RUN_TEST(test_INK_05_level_function);
     RUN_TEST(test_INK_04_reminder_never_coarser_than_total);
-    RUN_TEST(test_INK_04_precise_reminder_wakes_on_its_own_seconds);
+    RUN_TEST(test_INK_04_INK_74_precise_reminder_shares_the_seconds_of_total);
+    RUN_TEST(test_INK_74_session_has_at_most_one_update_per_second);
     RUN_TEST(test_INK_06_levels_only_in_countdown);
     RUN_TEST(test_INK_10_INK_13_precise_at_start_then_level);
     RUN_TEST(test_INK_65_precise_15_s_after_resume);
