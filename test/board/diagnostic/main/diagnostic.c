@@ -256,7 +256,7 @@ void app_main(void)
         deep_sleep_count = 0;
         ESP_LOGI(TAG, "==== diagnostic Retimer ====");
     }
-    eink_init(NULL);
+    eink_init(NULL, NULL);
 
     wait_for_press(1, "alimentation", "ALIMENTATION");
     step_power();

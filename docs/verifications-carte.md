@@ -512,6 +512,20 @@ s'éteint-elle, à l'heure ? le journal dit-il la même chose qu'aux essais S8 ?
 | T9-2 | Sur batterie, USB débranché : ne plus toucher. | Écran d'arrêt 60 s après la dernière action ; environ 3 min plus tard, un complet seul, sans son, puis la carte se rééteint. | OK le 12/12/2026 (version 018dc4b, durées réduites) : écran d'arrêt puis complet seul 3 min après, sans son ; journal : alarme armée (4 286 mV), réveil par l'alarme et complet fait, alarme réarmée. |
 | T9-3 | Bouton marche, puis ouvrir la console. | Rallumage à `00:00` ; journal : « alarme armée », « réveil par l'alarme, complet fait », « alarme armée », sans anomalie. | OK le 12/12/2026 : rallumage à `00:00`, séquence attendue au journal, 4 296 mV. Une « alarme manquée » plus ancienne (carte à l'arrêt sur USB avant T9-1) est le cas connu de S8-6, pas un défaut. |
 
+## Étape 1 du plan (itération consommation) : veille légère pendant la mise à jour de l'écran
+
+Version normale (durées d'usage), USB branché, journal ouvert. Rien d'autre
+n'est rejoué. Questions avant chaque essai : l'écran se met-il à jour aussi
+vite qu'avant (~325 ms un partiel, ~650 ms un complet, lignes « dessin » du
+journal) ? la molette et les boutons sont-ils lus pendant une mise à jour ?
+
+| N° | Manipulation | Résultat attendu | Résultat |
+|---|---|---|---|
+| C1-1 | Régler `05:00` puis lancer ; relever dans le journal la durée de plusieurs partiels et du complet d'allumage. | Partiel ~325 ms, complet ~650 ms, comme avant ; pas d'« BUSY toujours actif ». | OK le 19/12/2026 (2510a68, USB) : complet d'allumage 649 ms ; 108 partiels de 322 à 325 ms ; aucun « BUSY toujours actif », aucune ligne d'erreur. |
+| C1-2 | Tourner la molette cran par cran, vite, en continu pendant 30 s au réglage, puis en décompte. | Aucun cran perdu : l'affichage suit chaque cran. | OK le 19/12/2026 : ~70 redessins au réglage, chacun avec la nouvelle valeur ; Benoît : l'écran réagit bien, rien de perdu à l'écran. |
+| C1-3 | Pendant un décompte, appuyer sur P (bouton au-dessus de l'écran) et sur R (sous la molette) pendant une mise à jour. | Les deux appuis sont pris, un seul effet chacun. | OK le 19/12/2026 : P deux fois à ~1,2 s d'écart et R, chacun pris une fois, un seul effet ; le journal ne dit pas si l'appui tombait pendant une mise à jour. |
+| C1-4 | Maintenir la molette (répétition) puis relâcher. | Répétition et accélération comme avant ; rien de bloqué après le relâchement. | OK le 19/12/2026 : accélération normale (~340 ms par pas), relâchement puis lancement, rien de bloqué ; le décompte tourne. |
+
 ## Ce que les résultats changent
 
 | Si… | Alors… |

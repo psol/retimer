@@ -453,7 +453,7 @@ void app_main(void)
         note("drapeau d'alarme effacé, INT=%d", int_level());
     }
 
-    eink_init(NULL);
+    eink_init(NULL, NULL);
     char line2[24];
     snprintf(line2, sizeof line2, "%02u:%02u:%02u", s.hour, s.minute, s.second);
     show_message((s.ctrl2 & CTRL2_AF) ? "ALARME RECUE" : "ALARME TEST", line2);

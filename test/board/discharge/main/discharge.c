@@ -316,7 +316,7 @@ void app_main(void)
     ESP_ERROR_CHECK(nvs_open("decharge", NVS_READWRITE, &nvs));
     log_load();
 
-    eink_init(NULL);
+    eink_init(NULL, NULL);
     wifi_init();
 
     char line2[24];

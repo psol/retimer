@@ -17,6 +17,7 @@
 #include <stdint.h>
 
 #include "eink_refresh.h"
+#include "eink_wait.h"
 
 #define EINK_WIDTH 200
 #define EINK_HEIGHT 200
@@ -32,9 +33,10 @@
  * Initialise le bus et l'écran. known_image : l'image que l'écran montre déjà
  * (réveil de veille profonde, l'image e-ink est restée), qui sert d'ancienne
  * image à la mise à jour suivante ; sinon NULL, et l'appelant doit demander
- * un complet.
+ * un complet. config : l'attente de BUSY (eink_config_t), que `main` branche
+ * sur la veille légère de `power` ; NULL : attente simple.
  */
-bool eink_init(const uint8_t *known_image);
+bool eink_init(const uint8_t *known_image, const eink_config_t *config);
 
 /*
  * Affiche l'image par la mise à jour demandée (eink_refresh_choose ;
