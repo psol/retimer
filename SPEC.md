@@ -372,7 +372,7 @@ Valeurs à placer dans les tables de constantes (GEN-06) :
 | CST-02 | Délai d'inactivité en réglage avant la veille | 2 min |
 | CST-03 | Pas initial selon la valeur de départ | 5 s à partir de 0 ; 5 min à partir de 2 h ; paliers intermédiaires à définir |
 | CST-04 | Accélération selon la durée du maintien de la molette | par exemple 5 s, 10 s, 30 s ; 5 min, 10 min |
-| CST-05 | Motif de la sonnerie | rappel : deux bips de 120 ms séparés de 80 ms (0,32 s, assez court pour ne pas retarder la mise à jour de l'écran d'une seconde, INK-74) ; fin : deux groupes de trois bips de 120 ms séparés de 80 ms, 400 ms entre les groupes (1,44 s) ; une seule fois, sans répétition ; 2,7 kHz sur le CoreInk. Retenu tel quel après les essais. |
+| CST-05 | Motif de la sonnerie | rappel : trois bips de 120 ms séparés de 120 ms (0,6 s) ; fin : deux groupes de trois bips de 120 ms séparés de 80 ms, 400 ms entre les groupes (1,44 s) ; une seule fois, sans répétition ; 2,7 kHz sur le CoreInk. Retenu tel quel après les essais. |
 | CST-06 | Motifs des alertes | rappel : zone du rappel inversée ; fin : écran entier inversé ; sans clignotement (docs/EINK.md, INK-41, INK-67) |
 | CST-07 | Rafraîchissement de l'affichage en décompte | à chaque changement de la valeur affichée, selon son niveau de précision (docs/EINK.md, INK-16 à INK-19) |
 | CST-08 | Seuils de passage entre les niveaux d'affichage (si affichage réduit) | valeurs retenues (docs/EINK.md, INK-05) : globale précis jusqu'à 2 min, dizaine jusqu'à 20 min, minute au-delà ; rappel précis jusqu'à 20 s, dizaine jusqu'à 10 min, minute au-delà |

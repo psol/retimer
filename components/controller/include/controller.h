@@ -33,6 +33,9 @@ typedef struct {
     /* Instant de la dernière action de l'utilisateur, si input_seen. */
     int64_t input_ms;
     bool input_seen;
+    /* INK-74 : sonnerie de rappel différée d'une seconde (controller_defer_ring). */
+    uint32_t ring_pending;
+    int64_t ring_at_ms;
 } controller_t;
 
 typedef struct {
@@ -117,6 +120,26 @@ battery_level_t controller_battery_level(battery_level_t previous,
  * (ktimer_view, puis render), à appeler après chaque affichage.
  */
 void controller_shown(controller_t *c, int64_t shown_ms);
+
+/*
+ * INK-74 : la sonnerie de rappel suit le dessin complet de l'écran d'alerte
+ * (650 à 780 ms) : ensemble, plus d'une seconde, et la seconde suivante est
+ * en retard ou sautée. On la décale donc d'une seconde : au passage de
+ * l'échéance, on ne dessine que l'alerte ; la sonnerie part au passage
+ * suivant (une seconde plus tard, sur la grille des secondes), avant le
+ * dessin partiel. Aucune dépendance au rappel lui-même (qui peut être à
+ * zéro), seulement à l'instant de l'alerte. Retire de `signals` la sonnerie
+ * de rappel et la garde en attente ; la sonnerie de fin n'est pas décalée
+ * (le chronomètre démarre alors). Rend les signaux à traiter tout de suite.
+ */
+uint32_t controller_defer_ring(controller_t *c, uint32_t signals, int64_t now);
+
+/*
+ * Sonnerie en attente, si son heure est venue (sinon SIGNAL_NONE) ; elle est
+ * alors retirée de l'attente. Un geste de l'utilisateur annule la sonnerie en
+ * attente (controller_apply).
+ */
+uint32_t controller_due_ring(controller_t *c, int64_t now);
 
 /*
  * INK-74 : après un affichage (ou une sonnerie, qui bloque la boucle plus

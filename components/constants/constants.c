@@ -41,9 +41,9 @@ const int64_t CST_REMINDER_INTERVALS_MS[] = {
 };
 const size_t CST_REMINDER_INTERVAL_COUNT = COUNT_OF(CST_REMINDER_INTERVALS_MS);
 
-/* CST-05 : rappel, deux bips (0,32 s, INK-74). */
+/* CST-05 : rappel, trois bips (0,6 s). */
 const cst_note_t CST_REMINDER_RING[] = {
-    {2700, 120}, {0, 80}, {2700, 120},
+    {2700, 120}, {0, 120}, {2700, 120}, {0, 120}, {2700, 120},
 };
 const size_t CST_REMINDER_RING_NOTE_COUNT = COUNT_OF(CST_REMINDER_RING);
 

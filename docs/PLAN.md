@@ -184,10 +184,6 @@ l'itération précédente.
   globale et relance un décompte, sans lancer aucun rappel. Piste de
   Benoît : un état de la machine où le bouton du rappel est ignoré dans
   cette configuration.
-- **Délai de démarrage** (ajustement, CST) : porté à 4 s avec la jauge
-  (itération précédente) ; à réévaluer en essai, car il reste court pour régler plusieurs
-  minutes.
-
 **Critères de sortie** des essais : aucun défaut bloquant ou gênant ouvert, les
 OUV et CST concernés tranchés, les points d'observation du CoreInk renseignés.
 Il n'y a plus de bilan matériel : on reste sur le CoreInk (CLAUDE.md, « Choix

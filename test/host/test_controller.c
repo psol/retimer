@@ -293,13 +293,16 @@ static void test_CMD_08_INK_53_battery_level_hysteresis(void)
 }
 
 /*
- * INK-74 : la sonnerie bloque la boucle plus d'une seconde (1,4 s) ; sans
- * rattrapage sauté, le dessin en retard est suivi d'un autre 0,6 s plus tard
- * (doublons vus sur la carte, essai du 19 décembre 2026). Boucle de `main`
- * rejouée : mise à jour de 457 ms, sonnerie bloquante, acquittements à des
- * instants quelconques. Hors geste, deux dessins se suivent à au moins 1 s.
+ * INK-74 : boucle de `main` rejouée (dessin partiel de 457 ms, complet de
+ * 780 ms à l'entrée en alerte, sonnerie bloquante, acquittements à des
+ * instants quelconques). La sonnerie de rappel part au passage qui suit
+ * l'alerte, avant le dessin partiel : sans cela, le dessin complet (780 ms)
+ * et la sonnerie (0,6 s) retardaient la seconde suivante de 0,38 s, que l'on
+ * sautait (essai 1c du 19 décembre 2026). Hors geste, deux dessins se suivent
+ * à au moins 750 ms, et la seconde qui suit l'alerte n'est pas sautée ; la
+ * sonnerie de fin (1,44 s) saute une seconde (le chronomètre démarre).
  */
-static void test_INK_74_coalesce_after_blocking_ring(void)
+static void test_INK_74_deferred_reminder_ring_keeps_every_second(void)
 {
     for (int offset = 0; offset < 1000; offset += 37) {
         ktimer_init(&m);
@@ -309,9 +312,8 @@ static void test_INK_74_coalesce_after_blocking_ring(void)
         int64_t previous = 0;
         int64_t ack_at = 0;
         int gestures = 0;
-        bool previous_was_reminder_ring = false;
-        int64_t ring_due = KTIMER_NEVER;
-        int64_t ack_at_ring = 0;
+        int rings_deferred = 0, rings_played = 0;
+        int64_t after_alert_due = KTIMER_NEVER; /* instant attendu du dessin suivant */
         int after_gesture = 2; /* le geste et le dessin qui le suit */
         while (now < start + M(6) + S(15)) {
             uint32_t signals = ktimer_advance(&m, now);
@@ -322,41 +324,46 @@ static void test_INK_74_coalesce_after_blocking_ring(void)
                 after_gesture = 2;
                 gestures++;
             }
+            bool alert_pass = (signals & SIGNAL_REMINDER_RING) != 0;
+            signals = controller_defer_ring(&c, signals, now);
+            uint32_t deferred = controller_due_ring(&c, now);
+            if (alert_pass) {
+                rings_deferred++;
+                TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE, deferred);
+                after_alert_due = now + S(1);
+                ack_at = now + S(3) + offset * 7; /* acquitté plus tard */
+            }
+            if (deferred != SIGNAL_NONE) {
+                rings_played++;
+            }
             /* Dessin à `now`. */
             if (previous != 0 && after_gesture == 0) {
-                /* Au plus 250 ms de retard toléré : 750 ms d'écart minimum. */
                 TEST_ASSERT_TRUE_MESSAGE(
                     now - previous >= S(1) - CST_COALESCE_LATE_MS,
                     "deux dessins à moins d'une seconde");
-                if (previous_was_reminder_ring && ring_due != KTIMER_NEVER &&
-                    ring_due < ack_at_ring) {
-                    /* Le changement suivant n'est pas sauté (rappel). */
-                    TEST_ASSERT_TRUE_MESSAGE(
-                        now - ring_due <= CST_COALESCE_LATE_MS,
-                        "seconde sautée après la sonnerie de rappel");
-                }
+            }
+            if (after_alert_due != KTIMER_NEVER && !alert_pass) {
+                /* La seconde qui suit l'alerte porte la sonnerie, sans retard
+                 * notable ni seconde sautée. */
+                TEST_ASSERT_TRUE_MESSAGE(
+                    now >= after_alert_due && now - after_alert_due < 100,
+                    "sonnerie de rappel pas à la seconde suivante");
+                after_alert_due = KTIMER_NEVER;
             }
             if (after_gesture > 0) {
                 after_gesture--;
             }
-            previous_was_reminder_ring = false;
             previous = now;
-            controller_shown(&c, now);
-            now += 457;
+            int64_t pass_start = now;
+            for (size_t i = 0; deferred != SIGNAL_NONE &&
+                               i < CST_REMINDER_RING_NOTE_COUNT; i++) {
+                now += CST_REMINDER_RING[i].duration_ms; /* sonnerie, puis dessin */
+            }
+            now += alert_pass ? 780 : 457;
             if (signals & SIGNAL_END_RING) {
                 now += 1440; /* la sonnerie de fin bloque la boucle */
             }
-            if (signals & SIGNAL_REMINDER_RING) {
-                /* Écran de rappel : un complet (780 ms), puis la sonnerie. */
-                now += 780 - 457;
-                for (size_t i = 0; i < CST_REMINDER_RING_NOTE_COUNT; i++) {
-                    now += CST_REMINDER_RING[i].duration_ms;
-                }
-                previous_was_reminder_ring = true;
-                ring_due = ktimer_next_wakeup(&m, previous);
-                ack_at = now + 3000 + offset * 7; /* acquitté plus tard */
-                ack_at_ring = ack_at;
-            }
+            controller_shown(&c, pass_start);
             controller_coalesce(&c, &m, now);
             int64_t wakeup = controller_next_wakeup(&c, &m, INT64_MAX);
             if (ack_at != 0 && ack_at < wakeup) {
@@ -367,7 +374,30 @@ static void test_INK_74_coalesce_after_blocking_ring(void)
             }
         }
         TEST_ASSERT_TRUE(gestures >= 3);
+        TEST_ASSERT_EQUAL_INT(rings_deferred, rings_played);
     }
+}
+
+/* INK-74 : la sonnerie de rappel est décalée d'une seconde, celle de fin non. */
+static void test_INK_74_defer_ring_unit(void)
+{
+    uint32_t now_signals = controller_defer_ring(&c, SIGNAL_REMINDER_RING, T0);
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE, now_signals);
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE, controller_due_ring(&c, T0 + 999));
+    /* Le réveil est avancé à l'heure de la sonnerie. */
+    fixture_countdown(&m, T0, M(10), 0);
+    controller_shown(&c, T0);
+    TEST_ASSERT_TRUE(controller_next_wakeup(&c, &m, INT64_MAX) <= T0 + S(1));
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_REMINDER_RING, controller_due_ring(&c, T0 + S(1)));
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE, controller_due_ring(&c, T0 + S(2)));
+    /* La fin n'est pas décalée. */
+    now_signals = controller_defer_ring(
+        &c, SIGNAL_END_RING | SIGNAL_REMINDER_RING, T0);
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_END_RING | SIGNAL_REMINDER_RING, now_signals);
+    /* Un geste annule la sonnerie en attente. */
+    controller_defer_ring(&c, SIGNAL_REMINDER_RING, T0);
+    press(EV_ACKNOWLEDGE, 0, T0 + 100);
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE, controller_due_ring(&c, T0 + S(5)));
 }
 
 /* INK-74, essai J2 : un changement isolé en retard n'est pas sauté. */
@@ -664,7 +694,8 @@ int main(void)
     RUN_TEST(test_CMD_08_ERR_07_battery_level_thresholds);
     RUN_TEST(test_CMD_08_INK_53_battery_level_hysteresis);
     RUN_TEST(test_GEN_05_next_wakeup_is_earliest);
-    RUN_TEST(test_INK_74_coalesce_after_blocking_ring);
+    RUN_TEST(test_INK_74_deferred_reminder_ring_keeps_every_second);
+    RUN_TEST(test_INK_74_defer_ring_unit);
     RUN_TEST(test_INK_74_coalesce_keeps_isolated_change);
     RUN_TEST(test_GEN_05_INK_13_J2_wakeup_counted_from_shown_image);
     RUN_TEST(test_INK_68_wake_button_returns_to_zero_after_rtc_copy);

@@ -366,6 +366,13 @@ void app_main(void)
         uint32_t due = ktimer_advance(&rtc.timer, now);
         controller_save_program(&rtc.timer, due, program_store); /* DEM-07 */
         signals |= due;
+        /*
+         * INK-74 : la sonnerie de rappel part au passage suivant l'alerte
+         * (une seconde plus tard), avant le dessin partiel : le dessin
+         * complet de l'alerte et la sonnerie ne s'additionnent plus.
+         */
+        signals = controller_defer_ring(&controller, signals, now);
+        uint32_t deferred_ring = controller_due_ring(&controller, now);
 
         if (cause == BOOT_TIMER && rtc.timer.state == STATE_SLEEP) {
             /*
@@ -375,6 +382,7 @@ void app_main(void)
             controller_shown(&controller, now);
         } else {
             measure_battery(now);
+            ring(deferred_ring);
             show_screen(now);
             controller_shown(&controller, now);
             ring(signals);

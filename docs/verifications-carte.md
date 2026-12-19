@@ -572,12 +572,16 @@ brefs et longs, puis un tour sans acquitter) :
 - Les « trous » de 6 à 10 s sans mise à jour pendant un décompte sont les
   niveaux d'affichage (dizaine, minute), pas un défaut.
 - Essai 1c (028b76b) : plus aucun doublon autour des sonneries, mais la
-  seconde de la sonnerie de rappel est sautée (dessin complet de 650 à
-  780 ms plus 0,6 s de sonnerie : retard de 250 à 380 ms). Suite, décidée
-  avec Benoît : sonnerie de rappel raccourcie à deux bips (0,32 s, CST-05),
-  retard de 100 ms au plus, toléré (`CST_COALESCE_LATE_MS` = 250 ms) : le
-  rappel affiche chaque seconde. La sonnerie de fin (1,44 s) saute une
-  seconde (le chronomètre démarre alors).
+  seconde de la sonnerie de rappel est sautée (dessin complet de l'alerte,
+  650 à 780 ms, plus 0,6 s de sonnerie : retard de 250 à 380 ms).
+- Essai 1d (115b0f0, sonnerie raccourcie à deux bips) : plus de seconde
+  sautée au rappel, mais Benoît préfère les trois bips (les deux sonneries
+  « marquent moins »). Suite : sonnerie à trois bips, différée d'une seconde
+  (`controller_defer_ring`) : l'alerte est dessinée seule au passage de
+  l'échéance, puis la sonnerie part au passage suivant, avant le dessin
+  partiel (retard de 100 ms au plus, toléré par `CST_COALESCE_LATE_MS`).
+  La sonnerie de fin (1,44 s) saute toujours une seconde (le chronomètre
+  démarre).
 - Après la correction : à refaire au prochain essai sur la carte, avec le
   même protocole.
 
