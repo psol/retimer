@@ -413,6 +413,11 @@ void app_main(void)
          */
         int64_t wakeup =
             controller_next_wakeup(&controller, &rtc.timer, input_wakeup);
+        /* Pompes de charge de l'écran éteintes au calme (étape 2). */
+        if (controller_display_rest(&controller, eink_powered(), now,
+                                    &wakeup)) {
+            eink_rest();
+        }
 
         switch (controller_wait(rtc.timer.state, now, wakeup)) {
         case WAIT_AWAKE: {

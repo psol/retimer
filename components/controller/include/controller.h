@@ -30,6 +30,9 @@ typedef struct {
     /* INK-62 : un réglage a eu lieu depuis la dernière image dessinée. */
     bool set_since_shown;
     bool gauge_lag; /* jauge en retard d'une seconde (INK-62) */
+    /* Instant de la dernière action de l'utilisateur, si input_seen. */
+    int64_t input_ms;
+    bool input_seen;
 } controller_t;
 
 typedef struct {
@@ -146,5 +149,18 @@ typedef enum {
  */
 controller_wait_t controller_wait(ktimer_state_t state, int64_t now,
                                   int64_t wakeup);
+
+/*
+ * Repos de l'écran (GEN-05 ; docs/coreink.md, section 6, piste 2) : les
+ * pompes de charge du contrôleur, allumées par une mise à jour, restent
+ * allumées tant que l'utilisateur manipule (le rallumage retarde chaque
+ * mise à jour) et s'éteignent CST_DISPLAY_REST_DELAY_MS après la dernière
+ * action (controller_apply, controller_wake), ou tout de suite s'il n'y en
+ * a pas eu. display_on : pompes allumées (eink_powered). Rend vrai s'il faut
+ * les éteindre maintenant ; sinon, si elles sont allumées, avance au besoin
+ * *wakeup à l'instant où il faudra les éteindre.
+ */
+bool controller_display_rest(const controller_t *c, bool display_on,
+                             int64_t now, int64_t *wakeup);
 
 #endif /* CONTROLLER_H */

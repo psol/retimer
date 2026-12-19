@@ -139,6 +139,14 @@ extern const size_t CST_ACCELERATION_COUNT;
 #define CST_HELD_POLL_PERIOD_MS 10
 #define CST_MIN_SLEEP_MS 20
 
+/*
+ * Pompes de charge du contrôleur de l'écran (docs/coreink.md, section 6,
+ * piste 2) : les rallumer retarde une mise à jour de 130 à 180 ms (essai
+ * C2 du 19 décembre 2026). Elles restent allumées tant que l'utilisateur
+ * manipule et s'éteignent ce délai après sa dernière action.
+ */
+#define CST_DISPLAY_REST_DELAY_MS 10000
+
 /* ---- Intervalles de rappel (docs/EINK.md, section 10) --------------- */
 
 /* Liste parcourue par le bouton sous la molette ; 0 = arrêt (ACQ-02). */

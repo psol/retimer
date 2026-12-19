@@ -6,7 +6,8 @@
  * quelle, en mise à jour partielle ou en rafraîchissement complet selon
  * l'ordre reçu. Le choix (compteur de partiels, complet au réveil et aux
  * alertes) est fait par eink_refresh.h, testé sur l'hôte (INK-20, INK-21).
- * Les séquences de commandes sont dans eink_controller.h, testé sur l'hôte.
+ * Au calme, le contrôleur dort pompes de charge éteintes (eink_rest ;
+ * eink_controller.h, testé sur l'hôte).
  *
  * Seul l'écran GDEW0154M09 (contrôleur JD79653A) des CoreInk fabriqués
  * avant fin 2024 est géré : c'est celui de la carte de Benoît.
@@ -28,7 +29,9 @@
 #define EINK_ONE_IS_WHITE true
 
 /*
- * Initialise le bus et l'écran. À appeler une fois par démarrage. known_image : l'image que l'écran montre déjà
+ * Initialise le bus ; le contrôleur de l'écran n'est réinitialisé qu'à la
+ * première mise à jour (un réveil sans rien à redessiner le laisse dormir).
+ * À appeler une fois par démarrage. known_image : l'image que l'écran montre déjà
  * (réveil de veille profonde, l'image e-ink est restée), qui sert d'ancienne
  * image à la mise à jour suivante ; sinon NULL, et l'appelant doit demander
  * un complet. config : l'attente de BUSY (eink_config_t), que `main` branche
@@ -38,12 +41,24 @@ bool eink_init(const uint8_t *known_image, const eink_config_t *config);
 
 /*
  * Affiche l'image par la mise à jour demandée (eink_refresh_choose ;
- * EINK_NONE ne fait rien). negative : le négatif de
- * l'image, au même format, obligatoire pour EINK_FULL (complet en deux
- * temps : négatif, puis image ; docs/EINK.md, INK-18) et ignoré sinon.
+ * EINK_NONE ne fait rien) ; les pompes de charge restent allumées.
+ * negative : le négatif de l'image, au même format, obligatoire pour
+ * EINK_FULL (complet en deux temps : négatif, puis image ; docs/EINK.md,
+ * INK-18) et ignoré sinon.
  */
 void eink_show(const uint8_t *image, const uint8_t *negative,
                eink_update_t kind);
+
+/*
+ * Éteint les pompes de charge du contrôleur (repos entre deux mises à jour,
+ * registres conservés). eink_show les rallume, au prix de 130 à 180 ms
+ * (essai C2) : `main` n'appelle eink_rest qu'au calme
+ * (controller_display_rest).
+ */
+void eink_rest(void);
+
+/* Vrai si les pompes de charge sont allumées (rien à faire sinon). */
+bool eink_powered(void);
 
 /*
  * Met le contrôleur en sommeil profond, avant la veille profonde de l'ESP32

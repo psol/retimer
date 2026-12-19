@@ -850,6 +850,8 @@ courant sur batterie, mode par mode, tranchera (CLAUDE.md, point 6 des essais).
 | R38 puis R37 (10 kΩ chacune) | jusqu'à ~420 µA (R38, 4,2 V) et ~270 µA (R37, via D12) | **seulement tant qu'INT est à 0**, c'est-à-dire tant que le drapeau d'alarme n'est pas effacé | schéma + calcul |
 | BM8563 | ~0,25 µA | en permanence | général |
 | Écran GDEW0154M09 | 6,6 mW pendant un rafraîchissement (0,3 s), 0,0165 mW en veille | à chaque mise à jour | page du revendeur ; périmètre de la valeur non précisé |
+| Contrôleur JD79653A, pompes de charge éteintes (POF) ou sommeil profond | ~1,5 µA au plus (logique 0 à 1 µA, entrées-sorties 0,4 à 1 µA, haute tension 0 à 0,2 µA) | entre deux mises à jour (POF) ; en Veille (sommeil profond) | fiche Fitipower rév. 0.01, § 10.2 et 10.3 ; valeurs « à confirmer » par le fabricant |
+| Contrôleur JD79653A, pompes de charge allumées | logique 0,5 mA typique (2 mA max) ; haute tension 0,7 à 0,9 mA par alimentation, en charge | pendant une mise à jour | même fiche ; courant à vide des pompes non publié |
 | SY8089 (3,3 V) | ~50 µA de repos | carte allumée | fiche (page Silergy) ; non mesuré |
 | Convertisseur 5 V, chargeur, buzzer | courant de repos inconnu | | à mesurer |
 
@@ -941,7 +943,8 @@ Constats du code lors de l'étude :
 - Le contrôleur de l'écran est allumé (`CMD_POWER_ON` dans la séquence
   d'initialisation) et n'est éteint que par `eink_sleep()`, avant la veille
   profonde ou l'extinction : pendant tout le décompte, ses pompes de charge
-  restent probablement en marche. Courant de repos inconnu.
+  restent probablement en marche. Courant de repos inconnu. (Corrigé par la
+  piste 2, réalisée ci-dessous.)
 - Le journal série (~5 ms par ligne à 115 200 bauds, attendu avant chaque
   veille légère) pèse ~2 %. **À vérifier** : sur batterie, la broche TX
   (GPIO 1) au repos à 1 pourrait alimenter la puce USB non alimentée, par le
@@ -1022,6 +1025,51 @@ rebonds réveillant la carte à plus de 20 ms (CST_DEBOUNCE_MS) d'écart
 pouvaient compter un second appui. La boucle principale, elle, attendait
 déjà la fin de l'anti-rebond (`input_busy`) avant la veille légère.
 
+**Pompes de charge** : pour déplacer les pigments, l'écran e-ink demande des
+tensions bien plus hautes que les 3,3 V de la carte (±15 V sur les colonnes,
++15 à +20 V et −15 à −20 V sur les lignes, fiche du JD79653A, § 10.3). Le
+contrôleur les fabrique lui-même avec des pompes de charge, petits
+convertisseurs à condensateurs commutés (voir
+<https://fr.wikipedia.org/wiki/Pompe_de_charge>). `POWER_ON` les démarre,
+`POWER_OFF` les arrête ; elles ne servent que pendant une mise à jour.
+
+**Réalisation de la piste 2** (étape 2 du plan, 19 décembre 2026) : au calme,
+le contrôleur dort pompes de charge éteintes (`EINK_CMD_POWER_OFF`, précédé de
+la polarité « sans ancienne image » 0xF7, comme `setPowerSave` de M5GFX) ;
+une mise à jour le rallume (polarité 0xD7 de B3, puis `EINK_CMD_POWER_ON`,
+attendu sur BUSY par l'attente de la piste 1) et le laisse allumé. `main`
+l'éteint `CST_DISPLAY_REST_DELAY_MS` (10 s) après la dernière action de
+l'utilisateur, ou dès la mise à jour faite s'il n'y en a pas eu
+(`controller_display_rest`, testé sur l'hôte) : pendant un réglage, la
+molette garde la réactivité de l'étape 1 ; pendant un décompte au calme,
+chaque mise à jour automatique paie le rallumage, que personne n'attend.
+L'extinction n'est pas attendue : le contrôleur la mène seul, et la commande
+suivante attend BUSY. Un complet garde les pompes allumées pour ses deux
+passes. Le sommeil profond reste réservé à la veille profonde de l'ESP32 et
+à l'extinction ; au démarrage, le contrôleur n'est réinitialisé qu'à la
+première mise à jour, de sorte qu'un réveil de la Veille sans rien à
+redessiner le laisse dormir. Les séquences sont dans `eink_controller.c`,
+sans matériel, testées sur l'hôte contre un JD79653A simulé d'après sa fiche
+(commande refusée pendant BUSY ou en sommeil profond, registres effacés par
+la réinitialisation, mise à jour refusée pompes éteintes ou avec la mauvaise
+polarité).
+
+**Délais de rallumage mesurés** (essai C2-1 et C2-2 du 19 décembre 2026,
+journal « dont rallumage … ms ») : **130 à 180 ms** depuis les pompes
+éteintes (partiels de 455 à 503 ms au lieu de 322 à 325 ms), **317 ms**
+depuis le sommeil profond (complet d'allumage de 965 ms). Le plan comptait
+« quelques dizaines de ms » pour le premier : c'est le temps que met le
+contrôleur à remonter ses hautes tensions. Éteindre les pompes après chaque
+mise à jour, comme dans la première version de l'étape, retardait donc
+chaque cran de molette de 40 à 55 % : d'où le repos au calme seulement.
+
+Pourquoi pas le sommeil profond entre deux mises à jour : d'après la fiche du
+JD79653A, pompes éteintes et sommeil profond sont tous deux au plus ~1,5 µA
+(tableau ci-dessus), soit moins de 0,2 % du plancher de la veille légère
+(~1 mA) ; le sommeil profond ne gagnerait donc presque rien, et coûterait à
+chaque mise à jour la réinitialisation et toute la séquence d'initialisation
+(317 ms mesurés), plus que le rallumage des pompes.
+
 **Décision d'implémentation (Benoît, 24 novembre 2026), obligatoire** : toute
 mise en veille passe par `power`, qui reste le seul module à appeler les
 fonctions de veille d'ESP-IDF. `power` offre un service unique
@@ -1088,6 +1136,10 @@ des convertisseurs et les fuites du chargeur sont inconnus.
   <https://github.com/m5stack/M5GFX> (séquences des deux écrans, polarité de
   BUSY, tirages externes des boutons). Licence MIT, code dérivé de LovyanGFX
   (licence FreeBSD).
+- Fiche du contrôleur Fitipower JD79653A, rév. 0.01 du 6 mai 2019, lue le
+  19/12/2026 : commandes POF (8.2.3), PON (8.2.5), DSLP (8.2.8), séquences
+  (9.1), courants (10.2, 10.3) :
+  <https://github.com/CursedHardware/epd-driver-ic> (`JD79653A.pdf`).
 - ESP-IDF, guide des modes de veille de l'ESP32 :
   <https://docs.espressif.com/projects/esp-idf/en/v5.4.1/esp32/api-reference/system/sleep_modes.html>
   (sources de réveil, limites d'`ext1`).

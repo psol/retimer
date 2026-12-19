@@ -526,6 +526,36 @@ journal) ? la molette et les boutons sont-ils lus pendant une mise à jour ?
 | C1-3 | Pendant un décompte, appuyer sur P (bouton au-dessus de l'écran) et sur R (sous la molette) pendant une mise à jour. | Les deux appuis sont pris, un seul effet chacun. | OK le 19/12/2026 : P deux fois à ~1,2 s d'écart et R, chacun pris une fois, un seul effet ; le journal ne dit pas si l'appui tombait pendant une mise à jour. |
 | C1-4 | Maintenir la molette (répétition) puis relâcher. | Répétition et accélération comme avant ; rien de bloqué après le relâchement. | OK le 19/12/2026 : accélération normale (~340 ms par pas), relâchement puis lancement, rien de bloqué ; le décompte tourne. |
 
+## Étape 2 du plan (itération consommation) : contrôleur de l'écran endormi entre deux mises à jour
+
+Une seule manipulation : version normale (durées d'usage), USB branché,
+journal ouvert, carte allumée au bouton marche. Les veilles, l'extinction et
+la lecture des commandes pendant une mise à jour (C1) ne sont pas rejouées :
+les séquences du contrôleur, le repos au calme et l'attente de BUSY sont
+testés sur l'hôte (`test_eink_controller.c`, `test_controller.c`,
+`test_eink_wait.c`).
+
+Premier passage (42b0b85, pompes éteintes après chaque mise à jour), arrêté
+après C2-2 :
+
+| N° | Manipulation | Résultat |
+|---|---|---|
+| C2-1 | Allumer ; relever la ligne du complet d'allumage. | 19/12/2026 : image correcte ; complet en 965 ms, dont 317 ms de rallumage depuis le sommeil profond. |
+| C2-2 | Régler `12:00` à la molette, cran par cran puis en maintien, et lancer. | 19/12/2026 : **défaut** : partiels de 455 à 503 ms, dont 130 à 180 ms de rallumage des pompes (322 à 325 ms en C1) ; complets ~780 ms ; aucun « BUSY toujours actif ». Benoît : la molette réagit moins bien, et une action semble parfois comptée deux fois pour un seul appui. Corrigé par le repos au calme seulement (`docs/coreink.md`, section 6) et par le maintien éveillé pendant l'anti-rebond (correctif de l'étape 1). |
+
+Second passage, après correction. Questions avant l'essai : à l'allumage, la
+ligne « complète … (dont rallumage …) » donne-t-elle de nouveau ~317 ms ?
+pendant le réglage, les partiels reviennent-ils à ~325 ms, rallumage 0 ? la
+molette réagit-elle comme à l'étape 1, sans action en trop ? au calme
+(10 s après le dernier geste), les partiels du décompte paient-ils le
+rallumage (~130 à 180 ms) ? l'image reste-t-elle aussi nette au bout de
+10 min ?
+
+| N° | Manipulation | Résultat attendu | Résultat |
+|---|---|---|---|
+| C2-4 | Allumer ; régler `12:00` cran par cran, en maintien, et par appuis courts sur la molette et sur R ; lancer. | Image correcte ; pendant le réglage, partiels ~325 ms, « dont rallumage 0 ms » (sauf le premier geste après un calme) ; aucune action en trop. | |
+| C2-5 | Laisser tourner au moins 10 min sans rien toucher (jusqu'à la fin si possible : complet de l'alerte inversée) ; regarder l'écran de près au début et à la fin. | À partir de 10 s après le dernier geste, partiels ~455 à 500 ms (rallumage) ; ni traces ni perte de contraste ; aucun « BUSY toujours actif » ; complet de l'alerte propre. | |
+
 ## Ce que les résultats changent
 
 | Si… | Alors… |

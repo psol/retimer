@@ -6,7 +6,8 @@
  * l'ordre des commandes viennent de Panel_GDEW0154M09 dans M5GFX
  * (https://github.com/m5stack/M5GFX, licence MIT, LICENSES/M5GFX.txt), qui
  * reprend LovyanGFX (https://github.com/lovyan03/LovyanGFX, licence FreeBSD,
- * LICENSES/LovyanGFX.txt). Le reste du fichier est propre à Retimer.
+ * LICENSES/LovyanGFX.txt), y compris l'extinction des pompes de charge entre
+ * deux mises à jour (setPowerSave). Le reste du fichier est propre à Retimer.
  */
 #include "eink_controller.h"
 

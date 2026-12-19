@@ -5,9 +5,12 @@
  * simulé (test/host/test_eink_controller.c). Même découpage que `rtc_alarm` :
  * `coreink/eink_display.c` ne fait que parler au bus.
  *
- * Le contrôleur reste allumé entre deux mises à jour ; le sommeil profond
- * n'est utilisé qu'avant la veille profonde de l'ESP32 ou l'extinction
- * (eink_ctrl_sleep).
+ * Au calme, entre deux mises à jour, le contrôleur dort pompes de charge
+ * éteintes (GEN-05 ; docs/coreink.md, section 6, piste 2) : une mise à jour
+ * le rallume et le laisse allumé, l'appelant l'éteint (eink_ctrl_rest) quand
+ * l'utilisateur ne manipule plus, car le rallumage retarde la mise à jour
+ * (essai C2). Le sommeil profond n'est utilisé qu'avant la veille profonde
+ * de l'ESP32 ou l'extinction (eink_ctrl_sleep).
  */
 #ifndef EINK_CONTROLLER_H
 #define EINK_CONTROLLER_H
@@ -86,14 +89,16 @@ void eink_ctrl_init(eink_ctrl_t *c, const eink_bus_t *bus);
  * Rend le contrôleur prêt pour une mise à jour : depuis le sommeil profond,
  * réinitialisation et séquence complète ; pompes éteintes, polarité des
  * données puis POWER_ON, attendu jusqu'au bout ; déjà allumé, rien. Appelée
- * par eink_ctrl_show.
+ * par eink_ctrl_show ; le pilote l'appelle d'abord pour en journaliser la
+ * durée.
  */
 void eink_ctrl_power_on(eink_ctrl_t *c);
 
 /*
  * Affiche image en mise à jour de tout l'écran, previous étant l'image
  * affichée. negative non NULL : rafraîchissement complet en deux temps,
- * négatif puis image (INK-18, INK-20).
+ * négatif puis image (INK-18, INK-20), sous un seul allumage. Le contrôleur
+ * reste allumé à la fin.
  */
 void eink_ctrl_show(eink_ctrl_t *c, const uint8_t *previous,
                     const uint8_t *image, const uint8_t *negative);

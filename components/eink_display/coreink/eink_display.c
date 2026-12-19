@@ -164,15 +164,19 @@ bool eink_init(const uint8_t *known_image, const eink_config_t *config)
         wait_config = (eink_config_t){0};
     }
     init_bus();
+    /*
+     * Le contrôleur dort (sommeil profond avant la veille profonde de
+     * l'ESP32) ou vient d'être alimenté : il est réinitialisé à la première
+     * mise à jour seulement, pas à un réveil sans rien à redessiner.
+     */
     eink_ctrl_init(&ctrl, &ctrl_bus);
-    eink_ctrl_power_on(&ctrl);
     if (known_image != NULL) {
         memcpy(displayed, known_image, EINK_SIZE);
         displayed_known = true;
     } else {
         displayed_known = false;
     }
-    ESP_LOGI(TAG, "écran GDEW0154M09 initialisé");
+    ESP_LOGI(TAG, "écran GDEW0154M09 prêt");
     return true;
 }
 
@@ -192,13 +196,27 @@ void eink_show(const uint8_t *image, const uint8_t *negative,
         negative = image;
     }
     int64_t start = esp_timer_get_time();
+    /* Rallumage mesuré à part : le délai ajouté par le repos (GEN-05). */
+    eink_ctrl_power_on(&ctrl);
+    int64_t on = esp_timer_get_time();
     const uint8_t *previous = displayed_known ? displayed : image;
     eink_ctrl_show(&ctrl, previous, image, kind == EINK_FULL ? negative : NULL);
     memcpy(displayed, image, EINK_SIZE);
     displayed_known = true;
-    ESP_LOGI(TAG, "mise à jour %s en %lld ms",
+    ESP_LOGI(TAG, "mise à jour %s en %lld ms (dont rallumage %lld ms)",
              kind == EINK_FULL ? "complète" : "partielle",
-             (long long)((esp_timer_get_time() - start) / 1000));
+             (long long)((esp_timer_get_time() - start) / 1000),
+             (long long)((on - start) / 1000));
+}
+
+void eink_rest(void)
+{
+    eink_ctrl_rest(&ctrl);
+}
+
+bool eink_powered(void)
+{
+    return ctrl.state == EINK_CTRL_ON;
 }
 
 void eink_sleep(void)

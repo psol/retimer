@@ -498,6 +498,64 @@ static void test_INK_68_GEN_05_wait_mode_by_state(void)
                       controller_wait(STATE_COUNTDOWN, now, KTIMER_NEVER));
 }
 
+/*
+ * GEN-05, étape 2 : pompes de charge de l'écran. Sans action de
+ * l'utilisateur (allumage, décompte au calme), elles s'éteignent dès la
+ * mise à jour faite.
+ */
+static void test_GEN_05_display_rests_at_once_without_input(void)
+{
+    int64_t wakeup = T0 + S(1);
+    TEST_ASSERT_TRUE(controller_display_rest(&c, true, T0, &wakeup));
+    TEST_ASSERT_EQUAL_INT64(T0 + S(1), wakeup);
+}
+
+/*
+ * Pendant les manipulations, elles restent allumées (le rallumage retarde
+ * chaque mise à jour de 130 à 180 ms, essai C2) ; le prochain réveil est
+ * avancé à l'instant de les éteindre, CST_DISPLAY_REST_DELAY_MS après la
+ * dernière action.
+ */
+static void test_GEN_05_display_stays_on_while_handling(void)
+{
+    press(EV_TOTAL_PLUS, 0, T0);
+    int64_t wakeup = KTIMER_NEVER;
+    TEST_ASSERT_FALSE(controller_display_rest(&c, true, T0 + S(1), &wakeup));
+    TEST_ASSERT_EQUAL_INT64(T0 + CST_DISPLAY_REST_DELAY_MS, wakeup);
+    /* Un réveil plus proche n'est pas repoussé. */
+    wakeup = T0 + S(2);
+    TEST_ASSERT_FALSE(controller_display_rest(&c, true, T0 + S(1), &wakeup));
+    TEST_ASSERT_EQUAL_INT64(T0 + S(2), wakeup);
+    /* Chaque action repousse le repos ; le relâchement compte aussi. */
+    press(EV_RELEASED, 0, T0 + S(5));
+    wakeup = KTIMER_NEVER;
+    TEST_ASSERT_FALSE(controller_display_rest(
+        &c, true, T0 + CST_DISPLAY_REST_DELAY_MS, &wakeup));
+    TEST_ASSERT_EQUAL_INT64(T0 + S(5) + CST_DISPLAY_REST_DELAY_MS, wakeup);
+    TEST_ASSERT_TRUE(controller_display_rest(
+        &c, true, T0 + S(5) + CST_DISPLAY_REST_DELAY_MS, &wakeup));
+}
+
+/* Pompes déjà éteintes : rien à faire, pas de réveil pour elles. */
+static void test_GEN_05_display_off_needs_nothing(void)
+{
+    press(EV_TOTAL_PLUS, 0, T0);
+    int64_t wakeup = KTIMER_NEVER;
+    TEST_ASSERT_FALSE(controller_display_rest(&c, false, T0 + S(1), &wakeup));
+    TEST_ASSERT_EQUAL_INT64(KTIMER_NEVER, wakeup);
+    TEST_ASSERT_FALSE(controller_display_rest(&c, false, T0 + H(1), &wakeup));
+}
+
+/* Le bouton qui réveille la carte de la Veille compte comme une action. */
+static void test_GEN_05_wake_button_counts_as_handling(void)
+{
+    m.state = STATE_SLEEP;
+    controller_result_t r;
+    TEST_ASSERT_TRUE(controller_wake(&c, &m, INPUT_MASK(BUTTON_UP), T0, &r));
+    int64_t wakeup = KTIMER_NEVER;
+    TEST_ASSERT_FALSE(controller_display_rest(&c, true, T0 + S(1), &wakeup));
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -521,5 +579,9 @@ int main(void)
     RUN_TEST(test_ERR_09_program_survives_power_loss);
     RUN_TEST(test_ERR_09_empty_flash_gives_no_program);
     RUN_TEST(test_INK_68_GEN_05_wait_mode_by_state);
+    RUN_TEST(test_GEN_05_display_rests_at_once_without_input);
+    RUN_TEST(test_GEN_05_display_stays_on_while_handling);
+    RUN_TEST(test_GEN_05_display_off_needs_nothing);
+    RUN_TEST(test_GEN_05_wake_button_counts_as_handling);
     return UNITY_END();
 }

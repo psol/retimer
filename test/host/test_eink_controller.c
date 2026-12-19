@@ -11,6 +11,9 @@
  * - une mise à jour demande les pompes allumées, les formes d'onde chargées
  *   et la polarité des données de B3 (EINK_CDI_ACTIVE).
  * Toute infraction est comptée dans `errors`, vérifié à zéro par chaque test.
+ *
+ * Étape 2 du plan (consommation) : contrôleur endormi entre deux mises à
+ * jour (GEN-05 ; docs/coreink.md, section 6, piste 2).
  */
 #include <string.h>
 
@@ -160,25 +163,121 @@ static void clear_counts(void)
     sim.delay_total_ms = 0;
 }
 
-/* Première mise à jour : réinitialisation et séquence complète. */
-void test_INK_18_first_update_initializes(void)
+/* L'initialisation n'envoie rien : un réveil sans dessin laisse dormir. */
+void test_GEN_05_init_sends_nothing(void)
+{
+    TEST_ASSERT_EQUAL(0, sim.commands);
+    TEST_ASSERT_EQUAL(0, sim.resets);
+    TEST_ASSERT_EQUAL(EINK_CTRL_ASLEEP, ctrl.state);
+}
+
+/*
+ * Première mise à jour : réinitialisation et séquence complète ; les pompes
+ * restent allumées (l'appelant décide du repos), puis eink_ctrl_rest les
+ * éteint.
+ */
+void test_GEN_05_first_update_initializes_and_rest_powers_off(void)
 {
     eink_ctrl_show(&ctrl, previous, image, NULL);
     TEST_ASSERT_EQUAL(0, sim.errors);
     TEST_ASSERT_EQUAL(1, sim.resets);
     TEST_ASSERT_EQUAL(1, sim.power_ons);
     TEST_ASSERT_EQUAL(1, sim.refreshes);
+    TEST_ASSERT_EQUAL(0, sim.power_offs);
+    TEST_ASSERT_TRUE(sim.powered);
+    TEST_ASSERT_EQUAL(EINK_CTRL_ON, ctrl.state);
+    eink_ctrl_rest(&ctrl);
+    TEST_ASSERT_EQUAL(1, sim.power_offs);
+    TEST_ASSERT_FALSE(sim.powered);
+    TEST_ASSERT_EQUAL(EINK_CTRL_RESTING, ctrl.state);
+    eink_ctrl_rest(&ctrl); /* déjà au repos : rien */
+    TEST_ASSERT_EQUAL(1, sim.power_offs);
+    TEST_ASSERT_EQUAL(0, sim.errors);
 }
 
-/* Complet (INK-18, INK-20) : négatif puis image, deux passes. */
-void test_INK_20_full_update_has_two_passes(void)
+/*
+ * Pendant les manipulations, les pompes restent allumées : une mise à jour
+ * ne rallume rien et n'ajoute aucun délai (le rallumage coûte 130 à 180 ms,
+ * essai C2).
+ */
+void test_GEN_05_updates_while_on_do_not_power_on_again(void)
 {
     eink_ctrl_show(&ctrl, previous, image, NULL);
     clear_counts();
-    eink_ctrl_show(&ctrl, image, previous, negative);
+    eink_ctrl_show(&ctrl, image, previous, NULL);
+    TEST_ASSERT_EQUAL(0, sim.errors);
+    TEST_ASSERT_EQUAL(0, sim.power_ons);
+    TEST_ASSERT_EQUAL(0, sim.power_offs);
+    TEST_ASSERT_EQUAL(1, sim.refreshes);
+    TEST_ASSERT_EQUAL_UINT32(10, sim.delay_total_ms);
+}
+
+/*
+ * Mise à jour après le repos : POWER_ON seulement, sans réinitialisation ni délai
+ * fixe ajouté (seul reste celui de 10 ms après REFRESH) ; les formes d'onde
+ * et la polarité des données sont restaurées (B3).
+ */
+void test_GEN_05_next_update_only_powers_on(void)
+{
+    eink_ctrl_show(&ctrl, previous, image, NULL);
+    eink_ctrl_rest(&ctrl);
+    clear_counts();
+    eink_ctrl_show(&ctrl, image, previous, NULL);
     TEST_ASSERT_EQUAL(0, sim.errors);
     TEST_ASSERT_EQUAL(0, sim.resets);
+    TEST_ASSERT_EQUAL(1, sim.power_ons);
+    TEST_ASSERT_EQUAL(1, sim.refreshes);
+    TEST_ASSERT_EQUAL(0, sim.power_offs);
+    TEST_ASSERT_EQUAL_UINT32(10, sim.delay_total_ms);
+}
+
+/*
+ * Au repos, la polarité « sans ancienne image » est envoyée avant POWER_OFF
+ * (M5GFX, setPowerSave) ; elle est remplacée au rallumage, sinon la mise à
+ * jour suivante serait faite avec la mauvaise polarité (le contrôleur simulé
+ * compte une erreur).
+ */
+void test_GEN_05_rest_sets_rest_polarity_and_wake_restores_it(void)
+{
+    eink_ctrl_show(&ctrl, previous, image, NULL);
+    eink_ctrl_rest(&ctrl);
+    TEST_ASSERT_EQUAL_HEX8(EINK_CDI_REST, sim.cdi);
+    eink_ctrl_power_on(&ctrl);
+    TEST_ASSERT_EQUAL_HEX8(EINK_CDI_ACTIVE, sim.cdi);
+    TEST_ASSERT_TRUE(sim.powered);
+    TEST_ASSERT_EQUAL(0, sim.errors);
+}
+
+/*
+ * Complet (INK-18, INK-20) : négatif puis image sous un seul allumage, pas
+ * une extinction entre les deux passes.
+ */
+void test_GEN_05_INK_20_full_update_keeps_power_for_both_passes(void)
+{
+    eink_ctrl_show(&ctrl, previous, image, NULL);
+    eink_ctrl_rest(&ctrl);
+    clear_counts();
+    eink_ctrl_show(&ctrl, image, previous, negative);
+    TEST_ASSERT_EQUAL(0, sim.errors);
+    TEST_ASSERT_EQUAL(1, sim.power_ons);
     TEST_ASSERT_EQUAL(2, sim.refreshes);
+    TEST_ASSERT_EQUAL(0, sim.power_offs);
+}
+
+/*
+ * Le rallumage est attendu jusqu'au bout dans eink_ctrl_power_on (le pilote
+ * en journalise la durée) ; l'extinction n'est pas attendue : le contrôleur
+ * la mène seul, et la commande suivante attend BUSY.
+ */
+void test_GEN_05_power_on_is_awaited_power_off_is_not(void)
+{
+    eink_ctrl_show(&ctrl, previous, image, NULL);
+    eink_ctrl_rest(&ctrl);
+    TEST_ASSERT_TRUE(sim.busy); /* POWER_OFF en cours */
+    eink_ctrl_power_on(&ctrl);
+    TEST_ASSERT_FALSE(sim.busy);
+    TEST_ASSERT_EQUAL(EINK_CTRL_ON, ctrl.state);
+    TEST_ASSERT_EQUAL(0, sim.errors);
 }
 
 /* Rallumer un contrôleur déjà allumé n'envoie rien. */
@@ -188,6 +287,24 @@ void test_INK_18_power_on_twice_sends_nothing(void)
     clear_counts();
     eink_ctrl_power_on(&ctrl);
     TEST_ASSERT_EQUAL(0, sim.commands);
+}
+
+/*
+ * Sommeil profond depuis le repos (avant la veille profonde de l'ESP32 ou
+ * l'extinction) : pas de rallumage, DEEP_SLEEP après la fin de POWER_OFF.
+ */
+void test_GEN_05_sleep_from_rest(void)
+{
+    eink_ctrl_show(&ctrl, previous, image, NULL);
+    eink_ctrl_rest(&ctrl);
+    clear_counts();
+    eink_ctrl_sleep(&ctrl);
+    TEST_ASSERT_EQUAL(0, sim.errors);
+    TEST_ASSERT_EQUAL(0, sim.power_ons);
+    TEST_ASSERT_EQUAL(0, sim.power_offs);
+    TEST_ASSERT_EQUAL(1, sim.deep_sleeps);
+    TEST_ASSERT_TRUE(sim.deep_sleep);
+    TEST_ASSERT_EQUAL(EINK_CTRL_ASLEEP, ctrl.state);
 }
 
 /* Sommeil profond depuis l'état allumé : pompes éteintes d'abord. */
@@ -212,7 +329,8 @@ void test_INK_18_sleep_when_asleep_sends_nothing(void)
 /*
  * Après le sommeil profond, la mise à jour suivante refait la
  * réinitialisation et toute la séquence (formes d'onde effacées), avec son
- * délai fixe de 160 ms.
+ * délai fixe de 160 ms : c'est le coût qui écarte ce niveau entre deux mises
+ * à jour.
  */
 void test_INK_18_update_after_deep_sleep_reinitializes(void)
 {
@@ -232,20 +350,31 @@ void test_INK_18_many_updates_never_violate_busy(void)
 {
     for (int i = 0; i < 50; i++) {
         eink_ctrl_show(&ctrl, previous, image, (i % 10 == 9) ? negative : NULL);
+        if (i % 3 == 2) {
+            eink_ctrl_rest(&ctrl);
+        }
         if (i == 25) {
             eink_ctrl_sleep(&ctrl);
         }
     }
+    eink_ctrl_rest(&ctrl);
     TEST_ASSERT_EQUAL(0, sim.errors);
+    TEST_ASSERT_FALSE(sim.powered);
     TEST_ASSERT_EQUAL(2, sim.resets);
 }
 
 int main(void)
 {
     UNITY_BEGIN();
-    RUN_TEST(test_INK_18_first_update_initializes);
-    RUN_TEST(test_INK_20_full_update_has_two_passes);
+    RUN_TEST(test_GEN_05_init_sends_nothing);
+    RUN_TEST(test_GEN_05_first_update_initializes_and_rest_powers_off);
+    RUN_TEST(test_GEN_05_updates_while_on_do_not_power_on_again);
+    RUN_TEST(test_GEN_05_next_update_only_powers_on);
+    RUN_TEST(test_GEN_05_rest_sets_rest_polarity_and_wake_restores_it);
+    RUN_TEST(test_GEN_05_INK_20_full_update_keeps_power_for_both_passes);
+    RUN_TEST(test_GEN_05_power_on_is_awaited_power_off_is_not);
     RUN_TEST(test_INK_18_power_on_twice_sends_nothing);
+    RUN_TEST(test_GEN_05_sleep_from_rest);
     RUN_TEST(test_INK_18_sleep_while_on_powers_off_first);
     RUN_TEST(test_INK_18_sleep_when_asleep_sends_nothing);
     RUN_TEST(test_INK_18_update_after_deep_sleep_reinitializes);
