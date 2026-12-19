@@ -998,6 +998,20 @@ d'ESP-IDF (contraire à la décision ci-dessous) ; le coprocesseur ULP et le
 pont de mesure de la batterie (non commutable par logiciel ; la Veille, seule
 concernée, pèse peu).
 
+**Niveau d'affichage du rappel (Benoît, 19 décembre 2026)** : on garde le
+niveau « dizaine » du rappel jusqu'à 10 min (CST-08 inchangé). C'est le seuil
+où « ce n'est plus très long » pour une cuisson courte ; après la veille légère
+de la piste 1, le gain d'un niveau plus grossier est faible.
+
+**Réalisation de la piste 1** (étape 1 du plan, 19 décembre 2026) :
+`power_wait_until(broche, niveau, délai)` dort en veille légère (réveil par la
+broche, le délai ou une commande). Tant qu'une commande est enfoncée, elle ne
+dort pas et cède la main à la tâche de saisie (lecture toutes les 5 ms, pas
+d'interruption pendant l'appui) ; une commande relâchée réveille au prochain
+appui. Le pilote reçoit la fonction dans `eink_config_t` (`eink_wait.h`) ;
+sans elle, il scrute BUSY toutes les 2 ms. Si BUSY est déjà relâché, on ne
+dort pas.
+
 **Décision d'implémentation (Benoît, 24 novembre 2026), obligatoire** : toute
 mise en veille passe par `power`, qui reste le seul module à appeler les
 fonctions de veille d'ESP-IDF. `power` offre un service unique

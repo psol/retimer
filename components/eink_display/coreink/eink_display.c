@@ -33,7 +33,6 @@ static const char *TAG = "eink";
 #define PIN_BUSY 4
 
 #define SPI_FREQUENCY_HZ (10 * 1000 * 1000)
-#define BUSY_TIMEOUT_MS 4000
 
 /* Commandes du JD79653A (famille UC8151). */
 #define CMD_PANEL_SETTING 0x00
@@ -147,16 +146,29 @@ static void data_bytes(const uint8_t *d, size_t n)
 
 static void data(uint8_t d) { send(true, &d, 1); }
 
-/* BUSY est actif à l'état BAS sur ce contrôleur. */
-static bool wait_ready(void)
+/* Attente simple par scrutation, sans veille : par défaut. */
+static bool poll_wait(int pin, int level, uint32_t timeout_ms)
 {
     int64_t start = esp_timer_get_time();
-    while (gpio_get_level(PIN_BUSY) == 0) {
-        if (esp_timer_get_time() - start > BUSY_TIMEOUT_MS * 1000) {
-            ESP_LOGW(TAG, "BUSY toujours actif après %d ms", BUSY_TIMEOUT_MS);
+    while (gpio_get_level((gpio_num_t)pin) != level) {
+        if (esp_timer_get_time() - start > (int64_t)timeout_ms * 1000) {
             return false;
         }
         vTaskDelay(pdMS_TO_TICKS(2));
+    }
+    return true;
+}
+
+static eink_wait_fn wait_fn = poll_wait;
+
+static int read_pin(int pin) { return gpio_get_level((gpio_num_t)pin); }
+
+/* BUSY est actif à l'état BAS sur ce contrôleur. */
+static bool wait_ready(void)
+{
+    if (!eink_wait_busy_released(wait_fn, read_pin, PIN_BUSY)) {
+        ESP_LOGW(TAG, "BUSY toujours actif après %d ms", EINK_BUSY_TIMEOUT_MS);
+        return false;
     }
     return true;
 }
@@ -268,8 +280,10 @@ static void update(const uint8_t *previous, const uint8_t *updated)
     command(CMD_PARTIAL_OUT);
 }
 
-bool eink_init(const uint8_t *known_image)
+bool eink_init(const uint8_t *known_image, const eink_config_t *config)
 {
+    wait_fn = (config != NULL && config->wait != NULL) ? config->wait
+                                                       : poll_wait;
     init_controller();
     if (known_image != NULL) {
         memcpy(displayed, known_image, EINK_SIZE);

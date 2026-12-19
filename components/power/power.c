@@ -19,6 +19,8 @@
 #include "esp_log.h"
 #include "esp_sleep.h"
 #include "esp_system.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "input.h"
 
 static const char *TAG = "power";
@@ -112,6 +114,51 @@ int64_t power_now_ms(void)
     return (int64_t)tv.tv_sec * 1000 + tv.tv_usec / 1000;
 }
 
+/* Les commandes de la carte, qui réveillent la veille légère, au niveau bas. */
+static const gpio_num_t BUTTON_PINS[] = {PIN_UP, PIN_PUSH, PIN_DOWN,
+                                         PIN_REMINDER, PIN_PROGRAM};
+#define BUTTON_COUNT_PINS (sizeof BUTTON_PINS / sizeof BUTTON_PINS[0])
+
+/* Moins que cela, l'entrée en veille coûte plus qu'elle ne rapporte. */
+#define MIN_SLEEP_MS 3
+
+bool power_wait_until(int pin, int level, uint32_t timeout_ms)
+{
+    int64_t deadline = power_now_ms() + timeout_ms;
+    for (;;) {
+        if (gpio_get_level((gpio_num_t)pin) == level) {
+            return true;
+        }
+        int64_t left = deadline - power_now_ms();
+        if (left <= 0) {
+            return false;
+        }
+        bool pressed = false;
+        for (size_t i = 0; i < BUTTON_COUNT_PINS; i++) {
+            pressed |= gpio_get_level(BUTTON_PINS[i]) == 0;
+        }
+        if (pressed || left < MIN_SLEEP_MS) {
+            /* Laisse la tâche de saisie lire les broches (DEM-03). */
+            vTaskDelay(1);
+            continue;
+        }
+        esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_ALL);
+        esp_sleep_enable_timer_wakeup((uint64_t)left * 1000);
+        gpio_wakeup_enable((gpio_num_t)pin, level ? GPIO_INTR_HIGH_LEVEL
+                                                  : GPIO_INTR_LOW_LEVEL);
+        for (size_t i = 0; i < BUTTON_COUNT_PINS; i++) {
+            gpio_wakeup_enable(BUTTON_PINS[i], GPIO_INTR_LOW_LEVEL);
+        }
+        esp_sleep_enable_gpio_wakeup();
+        /* Erreur (broche déjà au niveau d'éveil) : on reboucle, sans dormir. */
+        esp_light_sleep_start();
+        gpio_wakeup_disable((gpio_num_t)pin);
+        for (size_t i = 0; i < BUTTON_COUNT_PINS; i++) {
+            gpio_wakeup_disable(BUTTON_PINS[i]);
+        }
+    }
+}
+
 void power_sleep(int64_t wakeup_ms, power_mode_t mode)
 {
     esp_sleep_disable_wakeup_source(ESP_SLEEP_WAKEUP_ALL);
@@ -125,15 +172,13 @@ void power_sleep(int64_t wakeup_ms, power_mode_t mode)
 
     if (mode == POWER_LIGHT_SLEEP) {
         /* Toutes les commandes réveillent, au niveau bas. */
-        const gpio_num_t pins[] = {PIN_UP, PIN_PUSH, PIN_DOWN, PIN_REMINDER,
-                                      PIN_PROGRAM};
-        for (size_t i = 0; i < sizeof pins / sizeof pins[0]; i++) {
-            gpio_wakeup_enable(pins[i], GPIO_INTR_LOW_LEVEL);
+        for (size_t i = 0; i < BUTTON_COUNT_PINS; i++) {
+            gpio_wakeup_enable(BUTTON_PINS[i], GPIO_INTR_LOW_LEVEL);
         }
         esp_sleep_enable_gpio_wakeup();
         esp_light_sleep_start();
-        for (size_t i = 0; i < sizeof pins / sizeof pins[0]; i++) {
-            gpio_wakeup_disable(pins[i]);
+        for (size_t i = 0; i < BUTTON_COUNT_PINS; i++) {
+            gpio_wakeup_disable(BUTTON_PINS[i]);
         }
         return;
     }

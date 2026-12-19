@@ -63,6 +63,8 @@ static QueueHandle_t input_queue;
 static controller_t controller;
 /* Choix partiel ou complet de l'écran (RAM ordinaire, INK-20, INK-21). */
 static eink_refresh_t refresh;
+/* L'écran attend BUSY en veille légère (docs/coreink.md, section 6). */
+static const eink_config_t eink_config = {.wait = power_wait_until};
 static render_image_t image;
 /* DEM-07 : dernier programme en flash (NVS). */
 static const program_store_t *program_store;
@@ -196,7 +198,7 @@ static void silent_refresh(const rtc_status_t *woke)
         render_draw(&image, &view, &options);
         options.negative = true;
         render_draw(&negative, &view, &options);
-        if (eink_init(NULL)) {
+        if (eink_init(NULL, &eink_config)) {
             eink_show(image.bytes, negative.bytes, EINK_FULL);
         }
         eink_sleep();
@@ -299,7 +301,7 @@ void app_main(void)
         /* Le bouton marche, qui sert aussi au rappel, est encore tenu. */
         input_ignore_until_release(&input, BUTTON_REMINDER);
     }
-    eink_init(resumed ? rtc.displayed.bytes : NULL);
+    eink_init(resumed ? rtc.displayed.bytes : NULL, &eink_config);
 
     input_event_t events[8];
     size_t n = 0;
