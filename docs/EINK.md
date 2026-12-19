@@ -176,6 +176,13 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   aussitôt, l'écran est donc mis à jour **au plus une fois par seconde**,
   même quand les deux minuteries sont précises.
 
+  Pourquoi : deux minuteries décalées d'une fraction de seconde changent
+  d'affichage à des instants différents. Quand elles sont précises, l'écran
+  se met alors à jour deux fois par seconde au lieu d'une, et réveille deux
+  fois le processeur : la consommation de ces moments double. Ce décalage n'a
+  aucun effet pratique : une cuisson ne se mène pas à la fraction de seconde,
+  et l'utilisateur ne peut pas le voir.
+
 - **INK-18. Mise à jour partielle, au niveau du pixel.** La mise à jour de
   décompte est partielle (sans clignotement) : le contrôleur compare l'ancienne
   et la nouvelle image et ne commande que les pixels qui changent. Le pilote

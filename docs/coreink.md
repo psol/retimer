@@ -903,8 +903,11 @@ reste du temps éteinte, avec le complet de 24 h.
   la boucle de `main.c` : 785 réveils, **758 partiels et 26 complets** par
   séance, 11 sonneries de rappel et celle de la fin. Un seul réveil ne
   change pas l'image : le prochain réveil est déjà calculé au plus juste.
-  La plupart des partiels viennent du rappel (dizaines toutes les 10 s,
-  20 dernières secondes et 15 s après chaque acquittement en précis).
+  La plupart des partiels viennent du rappel : dizaines toutes les 10 s,
+  et précis pendant ses 20 dernières secondes. Un rappel au niveau minute
+  au-dessus de 2 min (au lieu de 10 min) donnerait 633 partiels, au-dessus
+  de 1 min 537 (simulé) ; c'est un choix d'affichage (CST-08, EINK.md,
+  section 11), pas une décision prise.
 - **Hypothèses** : 30 mA pendant une mise à jour (ESP32 éveillé à 160 MHz,
   fourchette de la fiche, plus ~2 mA d'écran) ; partiel 325 ms, complet
   648 ms (carte, G2, G4, L4) ; veille légère ~1,06 mA, veille profonde
