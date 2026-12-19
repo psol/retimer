@@ -92,11 +92,9 @@ static const render_polarity_t DISPLAY_POLARITY =
 /* Applique un événement de saisie à la minuterie (composant controller). */
 static uint32_t apply(const input_event_t *ev, int64_t now)
 {
-    /* Tracés pour les essais sur la carte. */
+    /* Trace pour les essais sur la carte. */
     if (ev->type == EV_LAST_PROGRAM) {
         ESP_LOGI(TAG, "P (dernier programme)");
-    } else if (ev->type == EV_RELEASED) {
-        ESP_LOGI(TAG, "relâché");
     }
     controller_result_t r = controller_apply(&controller, &rtc.timer, ev, now);
     controller_save_program(&rtc.timer, r.signals, program_store); /* DEM-07 */
@@ -139,9 +137,6 @@ static void show_screen(int64_t now)
         .polarity = DISPLAY_POLARITY,
     };
     render_draw(&image, &view, &options);
-    ESP_LOGI(TAG, "dessin état %d globale %lld ms jauge %d/%d", (int)view.state,
-             (long long)view.total_ms, view.gauge_shown ? view.gauge_filled : -1,
-             view.gauge_steps);
     /*
      * Complet au premier affichage (allumage, réveil de la veille profonde),
      * à la sortie de la Veille, aux alertes inversées et après
