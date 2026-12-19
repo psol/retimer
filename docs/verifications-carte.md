@@ -582,8 +582,13 @@ brefs et longs, puis un tour sans acquitter) :
   partiel (retard de 100 ms au plus, toléré par `CST_COALESCE_LATE_MS`).
   La sonnerie de fin (1,44 s) saute toujours une seconde (le chronomètre
   démarre).
-- Après la correction : à refaire au prochain essai sur la carte, avec le
-  même protocole.
+- Essai 1e (bb749e7, journal) : OK le 19/12/2026. Aucun écart inférieur à
+  0,75 s hors geste sur 285 mises à jour ; une sonnerie par alerte ; la
+  globale sonne à 00:00 (0,2 s de délai, le dessin de fin d'abord). Benoît :
+  la sonnerie décalée demande de s'y habituer, mais c'est cohérent et moins
+  perturbant qu'une seconde perdue ; écran de rappel correct. Les paires de
+  lignes à la même milliseconde du journal sont des artefacts du script de
+  capture (lecture par paquets), pas des doublons.
 
 ## Étape 4 du plan (itération consommation) : journal série désactivable
 
@@ -592,7 +597,7 @@ DEVELOPMENT.md, section 1.5) construite à partir du commit poussé.
 
 | N° | Manipulation | Résultat attendu | Résultat |
 |---|---|---|---|
-| C4-1 | Flasher la version sans journal, console série ouverte ; allumer (coupure complète). Séance : décompte avec rappel, fin, Veille, extinction. | Après les messages de la ROM, plus aucune ligne, y compris à la relecture du journal INK-23 ; aucune différence de comportement. | À faire |
+| C4-1 | Flasher la version sans journal, console série ouverte ; allumer (coupure complète). Séance : décompte avec rappel, fin, Veille, extinction. | Après les messages de la ROM, plus aucune ligne, y compris à la relecture du journal INK-23 ; aucune différence de comportement. | OK le 19/12/2026 (bb749e7, version sans journal, globale 3:00, rappel 1 min, 14 min jusqu'à la Veille) : aucun octet reçu sur la console pendant tout ce temps. Non observés : les messages de la ROM d'un démarrage à froid (capture manquée), l'extinction (même réglage, validée avec journal à l'étape 7). Reset : Benoît a vu l'écran 00:00 après un appui, comportement qu'il juge normal. |
 
 ## Ce que les résultats changent
 
