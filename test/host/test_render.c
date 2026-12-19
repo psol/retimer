@@ -731,13 +731,13 @@ static bool same_shown(const shown_t *a, const shown_t *b)
 }
 
 /*
- * INK-16, INK-17 : sur tout un décompte (globale 1:05, rappel 12 min
+ * INK-16, GEN-05 : sur tout un décompte (globale 1:05, rappel 12 min
  * acquitté à chaque échéance avec un retard), le texte affiché ne change
  * jamais entre deux réveils, et chaque réveil tombe sur un changement : pas
  * de mise à jour manquée, pas de réveil inutile (hors fins de précision
  * temporaire, qui peuvent ne rien changer si le niveau est déjà précis).
  */
-static void test_INK_16_INK_17_wakeups_match_text_changes(void)
+static void test_INK_16_GEN_05_wakeups_match_text_changes(void)
 {
     int64_t start_value = start_countdown(H(1) + M(5), M(12));
     int64_t t = start_value;
@@ -1035,6 +1035,6 @@ int main(void)
     RUN_TEST(test_INK_18_polarity_and_negative_are_bitwise_complements);
     RUN_TEST(test_INK_50_layout_without_total_label);
     RUN_TEST(test_INK_52_free_band_at_the_top);
-    RUN_TEST(test_INK_16_INK_17_wakeups_match_text_changes);
+    RUN_TEST(test_INK_16_GEN_05_wakeups_match_text_changes);
     return UNITY_END();
 }

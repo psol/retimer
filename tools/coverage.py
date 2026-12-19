@@ -83,6 +83,8 @@ INK_BOARD_ONLY = {
 
 # Besoins pas encore implémentés, avec ce qui les attend (docs/PLAN.md).
 INK_NOT_YET = {
+    "INK-74": "PLAN.md, étape 3 : minuteries synchronisées, au plus une "
+              "mise à jour par seconde",
 }
 
 PREFIXES = "GEN|CMD|PLG|REG|DEM|ECH|MOD|ACQ|ETA|ERR|HP"

@@ -70,6 +70,7 @@ Règles :
 
 | Identifiant | Libellé d'origine | Retiré le | Remplacé par, ou raison |
 |---|---|---|---|
+| INK-17 | Prochain réveil : chaque minuterie contribue indépendamment à la date du prochain réveil | 19 décembre 2026 | INK-74 (minuteries toujours synchronisées, au plus une mise à jour par seconde). |
 | INK-12 | Rémanence du réglage : 5 s de précis après chaque réglage ou révélation | 6 décembre 2026 | INK-65 (un réglage suspend le décompte, la révélation donne 15 s). |
 | INK-31 | Libellé fixe « AVANT DÉPART » à la place de « TOTAL » | 29 novembre 2026 | La globale n'a plus de libellé (INK-50) ; la jauge signale le démarrage (INK-32). |
 | INK-35 | Toute action vide la jauge | 6 décembre 2026 | INK-62 (jauge masquée tant qu'un bouton est tenu, partie au relâchement). |

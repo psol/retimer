@@ -221,7 +221,7 @@ void ktimer_view(const ktimer_t *m, int64_t now,
                  ktimer_view_t *view);
 
 /*
- * Instant du prochain réveil nécessaire (GEN-05, INK-17) : échéance, délai,
+ * Instant du prochain réveil nécessaire (GEN-05, INK-16) : échéance, délai,
  * cran de la jauge de démarrage (INK-36), changement du texte affiché ou du
  * niveau de l'une des deux minuteries, fin de la précision temporaire, phase
  * d'un motif. En Veille, l'arrêt (CST-12) ; KTIMER_NEVER à l'arrêt.

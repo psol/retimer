@@ -3,7 +3,7 @@
 Fiche rédigée le 23 novembre 2026, sans la carte, à partir de la documentation
 de M5Stack et du code de ses bibliothèques, puis corrigée d'après les
 vérifications sur la carte des 23 et 24 novembre 2026 (soirées 1 et 2), puis
-complétée au fil des étapes jusqu'au 12 décembre 2026 (voir « Historique »
+complétée au fil des étapes jusqu'au 19 décembre 2026 (voir « Historique »
 ci-dessous). Elle sert d'entrée aux pilotes (`input`, `eink_display`,
 `signals`, `power`, `rtc_alarm`). Son rôle : les **capacités de la carte** et les **décisions de
 solution** ; les besoins sont dans [SPEC.md](../SPEC.md) et
@@ -54,6 +54,12 @@ est dans [verifications-carte.md](verifications-carte.md).
   de 24 h réalisés et vérifiés sur la carte ; une alarme armée sur la minute
   en cours se déclenche aussitôt (essai H) ; section 4, « Complet de 24 h »,
   réécrite d'après la réalisation.
+- 14/12/2026 : étude de la consommation restante (calcul et simulation, non
+  mesurés) : l'attente éveillée pendant les mises à jour de l'écran domine ;
+  le contrôleur de l'écran reste allumé entre deux mises à jour (section 6).
+- 19/12/2026 : décisions de Benoît sur ces pistes : veille légère pendant
+  la mise à jour, contrôleur endormi entre deux mises à jour, journal
+  désactivable ; 80 MHz non entrepris (sections 6 et 7).
 
 ## 1. Brochage
 
@@ -838,13 +844,14 @@ courant sur batterie, mode par mode, tranchera (CLAUDE.md, point 6 des essais).
 |---|---|---|---|
 | ESP32, veille profonde | ~10 µA, plus ~5 µA avec l'horloge 8MD256 | en Veille | fiche Espressif ; mesure à faire |
 | ESP32, veille légère | ~0,8 mA | hors Veille (décompte, réglage, dépassement) | fiche Espressif ; mesure à faire |
-| ESP32, CPU actif à 160 MHz | ~40 à 50 mA (~25 à 30 mA à 80 MHz) | à chaque réveil, attentes d'écran | fiche Espressif ; non mesuré |
+| ESP32, CPU actif à 160 MHz | 27 à 44 mA (20 à 31 mA à 80 MHz), radio coupée, deux cœurs | à chaque réveil, attentes d'écran | fiche Espressif v5.3, tableau 4-2 ; non mesuré |
 | **Pont de mesure de la batterie** (R41 + R42 = 25,1 kΩ) | **~170 µA à 4,2 V**, ~150 µA à 3,7 V, ~130 µA à 3,3 V | **carte allumée seulement** (derrière Q4), veille profonde comprise ; rien carte éteinte | schéma (Benoît) + calcul |
 | R32 (100 kΩ) | ~42 µA à 4,2 V | tant que GPIO 12 est à 1 (maintien), donc aussi en veille profonde | schéma + calcul |
 | R38 puis R37 (10 kΩ chacune) | jusqu'à ~420 µA (R38, 4,2 V) et ~270 µA (R37, via D12) | **seulement tant qu'INT est à 0**, c'est-à-dire tant que le drapeau d'alarme n'est pas effacé | schéma + calcul |
 | BM8563 | ~0,25 µA | en permanence | général |
 | Écran GDEW0154M09 | 6,6 mW pendant un rafraîchissement (0,3 s), 0,0165 mW en veille | à chaque mise à jour | page du revendeur ; périmètre de la valeur non précisé |
-| Convertisseurs 3,3 V et 5 V, chargeur, buzzer | courant de repos inconnu | | à mesurer |
+| SY8089 (3,3 V) | ~50 µA de repos | carte allumée | fiche (page Silergy) ; non mesuré |
+| Convertisseur 5 V, chargeur, buzzer | courant de repos inconnu | | à mesurer |
 
 Ce que l'on en tire :
 
@@ -876,34 +883,98 @@ Ce que l'on en tire :
   le processeur éveillé à 160 MHz. Le gain d'énergie de l'affichage réduit
   « :-- » est donc modeste (remarque 8 de la soirée 2) ; ce qui coûte, c'est
   de **garder le processeur éveillé** pendant les 330 ms d'attente de l'écran,
-  d'où la priorité donnée à la veille légère pendant l'attente (PLAN.md,
-  section 3).
+  d'où la priorité donnée à la veille légère pendant l'attente (étude du
+  14 décembre 2026 ci-dessous).
 - **Une alarme non acquittée coûte cher** : tant que le drapeau d'alarme du
   BM8563 n'est pas effacé, INT reste à 0 et les rappels R38 et R37 tirent
   plusieurs centaines de µA. Effacer le drapeau tout de suite après le réveil.
 - Pistes d'optimisation : voir « Pistes d'optimisation de la consommation »
   ci-dessous.
 
+### Estimation d'une séance de cuisson (étude du 14 décembre 2026)
+
+Calcul, **non mesuré** (lecture Claude). Scénario : une séance par jour,
+programme de 60 min avec rappel de 5 min, chaque rappel acquitté après 5 s,
+fin acquittée après 30 s, puis ZÉRO, Veille et extinction (CST-12) ; le
+reste du temps éteinte, avec le complet de 24 h.
+
+- **Nombre de mises à jour** : simulé sur l'hôte avec les composants sans
+  matériel (`kitchen_timer`, `controller`, `render`, `eink_refresh`) rejouant
+  la boucle de `main.c` : 785 réveils, **758 partiels et 26 complets** par
+  séance, 11 sonneries de rappel et celle de la fin. Un seul réveil ne
+  change pas l'image : le prochain réveil est déjà calculé au plus juste.
+  La plupart des partiels viennent du rappel : dizaines toutes les 10 s,
+  et précis pendant ses 20 dernières secondes. Un rappel au niveau minute
+  au-dessus de 2 min (au lieu de 10 min) donnerait 633 partiels, au-dessus
+  de 1 min 537 (simulé) ; c'est un choix d'affichage (CST-08, EINK.md,
+  section 11), pas une décision prise.
+- **Hypothèses** : 30 mA pendant une mise à jour (ESP32 éveillé à 160 MHz,
+  fourchette de la fiche, plus ~2 mA d'écran) ; partiel 325 ms, complet
+  648 ms (carte, G2, G4, L4) ; veille légère ~1,06 mA, veille profonde
+  ~0,28 mA (tableau ci-dessus) ; 10 ms de calcul par réveil, 60 mA pendant
+  une sonnerie (supposés).
+
+| Poste, par séance | mAh | Part |
+|---|---|---|
+| Attente éveillée pendant les mises à jour de l'écran (263 s à 30 mA) | 2,19 | ~60 % |
+| Plancher de la veille légère pendant 1 h | 1,06 | ~30 % |
+| Après la séance (ZÉRO, Veille, extinction) | 0,19 | ~5 % |
+| Sonneries | 0,13 | ~4 % |
+| Calcul aux réveils | 0,07 | ~2 % |
+| **Séance** | **~3,6** (3,1 à 5,2) | |
+
+Par jour, avec ~0,14 mAh carte éteinte (quelques µA et le complet de
+24 h) et ~0,3 mAh d'auto-décharge de la batterie (de l'ordre de 2 à 3 % par
+mois, général) : **~4 mAh**, soit **~80 jours** pour 300 à 350 mAh utiles
+(décharge du 30/11, `mesures.md` ; batterie de 2023 d'état inconnu). Avec la
+veille légère pendant les mises à jour, une mise à jour ne coûte plus que
+l'écran et le plancher (~3 mA) : ~1,7 mAh par séance, ~2 mAh par jour,
+~150 jours ; au-delà, l'auto-décharge et l'âge de la batterie dominent.
+
+Constats du code lors de l'étude :
+
+- `wait_ready()` (`eink_display.c`) boucle sur BUSY avec `vTaskDelay(2 ms)` :
+  sans gestion d'énergie (`CONFIG_PM_ENABLE=n`), le cœur s'arrête entre deux
+  tics, mais la PLL et les périphériques restent alimentés : on reste dans
+  la plage « modem-sleep » de la fiche (27 à 44 mA à 160 MHz), pas en veille
+  légère (0,8 mA).
+- Le contrôleur de l'écran est allumé (`CMD_POWER_ON` dans la séquence
+  d'initialisation) et n'est éteint que par `eink_sleep()`, avant la veille
+  profonde ou l'extinction : pendant tout le décompte, ses pompes de charge
+  restent probablement en marche. Courant de repos inconnu.
+- Le journal série (~5 ms par ligne à 115 200 bauds, attendu avant chaque
+  veille légère) pèse ~2 %. **À vérifier** : sur batterie, la broche TX
+  (GPIO 1) au repos à 1 pourrait alimenter la puce USB non alimentée, par le
+  chemin soupçonné en N1 (section 3), et fuir en permanence.
+
 ### Pistes d'optimisation de la consommation
 
-Demande de Benoît (24 novembre 2026), par ordre de gain estimé, **non
-mesuré**. La mise en œuvre est notée dans PLAN.md (ajustements) ; la mesure
-d'autonomie sur batterie est la première chose à faire : courant total sur
-batterie en veille profonde et éteint, avant toute optimisation du logiciel.
+Demande de Benoît (24 novembre 2026), reprise par l'étude du 14 décembre
+2026 ci-dessus, **non mesurée**. Décisions de Benoît du 19 décembre 2026 :
+les pistes 1 à 3 et 6 sont réalisées sans campagne de mesure (PLAN.md,
+section 1) ; la 4 n'est pas entreprise.
 
-1. **Veille légère de l'ESP32 pendant que l'écran se met à jour** (environ
-   330 ms par mise à jour, aujourd'hui passées éveillé à 160 MHz à attendre la
-   broche BUSY). L'attente est dans `wait_ready()` (`eink_display.c`), une
-   boucle sur BUSY avec `vTaskDelay(2 ms)` ; sans gestion d'énergie
-   (`CONFIG_PM_ENABLE=n`), le cœur s'arrête entre deux tics mais la PLL et les
-   périphériques restent alimentés. Remplacer par un réveil sur BUSY à 1 et
-   `esp_light_sleep_start()`.
-2. **Éteindre le contrôleur de l'écran** après chaque mise à jour pendant le
-   décompte (il n'est éteint qu'avant la veille profonde).
-3. **Journaux série coupés** dans la version d'essai (y compris ceux du
-   démarrage à chaque réveil de veille profonde), gardés dans une version de
-   développement.
-4. **Fréquence du CPU à 80 MHz** au lieu de 160 MHz.
+1. **Veille légère de l'ESP32 pendant que l'écran se met à jour** :
+   **retenue**, ~-55 % d'une séance. Remplacer la boucle de `wait_ready()`
+   par un réveil sur BUSY à 1 (ou par un bouton, pour que la saisie reste
+   lue pendant la mise à jour) et `esp_light_sleep_start()`, par
+   `power_wait_until` (décision ci-dessous). La durée de la mise à jour est
+   fixée par la forme d'onde de l'écran, pas par le processeur : elle ne
+   change pas.
+2. **Endormir le contrôleur de l'écran** après chaque mise à jour pendant le
+   décompte : **retenue**. Deux niveaux : extinction des pompes de charge
+   (`CMD_POWER_OFF`, registres conservés, rallumage par `CMD_POWER_ON`) ou
+   sommeil profond (`CMD_DEEP_SLEEP`, qui demande une réinitialisation et
+   toute la séquence d'initialisation, dont une attente de 160 ms). Gain
+   inconnu (courant de repos du contrôleur allumé non publié) ; coût : le
+   délai de rallumage, ajouté à chaque mise à jour.
+3. **Journal série désactivable** : **retenue**. Les écritures passent déjà
+   presque toutes par le journal d'ESP-IDF (`ESP_LOGx`) ; un seul réglage
+   de configuration (`CONFIG_LOG_DEFAULT_LEVEL`, et celui du chargeur
+   d'amorçage) coupe tout, sans modifier le code. Les messages de la ROM au
+   démarrage à froid restent (sur l'ESP32 d'origine, seul l'état du GPIO 15
+   au démarrage les fait taire, et c'est la broche DC de l'écran).
+4. **Fréquence du CPU à 80 MHz** : **non entreprise** (section 7).
 5. ~~Couper la sortie 32 kHz de la BM8563 par I²C au démarrage~~ : abandonné le
    24 novembre 2026, la broche CLKOUT n'est pas connectée (schéma lu par
    Benoît) : rien à gagner côté carte.
@@ -911,9 +982,21 @@ batterie en veille profonde et éteint, avant toute optimisation du logiciel.
    novembre 2026) : après un acquittement, le rappel repart de l'instant de
    l'appui (ECH-05), décalé de quelques centaines de millisecondes sur la
    grille des secondes de la globale. Les deux minuteries changent alors
-   d'affichage à des instants différents (INK-17) : jusqu'à deux mises à jour
-   de l'écran (et deux réveils) par seconde au lieu d'une. Caler les échéances
-   du rappel sur la grille de la globale.
+   d'affichage à des instants différents : jusqu'à deux mises à jour
+   de l'écran (et deux réveils) par seconde au lieu d'une, seulement quand
+   les deux sont précises. **Retenue** le 19 décembre 2026 (demande de
+   Benoît : au plus une mise à jour par seconde, garantie par un test ;
+   INK-74 remplace INK-17) :
+   avec des acquittements à des instants quelconques, la simulation d'une
+   séance donne ~10 % de partiels en plus et 42 mises à jour à moins d'une
+   seconde de la précédente.
+
+Écartées par l'étude du 14 décembre 2026 : réduire le nombre de partiels en
+changeant les niveaux d'affichage (un changement de besoin, ~-6 % aujourd'hui
+et négligeable après la piste 1) ; la gestion d'énergie automatique
+d'ESP-IDF (contraire à la décision ci-dessous) ; le coprocesseur ULP et le
+pont de mesure de la batterie (non commutable par logiciel ; la Veille, seule
+concernée, pèse peu).
 
 **Décision d'implémentation (Benoît, 24 novembre 2026), obligatoire** : toute
 mise en veille passe par `power`, qui reste le seul module à appeler les
@@ -944,9 +1027,20 @@ des convertisseurs et les fuites du chargeur sont inconnus.
   fréquence quand une tâche en a besoin et entre en veille légère pendant les
   attentes (général, documentation ESP-IDF). État actuel (audit du 24/11) :
   160 MHz fixe, PM désactivée.
-- Baisser la fréquence réduit grossièrement la part « calcul » de la
-  consommation ; le gain de ne pas calculer du tout (veille légère) est bien
-  supérieur. À 80 MHz, SPI et MLI du buzzer sont à revérifier.
+- **80 MHz : question posée, non entreprise** (étude du 14 décembre 2026,
+  décision de Benoît du 19 décembre 2026). La fiche (v5.3, tableau 4-2)
+  donne, radio coupée, 27 à 44 mA à 160 MHz et 20 à 31 mA à 80 MHz, contre
+  0,8 mA en veille légère : dormir fait gagner ~26 mA, ralentir ~7 mA.
+  Aujourd'hui, le processeur est éveillé ~4 min par séance (attentes de
+  l'écran) et 80 MHz gagnerait ~14 % d'une séance ; avec la veille légère
+  pendant ces attentes (section 6, piste 1), il ne reste que ~15 s
+  d'éveil par séance (calcul, sonneries), et le gain tombe sous 1 %. Aucune
+  mesure publiée et fiable ne compare les deux sur un ESP32 d'origine ; le
+  raisonnement se déduit des chiffres de la fiche. Côté réactivité, rien à
+  craindre non plus : la durée d'une mise à jour vient de la forme d'onde de
+  l'écran, le dessin prend quelques millisecondes, et le bus APB, donc le
+  SPI, reste à 80 MHz quelle que soit la fréquence du processeur (ESP-IDF,
+  « Power Management »). On garde 160 MHz.
 
 ## 8. Sources
 
@@ -973,5 +1067,13 @@ des convertisseurs et les fuites du chargeur sont inconnus.
 - ESP-IDF, guide des modes de veille de l'ESP32 :
   <https://docs.espressif.com/projects/esp-idf/en/v5.4.1/esp32/api-reference/system/sleep_modes.html>
   (sources de réveil, limites d'`ext1`).
-- Fiche technique de l'ESP32 (consommations typiques) :
-  <https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf>.
+- Fiche technique de l'ESP32, v5.3, tableau 4-2 « Power Consumption by
+  Power Modes » (lue le 14/12/2026) :
+  <https://documentation.espressif.com/esp32_datasheet_en.pdf>.
+- ESP-IDF, gestion d'énergie et modes de veille (fréquence du bus APB,
+  verrous des pilotes, flash en veille légère), lus le 14/12/2026 :
+  <https://raw.githubusercontent.com/espressif/esp-idf/master/docs/en/api-reference/system/power_management.rst>
+  et
+  <https://raw.githubusercontent.com/espressif/esp-idf/master/docs/en/api-reference/system/sleep_modes.rst>.
+- SY8089 (Silergy, page produit) : courant de repos de 50 µA. TP4057 (fiche
+  recopiée par firefly.app) : moins de 2 µA sur BAT sans USB.

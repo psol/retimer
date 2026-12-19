@@ -893,7 +893,7 @@ static int64_t next_multiple(int64_t start, int64_t period,
 }
 
 /*
- * INK-17 : réveils d'affichage d'une minuterie qui décompte vers deadline :
+ * INK-16 : réveils d'affichage d'une minuterie qui décompte vers deadline :
  * prochain changement du texte à son niveau, et prochain changement de
  * niveau (INK-05). Le niveau ne fait que s'affiner au fil du décompte. De
  * minute à dizaine, le passage tombe sur un changement de minute (les seuils

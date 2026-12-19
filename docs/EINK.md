@@ -165,12 +165,23 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   toutes les secondes. Le changement se calcule sur l'échéance, pas sur
   l'horloge murale (INK-03).
 
-- **INK-17. Prochain réveil.** Le matériel se réveille à la prochaine date de
-  changement d'affichage parmi les deux minuteries : changement de la valeur
-  affichée, changement de niveau (INK-05), fin du temps précis
-  (INK-65), échéance, motif d'alerte (GEN-05, ETA-04). Chaque minuterie
-  contribue indépendamment : une seule période unique de rafraîchissement
-  n'existe pas.
+- **INK-74. Prochain réveil, au plus une mise à jour par seconde.** Le
+  matériel se réveille à la prochaine date de changement d'affichage parmi
+  les deux minuteries : changement de la valeur affichée, changement de
+  niveau (INK-05), fin du temps précis (INK-65), échéance, motif d'alerte
+  (GEN-05, ETA-04). Les deux minuteries sont **toujours synchronisées** :
+  leurs secondes changent au même instant, y compris quand le rappel repart
+  d'un acquittement, d'une reprise ou d'une modification (ECH-05, MOD-06,
+  qui valent à la seconde près). Hors geste de l'utilisateur, affiché
+  aussitôt, l'écran est donc mis à jour **au plus une fois par seconde**,
+  même quand les deux minuteries sont précises.
+
+  Pourquoi : deux minuteries décalées d'une fraction de seconde changent
+  d'affichage à des instants différents. Quand elles sont précises, l'écran
+  se met alors à jour deux fois par seconde au lieu d'une, et réveille deux
+  fois le processeur : la consommation de ces moments double. Ce décalage n'a
+  aucun effet pratique : une cuisson ne se mène pas à la fraction de seconde,
+  et l'utilisateur ne peut pas le voir.
 
 - **INK-18. Mise à jour partielle, au niveau du pixel.** La mise à jour de
   décompte est partielle (sans clignotement) : le contrôleur compare l'ancienne
@@ -269,7 +280,7 @@ obtenue) par hypothèse : même fabricant, même génération.
   zone libre en haut de l'écran (INK-52) et disparaît entièrement, ligne
   comprise, quand le décompte démarre ; quand elle apparaît : INK-62.
 - **INK-36. Rafraîchissement.** Chaque cran, l'apparition et la disparition de la jauge sont une mise à jour
-  de l'écran (INK-16, INK-17 : un réveil par seconde pendant le délai). Ces mises
+  de l'écran (INK-16, INK-74 : un réveil par seconde pendant le délai). Ces mises
   à jour sont partielles, y compris à la disparition de la jauge :
   les essais K1 à K3 (verifications-carte.md) n'ont montré ni
   trace ni mauvais rendu, un rafraîchissement complet n'est pas nécessaire.
