@@ -8,6 +8,8 @@ void controller_init(controller_t *c)
     c->shown_ms = 0;
     c->set_since_shown = false;
     c->gauge_lag = false;
+    c->input_ms = 0;
+    c->input_seen = false;
 }
 
 /* Action abstraite de la saisie → événement de la machine. */
@@ -34,6 +36,8 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
                                      const input_event_t *ev, int64_t now)
 {
     controller_result_t r = {SIGNAL_NONE, m->state, m->state};
+    c->input_ms = now;
+    c->input_seen = true;
     r.signals = ktimer_event(m, now, to_event(ev->type), ev->repeat);
     r.after = m->state;
     if (r.after == STATE_SETTING || r.after == STATE_LINKED_SETTING) {
@@ -158,4 +162,23 @@ controller_wait_t controller_wait(ktimer_state_t state, int64_t now,
         return WAIT_AWAKE;
     }
     return state == STATE_SLEEP ? WAIT_DEEP_SLEEP : WAIT_LIGHT_SLEEP;
+}
+
+bool controller_display_rest(const controller_t *c, bool display_on,
+                             int64_t now, int64_t *wakeup)
+{
+    if (!display_on) {
+        return false;
+    }
+    if (!c->input_seen) {
+        return true;
+    }
+    int64_t rest_at = c->input_ms + CST_DISPLAY_REST_DELAY_MS;
+    if (now >= rest_at) {
+        return true;
+    }
+    if (rest_at < *wakeup) {
+        *wakeup = rest_at;
+    }
+    return false;
 }

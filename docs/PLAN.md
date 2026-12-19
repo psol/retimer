@@ -78,7 +78,7 @@ cuisine et leurs suites.
     la molette pendant une mise à jour ; P et le bouton R pris pendant une
     mise à jour.
 
-- [ ] **2. Contrôleur de l'écran endormi entre deux mises à jour**
+- [x] **2. Contrôleur de l'écran endormi entre deux mises à jour**
   (`eink_display`).
   - Aujourd'hui, le contrôleur reste allumé (pompes de charge comprises)
     pendant tout le décompte : il n'est éteint que par `eink_sleep()`, avant
@@ -182,6 +182,11 @@ l'itération précédente.
   jeux de valeurs choisis au bouton au-dessus de l'écran ou par la console
   série, avec un journal de chaque essai. Puis une soirée dédiée pour choisir
   les valeurs.
+- **R quand il reste moins d'une minute de globale** (Benoît, 19 décembre
+  2026, à réfléchir) : aujourd'hui, appuyer sur R dans ce cas arrête la
+  globale et relance un décompte, sans lancer aucun rappel. Piste de
+  Benoît : un état de la machine où le bouton du rappel est ignoré dans
+  cette configuration.
 - **Délai de démarrage** (ajustement, CST) : porté à 4 s avec la jauge
   (itération précédente) ; à réévaluer en essai, car il reste court pour régler plusieurs
   minutes.

@@ -46,18 +46,17 @@ int64_t power_now_ms(void);
  */
 void power_sleep(int64_t wakeup_ms, power_mode_t mode);
 
+/* Vrai si une commande est enfoncée (broches lues telles quelles). */
+bool power_buttons_pressed(void);
+
 /*
- * Attend, en veille légère, que la broche prenne le niveau (0 ou 1), au plus
- * timeout_ms. Rend vrai si la broche a ce niveau, faux au délai. La RAM est
- * conservée : la fonction rend la main au même endroit.
- *
- * Les commandes réveillent aussi cette veille (DEM-03) : tant que l'une est
- * enfoncée, on ne dort pas et on cède la main à la tâche de saisie, qui lit
- * les broches à CST_INPUT_PERIOD_MS ; on se rendort une fois toutes relâchées.
- * Un cran de molette ou un appui pendant une mise à jour de l'écran n'est
- * donc pas perdu.
+ * Dort une fois en veille légère, au plus timeout_ms : réveil quand la
+ * broche prend le niveau (0 ou 1), au délai, ou par une commande (DEM-03).
+ * La RAM est conservée : la fonction rend la main au même endroit. Ne décide
+ * pas s'il faut dormir : l'appelant vérifie d'abord la broche et la saisie
+ * (eink_wait.h, veille pendant une mise à jour de l'écran).
  */
-bool power_wait_until(int pin, int level, uint32_t timeout_ms);
+void power_light_sleep(int pin, int level, uint32_t timeout_ms);
 
 /* Tension de la batterie en millivolts (ERR-07). */
 uint32_t power_battery_mv(void);
