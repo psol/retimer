@@ -22,6 +22,7 @@
 #include "freertos/queue.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
+#include "event_queue.h"
 #include "input.h"
 #include "input_hw.h"
 #include "kitchen_timer.h"
@@ -59,7 +60,8 @@ static RTC_DATA_ATTR rtc_memory_t rtc;
  */
 static input_t input;
 static SemaphoreHandle_t input_lock;
-static QueueHandle_t input_queue;
+/* Événements de saisie, filtrés (INK-76) ; protégés par input_lock. */
+static event_queue_t input_queue;
 static controller_t controller;
 /* Choix partiel ou complet de l'écran (RAM ordinaire, INK-20, INK-21). */
 static eink_refresh_t refresh;
@@ -147,6 +149,7 @@ static void show_screen(int64_t now)
                           sizeof image.bytes) != 0,
         .inverted = render_is_inverted(&view),
         .idle = view.state == STATE_SLEEP,
+        .dimmed = view.reminder_unavailable, /* INK-78 */
     };
     eink_update_t kind = eink_refresh_choose(&refresh, &frame);
     if (kind == EINK_FULL) {
@@ -155,6 +158,12 @@ static void show_screen(int64_t now)
         render_draw(&negative, &view, &options);
     }
     eink_show(image.bytes, negative.bytes, kind);
+    if (kind != EINK_NONE) {
+        /* INK-76 : le temps de lecture court depuis la fin du dessin. */
+        xSemaphoreTake(input_lock, portMAX_DELAY);
+        event_queue_hold_repeats(&input_queue, power_now_ms());
+        xSemaphoreGive(input_lock);
+    }
     rtc.displayed = image;
 }
 
@@ -213,10 +222,10 @@ static void input_task(void *arg)
         xSemaphoreTake(input_lock, portMAX_DELAY);
         size_t n = input_process(&input, power_now_ms(), input_hw_read(),
                                  evs, 8);
-        xSemaphoreGive(input_lock);
         for (size_t i = 0; i < n; i++) {
-            xQueueSend(input_queue, &evs[i], 0);
+            event_queue_push(&input_queue, evs[i]);
         }
+        xSemaphoreGive(input_lock);
         vTaskDelay(pdMS_TO_TICKS(CST_INPUT_PERIOD_MS));
     }
 }
@@ -243,9 +252,9 @@ static bool input_settling(void)
 static bool input_pending(void)
 {
     xSemaphoreTake(input_lock, portMAX_DELAY);
-    bool busy = input_busy(&input);
+    bool busy = input_busy(&input) || event_queue_pending(&input_queue);
     xSemaphoreGive(input_lock);
-    return busy || uxQueueMessagesWaiting(input_queue) > 0;
+    return busy;
 }
 
 void app_main(void)
@@ -341,7 +350,7 @@ void app_main(void)
     }
 
     input_lock = xSemaphoreCreateMutex();
-    input_queue = xQueueCreate(16, sizeof(input_event_t));
+    event_queue_init(&input_queue, adjust_profile()->hold_read_ms);
     /* Priorité au-dessus de la boucle principale, qui attend l'écran. */
     xTaskCreate(input_task, "saisie", 3072, NULL, 5, NULL);
 
@@ -349,9 +358,9 @@ void app_main(void)
         int64_t now = power_now_ms();
         uint32_t signals = SIGNAL_NONE;
 
-        while (n < 8 && xQueueReceive(input_queue, &events[n], 0)) {
-            n++;
-        }
+        xSemaphoreTake(input_lock, portMAX_DELAY);
+        n = event_queue_pop(&input_queue, now, events, 8);
+        xSemaphoreGive(input_lock);
         for (size_t i = 0; i < n; i++) {
             signals |= apply(&events[i], now);
         }

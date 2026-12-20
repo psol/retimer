@@ -599,6 +599,19 @@ DEVELOPMENT.md, section 1.5) construite à partir du commit poussé.
 |---|---|---|---|
 | C4-1 | Flasher la version sans journal, console série ouverte ; allumer (coupure complète). Séance : décompte avec rappel, fin, Veille, extinction. | Après les messages de la ROM, plus aucune ligne, y compris à la relecture du journal INK-23 ; aucune différence de comportement. | OK le 19/12/2026 (bb749e7, version sans journal, globale 3:00, rappel 1 min, 14 min jusqu'à la Veille) : aucun octet reçu sur la console pendant tout ce temps. Non observés : les messages de la ROM d'un démarrage à froid (capture manquée), l'extinction (même réglage, validée avec journal à l'étape 7). Reset : Benoît a vu l'écran 00:00 après un appui, comportement qu'il juge normal. |
 
+## Étape 3 du plan (itération molette) : molette tenue au rythme de l'écran (INK-76, INK-78)
+
+Test de régression en une manipulation, le 20/12/2026, avec le commit 6a261b5 (version sans journal) puis 6e7b0c0 pour INK-78. Ce n'est pas un test de ressenti (temps de lecture, pas, accélération : soirée de l'étape 5).
+
+| N° | Manipulation | Résultat attendu | Résultat |
+|---|---|---|---|
+| S3-1 | Démarrage, un appui bref, quatre appuis brefs rapides sur la molette haut. | 00:05, puis jusqu'à 00:25, sans pas perdu. | OK |
+| S3-2 | Molette haut tenue de 00:00 à environ 5:00, relâchée. | Valeurs successives au rythme de l'écran ; la valeur affichée après le relâchement est celle qu'on voyait. | OK. Saut de 4:30 à 6:00 : accélération actuelle (CST-04), traité aux étapes 4 à 6. |
+| S3-3 | Molette bas tenue, relâchée vers 2:00. | Idem. | OK |
+| S3-4 | Appui bref pendant le dessin d'une répétition. | Aucun appui perdu. | OK sans certitude à la milliseconde (couvert par les tests hôte). |
+| S3-5 | Molettes, R (rappel), appui sur la molette après tout cela. | Rien ne se bloque. | OK. L'appui sur la molette reste incertain : défaut matériel connu (la molette bouge parfois vers le haut), pas une régression. |
+| S3-6 | Monter la globale de 0:50 à 1:10 (6e7b0c0), puis redescendre. | Rappel grisé sous 1:00 ; complet à 1:00 en montant, texte net ; sans complet en redescendant (INK-78). | OK : montée avec complet visible et noir lisible ; redescente grisée, sans complet. |
+
 ## Ce que les résultats changent
 
 | Si… | Alors… |

@@ -100,8 +100,8 @@ static void test_INK_61_released_after_repeats(void)
     read_input(t0, UP);
     TEST_ASSERT_EQUAL(1, read_input(t0 + CST_REPEAT_DELAY_MS, UP));
     TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
-    TEST_ASSERT_EQUAL(1, read_input(t0 + CST_REPEAT_DELAY_MS +
-                                        CST_REPEAT_PERIOD_MS, UP));
+    /* Plus de période fixe : une répétition à chaque lecture (INK-76). */
+    TEST_ASSERT_EQUAL(1, read_input(t0 + CST_REPEAT_DELAY_MS + 5, UP));
     TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
     TEST_ASSERT_EQUAL(1, release(t0 + 2000));
     TEST_ASSERT_EQUAL(EV_RELEASED, ev[0].type);
@@ -173,23 +173,40 @@ static void test_debounce(void)
     TEST_ASSERT_EQUAL(0, read_input(500, 0));
 }
 
-/* REG-03 (maintien) : répétition après un délai, rang croissant. */
+/*
+ * REG-03 (maintien) : après le délai, `input` signale une répétition à chaque
+ * lecture (repeat = 1) ; la file d'événements les filtre et les numérote
+ * (test_event_queue.c).
+ */
 static void test_REG_03_repeat_while_held(void)
 {
     int64_t t0 = CST_DEBOUNCE_MS;
     read_input(0, UP);
     read_input(t0, UP);
     TEST_ASSERT_EQUAL(0, read_input(t0 + CST_REPEAT_DELAY_MS - 1, UP));
-    TEST_ASSERT_EQUAL(1, read_input(t0 + CST_REPEAT_DELAY_MS, UP));
-    TEST_ASSERT_EQUAL_UINT32(1, ev[0].repeat);
-    int64_t t = t0 + CST_REPEAT_DELAY_MS + CST_REPEAT_PERIOD_MS;
-    TEST_ASSERT_EQUAL_INT64(t, input_next_wakeup(&s));
-    TEST_ASSERT_EQUAL(1, read_input(t, UP));
-    TEST_ASSERT_EQUAL_UINT32(2, ev[0].repeat);
+    TEST_ASSERT_EQUAL_INT64(t0 + CST_REPEAT_DELAY_MS, input_next_wakeup(&s));
+    for (int i = 0; i < 3; i++) {
+        TEST_ASSERT_EQUAL(1, read_input(t0 + CST_REPEAT_DELAY_MS + 5 * i, UP));
+        TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
+        TEST_ASSERT_TRUE(ev[0].repeat > 0);
+    }
     /* Le relâchement arrête la répétition. */
-    TEST_ASSERT_EQUAL(1, release(t + 10));
+    TEST_ASSERT_EQUAL(1, release(t0 + 1000));
+    TEST_ASSERT_EQUAL(EV_RELEASED, ev[0].type);
     TEST_ASSERT_EQUAL_INT64(INT64_MAX, input_next_wakeup(&s));
     TEST_ASSERT_FALSE(input_busy(&s));
+}
+
+/* INK-76 : le profil donne le délai de la première répétition. */
+static void test_INK_76_profile_sets_repeat_delay(void)
+{
+    adjust_profile_t p = *adjust_default_profile();
+    p.repeat_delay_ms = 300;
+    input_set_profile(&s, &p);
+    read_input(0, UP);
+    read_input(CST_DEBOUNCE_MS, UP);
+    TEST_ASSERT_EQUAL(0, read_input(CST_DEBOUNCE_MS + 299, UP));
+    TEST_ASSERT_EQUAL(1, read_input(CST_DEBOUNCE_MS + 300, UP));
 }
 
 /* Un nouvel appui repart du premier rang (pas d'accélération). */
@@ -260,6 +277,7 @@ int main(void)
     RUN_TEST(test_debounce);
     RUN_TEST(test_REG_03_repeat_while_held);
     RUN_TEST(test_REG_03_new_press_starts_over);
+    RUN_TEST(test_INK_76_profile_sets_repeat_delay);
     RUN_TEST(test_INK_68_wake_press_is_ignored_until_release);
     RUN_TEST(test_power_on_press_is_ignored);
     RUN_TEST(test_two_buttons);

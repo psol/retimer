@@ -3,7 +3,7 @@
 #include "adjust.h"
 #include "unity.h"
 
-void setUp(void) {}
+void setUp(void) { adjust_set_profile(NULL); }
 void tearDown(void) {}
 
 #define S(x) ((int64_t)(x) * SECOND_MS)
@@ -34,6 +34,36 @@ static void test_REG_04_step_from_table(void)
             adjust_total_step(CST_TOTAL_TIERS[i].threshold_ms, ADJUST_UP,
                               0));
     }
+}
+
+/* INK-76 : le profil par défaut reprend les tables de constantes. */
+static void test_INK_76_default_profile_is_the_constants(void)
+{
+    const adjust_profile_t *p = adjust_default_profile();
+    TEST_ASSERT_TRUE(p->tiers == CST_TOTAL_TIERS);
+    TEST_ASSERT_EQUAL_size_t(CST_TOTAL_TIER_COUNT, p->tier_count);
+    TEST_ASSERT_TRUE(p->acceleration == CST_ACCELERATION);
+    TEST_ASSERT_EQUAL_size_t(CST_ACCELERATION_COUNT, p->acceleration_count);
+    TEST_ASSERT_EQUAL_INT64(CST_REPEAT_DELAY_MS, p->repeat_delay_ms);
+    TEST_ASSERT_EQUAL_INT64(CST_HOLD_READ_MS, p->hold_read_ms);
+    TEST_ASSERT_TRUE(adjust_profile() == p || adjust_profile()->tiers == p->tiers);
+}
+
+/* INK-76 : un autre profil change les pas et l'accélération, puis on revient. */
+static void test_INK_76_profile_changes_steps(void)
+{
+    static const cst_tier_t tiers[] = {{0, 10 * SECOND_MS}};
+    static const cst_acceleration_t accel[] = {{0, 1}, {2, 3}};
+    adjust_profile_t p = *adjust_default_profile();
+    p.tiers = tiers;
+    p.tier_count = 1;
+    p.acceleration = accel;
+    p.acceleration_count = 2;
+    adjust_set_profile(&p);
+    TEST_ASSERT_EQUAL_INT64(S(10), adjust_total_step(M(30), ADJUST_UP, 0));
+    TEST_ASSERT_EQUAL_INT64(S(30), adjust_total_step(M(30), ADJUST_UP, 2));
+    adjust_set_profile(NULL);
+    TEST_ASSERT_EQUAL_INT64(M(1), adjust_total_step(M(30), ADJUST_UP, 0));
 }
 
 /* En descendant, on prend le pas du palier inférieur : 1:00 → 0:55. */
@@ -360,6 +390,8 @@ static void test_PLG_04_invariant_over_random_actions(void)
 int main(void)
 {
     UNITY_BEGIN();
+    RUN_TEST(test_INK_76_default_profile_is_the_constants);
+    RUN_TEST(test_INK_76_profile_changes_steps);
     RUN_TEST(test_REG_02_from_zero_step_of_5_s);
     RUN_TEST(test_REG_02_from_2_h_step_of_5_min);
     RUN_TEST(test_REG_04_step_from_table);

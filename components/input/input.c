@@ -45,6 +45,17 @@ void input_init(input_t *s)
         s->buttons[i].counted = false;
     }
     s->held = false;
+    s->profile = NULL;
+}
+
+static const adjust_profile_t *profile_of(const input_t *s)
+{
+    return s->profile != NULL ? s->profile : adjust_default_profile();
+}
+
+void input_set_profile(input_t *s, const adjust_profile_t *profile)
+{
+    s->profile = profile;
 }
 
 static size_t emit(input_type_t type, uint32_t repeat,
@@ -81,7 +92,8 @@ size_t input_process(input_t *s, int64_t now, uint32_t pressed,
                 b->counted = true;
                 n = emit(type_of((input_button_t)i), 0, out, n, max);
                 if (repeated((input_button_t)i)) {
-                    b->next_repeat_ms = now + CST_REPEAT_DELAY_MS;
+                    b->next_repeat_ms =
+                        now + profile_of(s)->repeat_delay_ms;
                 } else {
                     b->next_repeat_ms = INT64_MAX;
                 }
@@ -91,17 +103,13 @@ size_t input_process(input_t *s, int64_t now, uint32_t pressed,
             }
         }
 
-        /* Répétition au maintien (remplace REG-03, rotation continue). */
+        /*
+         * Répétition au maintien (REG-03) : après le délai, une répétition à
+         * chaque lecture. Le rythme est celui de l'écran (INK-76) : la file
+         * d'événements n'en garde qu'une en attente.
+         */
         if (b->stable && now >= b->next_repeat_ms) {
-            b->repeat++;
-            n = emit(type_of((input_button_t)i), b->repeat, out, n,
-                     max);
-            b->next_repeat_ms += CST_REPEAT_PERIOD_MS;
-            if (b->next_repeat_ms <= now) {
-                /* Réveil tardif : on ne rattrape pas les répétitions. */
-                b->next_repeat_ms =
-                    now + CST_REPEAT_PERIOD_MS;
-            }
+            n = emit(type_of((input_button_t)i), 1, out, n, max);
         }
     }
 

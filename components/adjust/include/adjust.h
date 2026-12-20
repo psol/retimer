@@ -10,7 +10,35 @@
 #define ADJUST_H
 
 #include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
+
+#include "constants.h"
+
+/*
+ * Profil de réglage : tout ce qui donne à la molette son toucher (pas,
+ * accélération, délai avant la répétition, temps de lecture d'une valeur,
+ * INK-76). Le profil par défaut reprend les tables de `constants` ; un autre
+ * profil se donne à `adjust_set_profile` (et à `input_set_profile` pour les
+ * deux délais) : les essais comparent ainsi plusieurs profils sans changer la
+ * logique.
+ */
+typedef struct {
+    const cst_tier_t *tiers;               /* pas selon la valeur (CST-03) */
+    size_t tier_count;
+    const cst_acceleration_t *acceleration; /* multiplicateur (CST-04) */
+    size_t acceleration_count;
+    int64_t repeat_delay_ms; /* appui bref ou long : délai de la 1re répétition */
+    int64_t hold_read_ms;    /* temps de lecture d'une valeur (INK-76) */
+} adjust_profile_t;
+
+/* Profil par défaut : CST_TOTAL_TIERS, CST_ACCELERATION, CST_REPEAT_DELAY_MS,
+ * CST_HOLD_READ_MS. */
+const adjust_profile_t *adjust_default_profile(void);
+
+/* Profil en vigueur ; NULL rétablit le profil par défaut. */
+void adjust_set_profile(const adjust_profile_t *profile);
+const adjust_profile_t *adjust_profile(void);
 
 typedef enum {
     ADJUST_DOWN = -1,

@@ -117,9 +117,19 @@ typedef struct {
 extern const cst_acceleration_t CST_ACCELERATION[];
 extern const size_t CST_ACCELERATION_COUNT;
 
-/* Répétition au maintien de la molette : premier délai, puis période. */
+/*
+ * Répétition au maintien de la molette (INK-76, docs/coreink.md, section 2) :
+ * - CST_REPEAT_DELAY_MS : délai de la première répétition (distingue l'appui
+ *   bref de l'appui long) ;
+ * - CST_HOLD_READ_MS : temps de lecture d'une valeur, laissé après la fin de
+ *   la mise à jour de l'écran avant la valeur suivante (200 ms pour
+ *   commencer, à régler en essai, EINK.md section 11).
+ * Il n'y a plus de période de répétition fixe : `input` signale la
+ * répétition à chaque lecture, la file d'événements (event_queue.h) n'en garde
+ * qu'une en attente, et le rythme est celui de l'écran.
+ */
 #define CST_REPEAT_DELAY_MS 500
-#define CST_REPEAT_PERIOD_MS 150
+#define CST_HOLD_READ_MS 200
 
 /* Anti-rebond des boutons. */
 #define CST_DEBOUNCE_MS 20

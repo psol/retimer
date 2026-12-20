@@ -15,6 +15,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "adjust.h"
+
 typedef enum {
     BUTTON_UP = 0,   /* molette haut */
     BUTTON_PUSH,     /* appui sur la molette */
@@ -37,7 +39,11 @@ typedef enum {
 
 typedef struct {
     input_type_t type;
-    /* 0 au premier cran d'un appui, puis 1, 2… pendant le maintien (REG-03). */
+    /*
+     * 0 au premier cran d'un appui ; pendant le maintien, `input` signale une
+     * répétition à chaque lecture (repeat = 1) et c'est la file d'événements
+     * (event_queue.h) qui les filtre et les numérote 1, 2… (REG-03).
+     */
     uint32_t repeat;
 } input_event_t;
 
@@ -58,9 +64,16 @@ typedef struct {
     input_button_state_t buttons[BUTTON_COUNT];
     /* Un bouton compté était enfoncé au dernier appel (pour EV_RELEASED). */
     bool held;
+    const adjust_profile_t *profile; /* NULL : profil par défaut */
 } input_t;
 
 void input_init(input_t *s);
+
+/*
+ * Profil de répétition (délai de la première répétition, INK-76) ; NULL :
+ * profil par défaut. Appeler après input_init.
+ */
+void input_set_profile(input_t *s, const adjust_profile_t *profile);
 
 /*
  * Traite l'état des boutons (masque INPUT_MASK des boutons enfoncés) à
@@ -84,7 +97,10 @@ void input_ignore_until_release(input_t *s, input_button_t button);
 /* Vrai tant qu'un bouton est enfoncé ou qu'un changement est en attente. */
 bool input_busy(const input_t *s);
 
-/* Instant de la prochaine répétition, ou INT64_MAX. */
+/*
+ * Instant de la première répétition d'un bouton tenu (dès lors, une
+ * répétition est signalée à chaque lecture), ou INT64_MAX.
+ */
 int64_t input_next_wakeup(const input_t *s);
 
 #endif /* INPUT_H */

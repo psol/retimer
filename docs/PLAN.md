@@ -52,7 +52,7 @@ une vérification ancienne n'est reprise que si l'étape touche le code
 qu'elle couvrait et qu'un test sur l'hôte ne suffit pas, et on le dit dans
 la pull request.
 
-- [ ] **1. Retirer le code mort des alertes** (`kitchen_timer`, `constants`,
+- [x] **1. Retirer le code mort des alertes** (`kitchen_timer`, `constants`,
   `signals`, `main`, tests). Les alertes sont fixes (CST-06, sans
   clignotement) et la LED est désactivée (INK-40), mais le code qui les
   ferait clignoter ou briller reste, désactivé par les constantes :
@@ -66,7 +66,7 @@ la pull request.
   continue d'éteindre la LED au démarrage.
   - Carte : une séance courte (rappel, fin) sans différence visible.
 
-- [ ] **2. R sans effet dans la dernière minute** (`adjust`,
+- [x] **2. R sans effet dans la dernière minute** (`adjust`,
   `kitchen_timer`, `render`, `tools/coverage.py`). Implémenter REG-07 et
   INK-75, déjà écrits (SPEC.md, EINK.md sections 9 et 14) : quand aucun
   intervalle de rappel n'est inférieur à la globale (1 min ou moins), R
@@ -81,7 +81,7 @@ la pull request.
   `INK_NOT_YET`.
   - Carte : groupée avec la soirée de l'étape 5 (la trame se lit-elle ?).
 
-- [ ] **3. Molette tenue : chaque valeur est vue** (`input`, `adjust`,
+- [x] **3. Molette tenue : chaque valeur est vue** (`input`, `adjust`,
   `constants`, `main`, `tools/coverage.py`). Implémenter INK-76 selon
   l'algorithme de `docs/coreink.md`, section 2, « Molette tenue et mises
   à jour de l'écran » : la molette tenue n'est pas interprétée pendant une
@@ -94,7 +94,15 @@ la pull request.
   actuelle restant le profil par défaut : pas d'autre changement de
   comportement. Tests sur l'hôte avec un écran simulé occupé. INK-76 sort
   de `INK_NOT_YET`.
-  - Carte : groupée avec la soirée de l'étape 5.
+  - Réalisation (20 décembre 2026, avec Benoît) : `input` signale une
+    répétition à chaque lecture ; la file `event_queue` (composant `input`)
+    n'en garde qu'une en attente, les numérote et ne les livre que
+    `CST_HOLD_READ_MS` après la fin du dernier dessin (`docs/coreink.md`,
+    section 2). L'événement garde son champ `repeat` : l'accélération par défaut
+    (CST-04) et le profil D de l'étape 4 en ont besoin. Voir l'étape 6.
+  - Carte : groupée avec la soirée de l'étape 5 (rythme de la molette tenue
+    sur la carte, valeur au relâchement égale à la valeur affichée, temps de
+    lecture).
 
 - [ ] **4. Firmware d'essai à profils** (`adjust`, `constants`, `main`,
   `controller`, `render`, CI). Option de compilation
@@ -135,7 +143,9 @@ la pull request.
   11 min, 14 min, 25 min, 35 min, 45 min, 1 h 11, 2 h 30, et une
   modification en décompte de 18:-- à 25 min), puis une note de 1 à 5. On
   y règle aussi le temps de lecture d'INK-76 et on vérifie le rappel grisé
-  de l'étape 2. Livrable : rapport d'essai (corrections comptées dans le
+  de l'étape 2, ainsi que le mécanisme de l'étape 3 : la molette tenue
+  suit le rythme de l'écran sans sauter de valeur, relâcher sur une valeur lue
+  la garde, un appui bref pendant un dessin n'est pas perdu. Livrable : rapport d'essai (corrections comptées dans le
   journal), profil choisi.
   - Critère de sortie : un profil et un temps de lecture choisis par
     Benoît, rappel grisé lisible.
@@ -153,6 +163,16 @@ la pull request.
   prend les nouvelles valeurs. EINK.md, section 11 : valeurs retenues
   (pas, jalons ou multiplicateur, temps de lecture). L'option d'essai
   reste ou part (décision de Benoît).
+  - Simplification possible du mécanisme de l'étape 3 : si les **jalons**
+    l'emportent, la durée du maintien ne sert plus à rien (le pas ne dépend
+    que de la valeur et du sens). L'événement abstrait de la saisie peut alors
+    se réduire à « appui court » et « appui long » : on supprime le champ
+    `repeat` d'`input_event_t` et sa numérotation par la file, le
+    paramètre `repeat` de `adjust_total` (et la table CST-04, avec REG-03,
+    déjà retirés ci-dessus), et le ×1/×2/×6. Si le **multiplicateur** l'emporte,
+    `repeat` reste, tel que la file le numérote (valeurs appliquées).
+    Décidé en principe avec Benoît le 20 décembre 2026, pour ne pas rouvrir
+    la discussion.
   - Carte : rien de nouveau si le profil est celui de la soirée.
 
 - [ ] **7. Essais d'utilisation, tour suivant.** Quelques jours en cuisine
