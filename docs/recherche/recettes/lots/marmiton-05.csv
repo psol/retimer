@@ -1,0 +1,53 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-05-01;marmiton;fr;https://www.marmiton.org/recettes/recette_couscous-royal-facile_36782.aspx;Couscous royal;viande;1;blanchir;autre;sans_duree;;;;;
+marmiton-05-01;marmiton;fr;https://www.marmiton.org/recettes/recette_couscous-royal-facile_36782.aspx;Couscous royal;viande;1;rôtir;autre;sans_duree;;;;;
+marmiton-05-01;marmiton;fr;https://www.marmiton.org/recettes/recette_couscous-royal-facile_36782.aspx;Couscous royal;viande;2;cuire;autre;cuisson;1800;1800;;;
+marmiton-05-01;marmiton;fr;https://www.marmiton.org/recettes/recette_couscous-royal-facile_36782.aspx;Couscous royal;viande;3;cuire;autre;cuisson;1800;1800;;;
+marmiton-05-01;marmiton;fr;https://www.marmiton.org/recettes/recette_couscous-royal-facile_36782.aspx;Couscous royal;viande;4;cuire;autre;cuisson;1200;1200;;;
+marmiton-05-01;marmiton;fr;https://www.marmiton.org/recettes/recette_couscous-royal-facile_36782.aspx;Couscous royal;viande;5;cuire;vapeur;cuisson;1200;1200;;;
+marmiton-05-02;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-de-legumes-d-automne_64369.aspx;Soupe de légumes d'automne;soupe;1;revenir;cocotte;sans_duree;;;;;
+marmiton-05-02;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-de-legumes-d-automne_64369.aspx;Soupe de légumes d'automne;soupe;5;cuire;cocotte;cuisson;900;900;;;
+marmiton-05-03;marmiton;fr;https://www.marmiton.org/recettes/recette_salade-composee-et-son-aop-reblochon-pane_536790.aspx;Salade composée Reblochon pané;autre;2;congeler;congelateur;attente;600;600;;;
+marmiton-05-03;marmiton;fr;https://www.marmiton.org/recettes/recette_salade-composee-et-son-aop-reblochon-pane_536790.aspx;Salade composée Reblochon pané;autre;3;frire;;sans_duree;;;;;
+marmiton-05-04;marmiton;fr;https://www.marmiton.org/recettes/recette_tartare-de-crevettes-et-tomates_42694.aspx;Tartare de crevettes et tomates;poisson;8;réfrigérer;refrigerateur;attente;10800;10800;;;
+marmiton-05-05;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-dauphinois-revisite-au-airfryer_537278.aspx;Gratin dauphinois Airfryer;feculents;6;cuire;autre;cuisson;1800;1800;;;
+marmiton-05-06;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-chou-fleur-recette-italienne_32668.aspx;Pâtes au chou-fleur;feculents;1;cuire;;sans_duree;;;;;
+marmiton-05-06;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-chou-fleur-recette-italienne_32668.aspx;Pâtes au chou-fleur;feculents;2;revenir;;sans_duree;;;;;
+marmiton-05-06;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-chou-fleur-recette-italienne_32668.aspx;Pâtes au chou-fleur;feculents;3;cuire;;sans_duree;;;;;
+marmiton-05-06;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-chou-fleur-recette-italienne_32668.aspx;Pâtes au chou-fleur;feculents;4;revenir;;cuisson;;;;;quelques minutes
+marmiton-05-06;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-chou-fleur-recette-italienne_32668.aspx;Pâtes au chou-fleur;feculents;5;dorer;poele;sans_duree;;;;;
+marmiton-05-07;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-de-poire-au-pain-d-epices_38941.aspx;Soupe de poire au pain d'épices;dessert;1;cuire;;cuisson;600;600;;;
+marmiton-05-07;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-de-poire-au-pain-d-epices_38941.aspx;Soupe de poire au pain d'épices;dessert;3;réfrigérer;refrigerateur;attente;7200;7200;;;
+marmiton-05-07;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-de-poire-au-pain-d-epices_38941.aspx;Soupe de poire au pain d'épices;dessert;4;revenir;poele;sans_duree;;;;;
+marmiton-05-08;marmiton;fr;https://www.marmiton.org/recettes/recette_pain_52090.aspx;Pain de Ben;pain;1;reposer;;attente;900;900;;;au moins
+marmiton-05-08;marmiton;fr;https://www.marmiton.org/recettes/recette_pain_52090.aspx;Pain de Ben;pain;5;reposer;;attente;5400;14400;;;
+marmiton-05-08;marmiton;fr;https://www.marmiton.org/recettes/recette_pain_52090.aspx;Pain de Ben;pain;7;reposer;;attente;2700;7200;;;
+marmiton-05-08;marmiton;fr;https://www.marmiton.org/recettes/recette_pain_52090.aspx;Pain de Ben;pain;9;cuire;four;cuisson;2100;2100;;;environ
+marmiton-05-09;marmiton;fr;https://www.marmiton.org/recettes/recette_salade-crevettes-ananas-coriandre_55131.aspx;Salade crevettes ananas coriandre;poisson;4;chauffer;micro-ondes;cuisson;15;15;;;
+marmiton-05-09;marmiton;fr;https://www.marmiton.org/recettes/recette_salade-crevettes-ananas-coriandre_55131.aspx;Salade crevettes ananas coriandre;poisson;7;reposer;refrigerateur;attente;3600;3600;;;
+marmiton-05-10;marmiton;fr;https://www.marmiton.org/recettes/recette_feuilletes-au-saumon-fume_30394.aspx;Feuilletés au saumon fumé;poisson;3;cuire;four;cuisson;900;900;;;environ
+marmiton-05-11;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-a-la-sicilienne_35013.aspx;Pâtes à la sicilienne;feculents;2;sauter;poele;sans_duree;;;;;
+marmiton-05-11;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-a-la-sicilienne_35013.aspx;Pâtes à la sicilienne;feculents;4;réduire;;cuisson;600;600;;;
+marmiton-05-12;marmiton;fr;https://www.marmiton.org/recettes/recette_les-gaufres-de-ma-maman_55738.aspx;Gaufres de ma maman;dessert;;;;sans_duree;;;;;aucune duree
+marmiton-05-13;marmiton;fr;https://www.marmiton.org/recettes/recette_cookies-au-chocolat-au-lait-et-noisettes_537830.aspx;Cookies chocolat au lait et noisettes;patisserie;2;bouillir;;sans_duree;;;;;
+marmiton-05-13;marmiton;fr;https://www.marmiton.org/recettes/recette_cookies-au-chocolat-au-lait-et-noisettes_537830.aspx;Cookies chocolat au lait et noisettes;patisserie;2;congeler;congelateur;attente;7200;7200;;;
+marmiton-05-13;marmiton;fr;https://www.marmiton.org/recettes/recette_cookies-au-chocolat-au-lait-et-noisettes_537830.aspx;Cookies chocolat au lait et noisettes;patisserie;3;chauffer;;sans_duree;;;;;
+marmiton-05-13;marmiton;fr;https://www.marmiton.org/recettes/recette_cookies-au-chocolat-au-lait-et-noisettes_537830.aspx;Cookies chocolat au lait et noisettes;patisserie;3;mariner;;attente;3600;3600;;;
+marmiton-05-13;marmiton;fr;https://www.marmiton.org/recettes/recette_cookies-au-chocolat-au-lait-et-noisettes_537830.aspx;Cookies chocolat au lait et noisettes;patisserie;4;réfrigérer;refrigerateur;attente;3600;3600;;;
+marmiton-05-13;marmiton;fr;https://www.marmiton.org/recettes/recette_cookies-au-chocolat-au-lait-et-noisettes_537830.aspx;Cookies chocolat au lait et noisettes;patisserie;5;cuire;four;cuisson;240;240;;;
+marmiton-05-13;marmiton;fr;https://www.marmiton.org/recettes/recette_cookies-au-chocolat-au-lait-et-noisettes_537830.aspx;Cookies chocolat au lait et noisettes;patisserie;6;congeler;congelateur;attente;7200;7200;;;
+marmiton-05-13;marmiton;fr;https://www.marmiton.org/recettes/recette_cookies-au-chocolat-au-lait-et-noisettes_537830.aspx;Cookies chocolat au lait et noisettes;patisserie;6;cuire;four;cuisson;420;420;;;
+marmiton-05-14;marmiton;fr;https://www.marmiton.org/recettes/recette_poulet-a-la-biere-cerise_65932.aspx;Poulet à la bière cerise;volaille;2;revenir;poele;sans_duree;;;;;
+marmiton-05-14;marmiton;fr;https://www.marmiton.org/recettes/recette_poulet-a-la-biere-cerise_65932.aspx;Poulet à la bière cerise;volaille;7;cuire;four;cuisson;1800;1800;;;
+marmiton-05-15;marmiton;fr;https://www.marmiton.org/recettes/recette_oeufs-durs-a-la-jean-baptiste_27404.aspx;Oeufs durs à la Jean-Baptiste;oeufs;1;bouillir;;sans_duree;;;;;
+marmiton-05-16;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-aux-truffes-vge_537870.aspx;Soupe aux truffes VGE;soupe;2;chauffer;casserole;sans_duree;;;;;
+marmiton-05-16;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-aux-truffes-vge_537870.aspx;Soupe aux truffes VGE;soupe;2;cuire;casserole;cuisson;360;360;;;
+marmiton-05-16;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-aux-truffes-vge_537870.aspx;Soupe aux truffes VGE;soupe;6;cuire;four;cuisson;1200;1200;;;
+marmiton-05-17;marmiton;fr;https://www.marmiton.org/recettes/recette_gaufre-salee-mousse-d-epinard-jambon-de-parme-aop_532286.aspx;Gaufre salée épinards jambon de Parme;autre;2;cuire;autre;sans_duree;;;;;
+marmiton-05-18;marmiton;fr;https://www.marmiton.org/recettes/recette_frites-de-polenta-dorees-au-airfryer_538058.aspx;Frites de polenta Airfryer;feculents;1;chauffer;;sans_duree;;;;;
+marmiton-05-18;marmiton;fr;https://www.marmiton.org/recettes/recette_frites-de-polenta-dorees-au-airfryer_538058.aspx;Frites de polenta Airfryer;feculents;1;cuire;;cuisson;300;300;;;environ
+marmiton-05-18;marmiton;fr;https://www.marmiton.org/recettes/recette_frites-de-polenta-dorees-au-airfryer_538058.aspx;Frites de polenta Airfryer;feculents;2;réfrigérer;refrigerateur;attente;3600;3600;;;
+marmiton-05-18;marmiton;fr;https://www.marmiton.org/recettes/recette_frites-de-polenta-dorees-au-airfryer_538058.aspx;Frites de polenta Airfryer;feculents;4;cuire;autre;cuisson;1200;1200;;600;mi-cuisson
+marmiton-05-19;marmiton;fr;https://www.marmiton.org/recettes/recette_truffade-auvergne-cantal-15_27342.aspx;Truffade;feculents;2;revenir;cocotte;cuisson;1200;1200;;;environ
+marmiton-05-19;marmiton;fr;https://www.marmiton.org/recettes/recette_truffade-auvergne-cantal-15_27342.aspx;Truffade;feculents;6;fondre;cocotte;sans_duree;;;;;
+marmiton-05-20;marmiton;fr;https://www.marmiton.org/recettes/recette_buddha-bowl-carotte-melon-quinoa_533358.aspx;Buddha bowl carotte melon quinoa;legumes;1;cuire;;cuisson;600;600;;;

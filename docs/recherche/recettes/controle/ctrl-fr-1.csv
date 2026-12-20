@@ -1,0 +1,70 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+ricardo-04-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10746-brownies-et-riz-croquant-au-caramel-sale;Brownies riz croquant caramel salé;patisserie;4;cuire;four;cuisson;1200;1500;;;
+ricardo-04-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10746-brownies-et-riz-croquant-au-caramel-sale;Brownies riz croquant caramel salé;patisserie;4;refroidir;;attente;3600;3600;;;environ
+ricardo-04-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10746-brownies-et-riz-croquant-au-caramel-sale;Brownies riz croquant caramel salé;patisserie;5;cuire;four;cuisson;1200;1500;;600;mi-cuisson
+ricardo-04-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10746-brownies-et-riz-croquant-au-caramel-sale;Brownies riz croquant caramel salé;patisserie;6;cuire;casserole;sans_duree;;;;;
+ricardo-04-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10746-brownies-et-riz-croquant-au-caramel-sale;Brownies riz croquant caramel salé;patisserie;7;cuire;casserole;sans_duree;;;;;
+ricardo-04-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10746-brownies-et-riz-croquant-au-caramel-sale;Brownies riz croquant caramel salé;patisserie;8;refroidir;;attente;3600;3600;;;environ
+cuisineaz-12-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/coingbrioche-94213.aspx;Coing/brioche;dessert;11;secher;four;sans_duree;;;;;
+cuisineaz-12-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/coingbrioche-94213.aspx;Coing/brioche;dessert;16;cuire;poele;sans_duree;;;x2 par cote;;
+cuisineaz-12-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/coingbrioche-94213.aspx;Coing/brioche;dessert;21;cuire;casserole;sans_duree;;;;;
+cuisineaz-12-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/coingbrioche-94213.aspx;Coing/brioche;dessert;22;cuire;poele;sans_duree;;;;;
+cuisineaz-12-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/coingbrioche-94213.aspx;Coing/brioche;dessert;23;sauter;poele;sans_duree;;;;;
+jdf-07-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356707-brioche-moelleuse-a-lacreme-fraiche;Brioche moelleuse à la crème fraîche;patisserie;1;melanger;;preparation;60;60;;;
+jdf-07-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356707-brioche-moelleuse-a-lacreme-fraiche;Brioche moelleuse à la crème fraîche;patisserie;2;chauffer;micro-ondes;cuisson;15;15;;;
+jdf-07-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356707-brioche-moelleuse-a-lacreme-fraiche;Brioche moelleuse à la crème fraîche;patisserie;2;melanger;;preparation;600;600;;;
+jdf-07-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356707-brioche-moelleuse-a-lacreme-fraiche;Brioche moelleuse à la crème fraîche;patisserie;4;lever;;attente;3600;3600;;;
+jdf-07-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356707-brioche-moelleuse-a-lacreme-fraiche;Brioche moelleuse à la crème fraîche;patisserie;5;petrir;;preparation;60;60;;;environ
+jdf-07-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356707-brioche-moelleuse-a-lacreme-fraiche;Brioche moelleuse à la crème fraîche;patisserie;6;cuire;four;cuisson;600;600;;;
+jdf-07-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356707-brioche-moelleuse-a-lacreme-fraiche;Brioche moelleuse à la crème fraîche;patisserie;6;cuire;four;sans_duree;;;;;
+ricardo-11-15;ricardo;fr;https://www.ricardocuisine.com/recettes/11303-salsa-verde-aux-tomatilles-pour-enchiladas-de-rosina;Salsa verde aux tomatilles;sauce;1;cuire;casserole;cuisson;300;300;;;
+ricardo-11-15;ricardo;fr;https://www.ricardocuisine.com/recettes/11303-salsa-verde-aux-tomatilles-pour-enchiladas-de-rosina;Salsa verde aux tomatilles;sauce;1;mijoter;casserole;cuisson;600;600;;;
+ricardo-11-15;ricardo;fr;https://www.ricardocuisine.com/recettes/11303-salsa-verde-aux-tomatilles-pour-enchiladas-de-rosina;Salsa verde aux tomatilles;sauce;3;mijoter;casserole;cuisson;600;600;;;
+ricardo-07-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11028-macarons-a-la-noix-de-coco-et-au-citron;Macarons noix de coco et citron;patisserie;5;cuire;four;cuisson;1080;1200;;;
+ricardo-07-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11028-macarons-a-la-noix-de-coco-et-au-citron;Macarons noix de coco et citron;patisserie;5;refroidir;;attente;1800;1800;;;environ
+marmiton-10-06;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-pommes-marrons-miel_55246.aspx;Tarte pommes-marrons-miel;patisserie;2;dorer;poele;sans_duree;;;;;
+marmiton-10-06;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-pommes-marrons-miel_55246.aspx;Tarte pommes-marrons-miel;patisserie;8;cuire;four;cuisson;1800;1800;;;environ
+750g-03-20;750g;fr;https://www.750g.com/tarte-au-chocolat-ganache-au-chocolat-r203907.htm;Tarte au chocolat;patisserie;1;reposer;refrigerateur;attente;2700;2700;;;
+750g-03-20;750g;fr;https://www.750g.com/tarte-au-chocolat-ganache-au-chocolat-r203907.htm;Tarte au chocolat;patisserie;2;cuire;four;cuisson;1200;1200;;;
+750g-03-20;750g;fr;https://www.750g.com/tarte-au-chocolat-ganache-au-chocolat-r203907.htm;Tarte au chocolat;patisserie;2;cuire;four;cuisson;300;300;;;si besoin
+750g-03-20;750g;fr;https://www.750g.com/tarte-au-chocolat-ganache-au-chocolat-r203907.htm;Tarte au chocolat;patisserie;3;fondre;casserole;sans_duree;;;;;
+750g-03-20;750g;fr;https://www.750g.com/tarte-au-chocolat-ganache-au-chocolat-r203907.htm;Tarte au chocolat;patisserie;3;chauffer;casserole;sans_duree;;;;;
+marmiton-03-14;marmiton;fr;https://www.marmiton.org/recettes/recette_asperges-blanches-et-vertes-roties-par-laurent-mariotte_533342.aspx;Asperges blanches et vertes rôties;legumes;3;rotir;four;cuisson;900;900;;;
+marmiton-03-14;marmiton;fr;https://www.marmiton.org/recettes/recette_asperges-blanches-et-vertes-roties-par-laurent-mariotte_533342.aspx;Asperges blanches et vertes rôties;legumes;4;cuire;casserole;cuisson;360;360;;;
+cuisineaz-11-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartelettes-au-gorgonzola-jambon-fume-et-pamplemousse-55543.aspx;Tartelettes gorgonzola jambon pamplemousse;autre;1;cuire;casserole;cuisson;2100;2100;;;
+cuisineaz-11-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartelettes-au-gorgonzola-jambon-fume-et-pamplemousse-55543.aspx;Tartelettes gorgonzola jambon pamplemousse;autre;3;cuire;four;cuisson;480;480;;;
+cuisineaz-11-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartelettes-au-gorgonzola-jambon-fume-et-pamplemousse-55543.aspx;Tartelettes gorgonzola jambon pamplemousse;autre;3;cuire;four;cuisson;480;480;;;
+ricardo-07-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10611-caramel-aux-epices;Caramel aux épices;sauce;1;bouillir;casserole;sans_duree;;;;;
+ricardo-07-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10611-caramel-aux-epices;Caramel aux épices;sauce;1;infuser;;attente;300;300;;;
+ricardo-07-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10611-caramel-aux-epices;Caramel aux épices;sauce;3;cuire;casserole;sans_duree;;;;;
+ricardo-07-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10611-caramel-aux-epices;Caramel aux épices;sauce;4;cuire;casserole;sans_duree;;;;;
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paëlla;autre;1;colorer;poele;sans_duree;;;;;
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paëlla;autre;1;colorer;poele;sans_duree;;;;;
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paëlla;autre;1;revenir;poele;cuisson;120;180;;;
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paëlla;autre;1;revenir;poele;sans_duree;;;;;
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paëlla;autre;2;revenir;poele;cuisson;120;180;;;
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paëlla;autre;2;reduire;poele;sans_duree;;;;;
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paëlla;autre;2;cuire;poele;cuisson;600;600;;;
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paëlla;autre;3;cuire;poele;cuisson;300;300;;;
+cuisineaz-02-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/croque-oeuf-sur-le-plat-et-fromage-11924.aspx;Croque oeuf sur le plat et fromage;oeufs;1;fondre;poele;sans_duree;;;;;
+cuisineaz-02-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/croque-oeuf-sur-le-plat-et-fromage-11924.aspx;Croque oeuf sur le plat et fromage;oeufs;2;cuire;poele;cuisson;300;300;;;environ
+cuisineaz-02-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/croque-oeuf-sur-le-plat-et-fromage-11924.aspx;Croque oeuf sur le plat et fromage;oeufs;8;cuire;autre;cuisson;;;;;quelques minutes
+750g-12-12;750g;fr;https://www.750g.com/canard-aux-navets-r42139.htm;Canard aux navets;volaille;1;blanchir;casserole;cuisson;120;180;x2 separement;;
+750g-12-12;750g;fr;https://www.750g.com/canard-aux-navets-r42139.htm;Canard aux navets;volaille;2;dorer;cocotte;sans_duree;;;;;
+750g-12-12;750g;fr;https://www.750g.com/canard-aux-navets-r42139.htm;Canard aux navets;volaille;2;cuire;cocotte;cuisson;2400;2400;;;
+750g-12-12;750g;fr;https://www.750g.com/canard-aux-navets-r42139.htm;Canard aux navets;volaille;3;cuire;cocotte;cuisson;1800;1800;;;
+750g-12-12;750g;fr;https://www.750g.com/canard-aux-navets-r42139.htm;Canard aux navets;volaille;3;reduire;casserole;sans_duree;;;;;
+jdf-09-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128264-clementine-curd;Clémentine curd;dessert;2;chauffer;casserole;cuisson;;;;;quelques minutes
+marmiton-04-01;marmiton;fr;https://www.marmiton.org/recettes/recette_gateau-d-aubergines-a-la-semoule_61243.aspx;Gâteau d'aubergines à la semoule;legumes;7;cuire;four;cuisson;3600;3600;;;
+marmiton-04-01;marmiton;fr;https://www.marmiton.org/recettes/recette_gateau-d-aubergines-a-la-semoule_61243.aspx;Gâteau d'aubergines à la semoule;legumes;8;cuire;four;cuisson;3600;3600;;;
+cuisineaz-11-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/terrine-de-saumon-a-preparer-a-l-avance-121604.aspx;Terrine de saumon;poisson;4;cuire;four;cuisson;2400;2700;;;environ
+cuisineaz-11-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/terrine-de-saumon-a-preparer-a-l-avance-121604.aspx;Terrine de saumon;poisson;5;refrigerer;refrigerateur;attente;21600;21600;;;au moins
+jdf-09-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/317235-brioche-a-l-orange;Brioche à l'orange;patisserie;1;chauffer;;sans_duree;;;;;
+jdf-09-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/317235-brioche-a-l-orange;Brioche à l'orange;patisserie;2;lever;;attente;7200;7200;;;
+jdf-09-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/317235-brioche-a-l-orange;Brioche à l'orange;patisserie;3;lever;;attente;3600;3600;;;
+jdf-09-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/317235-brioche-a-l-orange;Brioche à l'orange;patisserie;5;cuire;four;cuisson;1800;1800;;;environ
+marmiton-11-14;marmiton;fr;https://www.marmiton.org/recettes/recette_brioche-merveilleuse_56181.aspx;Brioche Merveilleuse;patisserie;2;cuire;autre;cuisson;10800;10800;;;
+750g-11-09;750g;fr;https://www.750g.com/pates-au-saumon-fume-r8267.htm;Pâtes au saumon fumé;feculents;1;cuire;poele;cuisson;;;;;quelques minutes
+750g-11-09;750g;fr;https://www.750g.com/pates-au-saumon-fume-r8267.htm;Pâtes au saumon fumé;feculents;1;reduire;poele;sans_duree;;;;;
+750g-11-09;750g;fr;https://www.750g.com/pates-au-saumon-fume-r8267.htm;Pâtes au saumon fumé;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-11-09;750g;fr;https://www.750g.com/pates-au-saumon-fume-r8267.htm;Pâtes au saumon fumé;feculents;2;cuire;poele;cuisson;;;;;quelques minutes

@@ -1,0 +1,65 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-14-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/rougets-rotis-au-cumin-et-lentilles-corail-37165.aspx;Rougets rôtis aux lentilles corail;poisson;1;revenir;;sans_duree;;;;;
+cuisineaz-14-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/rougets-rotis-au-cumin-et-lentilles-corail-37165.aspx;Rougets rôtis aux lentilles corail;poisson;3;cuire;casserole;cuisson;240;300;;;
+cuisineaz-14-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/rougets-rotis-au-cumin-et-lentilles-corail-37165.aspx;Rougets rôtis aux lentilles corail;poisson;5;poêler;poele;sans_duree;;;;;
+cuisineaz-14-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/sauce-aux-cocombres-37656.aspx;Sauce aux concombres;sauce;1;dégorger;;attente;900;900;;;
+cuisineaz-14-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/pate-chinois-au-chou-fleur-63648.aspx;Pâté chinois au chou-fleur;viande;2;bouillir;casserole;cuisson;600;900;;;
+cuisineaz-14-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/pate-chinois-au-chou-fleur-63648.aspx;Pâté chinois au chou-fleur;viande;3;saisir;poele;cuisson;240;300;;;environ
+cuisineaz-14-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/pate-chinois-au-chou-fleur-63648.aspx;Pâté chinois au chou-fleur;viande;5;cuire;poele;cuisson;120;120;;;
+cuisineaz-14-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/pate-chinois-au-chou-fleur-63648.aspx;Pâté chinois au chou-fleur;viande;5;cuire;poele;cuisson;240;300;;;environ
+cuisineaz-14-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/pate-chinois-au-chou-fleur-63648.aspx;Pâté chinois au chou-fleur;viande;6;chauffer;micro-ondes;cuisson;;;;;quelques minutes
+cuisineaz-14-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/pate-chinois-au-chou-fleur-63648.aspx;Pâté chinois au chou-fleur;viande;7;cuire;four;cuisson;1800;1800;;;environ
+cuisineaz-14-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/petit-gateau-de-noel-a-l-airfryer-118261.aspx;Petit gâteau de Noël airfryer;dessert;5;cuire;autre;cuisson;900;900;;;
+cuisineaz-14-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/moelleux-chocolat-et-aubergines-fait-maison-67891.aspx;Moelleux chocolat et aubergines;dessert;2;fondre;micro-ondes;sans_duree;;;;;
+cuisineaz-14-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/moelleux-chocolat-et-aubergines-fait-maison-67891.aspx;Moelleux chocolat et aubergines;dessert;5;revenir;poele;sans_duree;;;;;
+cuisineaz-14-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/moelleux-chocolat-et-aubergines-fait-maison-67891.aspx;Moelleux chocolat et aubergines;dessert;6;caraméliser;poele;cuisson;300;300;;;environ
+cuisineaz-14-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/moelleux-chocolat-et-aubergines-fait-maison-67891.aspx;Moelleux chocolat et aubergines;dessert;14;cuire;four;cuisson;2100;2100;;;
+cuisineaz-14-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/faux-steak-de-pasteque-grillee-123813.aspx;Faux-steak de pastèque grillée;autre;5;cuire;barbecue;cuisson;180;180;;;environ
+cuisineaz-14-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/faux-steak-de-pasteque-grillee-123813.aspx;Faux-steak de pastèque grillée;autre;5;cuire;barbecue;cuisson;180;180;;;
+cuisineaz-14-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/marmite-sarthoise-au-poulet-lapin-et-4-legumes-66591.aspx;Marmite sarthoise;viande;3;cuire;vapeur;cuisson;600;600;;;
+cuisineaz-14-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/marmite-sarthoise-au-poulet-lapin-et-4-legumes-66591.aspx;Marmite sarthoise;viande;5;sauter;;sans_duree;;;;;
+cuisineaz-14-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/marmite-sarthoise-au-poulet-lapin-et-4-legumes-66591.aspx;Marmite sarthoise;viande;7;réduire;;sans_duree;;;;;
+cuisineaz-14-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/marmite-sarthoise-au-poulet-lapin-et-4-legumes-66591.aspx;Marmite sarthoise;viande;7;bouillir;;cuisson;60;60;;;
+cuisineaz-14-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/marmite-sarthoise-au-poulet-lapin-et-4-legumes-66591.aspx;Marmite sarthoise;viande;9;bouillir;;cuisson;;;;;quelques instants
+cuisineaz-14-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/marmite-sarthoise-au-poulet-lapin-et-4-legumes-66591.aspx;Marmite sarthoise;viande;10;cuire;;cuisson;600;600;;;
+cuisineaz-14-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/mini-muffins-de-pommes-de-terre-et-carottes-68997.aspx;Mini-muffins pommes de terre et carottes;autre;3;fondre;poele;sans_duree;;;;;
+cuisineaz-14-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/mini-muffins-de-pommes-de-terre-et-carottes-68997.aspx;Mini-muffins pommes de terre et carottes;autre;3;revenir;poele;cuisson;120;120;;;
+cuisineaz-14-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/mini-muffins-de-pommes-de-terre-et-carottes-68997.aspx;Mini-muffins pommes de terre et carottes;autre;3;cuire;poele;cuisson;600;600;;;environ
+cuisineaz-14-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/mini-muffins-de-pommes-de-terre-et-carottes-68997.aspx;Mini-muffins pommes de terre et carottes;autre;5;cuire;four;cuisson;1500;1500;;;
+cuisineaz-14-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-a-l-orange-31700.aspx;Crème à l'orange;dessert;2;reposer;refrigerateur;attente;;;;;quelques heures
+cuisineaz-14-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/crumble-aux-pommes-chocolatees-31563.aspx;Crumble aux pommes chocolatées;dessert;3;cuire;four;cuisson;1800;1800;;;
+cuisineaz-14-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-quinoa-aux-noix-et-cranberries-124017.aspx;Salade de quinoa noix cranberries;feculents;1;cuire;casserole;sans_duree;;;;;
+cuisineaz-14-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-quinoa-aux-noix-et-cranberries-124017.aspx;Salade de quinoa noix cranberries;feculents;6;reposer;refrigerateur;attente;900;900;;;environ
+cuisineaz-14-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/carre-aux-agneau-bonne-femme-30692.aspx;Carré d'agneau bonne femme;viande;2;cuire;autre;cuisson;300;360;;;
+cuisineaz-14-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/carre-aux-agneau-bonne-femme-30692.aspx;Carré d'agneau bonne femme;viande;3;colorer;poele;sans_duree;;;;;
+cuisineaz-14-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/carre-aux-agneau-bonne-femme-30692.aspx;Carré d'agneau bonne femme;viande;3;blanchir;casserole;sans_duree;;;;;
+cuisineaz-14-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/carre-aux-agneau-bonne-femme-30692.aspx;Carré d'agneau bonne femme;viande;3;rissoler;poele;sans_duree;;;;;
+cuisineaz-14-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/carre-aux-agneau-bonne-femme-30692.aspx;Carré d'agneau bonne femme;viande;4;cuire;four;sans_duree;;;;;
+cuisineaz-14-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/croissant-a-la-bisque-de-homard-48471.aspx;Croissant à la bisque de homard;autre;3;griller;gril;cuisson;900;900;;;
+cuisineaz-14-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/bourguignon-de-legumes-brasserie-57754.aspx;Bourguignon de légumes;viande;1;revenir;poele;sans_duree;;;;;
+cuisineaz-14-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/bourguignon-de-legumes-brasserie-57754.aspx;Bourguignon de légumes;viande;2;dorer;poele;sans_duree;;;;;
+cuisineaz-14-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/bourguignon-de-legumes-brasserie-57754.aspx;Bourguignon de légumes;viande;3;réchauffer;poele;cuisson;600;600;;;
+cuisineaz-14-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/bourguignon-de-legumes-brasserie-57754.aspx;Bourguignon de légumes;viande;4;mijoter;;cuisson;4500;4500;;;
+cuisineaz-14-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/bourguignon-de-legumes-brasserie-57754.aspx;Bourguignon de légumes;viande;5;réduire;;sans_duree;;;;;
+cuisineaz-14-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/confiture-de-lait-au-cookeo-121356.aspx;Confiture de lait au Cookeo;autre;2;cuire;cocotte;cuisson;1500;1500;;;
+cuisineaz-14-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/petits-poiscarottes-par-pierre-sang-94088.aspx;Petits pois carottes Pierre-Sang;legumes;1;suer;;sans_duree;;;;;
+cuisineaz-14-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/petits-poiscarottes-par-pierre-sang-94088.aspx;Petits pois carottes Pierre-Sang;legumes;1;glacer;;sans_duree;;;;;
+cuisineaz-14-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/petits-poiscarottes-par-pierre-sang-94088.aspx;Petits pois carottes Pierre-Sang;legumes;2;fondre;casserole;sans_duree;;;;;
+cuisineaz-14-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/petits-poiscarottes-par-pierre-sang-94088.aspx;Petits pois carottes Pierre-Sang;legumes;2;cuire;;cuisson;600;600;;;environ
+cuisineaz-14-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/viande-aux-oeufs-et-au-persil-39361.aspx;Viande aux oeufs et au persil;viande;3;revenir;poele;cuisson;600;600;;;
+cuisineaz-14-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/viande-aux-oeufs-et-au-persil-39361.aspx;Viande aux oeufs et au persil;viande;3;cuire;poele;cuisson;1800;1800;;;
+cuisineaz-14-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/viande-aux-oeufs-et-au-persil-39361.aspx;Viande aux oeufs et au persil;viande;4;réduire;;sans_duree;;;;;
+cuisineaz-14-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/viande-aux-oeufs-et-au-persil-39361.aspx;Viande aux oeufs et au persil;viande;6;cuire;four;cuisson;900;900;;;
+cuisineaz-14-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/viande-aux-oeufs-et-au-persil-39361.aspx;Viande aux oeufs et au persil;viande;6;chauffer;;sans_duree;;;;;
+cuisineaz-14-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/barres-lion-maison-91248.aspx;Barres Lion maison;dessert;1;fondre;casserole;sans_duree;;;;;
+cuisineaz-14-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/barres-lion-maison-91248.aspx;Barres Lion maison;dessert;1;colorer;casserole;sans_duree;;;;;
+cuisineaz-14-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/barres-lion-maison-91248.aspx;Barres Lion maison;dessert;2;chauffer;casserole;sans_duree;;;;;
+cuisineaz-14-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/barres-lion-maison-91248.aspx;Barres Lion maison;dessert;3;réfrigérer;refrigerateur;attente;3600;3600;;;
+cuisineaz-14-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/barres-lion-maison-91248.aspx;Barres Lion maison;dessert;4;fondre;casserole;sans_duree;;;;;
+cuisineaz-14-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/biscuits-de-noel-aux-epices-faciles-118698.aspx;Biscuits de Noël aux épices;autre;5;cuire;four;cuisson;600;720;;;
+cuisineaz-14-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/brioche-tressee-facile-30283.aspx;Brioche tressée facile;pain;1;reposer;;attente;900;900;;;
+cuisineaz-14-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/brioche-tressee-facile-30283.aspx;Brioche tressée facile;pain;2;pétrir;;preparation;600;600;;;environ
+cuisineaz-14-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/brioche-tressee-facile-30283.aspx;Brioche tressée facile;pain;2;pétrir;;preparation;300;300;;;
+cuisineaz-14-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/brioche-tressee-facile-30283.aspx;Brioche tressée facile;pain;3;lever;;attente;7200;7200;;;au moins
+cuisineaz-14-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/brioche-tressee-facile-30283.aspx;Brioche tressée facile;pain;5;reposer;;attente;1800;1800;;;
+cuisineaz-14-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/brioche-tressee-facile-30283.aspx;Brioche tressée facile;pain;6;cuire;four;cuisson;2100;2100;;;

@@ -1,0 +1,60 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-02-01;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-a-la-moutarde_13109.aspx;Boeuf à la moutarde;viande;3;faire revenir;cocotte;sans_duree;;;;;
+marmiton-02-01;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-a-la-moutarde_13109.aspx;Boeuf à la moutarde;viande;4;cuire;cocotte;cuisson;5400;5400;;;
+marmiton-02-01;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-a-la-moutarde_13109.aspx;Boeuf à la moutarde;viande;5;cuire;cocotte;cuisson;300;300;;;
+marmiton-02-02;marmiton;fr;https://www.marmiton.org/recettes/recette_bananes-au-lait-de-coco-avec-perles-du-japon_12953.aspx;Bananes au lait de coco;dessert;2;cuire;;cuisson;1800;1800;;;
+marmiton-02-03;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-mijote-facon-bourguignon_51728.aspx;Boeuf mijoté façon bourguignon;viande;1;faire revenir;cocotte;sans_duree;;;;;
+marmiton-02-03;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-mijote-facon-bourguignon_51728.aspx;Boeuf mijoté façon bourguignon;viande;1;dorer;cocotte;sans_duree;;;;;
+marmiton-02-03;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-mijote-facon-bourguignon_51728.aspx;Boeuf mijoté façon bourguignon;viande;2;mijoter;cocotte;sans_duree;;;;;
+marmiton-02-03;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-mijote-facon-bourguignon_51728.aspx;Boeuf mijoté façon bourguignon;viande;3;mijoter;cocotte;cuisson;3600;5400;;;
+marmiton-02-04;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-brousse-et-surimi-de-crabe_36916.aspx;Tarte brousse et surimi de crabe;patisserie;5;cuire;four;cuisson;1200;1800;;;
+marmiton-02-05;marmiton;fr;https://www.marmiton.org/recettes/recette_creme-d-amandes-au-miel-et-a-la-fleur-d-oranger-5eme-rencontre-marmiton_29259.aspx;Crème d'amandes au miel;dessert;4;chauffer;casserole;sans_duree;;;;;
+marmiton-02-06;marmiton;fr;https://www.marmiton.org/recettes/recette_marbre-au-yaourt-chocolat-noisette_37203.aspx;Marbré yaourt chocolat noisette;patisserie;9;cuire;four;cuisson;2400;2400;;;environ
+marmiton-02-07;marmiton;fr;https://www.marmiton.org/recettes/recette_tartare-de-veau-aux-noix-et-a-l-emmental_530982.aspx;Tartare de veau aux noix;viande;4;réfrigérer;refrigerateur;attente;600;600;;;
+marmiton-02-08;marmiton;fr;https://www.marmiton.org/recettes/recette_riz-a-la-viande-hachee-et-aux-poivrons-de-tata_54543.aspx;Riz à la viande hachée et poivrons;viande;1;cuire;four;cuisson;3600;3600;;900;environ, retourner tous les 1/4 d'heure
+marmiton-02-08;marmiton;fr;https://www.marmiton.org/recettes/recette_riz-a-la-viande-hachee-et-aux-poivrons-de-tata_54543.aspx;Riz à la viande hachée et poivrons;viande;4;cuire;;sans_duree;;;;;
+marmiton-02-08;marmiton;fr;https://www.marmiton.org/recettes/recette_riz-a-la-viande-hachee-et-aux-poivrons-de-tata_54543.aspx;Riz à la viande hachée et poivrons;viande;5;faire revenir;;sans_duree;;;;;
+marmiton-02-09;marmiton;fr;https://www.marmiton.org/recettes/recette_puree-de-coings-aux-aiguillettes-d-orange_51786.aspx;Purée de coings aux aiguillettes d'orange;dessert;3;réfrigérer;refrigerateur;attente;86400;86400;;;
+marmiton-02-10;marmiton;fr;https://www.marmiton.org/recettes/recette_cassoulet-facile-pour-mes-amis_62801.aspx;Cassoulet facile;viande;1;tremper;;attente;86400;86400;;;
+marmiton-02-10;marmiton;fr;https://www.marmiton.org/recettes/recette_cassoulet-facile-pour-mes-amis_62801.aspx;Cassoulet facile;viande;2;roussir;;sans_duree;;;;;
+marmiton-02-10;marmiton;fr;https://www.marmiton.org/recettes/recette_cassoulet-facile-pour-mes-amis_62801.aspx;Cassoulet facile;viande;6;mijoter;cocotte;cuisson;10800;10800;;;
+marmiton-02-10;marmiton;fr;https://www.marmiton.org/recettes/recette_cassoulet-facile-pour-mes-amis_62801.aspx;Cassoulet facile;viande;8;mijoter;cocotte;sans_duree;;;;;
+marmiton-02-10;marmiton;fr;https://www.marmiton.org/recettes/recette_cassoulet-facile-pour-mes-amis_62801.aspx;Cassoulet facile;viande;9;dorer;four;sans_duree;;;;;
+marmiton-02-11;marmiton;fr;https://www.marmiton.org/recettes/recette_gateau-a-l-avoine_12055.aspx;Gâteau à l'avoine;patisserie;2;reposer;;attente;1200;1200;;;
+marmiton-02-11;marmiton;fr;https://www.marmiton.org/recettes/recette_gateau-a-l-avoine_12055.aspx;Gâteau à l'avoine;patisserie;5;cuire;four;cuisson;1800;2100;;;environ
+marmiton-02-12;marmiton;fr;https://www.marmiton.org/recettes/recette_fougasse-pesto-olives-vertes-et-champignons_528239.aspx;Fougasse au pesto;pain;2;reposer;;attente;3600;3600;;;
+marmiton-02-12;marmiton;fr;https://www.marmiton.org/recettes/recette_fougasse-pesto-olives-vertes-et-champignons_528239.aspx;Fougasse au pesto;pain;3;faire revenir;casserole;cuisson;240;300;;;
+marmiton-02-12;marmiton;fr;https://www.marmiton.org/recettes/recette_fougasse-pesto-olives-vertes-et-champignons_528239.aspx;Fougasse au pesto;pain;3;mijoter;casserole;cuisson;300;300;;;
+marmiton-02-12;marmiton;fr;https://www.marmiton.org/recettes/recette_fougasse-pesto-olives-vertes-et-champignons_528239.aspx;Fougasse au pesto;pain;3;cuire;casserole;cuisson;600;900;;;
+marmiton-02-12;marmiton;fr;https://www.marmiton.org/recettes/recette_fougasse-pesto-olives-vertes-et-champignons_528239.aspx;Fougasse au pesto;pain;6;lever;;attente;1800;1800;;;
+marmiton-02-12;marmiton;fr;https://www.marmiton.org/recettes/recette_fougasse-pesto-olives-vertes-et-champignons_528239.aspx;Fougasse au pesto;pain;7;cuire;four;cuisson;900;900;;;
+marmiton-02-13;marmiton;fr;https://www.marmiton.org/recettes/recette_spaghettis-aux-3-poivrons_63821.aspx;Spaghettis aux 3 poivrons;feculents;3;faire revenir;poele;sans_duree;;;;;
+marmiton-02-13;marmiton;fr;https://www.marmiton.org/recettes/recette_spaghettis-aux-3-poivrons_63821.aspx;Spaghettis aux 3 poivrons;feculents;3;cuire;poele;cuisson;300;300;;;
+marmiton-02-13;marmiton;fr;https://www.marmiton.org/recettes/recette_spaghettis-aux-3-poivrons_63821.aspx;Spaghettis aux 3 poivrons;feculents;4;cuire;;sans_duree;;;;;
+marmiton-02-13;marmiton;fr;https://www.marmiton.org/recettes/recette_spaghettis-aux-3-poivrons_63821.aspx;Spaghettis aux 3 poivrons;feculents;5;laisser fondre;;cuisson;;;;;quelques minutes
+marmiton-02-13;marmiton;fr;https://www.marmiton.org/recettes/recette_spaghettis-aux-3-poivrons_63821.aspx;Spaghettis aux 3 poivrons;feculents;5;réduire;;sans_duree;;;;;
+marmiton-02-14;marmiton;fr;https://www.marmiton.org/recettes/recette_risotto-a-la-courge-et-a-la-ricotta_534594.aspx;Risotto courge et ricotta;feculents;1;faire revenir;;cuisson;;;;;quelques minutes
+marmiton-02-14;marmiton;fr;https://www.marmiton.org/recettes/recette_risotto-a-la-courge-et-a-la-ricotta_534594.aspx;Risotto courge et ricotta;feculents;2;cuire;;cuisson;600;600;;;environ
+marmiton-02-14;marmiton;fr;https://www.marmiton.org/recettes/recette_risotto-a-la-courge-et-a-la-ricotta_534594.aspx;Risotto courge et ricotta;feculents;3;faire revenir;;cuisson;;;;;quelques minutes
+marmiton-02-14;marmiton;fr;https://www.marmiton.org/recettes/recette_risotto-a-la-courge-et-a-la-ricotta_534594.aspx;Risotto courge et ricotta;feculents;3;cuire;;cuisson;300;300;;;
+marmiton-02-14;marmiton;fr;https://www.marmiton.org/recettes/recette_risotto-a-la-courge-et-a-la-ricotta_534594.aspx;Risotto courge et ricotta;feculents;3;mijoter;;cuisson;120;180;;;
+marmiton-02-14;marmiton;fr;https://www.marmiton.org/recettes/recette_risotto-a-la-courge-et-a-la-ricotta_534594.aspx;Risotto courge et ricotta;feculents;4;cuire;;sans_duree;;;;;
+marmiton-02-15;marmiton;fr;https://www.marmiton.org/recettes/recette_coupe-delice-de-fraises_55844.aspx;Coupe délice de fraises;dessert;3;réfrigérer;refrigerateur;attente;3600;3600;;;au moins
+marmiton-02-15;marmiton;fr;https://www.marmiton.org/recettes/recette_coupe-delice-de-fraises_55844.aspx;Coupe délice de fraises;dessert;5;battre;;preparation;60;60;;;
+marmiton-02-16;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-pates-lardons-et-champignons_37409.aspx;Gratin de pâtes lardons champignons;feculents;1;faire revenir;;sans_duree;;;;;
+marmiton-02-16;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-pates-lardons-et-champignons_37409.aspx;Gratin de pâtes lardons champignons;feculents;3;cuire;;sans_duree;;;;;
+marmiton-02-16;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-pates-lardons-et-champignons_37409.aspx;Gratin de pâtes lardons champignons;feculents;4;cuire;poele;cuisson;600;600;;;
+marmiton-02-16;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-pates-lardons-et-champignons_37409.aspx;Gratin de pâtes lardons champignons;feculents;7;cuire;four;cuisson;1200;1200;;;
+marmiton-02-17;marmiton;fr;https://www.marmiton.org/recettes/recette_coquillettes-a-l-aubergine-poivron-et-lardons_37460.aspx;Coquillettes aubergine poivron lardons;feculents;2;faire revenir;;cuisson;600;600;;;environ
+marmiton-02-17;marmiton;fr;https://www.marmiton.org/recettes/recette_coquillettes-a-l-aubergine-poivron-et-lardons_37460.aspx;Coquillettes aubergine poivron lardons;feculents;3;cuire;;sans_duree;;;;;
+marmiton-02-17;marmiton;fr;https://www.marmiton.org/recettes/recette_coquillettes-a-l-aubergine-poivron-et-lardons_37460.aspx;Coquillettes aubergine poivron lardons;feculents;4;faire revenir;;cuisson;;;;;quelques minutes
+marmiton-02-17;marmiton;fr;https://www.marmiton.org/recettes/recette_coquillettes-a-l-aubergine-poivron-et-lardons_37460.aspx;Coquillettes aubergine poivron lardons;feculents;4;cuire;;cuisson;300;300;;;
+marmiton-02-18;marmiton;fr;https://www.marmiton.org/recettes/recette_carpaccio-de-thon-au-basilic-et-citron_51420.aspx;Carpaccio de thon;poisson;2;congeler;congelateur;attente;7200;7200;;;
+marmiton-02-18;marmiton;fr;https://www.marmiton.org/recettes/recette_carpaccio-de-thon-au-basilic-et-citron_51420.aspx;Carpaccio de thon;poisson;6;réfrigérer;refrigerateur;attente;3600;3600;;;
+marmiton-02-19;marmiton;fr;https://www.marmiton.org/recettes/recette_dorade-royale-sur-lit-de-legumes_533560.aspx;Dorade royale sur lit de légumes;poisson;3;chauffer;casserole;cuisson;180;300;;;
+marmiton-02-19;marmiton;fr;https://www.marmiton.org/recettes/recette_dorade-royale-sur-lit-de-legumes_533560.aspx;Dorade royale sur lit de légumes;poisson;3;réduire;casserole;cuisson;180;180;;;
+marmiton-02-19;marmiton;fr;https://www.marmiton.org/recettes/recette_dorade-royale-sur-lit-de-legumes_533560.aspx;Dorade royale sur lit de légumes;poisson;3;faire bouillonner;casserole;cuisson;;;;;quelques minutes
+marmiton-02-19;marmiton;fr;https://www.marmiton.org/recettes/recette_dorade-royale-sur-lit-de-legumes_533560.aspx;Dorade royale sur lit de légumes;poisson;4;cuire;four;cuisson;1200;1200;;;
+marmiton-02-19;marmiton;fr;https://www.marmiton.org/recettes/recette_dorade-royale-sur-lit-de-legumes_533560.aspx;Dorade royale sur lit de légumes;poisson;4;cuire;four;cuisson;1200;1200;;;
+marmiton-02-19;marmiton;fr;https://www.marmiton.org/recettes/recette_dorade-royale-sur-lit-de-legumes_533560.aspx;Dorade royale sur lit de légumes;poisson;5;cuire;four;cuisson;600;600;;;
+marmiton-02-20;marmiton;fr;https://www.marmiton.org/recettes/recette_gateau-aux-pommes-sans-oeuf_59758.aspx;Gâteau aux pommes sans oeuf;patisserie;4;cuire;four;cuisson;1500;1500;;;

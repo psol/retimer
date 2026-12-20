@@ -1,0 +1,54 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+750g-12-01;750g;fr;https://www.750g.com/lasagnes-au-saumon-r6786.htm;Lasagnes au saumon;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-12-01;750g;fr;https://www.750g.com/lasagnes-au-saumon-r6786.htm;Lasagnes au saumon;feculents;3;cuire;four;cuisson;2100;2100;;;
+750g-12-02;750g;fr;https://www.750g.com/gateau-au-nutella-r53331.htm;Gâteau au Nutella;patisserie;2;cuire;four;cuisson;1200;1500;;;
+750g-12-03;750g;fr;https://www.750g.com/spaghetti-au-surimi-et-crevettes-r51332.htm;Spaghetti au surimi et crevettes;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-12-03;750g;fr;https://www.750g.com/spaghetti-au-surimi-et-crevettes-r51332.htm;Spaghetti au surimi et crevettes;feculents;2;faire revenir;poele;sans_duree;;;;;
+750g-12-03;750g;fr;https://www.750g.com/spaghetti-au-surimi-et-crevettes-r51332.htm;Spaghetti au surimi et crevettes;feculents;2;mijoter;poele;cuisson;;;;;quelques minutes
+750g-12-03;750g;fr;https://www.750g.com/spaghetti-au-surimi-et-crevettes-r51332.htm;Spaghetti au surimi et crevettes;feculents;2;cuire;poele;sans_duree;;;;;
+750g-12-04;750g;fr;https://www.750g.com/poulet-basquaise-r13236.htm;Poulet basquaise;volaille;3;colorer;cocotte;sans_duree;;;;;
+750g-12-04;750g;fr;https://www.750g.com/poulet-basquaise-r13236.htm;Poulet basquaise;volaille;4;mijoter;cocotte;cuisson;1500;1800;;;
+750g-12-04;750g;fr;https://www.750g.com/poulet-basquaise-r13236.htm;Poulet basquaise;volaille;4;cuire;cocotte;sans_duree;;;;;
+750g-12-05;750g;fr;https://www.750g.com/duo-de-sables-diamant-a-la-vanille-et-au-cacao-r207980.htm;Duo de sablés diamant (vanille et cacao);patisserie;4;réfrigérer;refrigerateur;attente;3600;3600;;;
+750g-12-05;750g;fr;https://www.750g.com/duo-de-sables-diamant-a-la-vanille-et-au-cacao-r207980.htm;Duo de sablés diamant (vanille et cacao);patisserie;7;cuire;four;cuisson;1080;1080;;;
+750g-12-06;750g;fr;https://www.750g.com/roti-de-porc-en-cocotte-a-la-moutarde-r85993.htm;Rôti de porc à la moutarde;viande;1;dorer;cocotte;sans_duree;;;;;
+750g-12-06;750g;fr;https://www.750g.com/roti-de-porc-en-cocotte-a-la-moutarde-r85993.htm;Rôti de porc à la moutarde;viande;4;cuire;cocotte;cuisson;1800;1800;;;
+750g-12-06;750g;fr;https://www.750g.com/roti-de-porc-en-cocotte-a-la-moutarde-r85993.htm;Rôti de porc à la moutarde;viande;6;mijoter;cocotte;cuisson;1200;1200;;;
+750g-12-06;750g;fr;https://www.750g.com/roti-de-porc-en-cocotte-a-la-moutarde-r85993.htm;Rôti de porc à la moutarde;viande;10;réduire;cocotte;cuisson;;;;;quelques minutes
+750g-12-07;750g;fr;https://www.750g.com/butternut-farcie-au-chevre-r202009.htm;Butternut farcie au chèvre;legumes;4;cuire;four;cuisson;3600;5400;;;
+750g-12-08;750g;fr;https://www.750g.com/ratatouille-au-four-r58506.htm;Ratatouille au four;legumes;2;cuire;four;cuisson;5400;5400;;900;
+750g-12-09;750g;fr;https://www.750g.com/courgettes-au-parmesan-pour-lapero-r99384.htm;Courgettes au parmesan (apéro);legumes;3;cuire;four;cuisson;1800;1800;;;au moins
+750g-12-10;750g;fr;https://www.750g.com/pates-au-saumon-r98318.htm;Pâtes au saumon;feculents;1;revenir;poele;cuisson;240;300;;;
+750g-12-10;750g;fr;https://www.750g.com/pates-au-saumon-r98318.htm;Pâtes au saumon;feculents;3;cuire;poele;sans_duree;;;;;
+750g-12-10;750g;fr;https://www.750g.com/pates-au-saumon-r98318.htm;Pâtes au saumon;feculents;7;chauffer;poele;cuisson;;;;;quelques minutes
+750g-12-11;750g;fr;https://www.750g.com/gigot-ou-epaule-dagneau-de-7-heures-r4324.htm;Gigot ou épaule d'agneau de 7 heures;viande;4;saisir;cocotte;sans_duree;;;;;
+750g-12-11;750g;fr;https://www.750g.com/gigot-ou-epaule-dagneau-de-7-heures-r4324.htm;Gigot ou épaule d'agneau de 7 heures;viande;5;suer;cocotte;cuisson;300;300;;;
+750g-12-11;750g;fr;https://www.750g.com/gigot-ou-epaule-dagneau-de-7-heures-r4324.htm;Gigot ou épaule d'agneau de 7 heures;viande;8;cuire;four;cuisson;25200;25200;;;
+750g-12-11;750g;fr;https://www.750g.com/gigot-ou-epaule-dagneau-de-7-heures-r4324.htm;Gigot ou épaule d'agneau de 7 heures;viande;9;reposer;;attente;1800;1800;;;
+750g-12-12;750g;fr;https://www.750g.com/canard-aux-navets-r42139.htm;Canard aux navets;volaille;1;blanchir;casserole;cuisson;120;180;;;
+750g-12-12;750g;fr;https://www.750g.com/canard-aux-navets-r42139.htm;Canard aux navets;volaille;2;dorer;cocotte;sans_duree;;;;;
+750g-12-12;750g;fr;https://www.750g.com/canard-aux-navets-r42139.htm;Canard aux navets;volaille;2;cuire;cocotte;cuisson;2400;2400;;;
+750g-12-12;750g;fr;https://www.750g.com/canard-aux-navets-r42139.htm;Canard aux navets;volaille;3;cuire;cocotte;cuisson;1800;1800;;;
+750g-12-12;750g;fr;https://www.750g.com/canard-aux-navets-r42139.htm;Canard aux navets;volaille;3;réduire;;sans_duree;;;;;
+750g-12-13;750g;fr;https://www.750g.com/risotto-aux-fruits-de-mer-au-thermomix-r92935.htm;Risotto aux fruits de mer (Thermomix);feculents;1;hacher;autre;preparation;5;5;;;
+750g-12-13;750g;fr;https://www.750g.com/risotto-aux-fruits-de-mer-au-thermomix-r92935.htm;Risotto aux fruits de mer (Thermomix);feculents;3;mijoter;autre;cuisson;300;300;;;
+750g-12-13;750g;fr;https://www.750g.com/risotto-aux-fruits-de-mer-au-thermomix-r92935.htm;Risotto aux fruits de mer (Thermomix);feculents;4;cuire;autre;cuisson;1800;1800;;;
+750g-12-13;750g;fr;https://www.750g.com/risotto-aux-fruits-de-mer-au-thermomix-r92935.htm;Risotto aux fruits de mer (Thermomix);feculents;5;mélanger;autre;preparation;60;60;;;
+750g-12-14;750g;fr;https://www.750g.com/pate-aux-pommes-de-terre-r204217.htm;Pâté aux pommes de terre;feculents;4;cuire;four;cuisson;1800;1800;;;
+750g-12-14;750g;fr;https://www.750g.com/pate-aux-pommes-de-terre-r204217.htm;Pâté aux pommes de terre;feculents;4;cuire;four;cuisson;1800;1800;;;
+750g-12-15;750g;fr;https://www.750g.com/boulettes-de-riz-aux-2-fromages-r2304.htm;Boulettes de riz aux 2 fromages;feculents;1;cuire;casserole;sans_duree;;;;;aucune duree
+750g-12-15;750g;fr;https://www.750g.com/boulettes-de-riz-aux-2-fromages-r2304.htm;Boulettes de riz aux 2 fromages;feculents;2;frire;friteuse;sans_duree;;;;;aucune duree
+750g-12-16;750g;fr;https://www.750g.com/tarte-bouquet-de-roses-dapres-alain-passard-r50172.htm;Tarte bouquet de roses (Alain Passard);patisserie;5;garnir;;preparation;1800;1800;;;au moins
+750g-12-16;750g;fr;https://www.750g.com/tarte-bouquet-de-roses-dapres-alain-passard-r50172.htm;Tarte bouquet de roses (Alain Passard);patisserie;7;cuire;four;cuisson;1800;1800;;;
+750g-12-17;750g;fr;https://www.750g.com/la-tarte-aux-pommes-a-lalsacienne-r130.htm;Tarte aux pommes à l'alsacienne;patisserie;2;cuire;four;cuisson;1500;1800;;;
+750g-12-17;750g;fr;https://www.750g.com/la-tarte-aux-pommes-a-lalsacienne-r130.htm;Tarte aux pommes à l'alsacienne;patisserie;3;cuire;four;sans_duree;;;;;
+750g-12-18;750g;fr;https://www.750g.com/tarte-aux-prunes-et-reines-claudes-r28436.htm;Tarte aux prunes et reines claudes;patisserie;5;cuire;four;cuisson;1800;1800;;;environ
+750g-12-19;750g;fr;https://www.750g.com/spaghettis-aux-gambas-r16385.htm;Spaghettis aux gambas;feculents;1;faire revenir;poele;sans_duree;;;;;
+750g-12-19;750g;fr;https://www.750g.com/spaghettis-aux-gambas-r16385.htm;Spaghettis aux gambas;feculents;1;mijoter;poele;cuisson;180;180;;;
+750g-12-19;750g;fr;https://www.750g.com/spaghettis-aux-gambas-r16385.htm;Spaghettis aux gambas;feculents;2;mijoter;poele;cuisson;480;480;;;
+750g-12-19;750g;fr;https://www.750g.com/spaghettis-aux-gambas-r16385.htm;Spaghettis aux gambas;feculents;3;cuire;casserole;cuisson;480;600;;;
+750g-12-20;750g;fr;https://www.750g.com/magret-de-canard-au-barbecue-r9736.htm;Magret de canard au barbecue;volaille;3;faire fondre;poele;sans_duree;;;;;
+750g-12-20;750g;fr;https://www.750g.com/magret-de-canard-au-barbecue-r9736.htm;Magret de canard au barbecue;volaille;4;faire revenir;poele;sans_duree;;;;;
+750g-12-20;750g;fr;https://www.750g.com/magret-de-canard-au-barbecue-r9736.htm;Magret de canard au barbecue;volaille;7;mariner;;attente;1800;1800;;;
+750g-12-20;750g;fr;https://www.750g.com/magret-de-canard-au-barbecue-r9736.htm;Magret de canard au barbecue;volaille;8;cuire;barbecue;cuisson;300;300;;;
+750g-12-20;750g;fr;https://www.750g.com/magret-de-canard-au-barbecue-r9736.htm;Magret de canard au barbecue;volaille;8;cuire;barbecue;cuisson;;;;;quelques minutes

@@ -1,0 +1,68 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+750g-15-01;750g;fr;https://www.750g.com/tarte-tatin-r1447.htm;Tarte tatin facile;patisserie;3;cuire;poele;cuisson;600;900;;;
+750g-15-01;750g;fr;https://www.750g.com/tarte-tatin-r1447.htm;Tarte tatin facile;patisserie;3;cuire;four;cuisson;900;900;;;environ
+750g-15-01;750g;fr;https://www.750g.com/tarte-tatin-r1447.htm;Tarte tatin facile;patisserie;4;cuire;four;cuisson;900;900;;;environ
+750g-15-01;750g;fr;https://www.750g.com/tarte-tatin-r1447.htm;Tarte tatin facile;patisserie;5;reposer;;attente;;;;;quelques minutes
+750g-15-02;750g;fr;https://www.750g.com/risotto-de-courgettes-au-surimi-thermomix-r91828.htm;Risotto courgettes surimi;feculents;2;mixer;autre;preparation;6;6;;;
+750g-15-02;750g;fr;https://www.750g.com/risotto-de-courgettes-au-surimi-thermomix-r91828.htm;Risotto courgettes surimi;feculents;3;dorer;autre;cuisson;180;180;;;
+750g-15-02;750g;fr;https://www.750g.com/risotto-de-courgettes-au-surimi-thermomix-r91828.htm;Risotto courgettes surimi;feculents;4;mélanger;autre;preparation;6;6;;;
+750g-15-02;750g;fr;https://www.750g.com/risotto-de-courgettes-au-surimi-thermomix-r91828.htm;Risotto courgettes surimi;feculents;5;rissoler;autre;cuisson;300;300;;;
+750g-15-02;750g;fr;https://www.750g.com/risotto-de-courgettes-au-surimi-thermomix-r91828.htm;Risotto courgettes surimi;feculents;7;cuire;autre;cuisson;1200;1200;;;
+750g-15-02;750g;fr;https://www.750g.com/risotto-de-courgettes-au-surimi-thermomix-r91828.htm;Risotto courgettes surimi;feculents;8;mélanger;autre;preparation;60;60;;;
+750g-15-03;750g;fr;https://www.750g.com/gateau-anniversaire-spiderman-r10753.htm;Gâteau anniversaire Spiderman;patisserie;1;battre;autre;preparation;300;300;;;
+750g-15-03;750g;fr;https://www.750g.com/gateau-anniversaire-spiderman-r10753.htm;Gâteau anniversaire Spiderman;patisserie;1;cuire;four;cuisson;1200;1200;;;
+750g-15-04;750g;fr;https://www.750g.com/moelleux-choco-banane-r1889.htm;Moelleux choco banane;patisserie;1;revenir;poele;cuisson;300;300;;;
+750g-15-04;750g;fr;https://www.750g.com/moelleux-choco-banane-r1889.htm;Moelleux choco banane;patisserie;2;cuire;four;cuisson;2400;2400;;;
+750g-15-05;750g;fr;https://www.750g.com/puree-de-topinambours-r13177.htm;Purée de topinambours;legumes;2;cuire;casserole;cuisson;1200;1500;;;
+750g-15-06;750g;fr;https://www.750g.com/ratatouille-au-air-fryer-r209509.htm;Ratatouille air fryer;legumes;4;cuire;friteuse;cuisson;1500;1800;;900;environ, mi-cuisson
+750g-15-07;750g;fr;https://www.750g.com/patisson-farci-r19398.htm;Pâtisson farci;legumes;1;cuire;casserole;cuisson;1200;1800;;;environ, gros pâtisson
+750g-15-07;750g;fr;https://www.750g.com/patisson-farci-r19398.htm;Pâtisson farci;legumes;1;cuire;casserole;cuisson;600;600;;;plusieurs petits pâtissons
+750g-15-07;750g;fr;https://www.750g.com/patisson-farci-r19398.htm;Pâtisson farci;legumes;3;suer;poele;sans_duree;;;;;
+750g-15-07;750g;fr;https://www.750g.com/patisson-farci-r19398.htm;Pâtisson farci;legumes;4;cuire;poele;cuisson;300;300;;;environ
+750g-15-07;750g;fr;https://www.750g.com/patisson-farci-r19398.htm;Pâtisson farci;legumes;4;dessécher;poele;cuisson;300;300;;;environ
+750g-15-07;750g;fr;https://www.750g.com/patisson-farci-r19398.htm;Pâtisson farci;legumes;4;réduire;poele;cuisson;;;;;quelques minutes
+750g-15-07;750g;fr;https://www.750g.com/patisson-farci-r19398.htm;Pâtisson farci;legumes;5;cuire;four;cuisson;1200;1200;;;
+750g-15-08;750g;fr;https://www.750g.com/tagliatelles-aux-poireaux-et-champignons-de-paris-r18431.htm;Tagliatelles poireaux champignons;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-15-08;750g;fr;https://www.750g.com/tagliatelles-aux-poireaux-et-champignons-de-paris-r18431.htm;Tagliatelles poireaux champignons;feculents;2;fondre;poele;sans_duree;;;;;
+750g-15-08;750g;fr;https://www.750g.com/tagliatelles-aux-poireaux-et-champignons-de-paris-r18431.htm;Tagliatelles poireaux champignons;feculents;2;blondir;poele;sans_duree;;;;;
+750g-15-08;750g;fr;https://www.750g.com/tagliatelles-aux-poireaux-et-champignons-de-paris-r18431.htm;Tagliatelles poireaux champignons;feculents;3;cuire;poele;cuisson;900;900;;;
+750g-15-09;750g;fr;https://www.750g.com/puree-de-pommes-de-terre-r50530.htm;Purée pommes de terre;feculents;;;;sans_duree;;;;;aucune duree
+750g-15-10;750g;fr;https://www.750g.com/fondant-individuel-au-chocolat-r4746.htm;Mini-fondants chocolat;patisserie;1;fondre;micro-ondes;sans_duree;;;;;
+750g-15-10;750g;fr;https://www.750g.com/fondant-individuel-au-chocolat-r4746.htm;Mini-fondants chocolat;patisserie;3;cuire;four;cuisson;600;600;;;
+750g-15-10;750g;fr;https://www.750g.com/fondant-individuel-au-chocolat-r4746.htm;Mini-fondants chocolat;patisserie;3;patienter;;attente;300;300;;;
+750g-15-11;750g;fr;https://www.750g.com/tagliatelle-au-saumon-r26348.htm;Tagliatelle au saumon;poisson;1;cuire;casserole;sans_duree;;;;;
+750g-15-11;750g;fr;https://www.750g.com/tagliatelle-au-saumon-r26348.htm;Tagliatelle au saumon;poisson;1;fondre;poele;sans_duree;;;;;
+750g-15-11;750g;fr;https://www.750g.com/tagliatelle-au-saumon-r26348.htm;Tagliatelle au saumon;poisson;1;cuire;poele;sans_duree;;;;;
+750g-15-11;750g;fr;https://www.750g.com/tagliatelle-au-saumon-r26348.htm;Tagliatelle au saumon;poisson;1;mijoter;poele;sans_duree;;;;;
+750g-15-12;750g;fr;https://www.750g.com/tarte-rhubarbe-amandine-en-crumble-r9085.htm;Tarte rhubarbe amandine;patisserie;1;macérer;;attente;1800;1800;;;
+750g-15-12;750g;fr;https://www.750g.com/tarte-rhubarbe-amandine-en-crumble-r9085.htm;Tarte rhubarbe amandine;patisserie;3;cuire;casserole;cuisson;600;600;;;
+750g-15-12;750g;fr;https://www.750g.com/tarte-rhubarbe-amandine-en-crumble-r9085.htm;Tarte rhubarbe amandine;patisserie;4;cuire;four;cuisson;1800;1800;;;
+750g-15-13;750g;fr;https://www.750g.com/riz-frit-thai-au-poulet-et-aux-legumes-d-automne-r206752.htm;Riz frit thaï poulet;feculents;1;cuire;casserole;cuisson;900;900;;;
+750g-15-13;750g;fr;https://www.750g.com/riz-frit-thai-au-poulet-et-aux-legumes-d-automne-r206752.htm;Riz frit thaï poulet;feculents;1;reposer;casserole;attente;600;600;;;une dizaine de minutes
+750g-15-13;750g;fr;https://www.750g.com/riz-frit-thai-au-poulet-et-aux-legumes-d-automne-r206752.htm;Riz frit thaï poulet;feculents;5;sauter;poele;cuisson;60;60;;;
+750g-15-13;750g;fr;https://www.750g.com/riz-frit-thai-au-poulet-et-aux-legumes-d-automne-r206752.htm;Riz frit thaï poulet;feculents;6;sauter;poele;cuisson;180;180;;;
+750g-15-13;750g;fr;https://www.750g.com/riz-frit-thai-au-poulet-et-aux-legumes-d-automne-r206752.htm;Riz frit thaï poulet;feculents;9;sauter;poele;cuisson;120;120;;;
+750g-15-14;750g;fr;https://www.750g.com/pommes-de-terre-au-four-a-la-fleur-de-sel-et-creme-de-ciboulette-r98151.htm;Pommes de terre au four fleur de sel;feculents;5;cuire;four;cuisson;3600;3600;;;
+750g-15-15;750g;fr;https://www.750g.com/tartelettes-choco-caramel-beurre-sale-r78137.htm;Tartelettes choco-caramel beurre salé;patisserie;1;caraméliser;casserole;sans_duree;;;;;
+750g-15-15;750g;fr;https://www.750g.com/tartelettes-choco-caramel-beurre-sale-r78137.htm;Tartelettes choco-caramel beurre salé;patisserie;2;cuire;casserole;cuisson;60;60;;;
+750g-15-15;750g;fr;https://www.750g.com/tartelettes-choco-caramel-beurre-sale-r78137.htm;Tartelettes choco-caramel beurre salé;patisserie;2;réfrigérer;refrigerateur;attente;43200;43200;;;au moins
+750g-15-15;750g;fr;https://www.750g.com/tartelettes-choco-caramel-beurre-sale-r78137.htm;Tartelettes choco-caramel beurre salé;patisserie;3;réfrigérer;refrigerateur;attente;1800;1800;;;
+750g-15-15;750g;fr;https://www.750g.com/tartelettes-choco-caramel-beurre-sale-r78137.htm;Tartelettes choco-caramel beurre salé;patisserie;4;cuire;four;cuisson;1200;1200;;;
+750g-15-15;750g;fr;https://www.750g.com/tartelettes-choco-caramel-beurre-sale-r78137.htm;Tartelettes choco-caramel beurre salé;patisserie;5;chauffer;casserole;sans_duree;;;;;
+750g-15-16;750g;fr;https://www.750g.com/cuisse-de-dinde-au-four-a-ma-facon-r61546.htm;Cuisse de dinde au four;volaille;9;cuire;four;cuisson;4500;4500;;;
+750g-15-17;750g;fr;https://www.750g.com/endives-au-gratin-r22460.htm;Endives au gratin;legumes;1;cuire;casserole;sans_duree;;;;;
+750g-15-17;750g;fr;https://www.750g.com/endives-au-gratin-r22460.htm;Endives au gratin;legumes;2;fondre;casserole;sans_duree;;;;;
+750g-15-17;750g;fr;https://www.750g.com/endives-au-gratin-r22460.htm;Endives au gratin;legumes;3;cuire;casserole;sans_duree;;;;;
+750g-15-17;750g;fr;https://www.750g.com/endives-au-gratin-r22460.htm;Endives au gratin;legumes;5;gratiner;four;cuisson;3600;3600;;;une bonne heure
+750g-15-18;750g;fr;https://www.750g.com/pommes-de-terre-farcies-aux-champignons-r22253.htm;Pommes de terre farcies champignons;feculents;1;cuire;four;cuisson;2700;2700;;;
+750g-15-18;750g;fr;https://www.750g.com/pommes-de-terre-farcies-aux-champignons-r22253.htm;Pommes de terre farcies champignons;feculents;2;revenir;poele;sans_duree;;;;;
+750g-15-18;750g;fr;https://www.750g.com/pommes-de-terre-farcies-aux-champignons-r22253.htm;Pommes de terre farcies champignons;feculents;2;revenir;poele;cuisson;300;300;;;
+750g-15-18;750g;fr;https://www.750g.com/pommes-de-terre-farcies-aux-champignons-r22253.htm;Pommes de terre farcies champignons;feculents;3;griller;gril;cuisson;300;300;;;
+750g-15-19;750g;fr;https://www.750g.com/pates-au-thon-sauce-lait-de-coco-tomate-r35658.htm;Pâtes au thon lait de coco;feculents;1;revenir;poele;sans_duree;;;;;
+750g-15-19;750g;fr;https://www.750g.com/pates-au-thon-sauce-lait-de-coco-tomate-r35658.htm;Pâtes au thon lait de coco;feculents;4;revenir;poele;sans_duree;;;;;
+750g-15-19;750g;fr;https://www.750g.com/pates-au-thon-sauce-lait-de-coco-tomate-r35658.htm;Pâtes au thon lait de coco;feculents;5;frémir;poele;cuisson;300;300;;;environ
+750g-15-19;750g;fr;https://www.750g.com/pates-au-thon-sauce-lait-de-coco-tomate-r35658.htm;Pâtes au thon lait de coco;feculents;6;réchauffer;poele;sans_duree;;;;;
+750g-15-20;750g;fr;https://www.750g.com/magret-de-canard-aux-pommes-et-au-cidre-r41287.htm;Magret de canard aux pommes et cidre;volaille;2;griller;poele;sans_duree;;;;;
+750g-15-20;750g;fr;https://www.750g.com/magret-de-canard-aux-pommes-et-au-cidre-r41287.htm;Magret de canard aux pommes et cidre;volaille;2;cuire;poele;cuisson;480;480;;;environ
+750g-15-20;750g;fr;https://www.750g.com/magret-de-canard-aux-pommes-et-au-cidre-r41287.htm;Magret de canard aux pommes et cidre;volaille;4;revenir;poele;sans_duree;;;;;
+750g-15-20;750g;fr;https://www.750g.com/magret-de-canard-aux-pommes-et-au-cidre-r41287.htm;Magret de canard aux pommes et cidre;volaille;5;fondre;casserole;sans_duree;;;;;

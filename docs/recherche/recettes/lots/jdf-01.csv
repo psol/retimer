@@ -1,0 +1,53 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-01-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3107659-dhal-de-lentilles-ghee;Dhal de lentilles Ghee;legumes;2;griller;casserole;cuisson;120;120;;;
+jdf-01-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3107659-dhal-de-lentilles-ghee;Dhal de lentilles Ghee;legumes;4;mijoter;casserole;cuisson;1500;1800;;;
+jdf-01-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/357943-cocktail-bordeaux-co;Cocktail Bordeaux & co;boisson;;;;sans_duree;;;;;aucune duree
+jdf-01-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/317850-gateau-breton-aux-pepites-de-chocolat;Gâteau breton pépites chocolat;patisserie;6;cuire;four;cuisson;2700;3000;;;
+jdf-01-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3139754-couscous-vegetarien-aux-epices-la-recette-facile;Couscous végétarien aux épices;feculents;2;revenir;cocotte;cuisson;300;300;;;
+jdf-01-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3139754-couscous-vegetarien-aux-epices-la-recette-facile;Couscous végétarien aux épices;feculents;2;cuire;cocotte;cuisson;1200;1200;;;
+jdf-01-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3139754-couscous-vegetarien-aux-epices-la-recette-facile;Couscous végétarien aux épices;feculents;3;gonfler;;attente;300;300;;;
+jdf-01-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3115827-petits-pains-de-mais;Petits pains de maïs;pain;4;cuire;casserole;cuisson;900;900;;;
+jdf-01-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3115827-petits-pains-de-mais;Petits pains de maïs;pain;5;mixer;autre;preparation;60;120;;;
+jdf-01-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3115827-petits-pains-de-mais;Petits pains de maïs;pain;10;cuire;four;cuisson;1200;1200;;;
+jdf-01-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306466-tortillas-et-sauce-au-piment;Tortillas et sauce au piment;autre;1;revenir;poele;sans_duree;;;;;
+jdf-01-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306466-tortillas-et-sauce-au-piment;Tortillas et sauce au piment;autre;1;mijoter;poele;sans_duree;;;;;
+jdf-01-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306466-tortillas-et-sauce-au-piment;Tortillas et sauce au piment;autre;2;frire;poele;cuisson;;;;;quelques minutes
+jdf-01-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/358050-le-vrai-gaspacho-andalou;Le vrai gaspacho andalou;soupe;4;réfrigérer;refrigerateur;attente;10800;14400;;;au moins 3 ou 4 h
+jdf-01-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/308538-delice-carambar-et-chamallow;Délice carambar et chamallow;dessert;3;fondre;casserole;sans_duree;;;;;
+jdf-01-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/354570-tarte-au-mascarpone-et-aux-framboises-coulis-de-fruits-au-vinaigre-balsamique;Tarte mascarpone framboises;patisserie;2;reposer;refrigerateur;attente;3600;3600;;;au moins
+jdf-01-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/354570-tarte-au-mascarpone-et-aux-framboises-coulis-de-fruits-au-vinaigre-balsamique;Tarte mascarpone framboises;patisserie;3;réfrigérer;refrigerateur;attente;1800;1800;;;
+jdf-01-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/354570-tarte-au-mascarpone-et-aux-framboises-coulis-de-fruits-au-vinaigre-balsamique;Tarte mascarpone framboises;patisserie;3;cuire;four;cuisson;1200;1200;;;environ
+jdf-01-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322209-bourguignon-et-petits-oignons-glaces;Bourguignon et petits oignons glacés;viande;1;mariner;;attente;86400;86400;;;
+jdf-01-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322209-bourguignon-et-petits-oignons-glaces;Bourguignon et petits oignons glacés;viande;1;rissoler;;sans_duree;;;;;
+jdf-01-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322209-bourguignon-et-petits-oignons-glaces;Bourguignon et petits oignons glacés;viande;1;mijoter;cocotte;cuisson;9000;9000;;;
+jdf-01-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322209-bourguignon-et-petits-oignons-glaces;Bourguignon et petits oignons glacés;viande;2;revenir;;sans_duree;;;;;
+jdf-01-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322209-bourguignon-et-petits-oignons-glaces;Bourguignon et petits oignons glacés;viande;2;réchauffer;;cuisson;3600;3600;;;une petite heure (valeur retenue 1 h)
+jdf-01-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322209-bourguignon-et-petits-oignons-glaces;Bourguignon et petits oignons glacés;viande;3;cuire;;cuisson;900;900;;;environ
+jdf-01-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322209-bourguignon-et-petits-oignons-glaces;Bourguignon et petits oignons glacés;viande;3;rissoler;;sans_duree;;;;;
+jdf-01-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322209-bourguignon-et-petits-oignons-glaces;Bourguignon et petits oignons glacés;viande;3;cuire;vapeur;sans_duree;;;;;
+jdf-01-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114527-pardula-petit-gateau-sarde-a-la-ricotta-et-parfume-au-safran;Pardula sarde ricotta safran;patisserie;1;reposer;;attente;1800;1800;;;
+jdf-01-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114527-pardula-petit-gateau-sarde-a-la-ricotta-et-parfume-au-safran;Pardula sarde ricotta safran;patisserie;2;reposer;refrigerateur;attente;900;900;;;
+jdf-01-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114527-pardula-petit-gateau-sarde-a-la-ricotta-et-parfume-au-safran;Pardula sarde ricotta safran;patisserie;6;cuire;four;cuisson;1500;1800;;;
+jdf-01-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3139404-banoffee-mug;Banoffee mug;dessert;2;cuire;micro-ondes;cuisson;40;40;;;
+jdf-01-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3134912-buche-de-noel-salee-au-saumon-fume;Bûche de Noël salée saumon fumé;autre;1;cuire;four;cuisson;480;480;;;
+jdf-01-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3134912-buche-de-noel-salee-au-saumon-fume;Bûche de Noël salée saumon fumé;autre;2;réfrigérer;refrigerateur;attente;3600;3600;;;environ
+jdf-01-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3134912-buche-de-noel-salee-au-saumon-fume;Bûche de Noël salée saumon fumé;autre;4;réfrigérer;refrigerateur;attente;7200;7200;;;au moins
+jdf-01-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/333497-tourin-blanchi-a-l-ail;Tourin blanchi à l'ail;soupe;1;revenir;;sans_duree;;;;;
+jdf-01-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/333497-tourin-blanchi-a-l-ail;Tourin blanchi à l'ail;soupe;2;mijoter;;cuisson;900;1200;;;
+jdf-01-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/333497-tourin-blanchi-a-l-ail;Tourin blanchi à l'ail;soupe;2;cuire;;cuisson;300;300;;;
+jdf-01-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/333497-tourin-blanchi-a-l-ail;Tourin blanchi à l'ail;soupe;2;pocher;;sans_duree;;;;;
+jdf-01-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/339689-coquilles-saint-jacques-au-kari-gosse-et-navets;Coquilles Saint-Jacques kari gosse et navets;poisson;1;cuire;casserole;cuisson;900;900;;;
+jdf-01-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/339689-coquilles-saint-jacques-au-kari-gosse-et-navets;Coquilles Saint-Jacques kari gosse et navets;poisson;1;revenir;poele;sans_duree;;;;;
+jdf-01-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/339689-coquilles-saint-jacques-au-kari-gosse-et-navets;Coquilles Saint-Jacques kari gosse et navets;poisson;2;cuire;poele;sans_duree;;;;;
+jdf-01-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/316435-marbre-moelleux-chocolat-orange;Marbré moelleux chocolat-orange;patisserie;6;cuire;four;cuisson;1800;1800;;;
+jdf-01-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353793-verrines-piemontaise-au-crabe;Verrines piémontaise au crabe;autre;;;;sans_duree;;;;;aucune duree
+jdf-01-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/315851-ananas-poele-caramel-au-beurre-sale;Ananas poêlé caramel beurre salé;dessert;2;fondre;poele;sans_duree;;;;;
+jdf-01-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/315851-ananas-poele-caramel-au-beurre-sale;Ananas poêlé caramel beurre salé;dessert;2;caraméliser;poele;sans_duree;;;;;
+jdf-01-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/315851-ananas-poele-caramel-au-beurre-sale;Ananas poêlé caramel beurre salé;dessert;3;revenir;poele;sans_duree;;;;;
+jdf-01-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/315851-ananas-poele-caramel-au-beurre-sale;Ananas poêlé caramel beurre salé;dessert;3;cuire;poele;cuisson;300;300;;;environ
+jdf-01-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/315851-ananas-poele-caramel-au-beurre-sale;Ananas poêlé caramel beurre salé;dessert;3;mijoter;poele;cuisson;300;300;;;
+jdf-01-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/307406-toi-et-moi;Toi et moi;boisson;;;;sans_duree;;;;;aucune duree
+jdf-01-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3199378-salade-tiede-de-raie-sauce-vierge;Salade tiède de raie sauce vierge;poisson;1;infuser;;attente;3600;3600;;;
+jdf-01-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3199378-salade-tiede-de-raie-sauce-vierge;Salade tiède de raie sauce vierge;poisson;2;cuire;;sans_duree;;;;;
+jdf-01-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3199378-salade-tiede-de-raie-sauce-vierge;Salade tiède de raie sauce vierge;poisson;4;griller;;sans_duree;;;;;
+jdf-01-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3199378-salade-tiede-de-raie-sauce-vierge;Salade tiède de raie sauce vierge;poisson;5;pocher;;cuisson;1800;1800;;;

@@ -1,0 +1,84 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+ricardo-14-01;ricardo;fr;https://www.ricardocuisine.com/recettes/7726-pain-de-viande-en-croute;Pain de viande en croûte;viande;2;réfrigérer;refrigerateur;attente;3600;3600;;;
+ricardo-14-01;ricardo;fr;https://www.ricardocuisine.com/recettes/7726-pain-de-viande-en-croute;Pain de viande en croûte;viande;3;cuire;casserole;sans_duree;;;;;
+ricardo-14-01;ricardo;fr;https://www.ricardocuisine.com/recettes/7726-pain-de-viande-en-croute;Pain de viande en croûte;viande;4;attendrir;poele;sans_duree;;;;;
+ricardo-14-01;ricardo;fr;https://www.ricardocuisine.com/recettes/7726-pain-de-viande-en-croute;Pain de viande en croûte;viande;10;cuire;four;cuisson;5400;5400;;;
+ricardo-14-01;ricardo;fr;https://www.ricardocuisine.com/recettes/7726-pain-de-viande-en-croute;Pain de viande en croûte;viande;10;reposer;;attente;600;600;;;
+ricardo-14-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11380-pates-cremeuses-au-mais-aux-crevettes-nordiques-et-a-la-courgette;Pâtes crémeuses au maïs et aux crevettes;feculents;1;attendrir;casserole;sans_duree;;;;;
+ricardo-14-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11380-pates-cremeuses-au-mais-aux-crevettes-nordiques-et-a-la-courgette;Pâtes crémeuses au maïs et aux crevettes;feculents;1;cuire;casserole;cuisson;120;120;;;
+ricardo-14-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11380-pates-cremeuses-au-mais-aux-crevettes-nordiques-et-a-la-courgette;Pâtes crémeuses au maïs et aux crevettes;feculents;1;mijoter;casserole;cuisson;300;300;;;
+ricardo-14-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11380-pates-cremeuses-au-mais-aux-crevettes-nordiques-et-a-la-courgette;Pâtes crémeuses au maïs et aux crevettes;feculents;4;cuire;casserole;sans_duree;;;;;
+ricardo-14-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11380-pates-cremeuses-au-mais-aux-crevettes-nordiques-et-a-la-courgette;Pâtes crémeuses au maïs et aux crevettes;feculents;5;cuire;casserole;sans_duree;;;;;
+ricardo-14-03;ricardo;fr;https://www.ricardocuisine.com/recettes/8723-risotto-aux-champignons-a-l-autocuiseur;Risotto aux champignons;feculents;1;préchauffer;autre;cuisson;120;120;;;
+ricardo-14-03;ricardo;fr;https://www.ricardocuisine.com/recettes/8723-risotto-aux-champignons-a-l-autocuiseur;Risotto aux champignons;feculents;1;dorer;autre;cuisson;120;120;;;
+ricardo-14-03;ricardo;fr;https://www.ricardocuisine.com/recettes/8723-risotto-aux-champignons-a-l-autocuiseur;Risotto aux champignons;feculents;1;cuire;autre;cuisson;60;60;;;
+ricardo-14-03;ricardo;fr;https://www.ricardocuisine.com/recettes/8723-risotto-aux-champignons-a-l-autocuiseur;Risotto aux champignons;feculents;2;cuire;autre;sans_duree;;;;;
+ricardo-14-03;ricardo;fr;https://www.ricardocuisine.com/recettes/8723-risotto-aux-champignons-a-l-autocuiseur;Risotto aux champignons;feculents;3;cuire;autre;cuisson;360;360;;;
+ricardo-14-03;ricardo;fr;https://www.ricardocuisine.com/recettes/8723-risotto-aux-champignons-a-l-autocuiseur;Risotto aux champignons;feculents;4;cuire;poele;cuisson;600;600;;;environ
+ricardo-14-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11499-cupcakes-au-caramel-werther-s;Cupcakes au caramel Werther’s;patisserie;1;chauffer;micro-ondes;cuisson;30;30;;;à la fois
+ricardo-14-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11499-cupcakes-au-caramel-werther-s;Cupcakes au caramel Werther’s;patisserie;4;chauffer;micro-ondes;cuisson;15;15;;;à la fois
+ricardo-14-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11499-cupcakes-au-caramel-werther-s;Cupcakes au caramel Werther’s;patisserie;5;fouetter;autre;preparation;600;600;;;
+ricardo-14-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11499-cupcakes-au-caramel-werther-s;Cupcakes au caramel Werther’s;patisserie;7;cuire;four;cuisson;1080;1200;;;
+ricardo-14-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11499-cupcakes-au-caramel-werther-s;Cupcakes au caramel Werther’s;patisserie;7;refroidir;;attente;1800;1800;;;environ
+ricardo-14-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11499-cupcakes-au-caramel-werther-s;Cupcakes au caramel Werther’s;patisserie;8;chauffer;micro-ondes;cuisson;30;30;;;
+ricardo-14-05;ricardo;fr;https://www.ricardocuisine.com/recettes/9908-pickle-de-mais;Pickle de maïs;legumes;2;griller;casserole;sans_duree;;;;;
+ricardo-14-05;ricardo;fr;https://www.ricardocuisine.com/recettes/9908-pickle-de-mais;Pickle de maïs;legumes;2;porter à ébullition;casserole;sans_duree;;;;;
+ricardo-14-05;ricardo;fr;https://www.ricardocuisine.com/recettes/9908-pickle-de-mais;Pickle de maïs;legumes;3;macérer;refrigerateur;attente;28800;43200;;;8 h ou une nuit
+ricardo-14-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10917-cari-d-aubergine-bouillon-au-cari;Cari d’aubergine, bouillon au cari;legumes;2;cuire;four;cuisson;1200;1200;;;
+ricardo-14-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10917-cari-d-aubergine-bouillon-au-cari;Cari d’aubergine, bouillon au cari;legumes;4;cuire;four;cuisson;300;300;;;
+ricardo-14-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10917-cari-d-aubergine-bouillon-au-cari;Cari d’aubergine, bouillon au cari;legumes;5;cuire;casserole;cuisson;60;60;;;
+ricardo-14-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10917-cari-d-aubergine-bouillon-au-cari;Cari d’aubergine, bouillon au cari;legumes;5;réduire;casserole;sans_duree;;;;;
+ricardo-14-07;ricardo;fr;https://www.ricardocuisine.com/recettes/9007-soupe-marocaine-a-l-agneau-et-aux-legumineuses-harira;Soupe marocaine harira;soupe;2;dorer;casserole;sans_duree;;;;;
+ricardo-14-07;ricardo;fr;https://www.ricardocuisine.com/recettes/9007-soupe-marocaine-a-l-agneau-et-aux-legumineuses-harira;Soupe marocaine harira;soupe;2;cuire;casserole;cuisson;120;120;;;
+ricardo-14-07;ricardo;fr;https://www.ricardocuisine.com/recettes/9007-soupe-marocaine-a-l-agneau-et-aux-legumineuses-harira;Soupe marocaine harira;soupe;2;cuire;casserole;cuisson;60;60;;;
+ricardo-14-07;ricardo;fr;https://www.ricardocuisine.com/recettes/9007-soupe-marocaine-a-l-agneau-et-aux-legumineuses-harira;Soupe marocaine harira;soupe;2;mijoter;casserole;cuisson;3600;3600;;;
+ricardo-14-07;ricardo;fr;https://www.ricardocuisine.com/recettes/9007-soupe-marocaine-a-l-agneau-et-aux-legumineuses-harira;Soupe marocaine harira;soupe;3;cuire;casserole;cuisson;1200;1200;;;
+ricardo-14-07;ricardo;fr;https://www.ricardocuisine.com/recettes/9007-soupe-marocaine-a-l-agneau-et-aux-legumineuses-harira;Soupe marocaine harira;soupe;3;cuire;casserole;cuisson;600;600;;;
+ricardo-14-07;ricardo;fr;https://www.ricardocuisine.com/recettes/9007-soupe-marocaine-a-l-agneau-et-aux-legumineuses-harira;Soupe marocaine harira;soupe;3;cuire;casserole;cuisson;60;60;;;
+ricardo-14-08;ricardo;fr;https://www.ricardocuisine.com/recettes/9824-agneau-grille-a-l-harissa-salade-de-legumes-grilles;Agneau grillé à l’harissa;viande;1;mariner;;attente;600;600;;;
+ricardo-14-08;ricardo;fr;https://www.ricardocuisine.com/recettes/9824-agneau-grille-a-l-harissa-salade-de-legumes-grilles;Agneau grillé à l’harissa;viande;3;griller;barbecue;sans_duree;;;;;
+ricardo-14-08;ricardo;fr;https://www.ricardocuisine.com/recettes/9824-agneau-grille-a-l-harissa-salade-de-legumes-grilles;Agneau grillé à l’harissa;viande;4;griller;barbecue;cuisson;240;240;x2 par cote;;
+ricardo-14-08;ricardo;fr;https://www.ricardocuisine.com/recettes/9824-agneau-grille-a-l-harissa-salade-de-legumes-grilles;Agneau grillé à l’harissa;viande;4;reposer;;attente;300;300;;;
+ricardo-14-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10975-gateau-renverse-aux-pommes;Gâteau renversé aux pommes;patisserie;2;cuire;casserole;sans_duree;;;;;
+ricardo-14-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10975-gateau-renverse-aux-pommes;Gâteau renversé aux pommes;patisserie;6;cuire;four;cuisson;3000;3300;;;
+ricardo-14-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10975-gateau-renverse-aux-pommes;Gâteau renversé aux pommes;patisserie;10;cuire;four;cuisson;1800;2100;;;
+ricardo-14-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10975-gateau-renverse-aux-pommes;Gâteau renversé aux pommes;patisserie;10;tiédir;;attente;600;600;;;
+ricardo-14-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11449-damier-de-feta-et-d-olives;Damier de feta et d’olives;autre;1;tremper;;attente;600;600;;;
+ricardo-14-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11449-damier-de-feta-et-d-olives;Damier de feta et d’olives;autre;3;dégorger;;attente;300;300;;;
+ricardo-14-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11449-damier-de-feta-et-d-olives;Damier de feta et d’olives;autre;4;macérer;;attente;300;300;;;
+ricardo-14-11;ricardo;fr;https://www.ricardocuisine.com/recettes/5924--i-cobbler-i-aux-fruits-sans-noix-sans-oeufs-et-sans-produits-laitiers;Cobbler aux fruits sans noix;dessert;1;mijoter;casserole;cuisson;120;120;;;environ
+ricardo-14-11;ricardo;fr;https://www.ricardocuisine.com/recettes/5924--i-cobbler-i-aux-fruits-sans-noix-sans-oeufs-et-sans-produits-laitiers;Cobbler aux fruits sans noix;dessert;6;cuire;four;cuisson;3000;3000;;;environ
+ricardo-14-11;ricardo;fr;https://www.ricardocuisine.com/recettes/5924--i-cobbler-i-aux-fruits-sans-noix-sans-oeufs-et-sans-produits-laitiers;Cobbler aux fruits sans noix;dessert;6;reposer;;attente;600;600;;;
+ricardo-14-12;ricardo;fr;https://www.ricardocuisine.com/recettes/10804-cari-vert-aux-crevettes-et-aux-arachides;Cari vert aux crevettes et aux arachides;poisson;2;cuire;poele;cuisson;180;180;;;
+ricardo-14-12;ricardo;fr;https://www.ricardocuisine.com/recettes/10804-cari-vert-aux-crevettes-et-aux-arachides;Cari vert aux crevettes et aux arachides;poisson;3;dorer;poele;cuisson;120;120;;;
+ricardo-14-12;ricardo;fr;https://www.ricardocuisine.com/recettes/10804-cari-vert-aux-crevettes-et-aux-arachides;Cari vert aux crevettes et aux arachides;poisson;3;mijoter;poele;cuisson;120;120;;;
+ricardo-14-12;ricardo;fr;https://www.ricardocuisine.com/recettes/10804-cari-vert-aux-crevettes-et-aux-arachides;Cari vert aux crevettes et aux arachides;poisson;3;réchauffer;poele;cuisson;30;30;;;
+ricardo-14-13;ricardo;fr;https://www.ricardocuisine.com/recettes/10755-banique-au-four-de-lysanne-o-bomsawin;Banique au four;pain;5;cuire;four;cuisson;1200;1500;;;
+ricardo-14-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11156-pizzas-dejeuner;Pizzas-déjeuner;feculents;1;pétrir;;preparation;300;300;;;
+ricardo-14-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11156-pizzas-dejeuner;Pizzas-déjeuner;feculents;2;lever;;attente;7200;7200;;;
+ricardo-14-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11156-pizzas-dejeuner;Pizzas-déjeuner;feculents;3;reposer;;attente;3600;3600;;;
+ricardo-14-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11156-pizzas-dejeuner;Pizzas-déjeuner;feculents;4;préchauffer;four;cuisson;1800;2700;;;
+ricardo-14-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11156-pizzas-dejeuner;Pizzas-déjeuner;feculents;5;mijoter;casserole;cuisson;300;300;;;
+ricardo-14-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11156-pizzas-dejeuner;Pizzas-déjeuner;feculents;7;cuire;four;cuisson;420;420;;;
+ricardo-14-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11156-pizzas-dejeuner;Pizzas-déjeuner;feculents;8;cuire;four;cuisson;180;180;;;
+ricardo-14-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10834-brochettes-d-agneau-et-de-halloumi;Brochettes d’agneau et de halloumi;viande;2;mariner;;attente;600;600;;;
+ricardo-14-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10834-brochettes-d-agneau-et-de-halloumi;Brochettes d’agneau et de halloumi;viande;3;tremper;;attente;1800;1800;;;
+ricardo-14-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10834-brochettes-d-agneau-et-de-halloumi;Brochettes d’agneau et de halloumi;viande;5;griller;barbecue;cuisson;240;240;x2 par cote;;
+ricardo-14-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10940-trempette-au-saumon-fume-epicee;Trempette au saumon fumé épicée;autre;1;mijoter;casserole;sans_duree;;;;;
+ricardo-14-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10940-trempette-au-saumon-fume-epicee;Trempette au saumon fumé épicée;autre;3;tempérer;;attente;900;900;;;
+ricardo-14-17;ricardo;fr;https://www.ricardocuisine.com/recettes/11420-biscuits-a-la-vanille-a-decorer;Biscuits à la vanille à décorer;patisserie;2;réfrigérer;refrigerateur;attente;3600;3600;;;
+ricardo-14-17;ricardo;fr;https://www.ricardocuisine.com/recettes/11420-biscuits-a-la-vanille-a-decorer;Biscuits à la vanille à décorer;patisserie;5;cuire;four;cuisson;720;840;;;
+ricardo-14-17;ricardo;fr;https://www.ricardocuisine.com/recettes/11420-biscuits-a-la-vanille-a-decorer;Biscuits à la vanille à décorer;patisserie;5;refroidir;;attente;3600;3600;;;environ
+ricardo-14-17;ricardo;fr;https://www.ricardocuisine.com/recettes/11420-biscuits-a-la-vanille-a-decorer;Biscuits à la vanille à décorer;patisserie;6;fouetter;autre;preparation;120;120;;;
+ricardo-14-17;ricardo;fr;https://www.ricardocuisine.com/recettes/11420-biscuits-a-la-vanille-a-decorer;Biscuits à la vanille à décorer;patisserie;8;figer;;attente;14400;14400;;;
+ricardo-14-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10560-pennes-a-la-sauce-rosee-vegetalienne-au-tofu-soyeux;Pennes à la sauce rosée végétalienne;feculents;3;cuire;four;cuisson;1200;1200;;;
+ricardo-14-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10560-pennes-a-la-sauce-rosee-vegetalienne-au-tofu-soyeux;Pennes à la sauce rosée végétalienne;feculents;4;attendrir;poele;cuisson;60;120;;;
+ricardo-14-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10560-pennes-a-la-sauce-rosee-vegetalienne-au-tofu-soyeux;Pennes à la sauce rosée végétalienne;feculents;4;cuire;poele;cuisson;60;60;;;
+ricardo-14-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10560-pennes-a-la-sauce-rosee-vegetalienne-au-tofu-soyeux;Pennes à la sauce rosée végétalienne;feculents;5;mijoter;poele;cuisson;300;300;;;
+ricardo-14-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10560-pennes-a-la-sauce-rosee-vegetalienne-au-tofu-soyeux;Pennes à la sauce rosée végétalienne;feculents;6;cuire;casserole;sans_duree;;;;;
+ricardo-14-19;ricardo;fr;https://www.ricardocuisine.com/recettes/10624-limonade-petillante-aux-agrumes-et-au-sirop-d-erable;Limonade pétillante;boisson;2;mijoter;casserole;cuisson;300;300;;;
+ricardo-14-19;ricardo;fr;https://www.ricardocuisine.com/recettes/10624-limonade-petillante-aux-agrumes-et-au-sirop-d-erable;Limonade pétillante;boisson;3;réfrigérer;refrigerateur;attente;3600;3600;;;
+ricardo-14-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10270-focaccia-sans-petrissage;Focaccia sans pétrissage;pain;1;reposer;;attente;43200;54000;;;
+ricardo-14-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10270-focaccia-sans-petrissage;Focaccia sans pétrissage;pain;2;reposer;;attente;1800;1800;;;
+ricardo-14-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10270-focaccia-sans-petrissage;Focaccia sans pétrissage;pain;4;reposer;;attente;9000;9000;;;
+ricardo-14-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10270-focaccia-sans-petrissage;Focaccia sans pétrissage;pain;7;cuire;four;cuisson;1500;1800;;;

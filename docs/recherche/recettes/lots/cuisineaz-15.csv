@@ -1,0 +1,61 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-15-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/couscous-au-thermomix-122863.aspx;Couscous Thermomix;viande;2;mixer;autre;preparation;5;5;;;thermomix
+cuisineaz-15-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/couscous-au-thermomix-122863.aspx;Couscous Thermomix;viande;2;cuire;autre;cuisson;1200;1200;;;thermomix
+cuisineaz-15-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/couscous-au-thermomix-122863.aspx;Couscous Thermomix;viande;3;cuire;vapeur;cuisson;1200;1200;;;thermomix
+cuisineaz-15-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/recette-de-bavarois-d-asperges-en-aspics-82676.aspx;Bavarois d'asperges en aspics;legumes;;;;sans_duree;;;;;aucune duree
+cuisineaz-15-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/confiture-de-prunes-simple-123574.aspx;Confiture de prunes;dessert;6;bouillir;casserole;cuisson;1200;1200;;;environ
+cuisineaz-15-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/mijote-de-boeuf-cholent-pour-mijoteuse-sans-gluten-64347.aspx;Mijoté de boeuf cholent;viande;1;tremper;;attente;28800;43200;;;une nuit, au moins 8 h
+cuisineaz-15-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/mijote-de-boeuf-cholent-pour-mijoteuse-sans-gluten-64347.aspx;Mijoté de boeuf cholent;viande;2;bouillir;casserole;cuisson;600;600;;;
+cuisineaz-15-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/mijote-de-boeuf-cholent-pour-mijoteuse-sans-gluten-64347.aspx;Mijoté de boeuf cholent;viande;3;faire revenir;poele;cuisson;300;300;;;environ
+cuisineaz-15-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/mijote-de-boeuf-cholent-pour-mijoteuse-sans-gluten-64347.aspx;Mijoté de boeuf cholent;viande;3;cuire;poele;cuisson;60;60;;;
+cuisineaz-15-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/mijote-de-boeuf-cholent-pour-mijoteuse-sans-gluten-64347.aspx;Mijoté de boeuf cholent;viande;4;mijoter;autre;cuisson;18000;21600;;;environ
+cuisineaz-15-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/mijote-de-boeuf-cholent-pour-mijoteuse-sans-gluten-64347.aspx;Mijoté de boeuf cholent;viande;5;cuire;autre;cuisson;2700;2700;;;
+cuisineaz-15-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/parmentier-du-pecheur-35711.aspx;Parmentier du pêcheur;poisson;1;cuire;casserole;cuisson;1200;1200;;;
+cuisineaz-15-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/parmentier-du-pecheur-35711.aspx;Parmentier du pêcheur;poisson;3;réduire;;sans_duree;;;;;
+cuisineaz-15-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/parmentier-du-pecheur-35711.aspx;Parmentier du pêcheur;poisson;5;épaissir;;sans_duree;;;;;
+cuisineaz-15-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/parmentier-du-pecheur-35711.aspx;Parmentier du pêcheur;poisson;8;gratiner;gril;sans_duree;;;;;
+cuisineaz-15-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/poivrons-farcis-simples-57745.aspx;Poivrons farcis;legumes;6;réfrigérer;refrigerateur;attente;7200;7200;;;
+cuisineaz-15-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/lasagnes-de-legumes-grilles-au-societe-a-saupoudrer-87264.aspx;Lasagnes de légumes grillés;legumes;1;cuire;casserole;sans_duree;;;;;temps sur emballage
+cuisineaz-15-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/lasagnes-de-legumes-grilles-au-societe-a-saupoudrer-87264.aspx;Lasagnes de légumes grillés;legumes;4;rôtir;four;cuisson;180;180;;;environ, aubergines et courgettes
+cuisineaz-15-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/lasagnes-de-legumes-grilles-au-societe-a-saupoudrer-87264.aspx;Lasagnes de légumes grillés;legumes;4;rôtir;four;cuisson;420;420;;;environ, poivrons
+cuisineaz-15-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/lasagnes-de-legumes-grilles-au-societe-a-saupoudrer-87264.aspx;Lasagnes de légumes grillés;legumes;6;réfrigérer;refrigerateur;attente;7200;7200;;;
+cuisineaz-15-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/oeufs-au-plat-au-chorizo-48276.aspx;Oeufs au plat au chorizo;oeufs;1;saisir;;sans_duree;;;;;aucune duree, etape tronquee
+cuisineaz-15-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/quiche-au-chaource-et-a-la-ciboulette-78204.aspx;Quiche au chaource;oeufs;2;cuire;four;cuisson;900;900;;;pâte à blanc
+cuisineaz-15-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/quiche-au-chaource-et-a-la-ciboulette-78204.aspx;Quiche au chaource;oeufs;3;cuire;four;cuisson;1200;1200;;;
+cuisineaz-15-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-de-cecile-en-cocotte-54031.aspx;Soupe de Cécile en cocotte;soupe;1;bouillir;cocotte;sans_duree;;;;;
+cuisineaz-15-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-de-cecile-en-cocotte-54031.aspx;Soupe de Cécile en cocotte;soupe;4;cuire;cocotte;cuisson;1500;1500;;;
+cuisineaz-15-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepinettes-de-buf-et-ses-legumes-au-four-67799.aspx;Crépinettes de bœuf;viande;2;frire;cocotte;sans_duree;;;;;
+cuisineaz-15-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepinettes-de-buf-et-ses-legumes-au-four-67799.aspx;Crépinettes de bœuf;viande;8;mijoter;;cuisson;7200;7200;;;
+cuisineaz-15-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepinettes-de-buf-et-ses-legumes-au-four-67799.aspx;Crépinettes de bœuf;viande;13;sauter;casserole;sans_duree;;;;;
+cuisineaz-15-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepinettes-de-buf-et-ses-legumes-au-four-67799.aspx;Crépinettes de bœuf;viande;20;cuire;casserole;cuisson;1200;1200;;;
+cuisineaz-15-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepinettes-de-buf-et-ses-legumes-au-four-67799.aspx;Crépinettes de bœuf;viande;22;réduire;casserole;sans_duree;;;;;
+cuisineaz-15-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepinettes-de-buf-et-ses-legumes-au-four-67799.aspx;Crépinettes de bœuf;viande;23;réduire;casserole;sans_duree;;;;;
+cuisineaz-15-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepinettes-de-buf-et-ses-legumes-au-four-67799.aspx;Crépinettes de bœuf;viande;24;cuire;four;sans_duree;;;;;
+cuisineaz-15-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/smoothie-fraise-menthe-en-bocal-83074.aspx;Smoothie fraise-menthe;boisson;;;;sans_duree;;;;;aucune duree
+cuisineaz-15-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/gnocchis-a-la-courge-a-ma-facon-121997.aspx;Gnocchis à la courge;feculents;1;cuire;vapeur;cuisson;1200;1200;;;
+cuisineaz-15-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/gnocchis-a-la-courge-a-ma-facon-121997.aspx;Gnocchis à la courge;feculents;3;cuire;cocotte;sans_duree;;;;;
+cuisineaz-15-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/gnocchis-a-la-courge-a-ma-facon-121997.aspx;Gnocchis à la courge;feculents;4;saisir;poele;sans_duree;;;;;
+cuisineaz-15-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/pommes-de-terre-en-robe-rose-50754.aspx;Pommes de terre en robe rose;feculents;1;cuire;micro-ondes;cuisson;900;900;;;
+cuisineaz-15-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/pommes-de-terre-en-robe-rose-50754.aspx;Pommes de terre en robe rose;feculents;3;cuire;four;sans_duree;;;;;
+cuisineaz-15-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/tajine-de-kefta-aux-tomates-54605.aspx;Tajine de kefta;viande;1;reposer;refrigerateur;attente;7200;10800;;;
+cuisineaz-15-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/tajine-de-kefta-aux-tomates-54605.aspx;Tajine de kefta;viande;4;blanchir;casserole;cuisson;10;10;;;
+cuisineaz-15-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/tajine-de-kefta-aux-tomates-54605.aspx;Tajine de kefta;viande;5;tempérer;;attente;1800;1800;;;environ
+cuisineaz-15-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/tajine-de-kefta-aux-tomates-54605.aspx;Tajine de kefta;viande;6;faire revenir;autre;sans_duree;;;;;
+cuisineaz-15-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/tajine-de-kefta-aux-tomates-54605.aspx;Tajine de kefta;viande;6;cuire;autre;cuisson;1800;1800;;;au moins
+cuisineaz-15-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/tajine-de-kefta-aux-tomates-54605.aspx;Tajine de kefta;viande;7;cuire;autre;cuisson;600;600;;;
+cuisineaz-15-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/potager-en-textures-95002.aspx;Potager en textures;legumes;6;compoter;casserole;cuisson;1800;1800;;;
+cuisineaz-15-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/potager-en-textures-95002.aspx;Potager en textures;legumes;15;blanchir;casserole;cuisson;300;300;;;
+cuisineaz-15-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/potager-en-textures-95002.aspx;Potager en textures;legumes;17;colorer;poele;cuisson;300;300;;;
+cuisineaz-15-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/potager-en-textures-95002.aspx;Potager en textures;legumes;18;caraméliser;poele;sans_duree;;;;;
+cuisineaz-15-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/potager-en-textures-95002.aspx;Potager en textures;legumes;20;cuire;poele;cuisson;1800;1800;;;
+cuisineaz-15-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-au-thon-et-pousses-de-soja-38470.aspx;Tarte au thon;poisson;2;cuire;four;cuisson;900;900;;;
+cuisineaz-15-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-au-thon-et-pousses-de-soja-38470.aspx;Tarte au thon;poisson;4;poêler;poele;sans_duree;;;;;
+cuisineaz-15-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-au-thon-et-pousses-de-soja-38470.aspx;Tarte au thon;poisson;5;cuire;poele;sans_duree;;;;;
+cuisineaz-15-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-au-thon-et-pousses-de-soja-38470.aspx;Tarte au thon;poisson;6;poêler;poele;sans_duree;;;;;
+cuisineaz-15-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-au-thon-et-pousses-de-soja-38470.aspx;Tarte au thon;poisson;7;cuire;four;cuisson;120;180;;;
+cuisineaz-15-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepes-dessert-gourmandes-31962.aspx;Crêpes dessert gourmandes;dessert;3;reposer;;attente;2700;2700;;;
+cuisineaz-15-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepes-dessert-gourmandes-31962.aspx;Crêpes dessert gourmandes;dessert;4;chauffer;casserole;sans_duree;;;;;
+cuisineaz-15-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepes-dessert-gourmandes-31962.aspx;Crêpes dessert gourmandes;dessert;5;cuire;poele;sans_duree;;;;;
+cuisineaz-15-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-de-champignons-forestiers-aux-herbes-125486.aspx;Soupe de champignons forestiers;soupe;2;cuire;casserole;cuisson;;;;;quelques minutes
+cuisineaz-15-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-de-champignons-forestiers-aux-herbes-125486.aspx;Soupe de champignons forestiers;soupe;3;mijoter;casserole;cuisson;1200;1500;;;environ
+cuisineaz-15-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepes-flo-32013.aspx;Crêpes flo;feculents;2;cuire;poele;sans_duree;;;;;

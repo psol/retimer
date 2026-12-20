@@ -1,0 +1,45 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+750g-13-01;750g;fr;https://www.750g.com/risotto-a-lautocuiseur-r92842.htm;Risotto autocuiseur;feculents;1;cuire;autre;cuisson;480;480;;;environ
+750g-13-02;750g;fr;https://www.750g.com/marbre-au-chocolat-r32196.htm;Marbré au chocolat;patisserie;3;cuire;four;cuisson;2700;2700;;;
+750g-13-03;750g;fr;https://www.750g.com/rouelle-au-four-r6986.htm;Rouelle au four;viande;1;cuire;four;cuisson;5400;5400;;2700;mi-cuisson
+750g-13-04;750g;fr;https://www.750g.com/risotto-courgettes-carottes-champignons-r72722.htm;Risotto courgettes carottes champignons;feculents;1;faire revenir;;sans_duree;;;;;
+750g-13-04;750g;fr;https://www.750g.com/risotto-courgettes-carottes-champignons-r72722.htm;Risotto courgettes carottes champignons;feculents;2;faire revenir;;sans_duree;;;;;
+750g-13-04;750g;fr;https://www.750g.com/risotto-courgettes-carottes-champignons-r72722.htm;Risotto courgettes carottes champignons;feculents;3;cuire;;sans_duree;;;;;
+750g-13-04;750g;fr;https://www.750g.com/risotto-courgettes-carottes-champignons-r72722.htm;Risotto courgettes carottes champignons;feculents;4;cuire;;cuisson;360;360;;;
+750g-13-04;750g;fr;https://www.750g.com/risotto-courgettes-carottes-champignons-r72722.htm;Risotto courgettes carottes champignons;feculents;4;cuire;;cuisson;480;480;;;
+750g-13-05;750g;fr;https://www.750g.com/poivrons-farcis-vegetariens-r56685.htm;Poivrons farcis végétariens;legumes;1;rissoler;poele;cuisson;1500;1500;;;
+750g-13-05;750g;fr;https://www.750g.com/poivrons-farcis-vegetariens-r56685.htm;Poivrons farcis végétariens;legumes;2;cuire;poele;cuisson;600;600;;;
+750g-13-05;750g;fr;https://www.750g.com/poivrons-farcis-vegetariens-r56685.htm;Poivrons farcis végétariens;legumes;5;mijoter;four;cuisson;6300;6300;;3150;mi-cuisson
+750g-13-06;750g;fr;https://www.750g.com/comment-faire-des-roses-de-pommes-de-terre-r200177.htm;Pommes de terre en forme de roses;feculents;9;cuire;four;cuisson;1500;1500;;;environ
+750g-13-07;750g;fr;https://www.750g.com/pommes-de-terre-surprise-r57005.htm;Pommes de terre surprise;feculents;1;cuire;four;cuisson;3600;3600;;;
+750g-13-07;750g;fr;https://www.750g.com/pommes-de-terre-surprise-r57005.htm;Pommes de terre surprise;feculents;5;cuire;four;cuisson;900;900;;;
+750g-13-08;750g;fr;https://www.750g.com/aubergines-a-la-parmigiana-r207840.htm;Aubergines à la Parmigiana;legumes;2;dégorger;;attente;3600;3600;;;
+750g-13-08;750g;fr;https://www.750g.com/aubergines-a-la-parmigiana-r207840.htm;Aubergines à la Parmigiana;legumes;2;dégorger;;attente;3600;3600;;;
+750g-13-08;750g;fr;https://www.750g.com/aubergines-a-la-parmigiana-r207840.htm;Aubergines à la Parmigiana;legumes;3;cuire;casserole;cuisson;1200;1200;;;environ
+750g-13-08;750g;fr;https://www.750g.com/aubergines-a-la-parmigiana-r207840.htm;Aubergines à la Parmigiana;legumes;5;frire;friteuse;sans_duree;;;;;
+750g-13-08;750g;fr;https://www.750g.com/aubergines-a-la-parmigiana-r207840.htm;Aubergines à la Parmigiana;legumes;9;cuire;four;cuisson;2400;3000;;;
+750g-13-09;750g;fr;https://www.750g.com/pates-au-thon-r47810.htm;Pâtes au thon;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-13-09;750g;fr;https://www.750g.com/pates-au-thon-r47810.htm;Pâtes au thon;feculents;1;faire revenir;poele;cuisson;;;;;quelques minutes
+750g-13-10;750g;fr;https://www.750g.com/le-pate-de-pommes-de-terre-r36698.htm;Pâté de pommes de terre;autre;2;cuire;four;sans_duree;;;;;
+750g-13-10;750g;fr;https://www.750g.com/le-pate-de-pommes-de-terre-r36698.htm;Pâté de pommes de terre;autre;2;reposer;;attente;300;300;;;
+750g-13-11;750g;fr;https://www.750g.com/quatre-quarts-aux-pommes-r47593.htm;Quatre quarts aux pommes;patisserie;4;cuire;four;cuisson;900;900;;;
+750g-13-11;750g;fr;https://www.750g.com/quatre-quarts-aux-pommes-r47593.htm;Quatre quarts aux pommes;patisserie;4;cuire;four;cuisson;1500;1500;;;
+750g-13-12;750g;fr;https://www.750g.com/boeuf-carotte-r1451.htm;Bœuf carotte;viande;1;faire revenir;cocotte;sans_duree;;;;;
+750g-13-12;750g;fr;https://www.750g.com/boeuf-carotte-r1451.htm;Bœuf carotte;viande;2;faire blondir;cocotte;sans_duree;;;;;
+750g-13-12;750g;fr;https://www.750g.com/boeuf-carotte-r1451.htm;Bœuf carotte;viande;3;mijoter;cocotte;cuisson;7200;10800;;;environ
+750g-13-13;750g;fr;https://www.750g.com/chpain-dchien-pudding-au-pain-r13560.htm;Ch'pain d'chien;dessert;1;macérer;;attente;1800;1800;;;
+750g-13-13;750g;fr;https://www.750g.com/chpain-dchien-pudding-au-pain-r13560.htm;Ch'pain d'chien;dessert;12;cuire;four;cuisson;2700;2700;;;
+750g-13-14;750g;fr;https://www.750g.com/palet-breton-r39649.htm;Palet breton;patisserie;3;réfrigérer;refrigerateur;attente;7200;7200;;;
+750g-13-14;750g;fr;https://www.750g.com/palet-breton-r39649.htm;Palet breton;patisserie;4;cuire;four;cuisson;1200;1500;;;
+750g-13-15;750g;fr;https://www.750g.com/lapin-a-la-moutarde-r58187.htm;Lapin à la moutarde;viande;1;faire revenir;cocotte;sans_duree;;;;;
+750g-13-15;750g;fr;https://www.750g.com/lapin-a-la-moutarde-r58187.htm;Lapin à la moutarde;viande;3;cuire;cocotte;cuisson;2400;2400;;;environ
+750g-13-16;750g;fr;https://www.750g.com/doigts-de-sorciere-r79043.htm;Doigts de sorcière;patisserie;5;cuire;four;cuisson;900;900;;;
+750g-13-17;750g;fr;https://www.750g.com/petits-carres-au-citron-r69744.htm;Petits carrés au citron;patisserie;1;cuire;four;cuisson;900;900;;;environ
+750g-13-17;750g;fr;https://www.750g.com/petits-carres-au-citron-r69744.htm;Petits carrés au citron;patisserie;2;cuire;four;cuisson;1200;1200;;;
+750g-13-18;750g;fr;https://www.750g.com/pates-a-la-provencale-au-thon-r1723.htm;Pâtes provençale au thon;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-13-18;750g;fr;https://www.750g.com/pates-a-la-provencale-au-thon-r1723.htm;Pâtes provençale au thon;feculents;2;faire revenir;;sans_duree;;;;;
+750g-13-18;750g;fr;https://www.750g.com/pates-a-la-provencale-au-thon-r1723.htm;Pâtes provençale au thon;feculents;3;mijoter;;cuisson;600;600;;;
+750g-13-19;750g;fr;https://www.750g.com/tagliatelles-au-saumon-fume-r4312.htm;Tagliatelles au saumon fumé;feculents;1;suer;;cuisson;300;300;;;
+750g-13-19;750g;fr;https://www.750g.com/tagliatelles-au-saumon-fume-r4312.htm;Tagliatelles au saumon fumé;feculents;1;cuire;;cuisson;600;600;;;
+750g-13-19;750g;fr;https://www.750g.com/tagliatelles-au-saumon-fume-r4312.htm;Tagliatelles au saumon fumé;feculents;2;cuire;casserole;cuisson;300;300;;;
+750g-13-20;750g;fr;https://www.750g.com/montecao-r55896.htm;Montécao;patisserie;3;cuire;four;cuisson;600;600;;;

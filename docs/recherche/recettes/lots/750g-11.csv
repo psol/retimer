@@ -1,0 +1,56 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+750g-11-01;750g;fr;https://www.750g.com/tartelettes-chocolat-caramel-au-beurre-sale-r65864.htm;Tartelettes chocolat caramel;patisserie;5;reposer;refrigerateur;attente;7200;7200;;;
+750g-11-01;750g;fr;https://www.750g.com/tartelettes-chocolat-caramel-au-beurre-sale-r65864.htm;Tartelettes chocolat caramel;patisserie;11;réfrigérer;refrigerateur;attente;1800;1800;;;
+750g-11-01;750g;fr;https://www.750g.com/tartelettes-chocolat-caramel-au-beurre-sale-r65864.htm;Tartelettes chocolat caramel;patisserie;14;cuire;four;cuisson;1200;1200;;;
+750g-11-01;750g;fr;https://www.750g.com/tartelettes-chocolat-caramel-au-beurre-sale-r65864.htm;Tartelettes chocolat caramel;patisserie;16;cuire;four;cuisson;600;600;;;
+750g-11-01;750g;fr;https://www.750g.com/tartelettes-chocolat-caramel-au-beurre-sale-r65864.htm;Tartelettes chocolat caramel;patisserie;18;porter;casserole;sans_duree;;;;;
+750g-11-01;750g;fr;https://www.750g.com/tartelettes-chocolat-caramel-au-beurre-sale-r65864.htm;Tartelettes chocolat caramel;patisserie;19;mijoter;casserole;cuisson;300;300;;;
+750g-11-01;750g;fr;https://www.750g.com/tartelettes-chocolat-caramel-au-beurre-sale-r65864.htm;Tartelettes chocolat caramel;patisserie;22;réfrigérer;refrigerateur;attente;3600;3600;;;
+750g-11-01;750g;fr;https://www.750g.com/tartelettes-chocolat-caramel-au-beurre-sale-r65864.htm;Tartelettes chocolat caramel;patisserie;23;chauffer;;sans_duree;;;;;
+750g-11-01;750g;fr;https://www.750g.com/tartelettes-chocolat-caramel-au-beurre-sale-r65864.htm;Tartelettes chocolat caramel;patisserie;27;reposer;;attente;1800;1800;;;
+750g-11-02;750g;fr;https://www.750g.com/petits-sables-de-noel-au-chocolat-et-aux-epices-r45748.htm;Petits sablés de Noël;patisserie;4;cuire;four;cuisson;480;480;;;
+750g-11-03;750g;fr;https://www.750g.com/pommes-de-terre-sautees-r99798.htm;Pommes de terre sautées;feculents;7;sauter;poele;sans_duree;;;;;
+750g-11-03;750g;fr;https://www.750g.com/pommes-de-terre-sautees-r99798.htm;Pommes de terre sautées;feculents;8;cuire;poele;cuisson;1200;1200;;;environ
+750g-11-04;750g;fr;https://www.750g.com/choux-de-bruxelles-compotes-au-lard-r16984.htm;Choux de Bruxelles compotés au lard;legumes;1;revenir;;cuisson;600;600;;;environ
+750g-11-04;750g;fr;https://www.750g.com/choux-de-bruxelles-compotes-au-lard-r16984.htm;Choux de Bruxelles compotés au lard;legumes;2;réduire;;sans_duree;;;;;
+750g-11-04;750g;fr;https://www.750g.com/choux-de-bruxelles-compotes-au-lard-r16984.htm;Choux de Bruxelles compotés au lard;legumes;3;cuire;;cuisson;1200;1200;;;
+750g-11-05;750g;fr;https://www.750g.com/makis-saumon-et-avocat-r23570.htm;Makis saumon et avocat;poisson;1;mariner;;attente;7200;10800;;;
+750g-11-05;750g;fr;https://www.750g.com/makis-saumon-et-avocat-r23570.htm;Makis saumon et avocat;poisson;2;cuire;;cuisson;900;1200;;;
+750g-11-05;750g;fr;https://www.750g.com/makis-saumon-et-avocat-r23570.htm;Makis saumon et avocat;poisson;6;réfrigérer;refrigerateur;attente;1800;1800;;;
+750g-11-06;750g;fr;https://www.750g.com/risotto-aux-champignons-saint-jacques-au-thermomix-r92467.htm;Risotto champignons et Saint-Jacques;feculents;3;cuire;autre;cuisson;420;420;;;
+750g-11-06;750g;fr;https://www.750g.com/risotto-aux-champignons-saint-jacques-au-thermomix-r92467.htm;Risotto champignons et Saint-Jacques;feculents;4;cuire;autre;cuisson;60;60;;;
+750g-11-06;750g;fr;https://www.750g.com/risotto-aux-champignons-saint-jacques-au-thermomix-r92467.htm;Risotto champignons et Saint-Jacques;feculents;5;cuire;autre;cuisson;1200;1200;;;
+750g-11-06;750g;fr;https://www.750g.com/risotto-aux-champignons-saint-jacques-au-thermomix-r92467.htm;Risotto champignons et Saint-Jacques;feculents;7;mélanger;autre;preparation;60;60;;;
+750g-11-07;750g;fr;https://www.750g.com/brownie-au-nutella-r100300.htm;Brownie au Nutella;patisserie;7;cuire;four;cuisson;1080;1200;;;
+750g-11-07;750g;fr;https://www.750g.com/brownie-au-nutella-r100300.htm;Brownie au Nutella;patisserie;7;reposer;;attente;900;900;;;
+750g-11-08;750g;fr;https://www.750g.com/lasagnes-vegetariennes-r52212.htm;Lasagnes végétariennes;feculents;4;cuire;four;cuisson;2400;2400;;;
+750g-11-09;750g;fr;https://www.750g.com/pates-au-saumon-fume-r8267.htm;Pâtes au saumon fumé;feculents;1;cuire;poele;cuisson;;;;;quelques minutes
+750g-11-09;750g;fr;https://www.750g.com/pates-au-saumon-fume-r8267.htm;Pâtes au saumon fumé;feculents;1;cuire;;sans_duree;;;;;
+750g-11-09;750g;fr;https://www.750g.com/pates-au-saumon-fume-r8267.htm;Pâtes au saumon fumé;feculents;2;cuire;poele;cuisson;;;;;quelques minutes
+750g-11-10;750g;fr;https://www.750g.com/courgettes-au-air-fryer-r209267.htm;Courgettes au Air Fryer;legumes;6;cuire;autre;cuisson;600;600;;300;mi-cuisson
+750g-11-11;750g;fr;https://www.750g.com/candy-corn-cupcakes-r96754.htm;Candy corn cupcakes;patisserie;4;cuire;four;cuisson;900;1200;;;
+750g-11-12;750g;fr;https://www.750g.com/epaule-dagneau-fondante-au-thym-r13246.htm;Epaule d'agneau fondante au thym;viande;2;saisir;cocotte;sans_duree;;;;;
+750g-11-12;750g;fr;https://www.750g.com/epaule-dagneau-fondante-au-thym-r13246.htm;Epaule d'agneau fondante au thym;viande;4;revenir;cocotte;sans_duree;;;;;
+750g-11-12;750g;fr;https://www.750g.com/epaule-dagneau-fondante-au-thym-r13246.htm;Epaule d'agneau fondante au thym;viande;7;cuire;four;cuisson;9000;9000;;;
+750g-11-12;750g;fr;https://www.750g.com/epaule-dagneau-fondante-au-thym-r13246.htm;Epaule d'agneau fondante au thym;viande;13;cuire;poele;sans_duree;;;;;
+750g-11-13;750g;fr;https://www.750g.com/tians-aux-legumes-du-soleil-r29377.htm;Tians aux légumes du Soleil;legumes;2;cuire;four;cuisson;1800;1800;;;environ
+750g-11-14;750g;fr;https://www.750g.com/nouilles-en-nid-aux-legumes-sautes-r201808.htm;Nouilles en nid aux légumes sautés;feculents;5;revenir;poele;cuisson;600;600;;;
+750g-11-14;750g;fr;https://www.750g.com/nouilles-en-nid-aux-legumes-sautes-r201808.htm;Nouilles en nid aux légumes sautés;feculents;6;cuire;;sans_duree;;;;;
+750g-11-14;750g;fr;https://www.750g.com/nouilles-en-nid-aux-legumes-sautes-r201808.htm;Nouilles en nid aux légumes sautés;feculents;8;réchauffer;poele;sans_duree;;;;;
+750g-11-15;750g;fr;https://www.750g.com/lasagnes-de-saumon-aux-poireaux-sauce-au-mascarpone-r27041.htm;Lasagnes de saumon aux poireaux;poisson;2;revenir;poele;cuisson;1200;1200;;;environ
+750g-11-15;750g;fr;https://www.750g.com/lasagnes-de-saumon-aux-poireaux-sauce-au-mascarpone-r27041.htm;Lasagnes de saumon aux poireaux;poisson;2;mijoter;poele;cuisson;300;300;;;
+750g-11-15;750g;fr;https://www.750g.com/lasagnes-de-saumon-aux-poireaux-sauce-au-mascarpone-r27041.htm;Lasagnes de saumon aux poireaux;poisson;7;réfrigérer;refrigerateur;attente;7200;7200;;;au moins
+750g-11-15;750g;fr;https://www.750g.com/lasagnes-de-saumon-aux-poireaux-sauce-au-mascarpone-r27041.htm;Lasagnes de saumon aux poireaux;poisson;7;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit
+750g-11-15;750g;fr;https://www.750g.com/lasagnes-de-saumon-aux-poireaux-sauce-au-mascarpone-r27041.htm;Lasagnes de saumon aux poireaux;poisson;7;cuire;four;cuisson;2100;2100;;;
+750g-11-16;750g;fr;https://www.750g.com/tomates-farcies-au-quinoa-et-lentilles-r203622.htm;Tomates farcies au quinoa et lentilles;legumes;2;cuire;;sans_duree;;;;;
+750g-11-16;750g;fr;https://www.750g.com/tomates-farcies-au-quinoa-et-lentilles-r203622.htm;Tomates farcies au quinoa et lentilles;legumes;4;revenir;poele;sans_duree;;;;;
+750g-11-16;750g;fr;https://www.750g.com/tomates-farcies-au-quinoa-et-lentilles-r203622.htm;Tomates farcies au quinoa et lentilles;legumes;7;cuire;four;cuisson;1800;1800;;;
+750g-11-17;750g;fr;https://www.750g.com/des-poivrons-farcis-r1982.htm;Des poivrons farcis;viande;1;cuire;;cuisson;600;600;;;
+750g-11-17;750g;fr;https://www.750g.com/des-poivrons-farcis-r1982.htm;Des poivrons farcis;viande;6;cuire;cocotte;cuisson;1200;1500;;;
+750g-11-18;750g;fr;https://www.750g.com/bolognaise-de-lentilles-r204596.htm;Bolognaise de lentilles;sauce;1;tremper;;attente;900;900;;;au moins
+750g-11-18;750g;fr;https://www.750g.com/bolognaise-de-lentilles-r204596.htm;Bolognaise de lentilles;sauce;1;cuire;casserole;cuisson;1200;1200;;;environ
+750g-11-18;750g;fr;https://www.750g.com/bolognaise-de-lentilles-r204596.htm;Bolognaise de lentilles;sauce;2;cuire;cocotte;cuisson;;;;;quelques minutes
+750g-11-18;750g;fr;https://www.750g.com/bolognaise-de-lentilles-r204596.htm;Bolognaise de lentilles;sauce;2;mijoter;cocotte;cuisson;300;300;;;
+750g-11-18;750g;fr;https://www.750g.com/bolognaise-de-lentilles-r204596.htm;Bolognaise de lentilles;sauce;2;cuire;cocotte;cuisson;600;600;;;
+750g-11-19;750g;fr;https://www.750g.com/courgettes-farcies-r4707.htm;Courgettes farcies;viande;3;cuire;four;sans_duree;;;;;aucune duree
+750g-11-20;750g;fr;https://www.750g.com/tomates-farcies-au-four-r49391.htm;Tomates farcies au four;viande;13;cuire;four;cuisson;2400;2400;;;environ

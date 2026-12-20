@@ -1,0 +1,77 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-00-01;marmiton;fr;https://www.marmiton.org/recettes/recette_gateau-au-chocolat-au-micro-ondes-minute_12490.aspx;Gâteau au chocolat au micro-ondes minute;patisserie;1;fondre;micro-ondes;cuisson;120;120;;;
+marmiton-00-01;marmiton;fr;https://www.marmiton.org/recettes/recette_gateau-au-chocolat-au-micro-ondes-minute_12490.aspx;Gâteau au chocolat au micro-ondes minute;patisserie;3;cuire;micro-ondes;cuisson;480;480;;;
+marmiton-00-02;marmiton;fr;https://www.marmiton.org/recettes/recette_magret-de-canard-au-miel-et-au-citron-et-sa-fondue-de-navets_12571.aspx;Magret de canard au miel et citron, fondue de navets;volaille;1;cuire;casserole;cuisson;2400;2400;;;environ
+marmiton-00-02;marmiton;fr;https://www.marmiton.org/recettes/recette_magret-de-canard-au-miel-et-au-citron-et-sa-fondue-de-navets_12571.aspx;Magret de canard au miel et citron, fondue de navets;volaille;2;cuire;poele;cuisson;600;600;;300;mi-cuisson
+marmiton-00-02;marmiton;fr;https://www.marmiton.org/recettes/recette_magret-de-canard-au-miel-et-au-citron-et-sa-fondue-de-navets_12571.aspx;Magret de canard au miel et citron, fondue de navets;volaille;2;caraméliser;poele;sans_duree;;;;;
+marmiton-00-03;marmiton;fr;https://www.marmiton.org/recettes/recette_007-cocktail_53512.aspx;007 cocktail;boisson;;;;sans_duree;;;;;aucune duree
+marmiton-00-04;marmiton;fr;https://www.marmiton.org/recettes/recette_muffins-fromage-et-noix_28500.aspx;Muffins fromage et noix;patisserie;3;cuire;four;cuisson;600;600;;;
+marmiton-00-04;marmiton;fr;https://www.marmiton.org/recettes/recette_muffins-fromage-et-noix_28500.aspx;Muffins fromage et noix;patisserie;3;cuire;four;cuisson;600;600;;;
+cuisineaz-00-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/lotte-a-la-provencale-90980.aspx;Lotte à la provençale;poisson;2;cuire;autre;cuisson;300;300;;;
+cuisineaz-00-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/lotte-a-la-provencale-90980.aspx;Lotte à la provençale;poisson;3;verser;autre;cuisson;120;120;;;avant la fin de la cuisson de l'étape 2
+cuisineaz-00-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/lotte-a-la-provencale-90980.aspx;Lotte à la provençale;poisson;4;cuire;autre;cuisson;900;900;;;
+cuisineaz-00-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/lotte-a-la-provencale-90980.aspx;Lotte à la provençale;poisson;4;cuire;vapeur;cuisson;600;600;;;variante AutoCook Pro
+cuisineaz-00-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/lotte-a-la-provencale-90980.aspx;Lotte à la provençale;poisson;5;griller;autre;sans_duree;;;;;
+cuisineaz-00-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/gateau-a-l-orange-simple-50298.aspx;Gâteau à l'orange simple;patisserie;2;cuire;four;cuisson;2400;2400;;;
+cuisineaz-00-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/gateau-a-l-orange-simple-50298.aspx;Gâteau à l'orange simple;patisserie;3;cuire;casserole;cuisson;300;300;;;
+cuisineaz-00-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/cinnamon-rolls-a-la-banane-et-caramel-125539.aspx;Cinnamon rolls à la banane et caramel;patisserie;1;chauffer;casserole;sans_duree;;;;;
+cuisineaz-00-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/cinnamon-rolls-a-la-banane-et-caramel-125539.aspx;Cinnamon rolls à la banane et caramel;patisserie;1;pétrir;;preparation;480;600;;;
+cuisineaz-00-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/cinnamon-rolls-a-la-banane-et-caramel-125539.aspx;Cinnamon rolls à la banane et caramel;patisserie;2;lever;;attente;5400;5400;;;environ
+cuisineaz-00-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/cinnamon-rolls-a-la-banane-et-caramel-125539.aspx;Cinnamon rolls à la banane et caramel;patisserie;3;fondre;;sans_duree;;;;;
+cuisineaz-00-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/cinnamon-rolls-a-la-banane-et-caramel-125539.aspx;Cinnamon rolls à la banane et caramel;patisserie;7;lever;;attente;1800;2700;;;
+cuisineaz-00-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/cinnamon-rolls-a-la-banane-et-caramel-125539.aspx;Cinnamon rolls à la banane et caramel;patisserie;9;cuire;four;cuisson;1200;1500;;;environ
+cuisineaz-00-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/cinnamon-rolls-a-la-banane-et-caramel-125539.aspx;Cinnamon rolls à la banane et caramel;patisserie;9;refroidir;;attente;;;;;quelques minutes
+cuisineaz-00-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/cinnamon-rolls-a-la-banane-et-caramel-125539.aspx;Cinnamon rolls à la banane et caramel;patisserie;10;chauffer;casserole;sans_duree;;;;;
+cuisineaz-00-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/cinnamon-rolls-a-la-banane-et-caramel-125539.aspx;Cinnamon rolls à la banane et caramel;patisserie;10;caraméliser;casserole;sans_duree;;;;;
+cuisineaz-00-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/mousse-de-feve-35133.aspx;Mousse de fève;dessert;1;fondre;casserole;sans_duree;;;;;
+cuisineaz-00-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/mousse-de-feve-35133.aspx;Mousse de fève;dessert;5;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit
+jdf-00-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/308538-delice-carambar-et-chamallow;Délice carambar et chamallow;dessert;3;fondre;casserole;sans_duree;;;;;
+jdf-00-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/338187-cheesecake-a-la-creme-de-marrons;Cheesecake fondant aux marrons;patisserie;3;cuire;four;cuisson;3600;3600;;;environ
+jdf-00-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/338187-cheesecake-a-la-creme-de-marrons;Cheesecake fondant aux marrons;patisserie;4;réfrigérer;refrigerateur;attente;43200;43200;;;au moins
+jdf-00-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/327962-salade-de-pois-chiches;Salade de pois chiches;legumes;;;;sans_duree;;;;;aucune duree
+jdf-00-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3103023-layer-cake-meringue-au-citron-pavot;Layer cake meringué au citron pavot;patisserie;1;cuire;four;cuisson;1800;1800;;;
+jdf-00-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3103023-layer-cake-meringue-au-citron-pavot;Layer cake meringué au citron pavot;patisserie;1;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit
+jdf-00-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3103023-layer-cake-meringue-au-citron-pavot;Layer cake meringué au citron pavot;patisserie;2;cuire;casserole;sans_duree;;;;;
+jdf-00-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3103023-layer-cake-meringue-au-citron-pavot;Layer cake meringué au citron pavot;patisserie;2;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit
+jdf-00-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3103023-layer-cake-meringue-au-citron-pavot;Layer cake meringué au citron pavot;patisserie;3;chauffer;casserole;sans_duree;;;;;bain-marie
+jdf-00-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3103023-layer-cake-meringue-au-citron-pavot;Layer cake meringué au citron pavot;patisserie;3;fouetter;;preparation;600;600;;;environ
+jdf-00-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3103023-layer-cake-meringue-au-citron-pavot;Layer cake meringué au citron pavot;patisserie;4;cuire;four;sans_duree;;;;;
+jdf-00-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3103023-layer-cake-meringue-au-citron-pavot;Layer cake meringué au citron pavot;patisserie;5;réfrigérer;refrigerateur;attente;1200;1200;;;
+jdf-00-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3103023-layer-cake-meringue-au-citron-pavot;Layer cake meringué au citron pavot;patisserie;6;tempérer;;attente;900;900;;;
+750g-00-13;750g;fr;https://www.750g.com/frites-de-panais-r11194.htm;Frites de panais;legumes;3;chauffer;;sans_duree;;;;;facultatif
+750g-00-13;750g;fr;https://www.750g.com/frites-de-panais-r11194.htm;Frites de panais;legumes;5;cuire;four;cuisson;2100;2100;;700;remuer 2 ou 3 fois
+750g-00-14;750g;fr;https://www.750g.com/endives-braisees-r60817.htm;Endives braisées maison;legumes;5;revenir;poele;sans_duree;;;;300;retourner toutes les 5 min environ jusqu'à tendreté (étapes 5 à 7)
+750g-00-14;750g;fr;https://www.750g.com/endives-braisees-r60817.htm;Endives braisées maison;legumes;9;mijoter;poele;cuisson;2700;2700;;;
+750g-00-15;750g;fr;https://www.750g.com/tarte-aux-peches-r4272.htm;Tarte aux pêches;patisserie;5;cuire;four;cuisson;1800;2100;;;
+750g-00-16;750g;fr;https://www.750g.com/gateau-au-chocolat-et-poires-r98728.htm;Gâteau au chocolat et poires;patisserie;1;fondre;casserole;sans_duree;;;;;
+750g-00-16;750g;fr;https://www.750g.com/gateau-au-chocolat-et-poires-r98728.htm;Gâteau au chocolat et poires;patisserie;4;cuire;four;cuisson;3600;3900;;;
+750g-00-16;750g;fr;https://www.750g.com/gateau-au-chocolat-et-poires-r98728.htm;Gâteau au chocolat et poires;patisserie;5;chauffer;casserole;sans_duree;;;;;
+ricardo-00-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9689-truffes-croustillantes-au-chocolat-au-lait;Truffes croustillantes au chocolat au lait;dessert;2;chauffer;casserole;sans_duree;;;;;
+ricardo-00-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9689-truffes-croustillantes-au-chocolat-au-lait;Truffes croustillantes au chocolat au lait;dessert;2;fondre;;attente;60;60;;;
+ricardo-00-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9689-truffes-croustillantes-au-chocolat-au-lait;Truffes croustillantes au chocolat au lait;dessert;2;réfrigérer;refrigerateur;attente;7200;7200;;;
+ricardo-00-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9689-truffes-croustillantes-au-chocolat-au-lait;Truffes croustillantes au chocolat au lait;dessert;4;congeler;congelateur;attente;1800;1800;;;
+ricardo-00-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9689-truffes-croustillantes-au-chocolat-au-lait;Truffes croustillantes au chocolat au lait;dessert;6;réfrigérer;refrigerateur;attente;1800;1800;;;
+ricardo-00-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9689-truffes-croustillantes-au-chocolat-au-lait;Truffes croustillantes au chocolat au lait;dessert;7;tempérer;;attente;1200;1200;;;
+ricardo-00-18;ricardo;fr;https://www.ricardocuisine.com/recettes/11012-tarte-fine-au-poireau-au-bacon-et-au-fromage;Tarte fine au poireau, au bacon et au fromage;legumes;2;cuire;four;cuisson;900;900;;;
+ricardo-00-18;ricardo;fr;https://www.ricardocuisine.com/recettes/11012-tarte-fine-au-poireau-au-bacon-et-au-fromage;Tarte fine au poireau, au bacon et au fromage;legumes;3;attendrir;poele;cuisson;180;180;;;
+ricardo-00-18;ricardo;fr;https://www.ricardocuisine.com/recettes/11012-tarte-fine-au-poireau-au-bacon-et-au-fromage;Tarte fine au poireau, au bacon et au fromage;legumes;3;réduire;poele;sans_duree;;;;;
+ricardo-00-18;ricardo;fr;https://www.ricardocuisine.com/recettes/11012-tarte-fine-au-poireau-au-bacon-et-au-fromage;Tarte fine au poireau, au bacon et au fromage;legumes;3;réduire;poele;sans_duree;;;;;
+ricardo-00-18;ricardo;fr;https://www.ricardocuisine.com/recettes/11012-tarte-fine-au-poireau-au-bacon-et-au-fromage;Tarte fine au poireau, au bacon et au fromage;legumes;3;refroidir;;attente;900;900;;;
+ricardo-00-18;ricardo;fr;https://www.ricardocuisine.com/recettes/11012-tarte-fine-au-poireau-au-bacon-et-au-fromage;Tarte fine au poireau, au bacon et au fromage;legumes;4;cuire;four;cuisson;1500;1800;;;
+ricardo-00-18;ricardo;fr;https://www.ricardocuisine.com/recettes/11012-tarte-fine-au-poireau-au-bacon-et-au-fromage;Tarte fine au poireau, au bacon et au fromage;legumes;5;cuire;four;cuisson;300;300;;;
+ricardo-00-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7542-roti-de-veau-aux-legumes-sauce-a-la-gelee-de-pomme;Rôti de veau aux légumes, sauce à la gelée de pomme;viande;1;chauffer;casserole;sans_duree;;;;;
+ricardo-00-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7542-roti-de-veau-aux-legumes-sauce-a-la-gelee-de-pomme;Rôti de veau aux légumes, sauce à la gelée de pomme;viande;1;mariner;refrigerateur;attente;7200;7200;;;
+ricardo-00-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7542-roti-de-veau-aux-legumes-sauce-a-la-gelee-de-pomme;Rôti de veau aux légumes, sauce à la gelée de pomme;viande;3;saisir;poele;sans_duree;;;;;
+ricardo-00-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7542-roti-de-veau-aux-legumes-sauce-a-la-gelee-de-pomme;Rôti de veau aux légumes, sauce à la gelée de pomme;viande;3;rôtir;four;cuisson;1500;1500;;;
+ricardo-00-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7542-roti-de-veau-aux-legumes-sauce-a-la-gelee-de-pomme;Rôti de veau aux légumes, sauce à la gelée de pomme;viande;3;reposer;;attente;900;900;;;environ
+ricardo-00-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7542-roti-de-veau-aux-legumes-sauce-a-la-gelee-de-pomme;Rôti de veau aux légumes, sauce à la gelée de pomme;viande;4;réduire;poele;sans_duree;;;;;
+ricardo-00-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7542-roti-de-veau-aux-legumes-sauce-a-la-gelee-de-pomme;Rôti de veau aux légumes, sauce à la gelée de pomme;viande;5;attendrir;poele;sans_duree;;;;;
+ricardo-00-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7542-roti-de-veau-aux-legumes-sauce-a-la-gelee-de-pomme;Rôti de veau aux légumes, sauce à la gelée de pomme;viande;5;cuire;poele;cuisson;120;120;;;
+ricardo-00-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7542-roti-de-veau-aux-legumes-sauce-a-la-gelee-de-pomme;Rôti de veau aux légumes, sauce à la gelée de pomme;viande;5;cuire;poele;sans_duree;;;;;
+ricardo-00-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11203-boulettes-de-calmars-dashi-et-nouilles-soba-de-jonathan-rassi;Boulettes de calmars, dashi et nouilles soba;poisson;5;infuser;casserole;attente;1200;1200;;;
+ricardo-00-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11203-boulettes-de-calmars-dashi-et-nouilles-soba-de-jonathan-rassi;Boulettes de calmars, dashi et nouilles soba;poisson;6;chauffer;casserole;sans_duree;;;;;
+ricardo-00-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11203-boulettes-de-calmars-dashi-et-nouilles-soba-de-jonathan-rassi;Boulettes de calmars, dashi et nouilles soba;poisson;7;infuser;casserole;attente;360;480;;;
+ricardo-00-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11203-boulettes-de-calmars-dashi-et-nouilles-soba-de-jonathan-rassi;Boulettes de calmars, dashi et nouilles soba;poisson;9;cuire;casserole;sans_duree;;;;;
+ricardo-00-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11203-boulettes-de-calmars-dashi-et-nouilles-soba-de-jonathan-rassi;Boulettes de calmars, dashi et nouilles soba;poisson;9;mijoter;casserole;cuisson;120;120;;;
+ricardo-00-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11203-boulettes-de-calmars-dashi-et-nouilles-soba-de-jonathan-rassi;Boulettes de calmars, dashi et nouilles soba;poisson;10;cuire;casserole;cuisson;180;180;;;
+ricardo-00-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11203-boulettes-de-calmars-dashi-et-nouilles-soba-de-jonathan-rassi;Boulettes de calmars, dashi et nouilles soba;poisson;11;cuire;casserole;cuisson;120;120;;;environ

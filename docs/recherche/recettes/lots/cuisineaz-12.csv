@@ -1,0 +1,59 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-12-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/cocktail-cognac-frapin-le-papounet-87637.aspx;Cocktail Cognac Frapin;boisson;;;;sans_duree;;;;;aucune duree
+cuisineaz-12-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/rougail-de-saucisse-reunionnais-50406.aspx;Rougail de saucisse;viande;1;bouillir;casserole;sans_duree;;;;;
+cuisineaz-12-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/rougail-de-saucisse-reunionnais-50406.aspx;Rougail de saucisse;viande;2;frire;poele;sans_duree;;;;;
+cuisineaz-12-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/rougail-de-saucisse-reunionnais-50406.aspx;Rougail de saucisse;viande;4;mijoter;autre;sans_duree;;;;;
+cuisineaz-12-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/muffins-aux-groseilles-123246.aspx;Muffins aux groseilles;patisserie;4;cuire;four;cuisson;1500;1500;;;
+cuisineaz-12-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/coingbrioche-94213.aspx;Coing/brioche;dessert;11;sécher;four;sans_duree;;;;;
+cuisineaz-12-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/coingbrioche-94213.aspx;Coing/brioche;dessert;16;cuire;poele;sans_duree;;;;;
+cuisineaz-12-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/coingbrioche-94213.aspx;Coing/brioche;dessert;21;cuire;casserole;sans_duree;;;;;
+cuisineaz-12-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/coingbrioche-94213.aspx;Coing/brioche;dessert;22;caraméliser;poele;sans_duree;;;;;
+cuisineaz-12-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/coingbrioche-94213.aspx;Coing/brioche;dessert;23;sauter;poele;sans_duree;;;;;
+cuisineaz-12-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartiflette-au-fromage-38792.aspx;Tartiflette au fromage;feculents;1;cuire;casserole;cuisson;1200;1200;;;
+cuisineaz-12-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartiflette-au-fromage-38792.aspx;Tartiflette au fromage;feculents;2;cuire;poele;sans_duree;;;;;
+cuisineaz-12-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartiflette-au-fromage-38792.aspx;Tartiflette au fromage;feculents;3;cuire;four;cuisson;1200;1200;;;
+cuisineaz-12-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/saint-jacques-tout-juste-roties-aux-marrons-glaces-47457.aspx;Saint-Jacques aux marrons glacés;poisson;5;dorer;poele;cuisson;120;180;x2 par cote;;
+cuisineaz-12-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-roquette-et-abricots-58298.aspx;Salade roquette et abricots;legumes;;;;sans_duree;;;;;aucune duree
+cuisineaz-12-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/filet-de-poisson-thai-a-la-sauce-tomate-et-aux-epices-32737.aspx;Filet de poisson thai;poisson;1;revenir;poele;sans_duree;;;;;
+cuisineaz-12-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/filet-de-poisson-thai-a-la-sauce-tomate-et-aux-epices-32737.aspx;Filet de poisson thai;poisson;4;mariner;;attente;3600;3600;;;
+cuisineaz-12-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/filet-de-poisson-thai-a-la-sauce-tomate-et-aux-epices-32737.aspx;Filet de poisson thai;poisson;5;cuire;vapeur;cuisson;900;1200;;;
+cuisineaz-12-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-tomates-au-mais-souffle-a-ma-facon-67866.aspx;Velouté de tomates au maïs soufflé;soupe;1;fondre;poele;sans_duree;;;;;
+cuisineaz-12-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-tomates-au-mais-souffle-a-ma-facon-67866.aspx;Velouté de tomates au maïs soufflé;soupe;2;revenir;poele;sans_duree;;;;;
+cuisineaz-12-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-tomates-au-mais-souffle-a-ma-facon-67866.aspx;Velouté de tomates au maïs soufflé;soupe;3;mijoter;poele;cuisson;1200;1200;;;
+cuisineaz-12-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-tomates-au-mais-souffle-a-ma-facon-67866.aspx;Velouté de tomates au maïs soufflé;soupe;4;ramollir;micro-ondes;cuisson;60;60;;;
+cuisineaz-12-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-tomates-au-mais-souffle-a-ma-facon-67866.aspx;Velouté de tomates au maïs soufflé;soupe;6;cuire;cocotte;sans_duree;;;;;
+cuisineaz-12-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/gambas-epicees-sur-lit-de-compote-au-curry-57369.aspx;Gambas épicées au curry;poisson;5;frire;poele;sans_duree;;;;;
+cuisineaz-12-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/mon-potager-89612.aspx;Mon potager;patisserie;8;préparer;;preparation;900;900;;;
+cuisineaz-12-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/mon-potager-89612.aspx;Mon potager;patisserie;13;préparer;;preparation;1200;1200;;;
+cuisineaz-12-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/mon-potager-89612.aspx;Mon potager;patisserie;20;préparer;;preparation;900;900;;;
+cuisineaz-12-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/mon-potager-89612.aspx;Mon potager;patisserie;28;croûter;;attente;1200;1200;;;
+cuisineaz-12-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/mon-potager-89612.aspx;Mon potager;patisserie;30;blanchir;casserole;sans_duree;;;;;
+cuisineaz-12-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/mon-potager-89612.aspx;Mon potager;patisserie;40;préparer;;preparation;1200;1200;;;
+cuisineaz-12-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/mon-potager-89612.aspx;Mon potager;patisserie;45;décorer;;preparation;300;300;;;
+cuisineaz-12-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/mon-potager-89612.aspx;Mon potager;patisserie;47;monter;;preparation;1800;1800;;;
+cuisineaz-12-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/mon-potager-89612.aspx;Mon potager;patisserie;48;porter;casserole;sans_duree;;;;;
+cuisineaz-12-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/mon-potager-89612.aspx;Mon potager;patisserie;49;caraméliser;casserole;sans_duree;;;;;
+cuisineaz-12-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/mon-potager-89612.aspx;Mon potager;patisserie;50;cuire;casserole;sans_duree;;;;;
+cuisineaz-12-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/mon-potager-89612.aspx;Mon potager;patisserie;51;battre;;preparation;480;480;;;environ
+cuisineaz-12-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/mon-potager-89612.aspx;Mon potager;patisserie;52;revenir;poele;sans_duree;;;;;
+cuisineaz-12-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/papilottes-a-la-creme-35692.aspx;Papilottes à la crème;viande;1;cuire;poele;sans_duree;;;;;
+cuisineaz-12-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/papilottes-a-la-creme-35692.aspx;Papilottes à la crème;viande;1;mijoter;poele;sans_duree;;;;;
+cuisineaz-12-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/saumon-marine-au-barbecue-122896.aspx;Saumon mariné au barbecue;poisson;3;mariner;refrigerateur;attente;7200;7200;;;au moins
+cuisineaz-12-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/saumon-marine-au-barbecue-122896.aspx;Saumon mariné au barbecue;poisson;4;griller;barbecue;cuisson;420;420;x2 par cote;;
+cuisineaz-12-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/la-vraie-recette-de-la-tartiflette-118628.aspx;La vraie recette de la tartiflette;feculents;2;revenir;poele;cuisson;600;600;;;
+cuisineaz-12-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/la-vraie-recette-de-la-tartiflette-118628.aspx;La vraie recette de la tartiflette;feculents;2;cuire;poele;cuisson;300;300;;;
+cuisineaz-12-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/la-vraie-recette-de-la-tartiflette-118628.aspx;La vraie recette de la tartiflette;feculents;3;rissoler;poele;cuisson;600;600;;;
+cuisineaz-12-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/la-vraie-recette-de-la-tartiflette-118628.aspx;La vraie recette de la tartiflette;feculents;6;cuire;four;cuisson;1500;1500;;;
+cuisineaz-12-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/mille-feuille-d-ananas-et-ricotta-34850.aspx;Mille-feuille ananas et ricotta;dessert;3;caraméliser;poele;sans_duree;;;;;
+cuisineaz-12-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/oeuf-a-l-oeuf-au-thym-et-au-ketchup-94749.aspx;Œuf à l'œuf;oeufs;4;cuire;four;cuisson;2700;2700;;;
+cuisineaz-12-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/oeuf-a-l-oeuf-au-thym-et-au-ketchup-94749.aspx;Œuf à l'œuf;oeufs;8;mariner;;attente;1800;1800;;;
+cuisineaz-12-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/oeuf-a-l-oeuf-au-thym-et-au-ketchup-94749.aspx;Œuf à l'œuf;oeufs;16;cuire;micro-ondes;cuisson;45;45;;;
+cuisineaz-12-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/oeuf-a-l-oeuf-au-thym-et-au-ketchup-94749.aspx;Œuf à l'œuf;oeufs;20;brûler;autre;sans_duree;;;x3;;
+cuisineaz-12-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/oeuf-a-l-oeuf-au-thym-et-au-ketchup-94749.aspx;Œuf à l'œuf;oeufs;22;réduire;;cuisson;900;900;;;environ
+cuisineaz-12-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-surprise-a-la-puree-de-brocolis-et-pomme-de-terre-83284.aspx;Pain surprise brocoli;feculents;4;cuire;casserole;cuisson;900;900;;;environ
+cuisineaz-12-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/rillette-de-saumon-58222.aspx;Rillette de saumon;poisson;1;cuire;micro-ondes;sans_duree;;;;;
+cuisineaz-12-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/rillette-de-saumon-58222.aspx;Rillette de saumon;poisson;4;réfrigérer;refrigerateur;attente;7200;7200;;;au moins
+cuisineaz-12-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/tourte-de-pommes-de-terre-au-lard-et-persil-84139.aspx;Tourte aux pommes de terre;feculents;17;cuire;four;cuisson;2100;2100;;;environ
+cuisineaz-12-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/beignets-du-vietnam-115995.aspx;Beignets du Vietnam;dessert;1;gonfler;;attente;900;900;;;environ
+cuisineaz-12-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/beignets-du-vietnam-115995.aspx;Beignets du Vietnam;dessert;2;reposer;;attente;7200;7200;;;
+cuisineaz-12-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/beignets-du-vietnam-115995.aspx;Beignets du Vietnam;dessert;4;frire;casserole;sans_duree;;;;5;

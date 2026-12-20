@@ -1,0 +1,52 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-03-01;marmiton;fr;https://www.marmiton.org/recettes/recette_pizza-aux-aubergines-et-oeufs-durs_59505.aspx;Pizza aubergines oeufs durs;feculents;6;cuire;four;cuisson;480;600;;;
+marmiton-03-02;marmiton;fr;https://www.marmiton.org/recettes/recette_saute-de-tofu-au-brocoli_29969.aspx;Sauté de tofu au brocoli;legumes;1;griller;;cuisson;;;;;
+marmiton-03-02;marmiton;fr;https://www.marmiton.org/recettes/recette_saute-de-tofu-au-brocoli_29969.aspx;Sauté de tofu au brocoli;legumes;2;cuire;vapeur;cuisson;;;;;
+marmiton-03-02;marmiton;fr;https://www.marmiton.org/recettes/recette_saute-de-tofu-au-brocoli_29969.aspx;Sauté de tofu au brocoli;legumes;2;sauter;;cuisson;;;;;
+marmiton-03-03;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-de-betteraves-rouges-polonais_42510.aspx;Soupe betteraves rouges (Polonais);soupe;2;cuire;;cuisson;;;;;
+marmiton-03-03;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-de-betteraves-rouges-polonais_42510.aspx;Soupe betteraves rouges (Polonais);soupe;5;roussir;poele;cuisson;;;;;
+marmiton-03-04;marmiton;fr;https://www.marmiton.org/recettes/recette_cuisse-de-lapin-en-papillote-au-barbecue_31091.aspx;Cuisse de lapin en papillote au barbecue;viande;3;cuire;barbecue;sans_duree;;;;;
+marmiton-03-05;marmiton;fr;https://www.marmiton.org/recettes/recette_roti-de-porc-en-terrine-basse-temperature_32278.aspx;Rôti de porc en terrine basse température;viande;2;cuire;four;cuisson;43200;43200;;;environ
+marmiton-03-06;marmiton;fr;https://www.marmiton.org/recettes/recette_torsades-parmesan-et-pesto-de-roquette_535507.aspx;Torsades Parmesan et pesto de roquette;patisserie;6;réfrigérer;;attente;600;600;;;
+marmiton-03-06;marmiton;fr;https://www.marmiton.org/recettes/recette_torsades-parmesan-et-pesto-de-roquette_535507.aspx;Torsades Parmesan et pesto de roquette;patisserie;7;cuire;four;cuisson;900;1200;;;
+marmiton-03-07;marmiton;fr;https://www.marmiton.org/recettes/recette_mentchikoffs-de-chartres_35841.aspx;Mentchikoffs de Chartres;dessert;3;croûter;;attente;28800;43200;;;une nuit
+marmiton-03-07;marmiton;fr;https://www.marmiton.org/recettes/recette_mentchikoffs-de-chartres_35841.aspx;Mentchikoffs de Chartres;dessert;8;fouetter;casserole;sans_duree;;;;;
+marmiton-03-08;marmiton;fr;https://www.marmiton.org/recettes/recette_panais-en-frites_42565.aspx;Panais en frites;legumes;3;frire;friteuse;cuisson;1800;1800;;;
+marmiton-03-09;marmiton;fr;https://www.marmiton.org/recettes/recette_mes-muffins-banane-chocolat-blanc_56530.aspx;Muffins banane chocolat blanc;patisserie;6;cuire;four;cuisson;1200;1500;;;
+marmiton-03-10;marmiton;fr;https://www.marmiton.org/recettes/recette_creme-de-framboises_11103.aspx;Crème de framboises;boisson;1;macérer;;attente;604800;604800;;;
+marmiton-03-10;marmiton;fr;https://www.marmiton.org/recettes/recette_creme-de-framboises_11103.aspx;Crème de framboises;boisson;2;cuire;;sans_duree;;;;;
+marmiton-03-11;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-au-noix-au-robot_529342.aspx;Pain aux noix (au robot);pain;6;pétrir;;preparation;300;300;;;
+marmiton-03-11;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-au-noix-au-robot_529342.aspx;Pain aux noix (au robot);pain;8;lever;;attente;2700;2700;;;
+marmiton-03-11;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-au-noix-au-robot_529342.aspx;Pain aux noix (au robot);pain;11;pétrir;;preparation;300;300;;;environ
+marmiton-03-11;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-au-noix-au-robot_529342.aspx;Pain aux noix (au robot);pain;11;lever;;attente;1800;1800;;;
+marmiton-03-11;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-au-noix-au-robot_529342.aspx;Pain aux noix (au robot);pain;17;cuire;four;cuisson;2100;2100;;;
+marmiton-03-11;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-au-noix-au-robot_529342.aspx;Pain aux noix (au robot);pain;18;refroidir;;attente;1800;1800;;;environ
+marmiton-03-12;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-du-printemps-par-laurent-mariotte_533691.aspx;Quiche du printemps au Brillat savarin;autre;6;cuire;casserole;cuisson;180;180;;;
+marmiton-03-12;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-du-printemps-par-laurent-mariotte_533691.aspx;Quiche du printemps au Brillat savarin;autre;11;cuire;four;cuisson;3600;3600;;;
+marmiton-03-12;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-du-printemps-par-laurent-mariotte_533691.aspx;Quiche du printemps au Brillat savarin;autre;11;tiédir;;attente;3600;3600;;;environ
+marmiton-03-13;marmiton;fr;https://www.marmiton.org/recettes/recette_mini-bounty_53192.aspx;Mini Bounty;dessert;3;cuire;four;cuisson;600;600;;;
+marmiton-03-13;marmiton;fr;https://www.marmiton.org/recettes/recette_mini-bounty_53192.aspx;Mini Bounty;dessert;5;fondre;casserole;sans_duree;;;;;
+marmiton-03-13;marmiton;fr;https://www.marmiton.org/recettes/recette_mini-bounty_53192.aspx;Mini Bounty;dessert;8;réfrigérer;refrigerateur;attente;3600;3600;;;
+marmiton-03-14;marmiton;fr;https://www.marmiton.org/recettes/recette_asperges-blanches-et-vertes-roties-par-laurent-mariotte_533342.aspx;Asperges blanches et vertes rôties;legumes;3;rôtir;four;cuisson;900;900;;;
+marmiton-03-14;marmiton;fr;https://www.marmiton.org/recettes/recette_asperges-blanches-et-vertes-roties-par-laurent-mariotte_533342.aspx;Asperges blanches et vertes rôties;legumes;4;cuire;casserole;cuisson;360;360;;;
+marmiton-03-15;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-au-cidre_35268.aspx;Soupe au cidre;soupe;1;revenir;;sans_duree;;;;;
+marmiton-03-15;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-au-cidre_35268.aspx;Soupe au cidre;soupe;2;mijoter;;cuisson;3600;3600;;;
+marmiton-03-16;marmiton;fr;https://www.marmiton.org/recettes/recette_buche-paris-brest_537575.aspx;Bûche Paris-Brest;patisserie;1;chauffer;casserole;sans_duree;;;;;
+marmiton-03-16;marmiton;fr;https://www.marmiton.org/recettes/recette_buche-paris-brest_537575.aspx;Bûche Paris-Brest;patisserie;1;épaissir;casserole;sans_duree;;;;;
+marmiton-03-16;marmiton;fr;https://www.marmiton.org/recettes/recette_buche-paris-brest_537575.aspx;Bûche Paris-Brest;patisserie;1;réfrigérer;refrigerateur;attente;3600;3600;;;au moins
+marmiton-03-16;marmiton;fr;https://www.marmiton.org/recettes/recette_buche-paris-brest_537575.aspx;Bûche Paris-Brest;patisserie;3;cuire;casserole;sans_duree;;;;;
+marmiton-03-16;marmiton;fr;https://www.marmiton.org/recettes/recette_buche-paris-brest_537575.aspx;Bûche Paris-Brest;patisserie;6;cuire;four;cuisson;720;720;;;
+marmiton-03-16;marmiton;fr;https://www.marmiton.org/recettes/recette_buche-paris-brest_537575.aspx;Bûche Paris-Brest;patisserie;7;griller;four;cuisson;900;900;;300;
+marmiton-03-16;marmiton;fr;https://www.marmiton.org/recettes/recette_buche-paris-brest_537575.aspx;Bûche Paris-Brest;patisserie;8;réfrigérer;;attente;3600;3600;;;au moins
+marmiton-03-17;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-perdu-exotique_41917.aspx;Pain perdu exotique;dessert;5;cuire;poele;sans_duree;;;;;
+marmiton-03-18;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-chou-fleur-au-thon-et-aux-champignons_56655.aspx;Gratin de chou-fleur au thon et aux champignons;legumes;1;cuire;;sans_duree;;;;;
+marmiton-03-18;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-chou-fleur-au-thon-et-aux-champignons_56655.aspx;Gratin de chou-fleur au thon et aux champignons;legumes;3;étuver;casserole;sans_duree;;;;;
+marmiton-03-18;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-chou-fleur-au-thon-et-aux-champignons_56655.aspx;Gratin de chou-fleur au thon et aux champignons;legumes;5;chauffer;;cuisson;;;;;quelques instants
+marmiton-03-18;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-chou-fleur-au-thon-et-aux-champignons_56655.aspx;Gratin de chou-fleur au thon et aux champignons;legumes;11;cuire;four;cuisson;1200;1200;;;
+marmiton-03-19;marmiton;fr;https://www.marmiton.org/recettes/recette_pudding-pomme-et-chocolat_37570.aspx;Pudding pomme et chocolat;dessert;2;chauffer;;sans_duree;;;;;
+marmiton-03-19;marmiton;fr;https://www.marmiton.org/recettes/recette_pudding-pomme-et-chocolat_37570.aspx;Pudding pomme et chocolat;dessert;3;tremper;;attente;1200;1200;;;au moins
+marmiton-03-19;marmiton;fr;https://www.marmiton.org/recettes/recette_pudding-pomme-et-chocolat_37570.aspx;Pudding pomme et chocolat;dessert;5;cuire;four;cuisson;3000;3000;;;
+marmiton-03-20;marmiton;fr;https://www.marmiton.org/recettes/recette_galettes-de-sarrasin_60273.aspx;Galettes de sarrasin;feculents;10;reposer;;attente;3600;3600;;;
+marmiton-03-20;marmiton;fr;https://www.marmiton.org/recettes/recette_galettes-de-sarrasin_60273.aspx;Galettes de sarrasin;feculents;18;cuire;poele;cuisson;10;10;;;environ
+marmiton-03-20;marmiton;fr;https://www.marmiton.org/recettes/recette_galettes-de-sarrasin_60273.aspx;Galettes de sarrasin;feculents;22;cuire;poele;sans_duree;;;;;
+marmiton-03-20;marmiton;fr;https://www.marmiton.org/recettes/recette_galettes-de-sarrasin_60273.aspx;Galettes de sarrasin;feculents;22;cuire;poele;cuisson;120;120;;;

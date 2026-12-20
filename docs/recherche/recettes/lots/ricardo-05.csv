@@ -1,0 +1,69 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+ricardo-05-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11441-planches-de-fromage-a-la-creme-fouette-et-ses-deux-garnitures-cream-cheese-butter-boards;Planches de fromage à la crème fouettée;autre;1;cuire;casserole;cuisson;900;900;;;
+ricardo-05-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11441-planches-de-fromage-a-la-creme-fouette-et-ses-deux-garnitures-cream-cheese-butter-boards;Planches de fromage à la crème fouettée;autre;3;mijoter;casserole;cuisson;600;600;;;
+ricardo-05-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11080-biscuits-granola;Biscuits granola;dessert;5;cuire;four;cuisson;840;840;;;
+ricardo-05-03;ricardo;fr;https://www.ricardocuisine.com/recettes/3700-marinade-barbecue;Marinade barbecue;sauce;1;réfrigérer;refrigerateur;attente;28800;43200;;;environ 8 h ou une nuit
+ricardo-05-04;ricardo;fr;https://www.ricardocuisine.com/recettes/6106-risotto-a-la-milanaise;Risotto à la milanaise;feculents;3;cuire;casserole;cuisson;60;60;;;
+ricardo-05-04;ricardo;fr;https://www.ricardocuisine.com/recettes/6106-risotto-a-la-milanaise;Risotto à la milanaise;feculents;4;cuire;casserole;cuisson;1080;1320;;;
+ricardo-05-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11054-potage-a-la-courge;Potage à la courge;soupe;1;attendrir;casserole;cuisson;300;300;;;
+ricardo-05-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11054-potage-a-la-courge;Potage à la courge;soupe;1;mijoter;casserole;cuisson;1200;1200;;;
+ricardo-05-06;ricardo;fr;https://www.ricardocuisine.com/recettes/8720-brownies-chauds-dans-une-poele-et-chantilly-au-caramel;Brownies chauds dans une poêle;dessert;1;cuire;casserole;cuisson;120;180;;;
+ricardo-05-06;ricardo;fr;https://www.ricardocuisine.com/recettes/8720-brownies-chauds-dans-une-poele-et-chantilly-au-caramel;Brownies chauds dans une poêle;dessert;2;réfrigérer;refrigerateur;attente;21600;43200;;;6 h ou une nuit
+ricardo-05-06;ricardo;fr;https://www.ricardocuisine.com/recettes/8720-brownies-chauds-dans-une-poele-et-chantilly-au-caramel;Brownies chauds dans une poêle;dessert;4;fondre;autre;sans_duree;;;;;
+ricardo-05-06;ricardo;fr;https://www.ricardocuisine.com/recettes/8720-brownies-chauds-dans-une-poele-et-chantilly-au-caramel;Brownies chauds dans une poêle;dessert;7;cuire;four;cuisson;720;900;;;
+ricardo-05-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6202-risotto-aux-fruits-de-mer-et-au-laurier;Risotto aux fruits de mer et au laurier;feculents;2;cuire;casserole;cuisson;60;60;;;environ
+ricardo-05-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6202-risotto-aux-fruits-de-mer-et-au-laurier;Risotto aux fruits de mer et au laurier;feculents;2;mijoter;casserole;cuisson;300;300;;;environ
+ricardo-05-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6202-risotto-aux-fruits-de-mer-et-au-laurier;Risotto aux fruits de mer et au laurier;feculents;3;mijoter;casserole;cuisson;300;300;;;environ
+ricardo-05-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6202-risotto-aux-fruits-de-mer-et-au-laurier;Risotto aux fruits de mer et au laurier;feculents;4;cuire;casserole;cuisson;60;60;;;
+ricardo-05-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6202-risotto-aux-fruits-de-mer-et-au-laurier;Risotto aux fruits de mer et au laurier;feculents;5;cuire;casserole;cuisson;1080;1320;;;
+ricardo-05-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6202-risotto-aux-fruits-de-mer-et-au-laurier;Risotto aux fruits de mer et au laurier;feculents;5;cuire;casserole;cuisson;120;120;;;environ
+ricardo-05-08;ricardo;fr;https://www.ricardocuisine.com/recettes/4153-marinade-a-la-biere-mexicaine;Marinade à la bière mexicaine;sauce;1;réfrigérer;refrigerateur;attente;21600;43200;;;au moins 6 h ou une nuit
+ricardo-05-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10080-vinaigre-a-la-canneberge;Vinaigre à la canneberge;sauce;2;réfrigérer;refrigerateur;attente;3600;3600;;;environ
+ricardo-05-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11255-salade-waldorf-au-fromage-a-la-pomme-et-a-l-erable;Salade Waldorf au fromage;autre;;;;sans_duree;;;;;aucune duree
+ricardo-05-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11251-riz-basmati-aux-herbes-de-lesley-chesterman;Riz basmati aux herbes;feculents;1;tremper;;attente;7200;7200;;;
+ricardo-05-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11251-riz-basmati-aux-herbes-de-lesley-chesterman;Riz basmati aux herbes;feculents;2;cuire;casserole;cuisson;360;420;;;
+ricardo-05-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11251-riz-basmati-aux-herbes-de-lesley-chesterman;Riz basmati aux herbes;feculents;3;attendrir;casserole;cuisson;60;60;;;
+ricardo-05-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11251-riz-basmati-aux-herbes-de-lesley-chesterman;Riz basmati aux herbes;feculents;5;cuire;casserole;cuisson;900;1200;;;
+ricardo-05-12;ricardo;fr;https://www.ricardocuisine.com/recettes/10475-dindon-laque-a-l-erable-et-au-miso;Dindon laqué à l'érable et au miso;volaille;4;frotter;;preparation;120;120;;;
+ricardo-05-12;ricardo;fr;https://www.ricardocuisine.com/recettes/10475-dindon-laque-a-l-erable-et-au-miso;Dindon laqué à l'érable et au miso;volaille;4;saumurer;refrigerateur;attente;172800;172800;;;
+ricardo-05-12;ricardo;fr;https://www.ricardocuisine.com/recettes/10475-dindon-laque-a-l-erable-et-au-miso;Dindon laqué à l'érable et au miso;volaille;10;cuire;four;cuisson;6300;6300;;;
+ricardo-05-12;ricardo;fr;https://www.ricardocuisine.com/recettes/10475-dindon-laque-a-l-erable-et-au-miso;Dindon laqué à l'érable et au miso;volaille;11;mijoter;casserole;cuisson;240;240;;;
+ricardo-05-12;ricardo;fr;https://www.ricardocuisine.com/recettes/10475-dindon-laque-a-l-erable-et-au-miso;Dindon laqué à l'érable et au miso;volaille;13;cuire;four;cuisson;1800;1800;;600;2 fois
+ricardo-05-12;ricardo;fr;https://www.ricardocuisine.com/recettes/10475-dindon-laque-a-l-erable-et-au-miso;Dindon laqué à l'érable et au miso;volaille;13;reposer;autre;attente;900;900;;;
+ricardo-05-12;ricardo;fr;https://www.ricardocuisine.com/recettes/10475-dindon-laque-a-l-erable-et-au-miso;Dindon laqué à l'érable et au miso;volaille;15;attendrir;poele;cuisson;300;300;;;
+ricardo-05-12;ricardo;fr;https://www.ricardocuisine.com/recettes/10475-dindon-laque-a-l-erable-et-au-miso;Dindon laqué à l'érable et au miso;volaille;15;cuire;poele;cuisson;60;60;;;
+ricardo-05-12;ricardo;fr;https://www.ricardocuisine.com/recettes/10475-dindon-laque-a-l-erable-et-au-miso;Dindon laqué à l'érable et au miso;volaille;16;mijoter;poele;cuisson;600;600;;;
+ricardo-05-12;ricardo;fr;https://www.ricardocuisine.com/recettes/10475-dindon-laque-a-l-erable-et-au-miso;Dindon laqué à l'érable et au miso;volaille;17;mijoter;poele;sans_duree;;;;;
+ricardo-05-13;ricardo;fr;https://www.ricardocuisine.com/recettes/11181-olives-chaudes-feta-au-citron-et-au-piment;Olives chaudes feta au citron et au piment;autre;3;cuire;poele;cuisson;300;360;;;
+ricardo-05-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11258-cappellettis-au-bouillon-in-brodo-printanier-d-ashley-thornton;Cappellettis au bouillon printanier;soupe;1;mijoter;casserole;cuisson;7200;7200;;;
+ricardo-05-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11258-cappellettis-au-bouillon-in-brodo-printanier-d-ashley-thornton;Cappellettis au bouillon printanier;soupe;4;pétrir;;preparation;600;600;;;
+ricardo-05-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11258-cappellettis-au-bouillon-in-brodo-printanier-d-ashley-thornton;Cappellettis au bouillon printanier;soupe;4;reposer;;attente;2700;2700;;;
+ricardo-05-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11258-cappellettis-au-bouillon-in-brodo-printanier-d-ashley-thornton;Cappellettis au bouillon printanier;soupe;5;blanchir;casserole;cuisson;180;180;;;
+ricardo-05-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11258-cappellettis-au-bouillon-in-brodo-printanier-d-ashley-thornton;Cappellettis au bouillon printanier;soupe;5;réfrigérer;refrigerateur;attente;1800;1800;;;
+ricardo-05-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11258-cappellettis-au-bouillon-in-brodo-printanier-d-ashley-thornton;Cappellettis au bouillon printanier;soupe;10;cuire;casserole;cuisson;180;180;;;
+ricardo-05-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10955-saute-de-crevettes-au-gingembre-a-l-ail-et-aux-echalotes;Sauté de crevettes au gingembre;poisson;1;dorer;poele;sans_duree;;;;;
+ricardo-05-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10955-saute-de-crevettes-au-gingembre-a-l-ail-et-aux-echalotes;Sauté de crevettes au gingembre;poisson;2;mijoter;poele;cuisson;120;120;;;environ
+ricardo-05-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10955-saute-de-crevettes-au-gingembre-a-l-ail-et-aux-echalotes;Sauté de crevettes au gingembre;poisson;3;cuire;poele;cuisson;60;120;;;
+ricardo-05-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10955-saute-de-crevettes-au-gingembre-a-l-ail-et-aux-echalotes;Sauté de crevettes au gingembre;poisson;3;cuire;poele;cuisson;120;180;;;
+ricardo-05-16;ricardo;fr;https://www.ricardocuisine.com/recettes/6354-magrets-de-canard-sauce-aux-epices-et-au-whisky;Magrets de canard au whisky;volaille;2;attendrir;casserole;sans_duree;;;;;
+ricardo-05-16;ricardo;fr;https://www.ricardocuisine.com/recettes/6354-magrets-de-canard-sauce-aux-epices-et-au-whisky;Magrets de canard au whisky;volaille;2;réduire;casserole;sans_duree;;;;;
+ricardo-05-16;ricardo;fr;https://www.ricardocuisine.com/recettes/6354-magrets-de-canard-sauce-aux-epices-et-au-whisky;Magrets de canard au whisky;volaille;5;dorer;poele;cuisson;720;900;;;
+ricardo-05-16;ricardo;fr;https://www.ricardocuisine.com/recettes/6354-magrets-de-canard-sauce-aux-epices-et-au-whisky;Magrets de canard au whisky;volaille;5;cuire;four;cuisson;300;420;;;
+ricardo-05-16;ricardo;fr;https://www.ricardocuisine.com/recettes/6354-magrets-de-canard-sauce-aux-epices-et-au-whisky;Magrets de canard au whisky;volaille;5;reposer;;attente;300;300;;;
+ricardo-05-17;ricardo;fr;https://www.ricardocuisine.com/recettes/8704-homard-aux-petits-pois-facon-benedictine;Homard aux petits pois;poisson;2;fouetter;autre;cuisson;300;300;;;environ
+ricardo-05-17;ricardo;fr;https://www.ricardocuisine.com/recettes/8704-homard-aux-petits-pois-facon-benedictine;Homard aux petits pois;poisson;3;réchauffer;autre;cuisson;;;;;quelques secondes
+ricardo-05-17;ricardo;fr;https://www.ricardocuisine.com/recettes/8704-homard-aux-petits-pois-facon-benedictine;Homard aux petits pois;poisson;4;cuire;vapeur;cuisson;600;600;;;
+ricardo-05-17;ricardo;fr;https://www.ricardocuisine.com/recettes/8704-homard-aux-petits-pois-facon-benedictine;Homard aux petits pois;poisson;6;réchauffer;vapeur;cuisson;60;120;;;
+ricardo-05-18;ricardo;fr;https://www.ricardocuisine.com/recettes/8719-brownies-reduits-en-gras;Brownies réduits en gras;dessert;2;fouetter;;preparation;60;60;;;
+ricardo-05-18;ricardo;fr;https://www.ricardocuisine.com/recettes/8719-brownies-reduits-en-gras;Brownies réduits en gras;dessert;3;cuire;four;cuisson;480;480;;;
+ricardo-05-18;ricardo;fr;https://www.ricardocuisine.com/recettes/8719-brownies-reduits-en-gras;Brownies réduits en gras;dessert;3;reposer;;attente;300;300;;;
+ricardo-05-19;ricardo;fr;https://www.ricardocuisine.com/recettes/10543-nouilles-ramen-cremeuses-au-cari-rouge;Nouilles ramen au cari rouge;feculents;1;dorer;poele;cuisson;480;480;;;
+ricardo-05-19;ricardo;fr;https://www.ricardocuisine.com/recettes/10543-nouilles-ramen-cremeuses-au-cari-rouge;Nouilles ramen au cari rouge;feculents;2;attendrir;poele;cuisson;60;60;;;
+ricardo-05-19;ricardo;fr;https://www.ricardocuisine.com/recettes/10543-nouilles-ramen-cremeuses-au-cari-rouge;Nouilles ramen au cari rouge;feculents;2;cuire;poele;cuisson;60;60;;;
+ricardo-05-19;ricardo;fr;https://www.ricardocuisine.com/recettes/10543-nouilles-ramen-cremeuses-au-cari-rouge;Nouilles ramen au cari rouge;feculents;2;mijoter;poele;cuisson;240;240;;;
+ricardo-05-19;ricardo;fr;https://www.ricardocuisine.com/recettes/10543-nouilles-ramen-cremeuses-au-cari-rouge;Nouilles ramen au cari rouge;feculents;3;cuire;casserole;cuisson;120;180;;;
+ricardo-05-20;ricardo;fr;https://www.ricardocuisine.com/recettes/8678-biscuits-brownies-brookies;Biscuits-brownies brookies;dessert;3;fouetter;;preparation;60;60;;;
+ricardo-05-20;ricardo;fr;https://www.ricardocuisine.com/recettes/8678-biscuits-brownies-brookies;Biscuits-brownies brookies;dessert;4;fondre;micro-ondes;cuisson;45;45;;;
+ricardo-05-20;ricardo;fr;https://www.ricardocuisine.com/recettes/8678-biscuits-brownies-brookies;Biscuits-brownies brookies;dessert;7;cuire;four;cuisson;480;480;;;
+ricardo-05-20;ricardo;fr;https://www.ricardocuisine.com/recettes/8678-biscuits-brownies-brookies;Biscuits-brownies brookies;dessert;7;tiédir;;attente;900;900;;;
+ricardo-05-20;ricardo;fr;https://www.ricardocuisine.com/recettes/8678-biscuits-brownies-brookies;Biscuits-brownies brookies;dessert;7;refroidir;;attente;7200;7200;;;

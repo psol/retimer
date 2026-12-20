@@ -1,0 +1,52 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-01-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/oeufs-mariana-35351.aspx;Oeufs Mariana;oeufs;3;cuire;vapeur;cuisson;240;240;;;
+cuisineaz-01-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/salmorejo-soupe-froide-andalouse-123073.aspx;Salmorejo;soupe;2;réfrigérer;refrigerateur;attente;7200;7200;;;au moins
+cuisineaz-01-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/salmorejo-soupe-froide-andalouse-123073.aspx;Salmorejo;soupe;3;cuire;casserole;cuisson;600;600;;;
+cuisineaz-01-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/tagliatelles-aux-epinards-et-chair-d-ecrevisses-48423.aspx;Tagliatelles épinards écrevisses;feculents;2;cuire;casserole;cuisson;240;300;;;
+cuisineaz-01-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/tagliatelles-aux-epinards-et-chair-d-ecrevisses-48423.aspx;Tagliatelles épinards écrevisses;feculents;4;cuire;poele;cuisson;60;60;;;
+cuisineaz-01-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/tagliatelles-aux-epinards-et-chair-d-ecrevisses-48423.aspx;Tagliatelles épinards écrevisses;feculents;7;mijoter;poele;cuisson;120;180;;;
+cuisineaz-01-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/oeufs-cocotte-au-jambon-57265.aspx;Oeufs cocotte au jambon;oeufs;5;cuire;four;cuisson;180;180;;;
+cuisineaz-01-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-aux-chataignes-et-champignons-des-bois-94077.aspx;Risotto châtaignes champignons;feculents;1;cuire;casserole;sans_duree;;;;;
+cuisineaz-01-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-aux-chataignes-et-champignons-des-bois-94077.aspx;Risotto châtaignes champignons;feculents;2;colorer;;sans_duree;;;;;
+cuisineaz-01-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-aux-chataignes-et-champignons-des-bois-94077.aspx;Risotto châtaignes champignons;feculents;3;cuire;casserole;cuisson;540;540;;;
+cuisineaz-01-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-aux-chataignes-et-champignons-des-bois-94077.aspx;Risotto châtaignes champignons;feculents;5;frire;friteuse;cuisson;120;120;;;
+cuisineaz-01-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-aux-chataignes-et-champignons-des-bois-94077.aspx;Risotto châtaignes champignons;feculents;6;frire;friteuse;cuisson;240;240;;;
+cuisineaz-01-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-aux-chataignes-et-champignons-des-bois-94077.aspx;Risotto châtaignes champignons;feculents;7;poêler;poele;sans_duree;;;;;
+cuisineaz-01-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-aux-chataignes-et-champignons-des-bois-94077.aspx;Risotto châtaignes champignons;feculents;11;poêler;poele;sans_duree;;;;;
+cuisineaz-01-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratinee-des-vieux-cabinotiers-geneve-33634.aspx;Gratinée des vieux cabinotiers;soupe;2;roussir;casserole;sans_duree;;;;;
+cuisineaz-01-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratinee-des-vieux-cabinotiers-geneve-33634.aspx;Gratinée des vieux cabinotiers;soupe;3;colorer;casserole;sans_duree;;;;;
+cuisineaz-01-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratinee-des-vieux-cabinotiers-geneve-33634.aspx;Gratinée des vieux cabinotiers;soupe;3;cuire;casserole;cuisson;900;900;;;
+cuisineaz-01-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratinee-des-vieux-cabinotiers-geneve-33634.aspx;Gratinée des vieux cabinotiers;soupe;5;gratiner;four;cuisson;600;600;;;
+cuisineaz-01-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/ganache-tendre-chocolat-passion-acide-ecume-de-vanille-94099.aspx;Ganache tendre chocolat passion;dessert;5;cuire;casserole;sans_duree;;;;;
+cuisineaz-01-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/ganache-tendre-chocolat-passion-acide-ecume-de-vanille-94099.aspx;Ganache tendre chocolat passion;dessert;8;réfrigérer;refrigerateur;attente;7200;7200;;;
+cuisineaz-01-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/ganache-tendre-chocolat-passion-acide-ecume-de-vanille-94099.aspx;Ganache tendre chocolat passion;dessert;15;infuser;;attente;900;900;;;
+cuisineaz-01-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/ganache-tendre-chocolat-passion-acide-ecume-de-vanille-94099.aspx;Ganache tendre chocolat passion;dessert;22;cuire;four;cuisson;1200;1200;;;environ
+cuisineaz-01-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/boeuf-bourguignon-de-cyril-lignac-120631.aspx;Bœuf bourguignon;viande;2;colorer;cocotte;cuisson;360;480;x2 par cote;;
+cuisineaz-01-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/boeuf-bourguignon-de-cyril-lignac-120631.aspx;Bœuf bourguignon;viande;3;revenir;cocotte;cuisson;240;240;;;
+cuisineaz-01-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/boeuf-bourguignon-de-cyril-lignac-120631.aspx;Bœuf bourguignon;viande;4;mijoter;cocotte;cuisson;900;900;;;
+cuisineaz-01-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/boeuf-bourguignon-de-cyril-lignac-120631.aspx;Bœuf bourguignon;viande;5;mijoter;cocotte;cuisson;7200;9000;;;
+cuisineaz-01-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-lentilles-a-l-orientale-55332.aspx;Salade de lentilles à l'orientale;feculents;1;mijoter;casserole;cuisson;1200;1200;;;
+cuisineaz-01-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/gnocchis-de-potimarron-au-fromage-78189.aspx;Gnocchis de potimarron;feculents;1;cuire;vapeur;sans_duree;;;;;
+cuisineaz-01-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/gnocchis-de-potimarron-au-fromage-78189.aspx;Gnocchis de potimarron;feculents;5;cuire;four;cuisson;;;;;quelques minutes
+cuisineaz-01-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-cretoise-en-cornets-de-pain-tortilla-48335.aspx;Salade crétoise en cornets;legumes;;;;sans_duree;;;;;aucune duree
+cuisineaz-01-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/aubergines-a-la-parmigiana-de-cyril-lignac-121249.aspx;Aubergines à la parmigiana;legumes;1;colorer;poele;sans_duree;;;;;
+cuisineaz-01-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/aubergines-a-la-parmigiana-de-cyril-lignac-121249.aspx;Aubergines à la parmigiana;legumes;3;cuire;four;cuisson;1200;1200;;;
+cuisineaz-01-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/tafelspitz-leger-55113.aspx;Tafelspitz léger;viande;6;cuire;casserole;cuisson;5400;5400;;;
+cuisineaz-01-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/tafelspitz-leger-55113.aspx;Tafelspitz léger;viande;10;revenir;poele;cuisson;240;300;x2 par cote;;
+cuisineaz-01-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/salsa-de-tomate-au-monsieur-cuisine-125284.aspx;Salsa de tomate au Monsieur Cuisine;sauce;1;mixer;autre;preparation;15;15;;;
+cuisineaz-01-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/salsa-de-tomate-au-monsieur-cuisine-125284.aspx;Salsa de tomate au Monsieur Cuisine;sauce;2;revenir;autre;cuisson;120;120;;;
+cuisineaz-01-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/salsa-de-tomate-au-monsieur-cuisine-125284.aspx;Salsa de tomate au Monsieur Cuisine;sauce;3;cuire;autre;cuisson;2100;2100;;;
+cuisineaz-01-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/salsa-de-tomate-au-monsieur-cuisine-125284.aspx;Salsa de tomate au Monsieur Cuisine;sauce;4;mixer;autre;preparation;40;40;;;
+cuisineaz-01-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/salsa-de-tomate-au-monsieur-cuisine-125284.aspx;Salsa de tomate au Monsieur Cuisine;sauce;4;mixer;autre;preparation;30;30;;;
+cuisineaz-01-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/brochettes-de-moules-83195.aspx;Brochettes de moules;poisson;1;cuire;casserole;cuisson;420;420;;;environ
+cuisineaz-01-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/brochettes-de-moules-83195.aspx;Brochettes de moules;poisson;3;revenir;poele;cuisson;;;;;quelques minutes
+cuisineaz-01-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/brochettes-de-moules-83195.aspx;Brochettes de moules;poisson;4;blanchir;casserole;cuisson;240;240;;;
+cuisineaz-01-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/brochettes-de-moules-83195.aspx;Brochettes de moules;poisson;7;cuire;barbecue;sans_duree;;;;;
+cuisineaz-01-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/petite-baguette-farcie-aux-tomates-confites-et-au-cheddar-89183.aspx;Petite baguette farcie aux tomates confites;pain;7;cuire;four;cuisson;1200;1500;;;
+cuisineaz-01-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/crostinis-de-bacon-au-bleu-6052.aspx;Crostinis de bacon au bleu;pain;2;griller;gril;cuisson;;;;;quelques secondes
+cuisineaz-01-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/crostinis-de-bacon-au-bleu-6052.aspx;Crostinis de bacon au bleu;pain;4;griller;gril;cuisson;120;120;;;
+cuisineaz-01-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/agneau-pascal-roti-au-four-la-recette-de-paques-fondante-et-savoureuse-119303.aspx;Agneau pascal rôti au four;viande;6;cuire;four;cuisson;5400;5400;;;
+cuisineaz-01-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/agneau-pascal-roti-au-four-la-recette-de-paques-fondante-et-savoureuse-119303.aspx;Agneau pascal rôti au four;viande;10;reposer;;attente;600;600;;;
+cuisineaz-01-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-potiron-courgettes-et-vache-qui-rit-117733.aspx;Soupe potiron courgettes Vache qui rit;soupe;1;revenir;cocotte;sans_duree;;;;;
+cuisineaz-01-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-potiron-courgettes-et-vache-qui-rit-117733.aspx;Soupe potiron courgettes Vache qui rit;soupe;2;mijoter;cocotte;cuisson;1800;1800;;;
+cuisineaz-01-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-mais-doux-49513.aspx;Salade de maïs doux;legumes;;;;sans_duree;;;;;aucune duree

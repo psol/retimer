@@ -1,0 +1,58 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-05-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356089-st-pierre-a-la-patate-douce;St Pierre patate douce;poisson;1;cuire;;cuisson;600;600;;;environ
+jdf-05-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356089-st-pierre-a-la-patate-douce;St Pierre patate douce;poisson;2;réduire;;cuisson;600;600;;;environ
+jdf-05-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356089-st-pierre-a-la-patate-douce;St Pierre patate douce;poisson;2;cuire;;cuisson;120;120;x2 par cote;;
+jdf-05-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111869-brioche-tressee-surprise-au-beaufort;Brioche tressée surprise Beaufort;pain;1;réhydrater;;attente;600;600;;;si nécessaire
+jdf-05-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111869-brioche-tressee-surprise-au-beaufort;Brioche tressée surprise Beaufort;pain;2;pétrir;;preparation;300;300;;;environ
+jdf-05-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111869-brioche-tressee-surprise-au-beaufort;Brioche tressée surprise Beaufort;pain;2;pétrir;;preparation;300;300;;;
+jdf-05-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111869-brioche-tressee-surprise-au-beaufort;Brioche tressée surprise Beaufort;pain;3;pétrir;;preparation;300;300;;;
+jdf-05-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111869-brioche-tressee-surprise-au-beaufort;Brioche tressée surprise Beaufort;pain;3;lever;;attente;7200;7200;;;environ
+jdf-05-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111869-brioche-tressee-surprise-au-beaufort;Brioche tressée surprise Beaufort;pain;5;cuire;;sans_duree;;;;;
+jdf-05-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111869-brioche-tressee-surprise-au-beaufort;Brioche tressée surprise Beaufort;pain;7;lever;;attente;3600;3600;;;
+jdf-05-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111869-brioche-tressee-surprise-au-beaufort;Brioche tressée surprise Beaufort;pain;8;cuire;four;cuisson;1800;2400;;;
+jdf-05-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353573-moelleux-poivron-oignon-coeur-de-feta;Moelleux poivron oignon feta;autre;1;revenir;;sans_duree;;;;;
+jdf-05-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353573-moelleux-poivron-oignon-coeur-de-feta;Moelleux poivron oignon feta;autre;3;cuire;four;cuisson;1500;1800;;;
+jdf-05-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114713-tarte-aux-fleurs-de-sureau-et-fraises;Tarte fleurs de sureau fraises;patisserie;1;reposer;;attente;1800;1800;;;environ
+jdf-05-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114713-tarte-aux-fleurs-de-sureau-et-fraises;Tarte fleurs de sureau fraises;patisserie;4;cuire;four;cuisson;2100;2100;;;
+jdf-05-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111085-petites-pizzas-calzone-au-babybel-et-a-la-coppa-sauce-tomate-epicee;Petites pizzas calzone Babybel;autre;4;cuire;four;cuisson;900;900;;;environ
+jdf-05-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3125058-sucettes-fudge-orange-cannelle;Sucettes fudge orange cannelle;dessert;1;torréfier;four;cuisson;600;600;;;
+jdf-05-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3125058-sucettes-fudge-orange-cannelle;Sucettes fudge orange cannelle;dessert;1;fondre;casserole;sans_duree;;;;;
+jdf-05-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3125058-sucettes-fudge-orange-cannelle;Sucettes fudge orange cannelle;dessert;1;réfrigérer;refrigerateur;attente;;;;;quelques heures
+jdf-05-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/351788-cornets-de-crepes-chantilly-a-la-confiture-de-framboises-bonne-maman;Cornets de crêpes chantilly framboises;patisserie;1;fondre;casserole;sans_duree;;;;;
+jdf-05-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/351788-cornets-de-crepes-chantilly-a-la-confiture-de-framboises-bonne-maman;Cornets de crêpes chantilly framboises;patisserie;2;fondre;poele;sans_duree;;;;;
+jdf-05-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/351788-cornets-de-crepes-chantilly-a-la-confiture-de-framboises-bonne-maman;Cornets de crêpes chantilly framboises;patisserie;3;dorer;poele;sans_duree;;;;;
+jdf-05-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3131028-papillotte-de-poisson-au-lait-de-coco;Papillotte poisson lait de coco;poisson;1;blanchir;;cuisson;120;120;;;
+jdf-05-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3131028-papillotte-de-poisson-au-lait-de-coco;Papillotte poisson lait de coco;poisson;2;cuire;four;cuisson;600;600;;;
+jdf-05-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3094961-roti-de-veau-au-cookeo;Rôti de veau Cookeo;viande;1;dorer;autre;sans_duree;;;;;
+jdf-05-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3094961-roti-de-veau-au-cookeo;Rôti de veau Cookeo;viande;2;cuire;autre;cuisson;2700;2700;;;
+jdf-05-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3138872-tarte-aux-framboises-sur-lit-de-citron;Tarte framboises lit de citron;patisserie;1;cuire;four;cuisson;1800;1800;;;
+jdf-05-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3138872-tarte-aux-framboises-sur-lit-de-citron;Tarte framboises lit de citron;patisserie;2;chauffer;casserole;sans_duree;;;;;
+jdf-05-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3138872-tarte-aux-framboises-sur-lit-de-citron;Tarte framboises lit de citron;patisserie;2;chauffer;casserole;sans_duree;;;;;
+jdf-05-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3136978-financiers-amande-biscuits;Financiers amande;patisserie;1;fondre;casserole;sans_duree;;;;;
+jdf-05-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3136978-financiers-amande-biscuits;Financiers amande;patisserie;6;cuire;four;cuisson;720;900;;;
+jdf-05-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3136978-financiers-amande-biscuits;Financiers amande;patisserie;6;refroidir;;attente;;;;;quelques minutes
+jdf-05-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/358844-salade-d-automne-aux-figues-fraiches;Salade d'automne figues fraîches;autre;;;;sans_duree;;;;;aucune duree
+jdf-05-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353033-soupe-froide-de-concombre-menthe-et-brochette-de-saint-jacques-au-sesame;Soupe froide concombre et brochette Saint-Jacques;poisson;4;revenir;;sans_duree;;;;;
+jdf-05-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353033-soupe-froide-de-concombre-menthe-et-brochette-de-saint-jacques-au-sesame;Soupe froide concombre et brochette Saint-Jacques;poisson;5;cuire;;cuisson;1200;1200;;;environ
+jdf-05-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353033-soupe-froide-de-concombre-menthe-et-brochette-de-saint-jacques-au-sesame;Soupe froide concombre et brochette Saint-Jacques;poisson;5;cuire;poele;cuisson;120;120;x2 par cote;;
+jdf-05-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/317305-galette-matvalienne;Galette matvalienne;autre;1;cuire;;sans_duree;;;;;
+jdf-05-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/317305-galette-matvalienne;Galette matvalienne;autre;2;cuire;;sans_duree;;;;;
+jdf-05-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/317305-galette-matvalienne;Galette matvalienne;autre;5;cuire;poele;sans_duree;;;;;
+jdf-05-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3122048-roules-d-omelette-a-la-tapenade-mascarpone-et-jambon;Roulés d'omelette tapenade mascarpone jambon;oeufs;2;fondre;poele;sans_duree;;;;;
+jdf-05-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3122048-roules-d-omelette-a-la-tapenade-mascarpone-et-jambon;Roulés d'omelette tapenade mascarpone jambon;oeufs;2;cuire;poele;cuisson;180;240;;;
+jdf-05-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3122048-roules-d-omelette-a-la-tapenade-mascarpone-et-jambon;Roulés d'omelette tapenade mascarpone jambon;oeufs;2;cuire;poele;cuisson;60;120;;;
+jdf-05-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/332206-quinoa-aux-deux-poivrons;Quinoa aux deux poivrons;feculents;1;cuire;;sans_duree;;;;;
+jdf-05-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/332206-quinoa-aux-deux-poivrons;Quinoa aux deux poivrons;feculents;2;cuire;poele;cuisson;1200;1200;;;
+jdf-05-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/332206-quinoa-aux-deux-poivrons;Quinoa aux deux poivrons;feculents;3;mijoter;;cuisson;600;600;;;
+jdf-05-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3261795-roti-de-boeuf-au-airfryer;Rôti de bœuf Airfryer;viande;2;cuire;autre;cuisson;1500;1500;;750;mi-cuisson
+jdf-05-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3261795-roti-de-boeuf-au-airfryer;Rôti de bœuf Airfryer;viande;3;reposer;;attente;600;600;;;
+jdf-05-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3249822-chapon-moelleux-roti-au-four-cuisson-lente;Chapon moelleux rôti cuisson lente;volaille;4;cuire;four;cuisson;10800;10800;;;
+jdf-05-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3249822-chapon-moelleux-roti-au-four-cuisson-lente;Chapon moelleux rôti cuisson lente;volaille;5;reposer;;attente;600;600;;;
+jdf-05-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3112097-croissants-farcis-au-jambon-et-a-la-bechamel;Croissants farcis jambon béchamel;autre;1;fondre;casserole;sans_duree;;;;;
+jdf-05-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3112097-croissants-farcis-au-jambon-et-a-la-bechamel;Croissants farcis jambon béchamel;autre;1;cuire;casserole;sans_duree;;;;;
+jdf-05-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3112097-croissants-farcis-au-jambon-et-a-la-bechamel;Croissants farcis jambon béchamel;autre;2;cuire;four;cuisson;900;900;;;
+jdf-05-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/313594-penne-mediterraneennes;Penne méditerranéennes;feculents;1;cuire;;sans_duree;;;;;
+jdf-05-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/313594-penne-mediterraneennes;Penne méditerranéennes;feculents;2;cuire;;sans_duree;;;;;
+jdf-05-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/313594-penne-mediterraneennes;Penne méditerranéennes;feculents;2;cuire;;sans_duree;;;;;
+jdf-05-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/313594-penne-mediterraneennes;Penne méditerranéennes;feculents;3;mijoter;;cuisson;360;360;;;
+jdf-05-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/313594-penne-mediterraneennes;Penne méditerranéennes;feculents;3;mijoter;;sans_duree;;;;;

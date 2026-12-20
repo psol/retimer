@@ -1,0 +1,65 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+750g-10-01;750g;fr;https://www.750g.com/navettes-de-marseille-r6445.htm;Navettes de Marseille;patisserie;1;reposer;;attente;3600;3600;;;
+750g-10-01;750g;fr;https://www.750g.com/navettes-de-marseille-r6445.htm;Navettes de Marseille;patisserie;4;reposer;;attente;3600;3600;;;
+750g-10-01;750g;fr;https://www.750g.com/navettes-de-marseille-r6445.htm;Navettes de Marseille;patisserie;5;cuire;four;cuisson;900;900;;;environ
+750g-10-02;750g;fr;https://www.750g.com/gateau-de-savoie-r64600.htm;Gâteau de Savoie;patisserie;3;cuire;four;cuisson;1800;1800;;;environ
+750g-10-03;750g;fr;https://www.750g.com/sable-breton-r24422.htm;Sablé breton;patisserie;4;cuire;four;cuisson;600;900;;;
+750g-10-04;750g;fr;https://www.750g.com/courgettes-pour-laperitif-r4636.htm;Courgettes pour l'apéritif;legumes;1;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit
+750g-10-04;750g;fr;https://www.750g.com/courgettes-pour-laperitif-r4636.htm;Courgettes pour l'apéritif;legumes;2;cuire;;cuisson;;;;;quelques minutes
+750g-10-04;750g;fr;https://www.750g.com/courgettes-pour-laperitif-r4636.htm;Courgettes pour l'apéritif;legumes;2;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit
+750g-10-04;750g;fr;https://www.750g.com/courgettes-pour-laperitif-r4636.htm;Courgettes pour l'apéritif;legumes;3;cuire;;cuisson;180;240;;;
+750g-10-05;750g;fr;https://www.750g.com/barquette-daubergines-farcies-r14907.htm;Barquette d'aubergines farcies;autre;2;revenir;;cuisson;180;180;;;
+750g-10-05;750g;fr;https://www.750g.com/barquette-daubergines-farcies-r14907.htm;Barquette d'aubergines farcies;autre;2;cuire;;cuisson;180;180;;;
+750g-10-05;750g;fr;https://www.750g.com/barquette-daubergines-farcies-r14907.htm;Barquette d'aubergines farcies;autre;2;cuire;;cuisson;180;180;;;
+750g-10-05;750g;fr;https://www.750g.com/barquette-daubergines-farcies-r14907.htm;Barquette d'aubergines farcies;autre;3;cuire;casserole;cuisson;120;120;;;
+750g-10-05;750g;fr;https://www.750g.com/barquette-daubergines-farcies-r14907.htm;Barquette d'aubergines farcies;autre;3;cuire;casserole;cuisson;240;240;;;
+750g-10-05;750g;fr;https://www.750g.com/barquette-daubergines-farcies-r14907.htm;Barquette d'aubergines farcies;autre;4;cuire;four;cuisson;1200;1200;;;
+750g-10-06;750g;fr;https://www.750g.com/poulet-au-curry-et-lait-de-coco-r75551.htm;Poulet au curry et lait de coco;volaille;2;revenir;poele;sans_duree;;;;;
+750g-10-06;750g;fr;https://www.750g.com/poulet-au-curry-et-lait-de-coco-r75551.htm;Poulet au curry et lait de coco;volaille;3;dorer;poele;sans_duree;;;;;
+750g-10-06;750g;fr;https://www.750g.com/poulet-au-curry-et-lait-de-coco-r75551.htm;Poulet au curry et lait de coco;volaille;5;chauffer;casserole;sans_duree;;;;;
+750g-10-06;750g;fr;https://www.750g.com/poulet-au-curry-et-lait-de-coco-r75551.htm;Poulet au curry et lait de coco;volaille;7;mijoter;;cuisson;1800;1800;;;
+750g-10-07;750g;fr;https://www.750g.com/lasagnes-aux-epinards-et-aux-2-saumons-r31019.htm;Lasagnes aux épinards et aux 2 saumons;poisson;1;cuire;;cuisson;600;600;;;
+750g-10-07;750g;fr;https://www.750g.com/lasagnes-aux-epinards-et-aux-2-saumons-r31019.htm;Lasagnes aux épinards et aux 2 saumons;poisson;10;dorer;four;cuisson;1800;1800;;;
+750g-10-08;750g;fr;https://www.750g.com/risotto-facile-aux-champignons-au-cookeo-r205097.htm;Risotto facile aux champignons au Cookeo;feculents;2;dorer;autre;cuisson;300;300;;;
+750g-10-08;750g;fr;https://www.750g.com/risotto-facile-aux-champignons-au-cookeo-r205097.htm;Risotto facile aux champignons au Cookeo;feculents;4;revenir;autre;sans_duree;;;;;
+750g-10-08;750g;fr;https://www.750g.com/risotto-facile-aux-champignons-au-cookeo-r205097.htm;Risotto facile aux champignons au Cookeo;feculents;5;revenir;autre;sans_duree;;;;;
+750g-10-08;750g;fr;https://www.750g.com/risotto-facile-aux-champignons-au-cookeo-r205097.htm;Risotto facile aux champignons au Cookeo;feculents;6;réduire;autre;sans_duree;;;;;
+750g-10-08;750g;fr;https://www.750g.com/risotto-facile-aux-champignons-au-cookeo-r205097.htm;Risotto facile aux champignons au Cookeo;feculents;7;cuire;autre;cuisson;480;480;;;
+750g-10-09;750g;fr;https://www.750g.com/tagliatelles-au-saumon-r4933.htm;Tagliatelles au saumon;poisson;1;fondre;;sans_duree;;;;;
+750g-10-09;750g;fr;https://www.750g.com/tagliatelles-au-saumon-r4933.htm;Tagliatelles au saumon;poisson;3;chauffer;;cuisson;360;360;;;
+750g-10-10;750g;fr;https://www.750g.com/entremet-aux-3-chocolats-et-son-miroir-de-chocolat-noir-r20572.htm;Entremet aux 3 chocolats et son miroir de chocolat noir;patisserie;1;cuire;four;cuisson;480;480;;;
+750g-10-10;750g;fr;https://www.750g.com/entremet-aux-3-chocolats-et-son-miroir-de-chocolat-noir-r20572.htm;Entremet aux 3 chocolats et son miroir de chocolat noir;patisserie;2;chauffer;;cuisson;30;60;;;
+750g-10-10;750g;fr;https://www.750g.com/entremet-aux-3-chocolats-et-son-miroir-de-chocolat-noir-r20572.htm;Entremet aux 3 chocolats et son miroir de chocolat noir;patisserie;2;chauffer;;sans_duree;;;;;
+750g-10-10;750g;fr;https://www.750g.com/entremet-aux-3-chocolats-et-son-miroir-de-chocolat-noir-r20572.htm;Entremet aux 3 chocolats et son miroir de chocolat noir;patisserie;2;réfrigérer;refrigerateur;attente;1800;3600;;;
+750g-10-10;750g;fr;https://www.750g.com/entremet-aux-3-chocolats-et-son-miroir-de-chocolat-noir-r20572.htm;Entremet aux 3 chocolats et son miroir de chocolat noir;patisserie;5;réfrigérer;refrigerateur;attente;3600;3600;;;
+750g-10-11;750g;fr;https://www.750g.com/poelee-de-poivrons-r87475.htm;Poêlée de poivrons;legumes;2;cuire;poele;cuisson;;;;;quelques minutes
+750g-10-11;750g;fr;https://www.750g.com/poelee-de-poivrons-r87475.htm;Poêlée de poivrons;legumes;2;cuire;poele;sans_duree;;;;;
+750g-10-11;750g;fr;https://www.750g.com/poelee-de-poivrons-r87475.htm;Poêlée de poivrons;legumes;3;cuire;poele;cuisson;2400;2400;;;environ
+750g-10-12;750g;fr;https://www.750g.com/lapin-a-la-moutarde-r1446.htm;Lapin à la moutarde crémeux;viande;3;cuire;four;cuisson;2100;2100;;;
+750g-10-12;750g;fr;https://www.750g.com/lapin-a-la-moutarde-r1446.htm;Lapin à la moutarde crémeux;viande;4;bouillir;casserole;sans_duree;;;;;
+750g-10-13;750g;fr;https://www.750g.com/pates-a-la-rosa-r2875.htm;Pâtes à la rosa;feculents;1;bouillir;;sans_duree;;;;;
+750g-10-13;750g;fr;https://www.750g.com/pates-a-la-rosa-r2875.htm;Pâtes à la rosa;feculents;1;cuire;;sans_duree;;;;;
+750g-10-13;750g;fr;https://www.750g.com/pates-a-la-rosa-r2875.htm;Pâtes à la rosa;feculents;2;revenir;;sans_duree;;;;;
+750g-10-13;750g;fr;https://www.750g.com/pates-a-la-rosa-r2875.htm;Pâtes à la rosa;feculents;3;dorer;;cuisson;600;600;;;environ
+750g-10-14;750g;fr;https://www.750g.com/filet-de-chevreuil-r37640.htm;Filet de chevreuil;viande;1;mariner;refrigerateur;attente;28800;43200;;;jusqu'au lendemain
+750g-10-14;750g;fr;https://www.750g.com/filet-de-chevreuil-r37640.htm;Filet de chevreuil;viande;3;cuire;four;cuisson;0;0;;;0 min dans le texte, à vérifier
+750g-10-14;750g;fr;https://www.750g.com/filet-de-chevreuil-r37640.htm;Filet de chevreuil;viande;3;cuire;four;cuisson;900;900;;;
+750g-10-14;750g;fr;https://www.750g.com/filet-de-chevreuil-r37640.htm;Filet de chevreuil;viande;4;réduire;;sans_duree;;;;;
+750g-10-15;750g;fr;https://www.750g.com/roti-de-porc-aux-lardons-r4816.htm;Rôti de porc aux lardons;viande;1;fondre;cocotte;sans_duree;;;;;
+750g-10-15;750g;fr;https://www.750g.com/roti-de-porc-aux-lardons-r4816.htm;Rôti de porc aux lardons;viande;3;dorer;cocotte;sans_duree;;;;;
+750g-10-15;750g;fr;https://www.750g.com/roti-de-porc-aux-lardons-r4816.htm;Rôti de porc aux lardons;viande;5;dorer;cocotte;sans_duree;;;;;
+750g-10-15;750g;fr;https://www.750g.com/roti-de-porc-aux-lardons-r4816.htm;Rôti de porc aux lardons;viande;6;roussir;cocotte;sans_duree;;;;;
+750g-10-15;750g;fr;https://www.750g.com/roti-de-porc-aux-lardons-r4816.htm;Rôti de porc aux lardons;viande;14;cuire;cocotte;cuisson;5400;5400;;;
+750g-10-16;750g;fr;https://www.750g.com/riz-souffle-maison-r82773.htm;Riz soufflé maison;feculents;1;souffler;poele;sans_duree;;;;;
+750g-10-17;750g;fr;https://www.750g.com/poulet-roti-r4313.htm;Poulet fermier rôti au four;volaille;3;colorer;;sans_duree;;;;;
+750g-10-17;750g;fr;https://www.750g.com/poulet-roti-r4313.htm;Poulet fermier rôti au four;volaille;4;cuire;four;cuisson;3600;3600;;;
+750g-10-18;750g;fr;https://www.750g.com/petits-sables-a-la-confiture-de-fraises-r88150.htm;Petits sablés à la confiture de fraises;patisserie;8;réfrigérer;refrigerateur;attente;3600;3600;;;au moins
+750g-10-18;750g;fr;https://www.750g.com/petits-sables-a-la-confiture-de-fraises-r88150.htm;Petits sablés à la confiture de fraises;patisserie;16;cuire;four;cuisson;600;600;;;
+750g-10-18;750g;fr;https://www.750g.com/petits-sables-a-la-confiture-de-fraises-r88150.htm;Petits sablés à la confiture de fraises;patisserie;20;reposer;refrigerateur;attente;1800;1800;;;une bonne demi-heure
+750g-10-19;750g;fr;https://www.750g.com/cailles-farcies-au-foie-gras-et-aux-raisins-blancs-r31551.htm;Cailles farcies au foie gras et aux raisins blancs;volaille;3;revenir;poele;sans_duree;;;;;
+750g-10-19;750g;fr;https://www.750g.com/cailles-farcies-au-foie-gras-et-aux-raisins-blancs-r31551.htm;Cailles farcies au foie gras et aux raisins blancs;volaille;3;dorer;poele;sans_duree;;;;;
+750g-10-19;750g;fr;https://www.750g.com/cailles-farcies-au-foie-gras-et-aux-raisins-blancs-r31551.htm;Cailles farcies au foie gras et aux raisins blancs;volaille;6;cuire;four;cuisson;2400;2400;;;
+750g-10-19;750g;fr;https://www.750g.com/cailles-farcies-au-foie-gras-et-aux-raisins-blancs-r31551.htm;Cailles farcies au foie gras et aux raisins blancs;volaille;6;ajouter;four;cuisson;600;900;;;avant la fin de la cuisson
+750g-10-20;750g;fr;https://www.750g.com/pates-campagnardes-r26344.htm;Pâtes campagnardes;feculents;1;sauter;poele;sans_duree;;;;;
+750g-10-20;750g;fr;https://www.750g.com/pates-campagnardes-r26344.htm;Pâtes campagnardes;feculents;1;dorer;poele;sans_duree;;;;;
+750g-10-20;750g;fr;https://www.750g.com/pates-campagnardes-r26344.htm;Pâtes campagnardes;feculents;2;cuire;;cuisson;;;;;quelques instants

@@ -1,0 +1,63 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-15-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3106187-charlotte-facon-mojito;Charlotte façon Mojito;dessert;1;porter à ébullition;casserole;sans_duree;;;;;
+jdf-15-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3106187-charlotte-facon-mojito;Charlotte façon Mojito;dessert;1;faire bouillir;casserole;sans_duree;;;;;
+jdf-15-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3106187-charlotte-facon-mojito;Charlotte façon Mojito;dessert;4;congeler;congelateur;attente;7200;7200;;;
+jdf-15-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128002-flan-gateau-chocolate-aux-proteines-de-riz-et-billettes-soufflees-de-chataigne;Flan gâteau chocolaté protéines de riz;dessert;1;porter à ébullition;casserole;cuisson;120;180;;;
+jdf-15-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128002-flan-gateau-chocolate-aux-proteines-de-riz-et-billettes-soufflees-de-chataigne;Flan gâteau chocolaté protéines de riz;dessert;3;reposer;refrigerateur;attente;21600;21600;;;au moins
+jdf-15-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128002-flan-gateau-chocolate-aux-proteines-de-riz-et-billettes-soufflees-de-chataigne;Flan gâteau chocolaté protéines de riz;dessert;3;reposer;refrigerateur;attente;28800;43200;;;une nuit
+jdf-15-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3105877-soupe-de-moules-de-bouchot;Soupe de moules de bouchot;soupe;2;faire revenir;casserole;cuisson;300;300;;;
+jdf-15-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3105877-soupe-de-moules-de-bouchot;Soupe de moules de bouchot;soupe;2;cuire;casserole;cuisson;300;300;;;
+jdf-15-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3105877-soupe-de-moules-de-bouchot;Soupe de moules de bouchot;soupe;2;cuire;casserole;cuisson;1800;1800;;;environ
+jdf-15-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3105877-soupe-de-moules-de-bouchot;Soupe de moules de bouchot;soupe;4;réduire;casserole;sans_duree;;;;;
+jdf-15-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3105877-soupe-de-moules-de-bouchot;Soupe de moules de bouchot;soupe;6;cuire;casserole;cuisson;300;300;;;environ
+jdf-15-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353057-macarons-de-camembert-d-isigny-aux-truffes-fraiche;Macarons camembert truffe;autre;1;laisser croûter;;attente;1200;1200;;;
+jdf-15-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353057-macarons-de-camembert-d-isigny-aux-truffes-fraiche;Macarons camembert truffe;autre;1;cuire;four;cuisson;420;420;;;
+jdf-15-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353057-macarons-de-camembert-d-isigny-aux-truffes-fraiche;Macarons camembert truffe;autre;1;réfrigérer;refrigerateur;attente;86400;86400;;;une journée
+jdf-15-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353057-macarons-de-camembert-d-isigny-aux-truffes-fraiche;Macarons camembert truffe;autre;2;faire bouillir;casserole;sans_duree;;;;;
+jdf-15-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/332429-quadrilogie-de-poivrons-au-chevre;Quadrilogie poivrons chèvre;legumes;1;griller;four;sans_duree;;;;;
+jdf-15-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/332429-quadrilogie-de-poivrons-au-chevre;Quadrilogie poivrons chèvre;legumes;2;reposer;;attente;600;600;;;au moins
+jdf-15-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/332429-quadrilogie-de-poivrons-au-chevre;Quadrilogie poivrons chèvre;legumes;5;reposer;refrigerateur;attente;7200;7200;;;au moins
+jdf-15-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3125218-raclette-du-valais-aop-en-tarte-sablee-compotee-d-oignons-au-lard-truffe-et-poireau;Tarte raclette du Valais;autre;1;cuire;four;cuisson;1200;1200;;;environ
+jdf-15-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3125218-raclette-du-valais-aop-en-tarte-sablee-compotee-d-oignons-au-lard-truffe-et-poireau;Tarte raclette du Valais;autre;2;cuire;;cuisson;600;900;;;environ
+jdf-15-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3125218-raclette-du-valais-aop-en-tarte-sablee-compotee-d-oignons-au-lard-truffe-et-poireau;Tarte raclette du Valais;autre;3;réchauffer;four;cuisson;300;300;;;
+jdf-15-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/342334-pain-perdu-brioche;Pain perdu brioché;dessert;1;caraméliser;poele;sans_duree;;;;;
+jdf-15-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/342334-pain-perdu-brioche;Pain perdu brioché;dessert;1;dorer;poele;sans_duree;;;;;
+jdf-15-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3118344-filet-de-boeuf-charolais-aux-champignons-sauce-whiskey-creme-et-moutarde;Filet de boeuf charolais whiskey;viande;1;cuire;cocotte;sans_duree;;;;;
+jdf-15-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3118344-filet-de-boeuf-charolais-aux-champignons-sauce-whiskey-creme-et-moutarde;Filet de boeuf charolais whiskey;viande;2;faire revenir;cocotte;sans_duree;;;;;
+jdf-15-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3118344-filet-de-boeuf-charolais-aux-champignons-sauce-whiskey-creme-et-moutarde;Filet de boeuf charolais whiskey;viande;2;faire flamber;cocotte;sans_duree;;;;;
+jdf-15-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3118344-filet-de-boeuf-charolais-aux-champignons-sauce-whiskey-creme-et-moutarde;Filet de boeuf charolais whiskey;viande;2;porter à ébullition;cocotte;sans_duree;;;;;
+jdf-15-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356583-brioche-suisse;Brioche suisse;patisserie;1;pétrir;;preparation;600;600;;;
+jdf-15-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356583-brioche-suisse;Brioche suisse;patisserie;1;lever;;attente;7200;7200;;;
+jdf-15-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356583-brioche-suisse;Brioche suisse;patisserie;1;boxer;;preparation;60;60;;;
+jdf-15-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356583-brioche-suisse;Brioche suisse;patisserie;1;lever;;attente;3600;3600;;;une petite heure
+jdf-15-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356583-brioche-suisse;Brioche suisse;patisserie;1;cuire;four;cuisson;900;900;;;environ
+jdf-15-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356583-brioche-suisse;Brioche suisse;patisserie;2;battre;;preparation;240;240;;;
+jdf-15-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356583-brioche-suisse;Brioche suisse;patisserie;2;congeler;congelateur;attente;600;600;;;
+jdf-15-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356583-brioche-suisse;Brioche suisse;patisserie;3;porter à ébullition;;sans_duree;;;;;
+jdf-15-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109031-salade-cesar-au-beaufort;Salade César beaufort;volaille;2;cuire;poele;cuisson;300;360;;;
+jdf-15-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109031-salade-cesar-au-beaufort;Salade César beaufort;volaille;3;cuire;poele;cuisson;240;240;;;
+jdf-15-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109031-salade-cesar-au-beaufort;Salade César beaufort;volaille;4;toaster;;sans_duree;;;;;
+jdf-15-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/360144-oeuf-cocotte-au-foie-gras;Oeuf cocotte foie gras;oeufs;2;cuire;four;cuisson;600;600;;;
+jdf-15-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3136300-fondant-marron-chocolat-et-poires;Fondant marron-chocolat poires;dessert;2;cuire;four;cuisson;1800;1800;;;
+jdf-15-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3136300-fondant-marron-chocolat-et-poires;Fondant marron-chocolat poires;dessert;2;réfrigérer;refrigerateur;attente;7200;7200;;;au moins
+jdf-15-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/329306-aumoniere-de-crevettes-sur-lit-de-mangue;Aumonière crevettes mangue;poisson;1;faire revenir;poele;sans_duree;;;;;
+jdf-15-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/329306-aumoniere-de-crevettes-sur-lit-de-mangue;Aumonière crevettes mangue;poisson;4;cuire;four;cuisson;300;600;;;
+jdf-15-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128664-petits-legumes-farcis-nicois;Petits légumes farcis niçois;legumes;1;blanchir;casserole;cuisson;1200;1200;;;maximum
+jdf-15-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128664-petits-legumes-farcis-nicois;Petits légumes farcis niçois;legumes;5;cuire;four;cuisson;3600;3600;;;environ
+jdf-15-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128664-petits-legumes-farcis-nicois;Petits légumes farcis niçois;legumes;5;cuire;four;cuisson;1800;1800;;;fleurs de courgettes
+jdf-15-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128664-petits-legumes-farcis-nicois;Petits légumes farcis niçois;legumes;6;réchauffer;four;cuisson;1200;1200;;;environ
+jdf-15-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109661-brochettes-de-porc-a-l-asiatique-a-la-plancha;Brochettes porc asiatique plancha;viande;3;mariner;;attente;7200;7200;;;au bout de
+jdf-15-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109661-brochettes-de-porc-a-l-asiatique-a-la-plancha;Brochettes porc asiatique plancha;viande;3;mariner;refrigerateur;attente;10800;10800;;;
+jdf-15-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109661-brochettes-de-porc-a-l-asiatique-a-la-plancha;Brochettes porc asiatique plancha;viande;5;préchauffer;autre;cuisson;300;300;;;
+jdf-15-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109661-brochettes-de-porc-a-l-asiatique-a-la-plancha;Brochettes porc asiatique plancha;viande;5;cuire;autre;cuisson;900;900;;;environ
+jdf-15-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3119090-poussins-a-la-creme-de-parmesan;Poussins crème parmesan;oeufs;1;cuire;four;cuisson;2100;2100;;;
+jdf-15-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/342217-foret-noire;Forêt noire;patisserie;1;battre;;preparation;300;300;;;
+jdf-15-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/342217-foret-noire;Forêt noire;patisserie;3;cuire;four;cuisson;1200;1200;;;
+jdf-15-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/342217-foret-noire;Forêt noire;patisserie;6;reposer;refrigerateur;attente;;;;;quelques heures
+jdf-15-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/350136-quiche-aux-legumes-et-aux-2-fromages;Quiche 2 fromages;autre;1;cuire;vapeur;cuisson;900;1200;;;
+jdf-15-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/350136-quiche-aux-legumes-et-aux-2-fromages;Quiche 2 fromages;autre;4;cuire;four;cuisson;1800;2100;;;
+jdf-15-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3130846-moelleux-tiramisu-aux-flakes-de-ble-complet-et-au-psyllium;Moelleux tiramisu flakes;dessert;2;cuire;four;sans_duree;;;;;
+jdf-15-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3130846-moelleux-tiramisu-aux-flakes-de-ble-complet-et-au-psyllium;Moelleux tiramisu flakes;dessert;3;attendre;;attente;3600;3600;;;
+jdf-15-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3137128-cherry-pies-la-recette-facile;Cherry pies;dessert;3;compoter;casserole;cuisson;1200;1200;;;environ
+jdf-15-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3137128-cherry-pies-la-recette-facile;Cherry pies;dessert;4;cuire;four;cuisson;600;600;;;environ
+jdf-15-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3137128-cherry-pies-la-recette-facile;Cherry pies;dessert;8;cuire;four;cuisson;1500;1500;;;

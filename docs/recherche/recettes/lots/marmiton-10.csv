@@ -1,0 +1,49 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-10-01;marmiton;fr;https://www.marmiton.org/recettes/recette_brioche-a-la-saucisse_13312.aspx;Brioche à la saucisse;pain;3;cuire;four;cuisson;2100;2100;;;
+marmiton-10-02;marmiton;fr;https://www.marmiton.org/recettes/recette_gelee-pomme-poire-vanille_33961.aspx;Gelée pomme poire vanille;dessert;2;cuire;cocotte;cuisson;1200;1200;;;
+marmiton-10-02;marmiton;fr;https://www.marmiton.org/recettes/recette_gelee-pomme-poire-vanille_33961.aspx;Gelée pomme poire vanille;dessert;3;égoutter;;attente;7200;7200;;;
+marmiton-10-02;marmiton;fr;https://www.marmiton.org/recettes/recette_gelee-pomme-poire-vanille_33961.aspx;Gelée pomme poire vanille;dessert;4;cuire;;cuisson;600;600;;;
+marmiton-10-03;marmiton;fr;https://www.marmiton.org/recettes/recette_tatin-de-navet-et-poireaux-grilles-au-cumin_528426.aspx;Tatin de navet et poireaux grillés au cumin;legumes;4;confire;poele;cuisson;600;600;;;
+marmiton-10-03;marmiton;fr;https://www.marmiton.org/recettes/recette_tatin-de-navet-et-poireaux-grilles-au-cumin_528426.aspx;Tatin de navet et poireaux grillés au cumin;legumes;5;tremper;;attente;300;300;;;
+marmiton-10-03;marmiton;fr;https://www.marmiton.org/recettes/recette_tatin-de-navet-et-poireaux-grilles-au-cumin_528426.aspx;Tatin de navet et poireaux grillés au cumin;legumes;6;cuire;casserole;cuisson;300;420;;;
+marmiton-10-03;marmiton;fr;https://www.marmiton.org/recettes/recette_tatin-de-navet-et-poireaux-grilles-au-cumin_528426.aspx;Tatin de navet et poireaux grillés au cumin;legumes;8;griller;poele;cuisson;;;;;quelques minutes
+marmiton-10-03;marmiton;fr;https://www.marmiton.org/recettes/recette_tatin-de-navet-et-poireaux-grilles-au-cumin_528426.aspx;Tatin de navet et poireaux grillés au cumin;legumes;9;griller;poele;sans_duree;;;;;
+marmiton-10-03;marmiton;fr;https://www.marmiton.org/recettes/recette_tatin-de-navet-et-poireaux-grilles-au-cumin_528426.aspx;Tatin de navet et poireaux grillés au cumin;legumes;11;cuire;four;cuisson;900;900;;;
+marmiton-10-04;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-courgettes-express_26879.aspx;Gratin de courgettes express;legumes;1;cuire;vapeur;sans_duree;;;;;
+marmiton-10-04;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-courgettes-express_26879.aspx;Gratin de courgettes express;legumes;6;cuire;four;cuisson;900;900;;;environ
+marmiton-10-05;marmiton;fr;https://www.marmiton.org/recettes/recette_delice-aux-fraises_64891.aspx;Délice aux fraises;patisserie;8;cuire;four;cuisson;1200;1200;;;
+marmiton-10-05;marmiton;fr;https://www.marmiton.org/recettes/recette_delice-aux-fraises_64891.aspx;Délice aux fraises;patisserie;10;battre;;preparation;180;180;;;
+marmiton-10-06;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-pommes-marrons-miel_55246.aspx;Tarte pommes-marrons-miel;dessert;2;dorer;poele;sans_duree;;;;;
+marmiton-10-06;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-pommes-marrons-miel_55246.aspx;Tarte pommes-marrons-miel;dessert;8;cuire;four;cuisson;1800;1800;;;environ
+marmiton-10-07;marmiton;fr;https://www.marmiton.org/recettes/recette_rougail-z-oeufs_64177.aspx;Rougail z'oeufs;oeufs;1;cuire;;sans_duree;;;;;
+marmiton-10-07;marmiton;fr;https://www.marmiton.org/recettes/recette_rougail-z-oeufs_64177.aspx;Rougail z'oeufs;oeufs;3;revenir;casserole;sans_duree;;;;;
+marmiton-10-07;marmiton;fr;https://www.marmiton.org/recettes/recette_rougail-z-oeufs_64177.aspx;Rougail z'oeufs;oeufs;4;réduire;;cuisson;900;900;;;
+marmiton-10-07;marmiton;fr;https://www.marmiton.org/recettes/recette_rougail-z-oeufs_64177.aspx;Rougail z'oeufs;oeufs;6;mijoter;;cuisson;900;900;;;
+marmiton-10-08;marmiton;fr;https://www.marmiton.org/recettes/recette_pains-viennois-au-saumon-fume_12334.aspx;Pains viennois au saumon fumé;pain;7;cuire;four;cuisson;600;600;;;une dizaine de minutes
+marmiton-10-09;marmiton;fr;https://www.marmiton.org/recettes/recette_chevreuil-au-foie-gras_33753.aspx;Chevreuil au foie gras;viande;1;mariner;;attente;86400;86400;;;
+marmiton-10-09;marmiton;fr;https://www.marmiton.org/recettes/recette_chevreuil-au-foie-gras_33753.aspx;Chevreuil au foie gras;viande;2;cuire;;cuisson;120;180;;;
+marmiton-10-09;marmiton;fr;https://www.marmiton.org/recettes/recette_chevreuil-au-foie-gras_33753.aspx;Chevreuil au foie gras;viande;4;rissoler;poele;sans_duree;;;;;
+marmiton-10-10;marmiton;fr;https://www.marmiton.org/recettes/recette_penne-brocolis-saumon_65475.aspx;Penne brocolis saumon;feculents;1;cuire;;sans_duree;;;;;
+marmiton-10-10;marmiton;fr;https://www.marmiton.org/recettes/recette_penne-brocolis-saumon_65475.aspx;Penne brocolis saumon;feculents;2;cuire;vapeur;cuisson;900;900;;;
+marmiton-10-10;marmiton;fr;https://www.marmiton.org/recettes/recette_penne-brocolis-saumon_65475.aspx;Penne brocolis saumon;feculents;3;revenir;;sans_duree;;;;;
+marmiton-10-10;marmiton;fr;https://www.marmiton.org/recettes/recette_penne-brocolis-saumon_65475.aspx;Penne brocolis saumon;feculents;4;revenir;;cuisson;120;120;;;
+marmiton-10-11;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-au-potiron-et-au-curry_34880.aspx;Soupe au potiron et au curry;soupe;1;cuire;casserole;sans_duree;;;;;
+marmiton-10-12;marmiton;fr;https://www.marmiton.org/recettes/recette_rillettes-de-maquereaux-au-st-moret_528253.aspx;Rillettes de maquereaux au St Morêt;poisson;;;;sans_duree;;;;;aucune duree
+marmiton-10-13;marmiton;fr;https://www.marmiton.org/recettes/recette_tiramisu-speculoos-nutella-sans-cafe_529210.aspx;Tiramisu Speculoos Nutella sans café;dessert;6;réfrigérer;refrigerateur;attente;28800;28800;;;au moins
+marmiton-10-14;marmiton;fr;https://www.marmiton.org/recettes/recette_merveilleux-recette-originale_532235.aspx;Gâteau merveilleux;patisserie;1;monter;;preparation;600;600;;;au moins
+marmiton-10-14;marmiton;fr;https://www.marmiton.org/recettes/recette_merveilleux-recette-originale_532235.aspx;Gâteau merveilleux;patisserie;3;cuire;four;cuisson;2400;2400;;;
+marmiton-10-15;marmiton;fr;https://www.marmiton.org/recettes/recette_alokos-bananes-plantain-frites_35886.aspx;Alokos bananes plantain frites;legumes;2;frire;friteuse;sans_duree;;;;;
+marmiton-10-15;marmiton;fr;https://www.marmiton.org/recettes/recette_alokos-bananes-plantain-frites_35886.aspx;Alokos bananes plantain frites;legumes;3;frire;friteuse;sans_duree;;;;;
+marmiton-10-16;marmiton;fr;https://www.marmiton.org/recettes/recette_puree-d-artichauts_31424.aspx;Purée d'artichauts;legumes;2;cuire;;sans_duree;;;;;
+marmiton-10-16;marmiton;fr;https://www.marmiton.org/recettes/recette_puree-d-artichauts_31424.aspx;Purée d'artichauts;legumes;5;cuire;;sans_duree;;;;;
+marmiton-10-17;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-cabillaud-aux-pommes-de-terre_54665.aspx;Gratin de cabillaud aux pommes de terre;poisson;2;précuire;micro-ondes;sans_duree;;;;;
+marmiton-10-17;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-cabillaud-aux-pommes-de-terre_54665.aspx;Gratin de cabillaud aux pommes de terre;poisson;3;revenir;poele;sans_duree;;;;;
+marmiton-10-17;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-cabillaud-aux-pommes-de-terre_54665.aspx;Gratin de cabillaud aux pommes de terre;poisson;6;cuire;four;cuisson;1800;1800;;;au moins
+marmiton-10-18;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-courgettes-fondant-simple_58461.aspx;Gratin de courgettes fondant simple;legumes;2;cuire;poele;cuisson;1200;1200;;;
+marmiton-10-18;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-courgettes-fondant-simple_58461.aspx;Gratin de courgettes fondant simple;legumes;4;cuire;four;cuisson;1200;1200;;;
+marmiton-10-19;marmiton;fr;https://www.marmiton.org/recettes/recette_tuiles-aux-raisins_36872.aspx;Tuiles aux raisins;patisserie;6;cuire;four;cuisson;900;900;;;environ
+marmiton-10-20;marmiton;fr;https://www.marmiton.org/recettes/recette_rillettes-de-saumon-au-chablis_32020.aspx;Rillettes de saumon au Chablis;poisson;1;revenir;poele;cuisson;300;300;;;
+marmiton-10-20;marmiton;fr;https://www.marmiton.org/recettes/recette_rillettes-de-saumon-au-chablis_32020.aspx;Rillettes de saumon au Chablis;poisson;2;blondir;poele;sans_duree;;;;;
+marmiton-10-20;marmiton;fr;https://www.marmiton.org/recettes/recette_rillettes-de-saumon-au-chablis_32020.aspx;Rillettes de saumon au Chablis;poisson;3;revenir;;cuisson;300;300;;;
+marmiton-10-20;marmiton;fr;https://www.marmiton.org/recettes/recette_rillettes-de-saumon-au-chablis_32020.aspx;Rillettes de saumon au Chablis;poisson;5;réfrigérer;refrigerateur;attente;28800;28800;;;au moins
+marmiton-10-20;marmiton;fr;https://www.marmiton.org/recettes/recette_rillettes-de-saumon-au-chablis_32020.aspx;Rillettes de saumon au Chablis;poisson;6;chambrer;;attente;3600;3600;;;au moins

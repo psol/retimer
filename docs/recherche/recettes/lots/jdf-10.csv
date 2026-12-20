@@ -1,0 +1,49 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-10-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/317336-cookies-fruits-chocolat;Cookies fruits-chocolat;patisserie;3;cuire;four;cuisson;300;300;;;environ
+jdf-10-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3097899-bouillabaisse-safranee-tuiles-de-pain-grillees-a-la-rouille;Bouillabaisse safranée;poisson;1;faire revenir;cocotte;cuisson;300;300;;;
+jdf-10-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3097899-bouillabaisse-safranee-tuiles-de-pain-grillees-a-la-rouille;Bouillabaisse safranée;poisson;2;mijoter;;cuisson;3600;3600;;;
+jdf-10-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3097899-bouillabaisse-safranee-tuiles-de-pain-grillees-a-la-rouille;Bouillabaisse safranée;poisson;4;cuire;cocotte;cuisson;300;300;;;
+jdf-10-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3097899-bouillabaisse-safranee-tuiles-de-pain-grillees-a-la-rouille;Bouillabaisse safranée;poisson;5;cuire;;cuisson;900;900;;;
+jdf-10-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3097899-bouillabaisse-safranee-tuiles-de-pain-grillees-a-la-rouille;Bouillabaisse safranée;poisson;6;mijoter;;cuisson;900;900;;;
+jdf-10-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3097899-bouillabaisse-safranee-tuiles-de-pain-grillees-a-la-rouille;Bouillabaisse safranée;poisson;8;griller;poele;cuisson;;;;;quelques minutes
+jdf-10-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/329638-moules-marinieres-la-meilleure-recette;Moules marinières traditionnelles;poisson;3;cuire;casserole;cuisson;300;600;;;
+jdf-10-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/342572-tiramisu-au-caramel;Tiramisu au caramel;dessert;4;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit
+jdf-10-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3096711-veloute-de-cresson-de-montbeliard;Velouté de cresson de Montbéliard;soupe;3;faire fondre;casserole;cuisson;;;;;quelques instants
+jdf-10-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3096711-veloute-de-cresson-de-montbeliard;Velouté de cresson de Montbéliard;soupe;4;cuire;;cuisson;1200;1200;;;environ
+jdf-10-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3096711-veloute-de-cresson-de-montbeliard;Velouté de cresson de Montbéliard;soupe;5;chauffer;;cuisson;600;600;;;
+jdf-10-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306581-truite-dietetique-au-micro-ondes;Truite diététique au micro-ondes;poisson;1;cuire;micro-ondes;cuisson;420;420;;;
+jdf-10-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/304584-quiche-aux-poireaux-et-au-chevre;Quiche aux poireaux et au chèvre;oeufs;2;cuire;;cuisson;600;600;;;environ
+jdf-10-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/304584-quiche-aux-poireaux-et-au-chevre;Quiche aux poireaux et au chèvre;oeufs;5;cuire;four;cuisson;1800;1800;;;environ
+jdf-10-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/339731-veloute-de-carottes-au-gingembre-et-a-l-orange;Velouté de carottes au gingembre et à l'orange;soupe;1;mijoter;casserole;cuisson;1200;1200;;;environ
+jdf-10-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/319851-tarte-aux-noix-a-la-cannelle;Tarte aux noix à la cannelle;patisserie;4;cuire;four;cuisson;2400;2400;;;
+jdf-10-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3119262-pain-de-poisson-et-sa-creme-chaude;Pain de poisson et sa crème chaude;poisson;1;cuire;;cuisson;600;600;;;
+jdf-10-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3119262-pain-de-poisson-et-sa-creme-chaude;Pain de poisson et sa crème chaude;poisson;2;cuire;four;cuisson;1800;1800;;;
+jdf-10-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114707-brioche-au-sirop-d-agave;Brioche au sirop d'agave;pain;1;lever;;attente;600;2400;;;
+jdf-10-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114707-brioche-au-sirop-d-agave;Brioche au sirop d'agave;pain;2;pétrir;autre;preparation;600;600;;;environ
+jdf-10-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114707-brioche-au-sirop-d-agave;Brioche au sirop d'agave;pain;2;pétrir;autre;preparation;300;300;;;
+jdf-10-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114707-brioche-au-sirop-d-agave;Brioche au sirop d'agave;pain;3;lever;refrigerateur;attente;18000;43200;;;environ
+jdf-10-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114707-brioche-au-sirop-d-agave;Brioche au sirop d'agave;pain;3;lever;refrigerateur;attente;28800;43200;;;une nuit
+jdf-10-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114707-brioche-au-sirop-d-agave;Brioche au sirop d'agave;pain;4;lever;four;attente;3600;3600;;;
+jdf-10-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114707-brioche-au-sirop-d-agave;Brioche au sirop d'agave;pain;4;cuire;four;cuisson;1800;1800;;;
+jdf-10-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/337290-salade-aux-ravioles-croustillantes;Salade aux ravioles croustillantes;autre;1;congeler;congelateur;attente;3600;3600;;;
+jdf-10-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/337290-salade-aux-ravioles-croustillantes;Salade aux ravioles croustillantes;autre;5;dorer;poele;sans_duree;;;;;
+jdf-10-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3123662-involtini-de-veau-a-la-mozzarella-et-chorizo-capres-et-piment-doux-du-chili;Involtini de veau à la mozzarella et chorizo;viande;3;mijoter;poele;sans_duree;;;;;
+jdf-10-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3123662-involtini-de-veau-a-la-mozzarella-et-chorizo-capres-et-piment-doux-du-chili;Involtini de veau à la mozzarella et chorizo;viande;4;cuire;poele;cuisson;600;600;;;environ
+jdf-10-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/317103-eclair-a-la-mousse-de-thon;Eclair à la mousse de thon;patisserie;1;cuire;four;cuisson;1200;1200;;;environ
+jdf-10-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/317103-eclair-a-la-mousse-de-thon;Eclair à la mousse de thon;patisserie;4;réfrigérer;refrigerateur;attente;1800;1800;;;environ
+jdf-10-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/313415-croquembouche-en-panier-fleuri;Croquembouche en panier fleuri;patisserie;4;cuire;casserole;sans_duree;;;;;
+jdf-10-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/313415-croquembouche-en-panier-fleuri;Croquembouche en panier fleuri;patisserie;5;cuire;;sans_duree;;;;;
+jdf-10-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3117081-sandwich-cake-revisite-a-la-betterave-legumes-et-maquereau-fume;Sandwich cake revisité à la betterave;autre;;;;sans_duree;;;;;aucune duree
+jdf-10-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/348508-poivrons-tricolores-aux-crevettes;Poivrons tricolores aux crevettes;legumes;4;cuire;;cuisson;1500;1500;;;
+jdf-10-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/348508-poivrons-tricolores-aux-crevettes;Poivrons tricolores aux crevettes;legumes;5;faire revenir;poele;cuisson;120;120;;;
+jdf-10-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109183-gateau-de-crepes-soufflees-a-la-pate-a-tartiner-par-claire-heitzler;Gâteau de crêpes soufflées à la pâte à tartiner;patisserie;5;cuire;four;cuisson;180;180;x4 au total;;environ
+jdf-10-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3136566-cheesecake-aux-deux-citrons;Cheesecake aux deux citrons;dessert;1;fouetter;autre;preparation;180;180;;;
+jdf-10-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3136566-cheesecake-aux-deux-citrons;Cheesecake aux deux citrons;dessert;1;fouetter;autre;preparation;300;300;;;environ
+jdf-10-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3136566-cheesecake-aux-deux-citrons;Cheesecake aux deux citrons;dessert;1;cuire;four;cuisson;600;600;;;
+jdf-10-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3136566-cheesecake-aux-deux-citrons;Cheesecake aux deux citrons;dessert;2;cuire;four;cuisson;2400;2400;;;environ
+jdf-10-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3136566-cheesecake-aux-deux-citrons;Cheesecake aux deux citrons;dessert;2;refroidir;;attente;7200;7200;;;
+jdf-10-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3136566-cheesecake-aux-deux-citrons;Cheesecake aux deux citrons;dessert;2;réfrigérer;refrigerateur;attente;86400;172800;;;
+jdf-10-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3132390-cheesecake-sans-cuisson-au-twix;Cheesecake sans cuisson au Twix;dessert;2;cuire;casserole;sans_duree;;;;;
+jdf-10-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3132390-cheesecake-sans-cuisson-au-twix;Cheesecake sans cuisson au Twix;dessert;2;refroidir;congelateur;attente;900;900;;;
+jdf-10-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3132390-cheesecake-sans-cuisson-au-twix;Cheesecake sans cuisson au Twix;dessert;3;réfrigérer;refrigerateur;attente;10800;10800;;;au moins
+jdf-10-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3132390-cheesecake-sans-cuisson-au-twix;Cheesecake sans cuisson au Twix;dessert;3;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit

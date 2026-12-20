@@ -1,0 +1,80 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+ricardo-13-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11381-saute-de-tomates-et-de-tofu-frit-de-minh-phat-tu;Sauté de tomates et tofu frit;legumes;1;attendrir;poele;sans_duree;;;;;
+ricardo-13-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11381-saute-de-tomates-et-de-tofu-frit-de-minh-phat-tu;Sauté de tomates et tofu frit;legumes;1;cuire;poele;cuisson;420;480;;;
+ricardo-13-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11381-saute-de-tomates-et-de-tofu-frit-de-minh-phat-tu;Sauté de tomates et tofu frit;legumes;3;mijoter;poele;cuisson;240;300;;;
+ricardo-13-02;ricardo;fr;https://www.ricardocuisine.com/recettes/10826-mojito-sans-alcool-au-the-vert-citronne;Mojito sans alcool au thé vert citronné;boisson;;;;sans_duree;;;;;aucune duree
+ricardo-13-03;ricardo;fr;https://www.ricardocuisine.com/recettes/9285-parmentiers-d-agneau-aux-oignons-caramelises-et-au-romarin;Parmentiers d’agneau;viande;2;mijoter;casserole;cuisson;1200;1200;;;
+ricardo-13-03;ricardo;fr;https://www.ricardocuisine.com/recettes/9285-parmentiers-d-agneau-aux-oignons-caramelises-et-au-romarin;Parmentiers d’agneau;viande;3;dorer;poele;cuisson;900;900;;;environ
+ricardo-13-03;ricardo;fr;https://www.ricardocuisine.com/recettes/9285-parmentiers-d-agneau-aux-oignons-caramelises-et-au-romarin;Parmentiers d’agneau;viande;4;attendrir;poele;cuisson;120;120;;;
+ricardo-13-03;ricardo;fr;https://www.ricardocuisine.com/recettes/9285-parmentiers-d-agneau-aux-oignons-caramelises-et-au-romarin;Parmentiers d’agneau;viande;4;cuire;poele;sans_duree;;;;;
+ricardo-13-03;ricardo;fr;https://www.ricardocuisine.com/recettes/9285-parmentiers-d-agneau-aux-oignons-caramelises-et-au-romarin;Parmentiers d’agneau;viande;4;cuire;poele;cuisson;60;60;;;
+ricardo-13-03;ricardo;fr;https://www.ricardocuisine.com/recettes/9285-parmentiers-d-agneau-aux-oignons-caramelises-et-au-romarin;Parmentiers d’agneau;viande;4;réduire;poele;sans_duree;;;;;
+ricardo-13-03;ricardo;fr;https://www.ricardocuisine.com/recettes/9285-parmentiers-d-agneau-aux-oignons-caramelises-et-au-romarin;Parmentiers d’agneau;viande;6;cuire;four;cuisson;1200;1200;;;
+ricardo-13-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10457-sandwichs-au-porc-effiloche-aux-epices-de-noel;Sandwichs au porc effiloché;viande;1;dorer;poele;sans_duree;;;;;
+ricardo-13-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10457-sandwichs-au-porc-effiloche-aux-epices-de-noel;Sandwichs au porc effiloché;viande;2;cuire;poele;sans_duree;;;;;
+ricardo-13-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10457-sandwichs-au-porc-effiloche-aux-epices-de-noel;Sandwichs au porc effiloché;viande;2;réduire;poele;sans_duree;;;;;
+ricardo-13-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10457-sandwichs-au-porc-effiloche-aux-epices-de-noel;Sandwichs au porc effiloché;viande;3;cuire;autre;cuisson;21600;21600;;;mijoteuse
+ricardo-13-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10457-sandwichs-au-porc-effiloche-aux-epices-de-noel;Sandwichs au porc effiloché;viande;3;maintenir au chaud;autre;attente;14400;14400;;;maintien facultatif jusqu’à 4 h
+ricardo-13-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10457-sandwichs-au-porc-effiloche-aux-epices-de-noel;Sandwichs au porc effiloché;viande;5;macérer;;attente;900;900;;;
+ricardo-13-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10149-soupe-noces-a-l-italienne;Soupe noces à l’italienne;soupe;3;dorer;casserole;sans_duree;;;;;
+ricardo-13-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10149-soupe-noces-a-l-italienne;Soupe noces à l’italienne;soupe;4;attendrir;casserole;cuisson;300;300;;;
+ricardo-13-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10149-soupe-noces-a-l-italienne;Soupe noces à l’italienne;soupe;5;mijoter;casserole;cuisson;600;600;;;
+ricardo-13-06;ricardo;fr;https://www.ricardocuisine.com/recettes/5518-homard-a-l-americaine;Homard à l’américaine;poisson;1;attendrir;casserole;sans_duree;;;;;
+ricardo-13-06;ricardo;fr;https://www.ricardocuisine.com/recettes/5518-homard-a-l-americaine;Homard à l’américaine;poisson;1;réduire;casserole;sans_duree;;;;;
+ricardo-13-06;ricardo;fr;https://www.ricardocuisine.com/recettes/5518-homard-a-l-americaine;Homard à l’américaine;poisson;1;réduire;casserole;sans_duree;;;;;
+ricardo-13-06;ricardo;fr;https://www.ricardocuisine.com/recettes/5518-homard-a-l-americaine;Homard à l’américaine;poisson;1;mijoter;casserole;cuisson;900;900;;;environ
+ricardo-13-06;ricardo;fr;https://www.ricardocuisine.com/recettes/5518-homard-a-l-americaine;Homard à l’américaine;poisson;3;revenir;casserole;cuisson;180;240;;;
+ricardo-13-06;ricardo;fr;https://www.ricardocuisine.com/recettes/5518-homard-a-l-americaine;Homard à l’américaine;poisson;3;mijoter;casserole;cuisson;480;480;;;environ
+ricardo-13-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11204-huile-au-basilic;Huile au basilic;sauce;1;blanchir;casserole;cuisson;10;10;;;
+ricardo-13-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11204-huile-au-basilic;Huile au basilic;sauce;2;broyer;;preparation;;;;;quelques secondes
+ricardo-13-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11204-huile-au-basilic;Huile au basilic;sauce;3;égoutter;refrigerateur;attente;18000;43200;;;5 h ou une nuit
+ricardo-13-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11429-boeuf-grille-salsa-verde-au-basilic;Boeuf grillé, salsa verde au basilic;viande;3;griller;barbecue;cuisson;180;180;x2 par cote;;
+ricardo-13-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11429-boeuf-grille-salsa-verde-au-basilic;Boeuf grillé, salsa verde au basilic;viande;3;reposer;;attente;300;300;;;
+ricardo-13-09;ricardo;fr;https://www.ricardocuisine.com/recettes/11544-pain-dore-creme-de-coco-a-la-mangue-et-kumquats-confits-de-minh-phat-tu;Pain doré, crème de coco à la mangue;dessert;1;mijoter;casserole;cuisson;300;300;;;
+ricardo-13-09;ricardo;fr;https://www.ricardocuisine.com/recettes/11544-pain-dore-creme-de-coco-a-la-mangue-et-kumquats-confits-de-minh-phat-tu;Pain doré, crème de coco à la mangue;dessert;2;réfrigérer;refrigerateur;attente;28800;43200;;;8 h ou une nuit
+ricardo-13-09;ricardo;fr;https://www.ricardocuisine.com/recettes/11544-pain-dore-creme-de-coco-a-la-mangue-et-kumquats-confits-de-minh-phat-tu;Pain doré, crème de coco à la mangue;dessert;5;réfrigérer;refrigerateur;attente;7200;7200;;;environ
+ricardo-13-09;ricardo;fr;https://www.ricardocuisine.com/recettes/11544-pain-dore-creme-de-coco-a-la-mangue-et-kumquats-confits-de-minh-phat-tu;Pain doré, crème de coco à la mangue;dessert;10;cuire;poele;sans_duree;;;;;
+ricardo-13-10;ricardo;fr;https://www.ricardocuisine.com/recettes/3800-lapin-au-septieme-ciel;Lapin au septième ciel;viande;1;dorer;cocotte;cuisson;900;900;;;environ
+ricardo-13-10;ricardo;fr;https://www.ricardocuisine.com/recettes/3800-lapin-au-septieme-ciel;Lapin au septième ciel;viande;1;revenir;cocotte;cuisson;300;300;;;environ
+ricardo-13-10;ricardo;fr;https://www.ricardocuisine.com/recettes/3800-lapin-au-septieme-ciel;Lapin au septième ciel;viande;1;mijoter;cocotte;cuisson;1500;1500;;240;environ, ajout de jus toutes les 3 à 4 min
+ricardo-13-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11237-babas-au-cidre;Babas au cidre;patisserie;1;reposer;;attente;300;300;;;
+ricardo-13-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11237-babas-au-cidre;Babas au cidre;patisserie;2;mélanger;;preparation;180;180;;;environ
+ricardo-13-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11237-babas-au-cidre;Babas au cidre;patisserie;2;lever;;attente;5400;5400;;;
+ricardo-13-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11237-babas-au-cidre;Babas au cidre;patisserie;4;lever;;attente;1800;1800;;;
+ricardo-13-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11237-babas-au-cidre;Babas au cidre;patisserie;5;cuire;four;cuisson;1200;1200;;;
+ricardo-13-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11237-babas-au-cidre;Babas au cidre;patisserie;5;tiédir;;attente;1800;1800;;;
+ricardo-13-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11237-babas-au-cidre;Babas au cidre;patisserie;8;tremper;;attente;120;120;;;
+ricardo-13-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11139-wraps-aux-pois-chiches-buffalo-et-au-parmesan;Wraps aux pois chiches Buffalo et au parmesan;autre;2;cuire;four;cuisson;1800;1800;;900;mi-cuisson
+ricardo-13-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11139-wraps-aux-pois-chiches-buffalo-et-au-parmesan;Wraps aux pois chiches Buffalo et au parmesan;autre;3;mijoter;casserole;cuisson;180;180;;;
+ricardo-13-13;ricardo;fr;https://www.ricardocuisine.com/recettes/5412-terre-et-mer;Terre et mer;viande;1;revenir;casserole;cuisson;300;300;;;environ
+ricardo-13-13;ricardo;fr;https://www.ricardocuisine.com/recettes/5412-terre-et-mer;Terre et mer;viande;1;réduire;casserole;sans_duree;;;;;
+ricardo-13-13;ricardo;fr;https://www.ricardocuisine.com/recettes/5412-terre-et-mer;Terre et mer;viande;3;griller;poele;sans_duree;;;;;
+ricardo-13-14;ricardo;fr;https://www.ricardocuisine.com/recettes/10167-tarte-rustique-aux-champignons;Tarte rustique aux champignons;autre;1;réfrigérer;refrigerateur;attente;3600;3600;;;
+ricardo-13-14;ricardo;fr;https://www.ricardocuisine.com/recettes/10167-tarte-rustique-aux-champignons;Tarte rustique aux champignons;autre;2;dorer;poele;sans_duree;;;;;
+ricardo-13-14;ricardo;fr;https://www.ricardocuisine.com/recettes/10167-tarte-rustique-aux-champignons;Tarte rustique aux champignons;autre;2;cuire;poele;cuisson;60;60;;;
+ricardo-13-14;ricardo;fr;https://www.ricardocuisine.com/recettes/10167-tarte-rustique-aux-champignons;Tarte rustique aux champignons;autre;3;cuire;poele;sans_duree;;;;;
+ricardo-13-14;ricardo;fr;https://www.ricardocuisine.com/recettes/10167-tarte-rustique-aux-champignons;Tarte rustique aux champignons;autre;3;réfrigérer;refrigerateur;attente;1800;1800;;;
+ricardo-13-14;ricardo;fr;https://www.ricardocuisine.com/recettes/10167-tarte-rustique-aux-champignons;Tarte rustique aux champignons;autre;7;cuire;four;cuisson;2100;2100;;;
+ricardo-13-15;ricardo;fr;https://www.ricardocuisine.com/recettes/11167-chocolat-chaud-blanc;Chocolat chaud blanc;boisson;2;infuser;;attente;600;600;;;
+ricardo-13-15;ricardo;fr;https://www.ricardocuisine.com/recettes/11167-chocolat-chaud-blanc;Chocolat chaud blanc;boisson;3;reposer;;attente;60;60;;;
+ricardo-13-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10639-tarte-a-la-lime-vegetalienne;Tarte à la lime végétalienne;dessert;1;tremper;;attente;7200;7200;;;
+ricardo-13-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10639-tarte-a-la-lime-vegetalienne;Tarte à la lime végétalienne;dessert;3;réfrigérer;refrigerateur;attente;1800;1800;;;
+ricardo-13-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10639-tarte-a-la-lime-vegetalienne;Tarte à la lime végétalienne;dessert;6;cuire;four;cuisson;1200;1200;;;
+ricardo-13-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10639-tarte-a-la-lime-vegetalienne;Tarte à la lime végétalienne;dessert;6;cuire;four;cuisson;240;300;;;
+ricardo-13-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10639-tarte-a-la-lime-vegetalienne;Tarte à la lime végétalienne;dessert;7;mixer;;preparation;180;240;;;
+ricardo-13-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10639-tarte-a-la-lime-vegetalienne;Tarte à la lime végétalienne;dessert;8;mijoter;casserole;cuisson;60;60;;;
+ricardo-13-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10639-tarte-a-la-lime-vegetalienne;Tarte à la lime végétalienne;dessert;8;réfrigérer;refrigerateur;attente;14400;14400;;;
+ricardo-13-17;ricardo;fr;https://www.ricardocuisine.com/recettes/8326-quinoa-aux-legumes-grilles-et-au-tofu;Quinoa aux légumes grillés et tofu;feculents;3;mijoter;casserole;cuisson;900;900;;;
+ricardo-13-17;ricardo;fr;https://www.ricardocuisine.com/recettes/8326-quinoa-aux-legumes-grilles-et-au-tofu;Quinoa aux légumes grillés et tofu;feculents;3;reposer;;attente;300;300;;;
+ricardo-13-17;ricardo;fr;https://www.ricardocuisine.com/recettes/8326-quinoa-aux-legumes-grilles-et-au-tofu;Quinoa aux légumes grillés et tofu;feculents;4;cuire;poele;cuisson;120;120;;;
+ricardo-13-17;ricardo;fr;https://www.ricardocuisine.com/recettes/8326-quinoa-aux-legumes-grilles-et-au-tofu;Quinoa aux légumes grillés et tofu;feculents;4;cuire;poele;cuisson;180;180;;90;mi-cuisson
+ricardo-13-17;ricardo;fr;https://www.ricardocuisine.com/recettes/8326-quinoa-aux-legumes-grilles-et-au-tofu;Quinoa aux légumes grillés et tofu;feculents;6;dorer;poele;cuisson;60;60;;;
+ricardo-13-17;ricardo;fr;https://www.ricardocuisine.com/recettes/8326-quinoa-aux-legumes-grilles-et-au-tofu;Quinoa aux légumes grillés et tofu;feculents;6;cuire;poele;cuisson;60;60;;;
+ricardo-13-18;ricardo;fr;https://www.ricardocuisine.com/recettes/11004-muffins-a-la-citrouille-crumble-a-l-avoine;Muffins à la citrouille, crumble à l’avoine;patisserie;5;cuire;four;cuisson;1320;1500;;;
+ricardo-13-19;ricardo;fr;https://www.ricardocuisine.com/recettes/9435-bols-de-tofu-et-d-orge-aux-legumes;Bols de tofu et d’orge aux légumes;feculents;3;cuire;four;cuisson;1500;1500;;750;mi-cuisson
+ricardo-13-19;ricardo;fr;https://www.ricardocuisine.com/recettes/9435-bols-de-tofu-et-d-orge-aux-legumes;Bols de tofu et d’orge aux légumes;feculents;4;cuire;casserole;cuisson;1800;1800;;;
+ricardo-13-19;ricardo;fr;https://www.ricardocuisine.com/recettes/9435-bols-de-tofu-et-d-orge-aux-legumes;Bols de tofu et d’orge aux légumes;feculents;4;cuire;casserole;cuisson;60;60;;;
+ricardo-13-19;ricardo;fr;https://www.ricardocuisine.com/recettes/9435-bols-de-tofu-et-d-orge-aux-legumes;Bols de tofu et d’orge aux légumes;feculents;6;macérer;;attente;600;600;;;
+ricardo-13-19;ricardo;fr;https://www.ricardocuisine.com/recettes/9435-bols-de-tofu-et-d-orge-aux-legumes;Bols de tofu et d’orge aux légumes;feculents;7;dorer;poele;cuisson;180;180;x2 par cote;;
+ricardo-13-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10662-cafe-de-style-vietnamien-a-la-noix-de-coco;Café de style vietnamien à la noix de coco;boisson;2;hydrater;;attente;30;30;;;
+ricardo-13-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10662-cafe-de-style-vietnamien-a-la-noix-de-coco;Café de style vietnamien à la noix de coco;boisson;2;filtrer;;attente;300;300;;;environ

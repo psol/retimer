@@ -1,0 +1,58 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+ricardo-10-01;ricardo;fr;https://www.ricardocuisine.com/recettes/9701-vinaigrette-au-parmesan-et-aux-olives-noires;Vinaigrette parmesan olives noires;sauce;;;;sans_duree;;;;;aucune duree
+ricardo-10-02;ricardo;fr;https://www.ricardocuisine.com/recettes/5512-huile-de-homard;Huile de homard;autre;2;infuser;;attente;1200;1200;;;environ
+ricardo-10-03;ricardo;fr;https://www.ricardocuisine.com/recettes/11520-canapes-au-gouda-et-a-la-confiture-de-poires-et-de-camerises;Canapés gouda confiture poires-camerises;autre;1;mijoter;casserole;cuisson;900;900;;;
+ricardo-10-03;ricardo;fr;https://www.ricardocuisine.com/recettes/11520-canapes-au-gouda-et-a-la-confiture-de-poires-et-de-camerises;Canapés gouda confiture poires-camerises;autre;1;tiédir;;attente;1800;1800;;;
+ricardo-10-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11458-sauce-cari-japonaise;Sauce cari japonaise;sauce;1;cuire;casserole;cuisson;720;900;;;
+ricardo-10-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11458-sauce-cari-japonaise;Sauce cari japonaise;sauce;2;cuire;casserole;cuisson;180;240;;;
+ricardo-10-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11458-sauce-cari-japonaise;Sauce cari japonaise;sauce;2;mijoter;casserole;cuisson;900;1200;;;
+ricardo-10-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11458-sauce-cari-japonaise;Sauce cari japonaise;sauce;3;cuire;casserole;cuisson;300;420;;;
+ricardo-10-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11458-sauce-cari-japonaise;Sauce cari japonaise;sauce;3;cuire;casserole;cuisson;60;60;;;
+ricardo-10-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11458-sauce-cari-japonaise;Sauce cari japonaise;sauce;4;mijoter;casserole;cuisson;480;600;;;
+ricardo-10-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10455-gravlax-de-saumon-vinaigrette-cocktail;Gravlax de saumon, vinaigrette cocktail;poisson;2;réfrigérer;refrigerateur;attente;129600;129600;;;
+ricardo-10-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10317-pain-dore-caramelise-et-fraises-roties;Pain doré caramélisé et fraises rôties;dessert;3;rôtir;four;cuisson;1200;1200;;;
+ricardo-10-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10317-pain-dore-caramelise-et-fraises-roties;Pain doré caramélisé et fraises rôties;dessert;7;cuire;poele;sans_duree;;;;;
+ricardo-10-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10317-pain-dore-caramelise-et-fraises-roties;Pain doré caramélisé et fraises rôties;dessert;8;cuire;poele;cuisson;60;60;x2 par cote;;
+ricardo-10-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10317-pain-dore-caramelise-et-fraises-roties;Pain doré caramélisé et fraises rôties;dessert;9;cuire;four;cuisson;420;480;;;
+ricardo-10-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11468-aubergine-sautee-au-basilic-thai-de-minh-phat-tu;Aubergine sautée au basilic thaï;legumes;2;attendrir;poele;cuisson;120;120;;;
+ricardo-10-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11468-aubergine-sautee-au-basilic-thai-de-minh-phat-tu;Aubergine sautée au basilic thaï;legumes;2;cuire;poele;cuisson;300;300;;;
+ricardo-10-08;ricardo;fr;https://www.ricardocuisine.com/recettes/10313-sandwichs-a-la-creme-glacee-napolitaine;Sandwichs crème glacée napolitaine;dessert;5;cuire;four;cuisson;480;480;;;
+ricardo-10-08;ricardo;fr;https://www.ricardocuisine.com/recettes/10313-sandwichs-a-la-creme-glacee-napolitaine;Sandwichs crème glacée napolitaine;dessert;5;refroidir;;attente;1800;1800;;;environ
+ricardo-10-08;ricardo;fr;https://www.ricardocuisine.com/recettes/10313-sandwichs-a-la-creme-glacee-napolitaine;Sandwichs crème glacée napolitaine;dessert;6;congeler;congelateur;attente;10800;10800;;;
+ricardo-10-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10134-bagels-a-la-friteuse-a-air-chaud-air-fryer;Bagels à la friteuse à air chaud;pain;5;cuire;friteuse;cuisson;360;360;;;
+ricardo-10-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10134-bagels-a-la-friteuse-a-air-chaud-air-fryer;Bagels à la friteuse à air chaud;pain;5;cuire;friteuse;cuisson;300;360;;;
+ricardo-10-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11306-bols-repas-au-boeuf-et-aux-oignons-gyudon;Bols-repas au bœuf gyudon;viande;1;infuser;;attente;900;900;;;
+ricardo-10-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11306-bols-repas-au-boeuf-et-aux-oignons-gyudon;Bols-repas au bœuf gyudon;viande;3;mijoter;poele;cuisson;300;300;;;
+ricardo-10-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11306-bols-repas-au-boeuf-et-aux-oignons-gyudon;Bols-repas au bœuf gyudon;viande;3;cuire;poele;cuisson;180;240;;;
+ricardo-10-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11306-bols-repas-au-boeuf-et-aux-oignons-gyudon;Bols-repas au bœuf gyudon;viande;4;cuire;poele;cuisson;120;180;;;
+ricardo-10-11;ricardo;fr;https://www.ricardocuisine.com/recettes/9762-cupcakes-au-chocolat-au-mascarpone-et-a-l-erable;Cupcakes chocolat mascarpone érable;patisserie;2;reposer;;attente;300;300;;;
+ricardo-10-11;ricardo;fr;https://www.ricardocuisine.com/recettes/9762-cupcakes-au-chocolat-au-mascarpone-et-a-l-erable;Cupcakes chocolat mascarpone érable;patisserie;5;cuire;four;cuisson;1200;1200;;;
+ricardo-10-12;ricardo;fr;https://www.ricardocuisine.com/recettes/9956-affogato-a-la-creme;Affogato à la crème;dessert;;;;sans_duree;;;;;aucune duree
+ricardo-10-13;ricardo;fr;https://www.ricardocuisine.com/recettes/11157-dore-vinaigrette-aux-tomates-jaunes-roties;Doré, vinaigrette aux tomates jaunes rôties;poisson;2;rôtir;four;cuisson;720;720;;;
+ricardo-10-13;ricardo;fr;https://www.ricardocuisine.com/recettes/11157-dore-vinaigrette-aux-tomates-jaunes-roties;Doré, vinaigrette aux tomates jaunes rôties;poisson;2;tiédir;;attente;600;600;;;
+ricardo-10-13;ricardo;fr;https://www.ricardocuisine.com/recettes/11157-dore-vinaigrette-aux-tomates-jaunes-roties;Doré, vinaigrette aux tomates jaunes rôties;poisson;5;dorer;poele;sans_duree;;;;;
+ricardo-10-13;ricardo;fr;https://www.ricardocuisine.com/recettes/11157-dore-vinaigrette-aux-tomates-jaunes-roties;Doré, vinaigrette aux tomates jaunes rôties;poisson;7;dorer;poele;cuisson;240;240;;;
+ricardo-10-13;ricardo;fr;https://www.ricardocuisine.com/recettes/11157-dore-vinaigrette-aux-tomates-jaunes-roties;Doré, vinaigrette aux tomates jaunes rôties;poisson;7;cuire;poele;cuisson;120;180;;;
+ricardo-10-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11462-pain-aux-carottes-et-aux-pacanes;Pain aux carottes et aux pacanes;patisserie;2;cuire;casserole;cuisson;600;600;;;
+ricardo-10-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11462-pain-aux-carottes-et-aux-pacanes;Pain aux carottes et aux pacanes;patisserie;5;cuire;four;cuisson;3300;3600;;;
+ricardo-10-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10853-soupe-de-mais-au-cari-et-aux-crevettes;Soupe de maïs au cari et aux crevettes;soupe;2;mijoter;casserole;cuisson;1200;1200;;;
+ricardo-10-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10853-soupe-de-mais-au-cari-et-aux-crevettes;Soupe de maïs au cari et aux crevettes;soupe;4;dorer;poele;sans_duree;;;;;
+ricardo-10-16;ricardo;fr;https://www.ricardocuisine.com/recettes/9411-pancakes-au-chocolat-comme-au-cafe-ricardo;Pancakes au chocolat Café Ricardo;dessert;1;cuire;casserole;sans_duree;;;;;
+ricardo-10-16;ricardo;fr;https://www.ricardocuisine.com/recettes/9411-pancakes-au-chocolat-comme-au-cafe-ricardo;Pancakes au chocolat Café Ricardo;dessert;5;mijoter;poele;cuisson;480;480;;;
+ricardo-10-16;ricardo;fr;https://www.ricardocuisine.com/recettes/9411-pancakes-au-chocolat-comme-au-cafe-ricardo;Pancakes au chocolat Café Ricardo;dessert;9;reposer;;attente;600;600;;;
+ricardo-10-16;ricardo;fr;https://www.ricardocuisine.com/recettes/9411-pancakes-au-chocolat-comme-au-cafe-ricardo;Pancakes au chocolat Café Ricardo;dessert;10;cuire;poele;cuisson;180;180;;;environ
+ricardo-10-16;ricardo;fr;https://www.ricardocuisine.com/recettes/9411-pancakes-au-chocolat-comme-au-cafe-ricardo;Pancakes au chocolat Café Ricardo;dessert;10;cuire;poele;cuisson;60;60;;;environ
+ricardo-10-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9032-cotelettes-de-porc-et-quinoa-au-brocoli-et-aux-asperges;Côtelettes de porc et quinoa;viande;1;cuire;casserole;cuisson;600;600;;;
+ricardo-10-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9032-cotelettes-de-porc-et-quinoa-au-brocoli-et-aux-asperges;Côtelettes de porc et quinoa;viande;1;cuire;casserole;cuisson;120;180;;;
+ricardo-10-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9032-cotelettes-de-porc-et-quinoa-au-brocoli-et-aux-asperges;Côtelettes de porc et quinoa;viande;2;cuire;poele;cuisson;120;120;;;
+ricardo-10-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9032-cotelettes-de-porc-et-quinoa-au-brocoli-et-aux-asperges;Côtelettes de porc et quinoa;viande;4;griller;barbecue;cuisson;240;240;x2 par cote;;
+ricardo-10-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9032-cotelettes-de-porc-et-quinoa-au-brocoli-et-aux-asperges;Côtelettes de porc et quinoa;viande;5;cuire;casserole;cuisson;300;300;;;
+ricardo-10-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10350-soupe-lasagne;Soupe-lasagne;soupe;1;cuire;casserole;cuisson;180;180;;;
+ricardo-10-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10350-soupe-lasagne;Soupe-lasagne;soupe;1;cuire;casserole;cuisson;240;240;;;
+ricardo-10-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10350-soupe-lasagne;Soupe-lasagne;soupe;2;mijoter;casserole;cuisson;300;300;;;
+ricardo-10-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10350-soupe-lasagne;Soupe-lasagne;soupe;2;cuire;casserole;cuisson;900;900;;;
+ricardo-10-19;ricardo;fr;https://www.ricardocuisine.com/recettes/11382-saute-de-boeuf-sauce-aux-feves-noires-de-minh-phat-tu;Sauté de bœuf, sauce aux fèves noires;viande;1;macerer;;attente;1200;1200;;;
+ricardo-10-19;ricardo;fr;https://www.ricardocuisine.com/recettes/11382-saute-de-boeuf-sauce-aux-feves-noires-de-minh-phat-tu;Sauté de bœuf, sauce aux fèves noires;viande;2;reposer;;attente;1200;1200;;;
+ricardo-10-19;ricardo;fr;https://www.ricardocuisine.com/recettes/11382-saute-de-boeuf-sauce-aux-feves-noires-de-minh-phat-tu;Sauté de bœuf, sauce aux fèves noires;viande;4;cuire;poele;cuisson;120;120;x2 par cote;;
+ricardo-10-19;ricardo;fr;https://www.ricardocuisine.com/recettes/11382-saute-de-boeuf-sauce-aux-feves-noires-de-minh-phat-tu;Sauté de bœuf, sauce aux fèves noires;viande;6;cuire;poele;cuisson;120;120;;;
+ricardo-10-20;ricardo;fr;https://www.ricardocuisine.com/recettes/9779-fromage-cottage-fouette-au-miel;Fromage cottage fouetté au miel;dessert;;;;sans_duree;;;;;aucune duree

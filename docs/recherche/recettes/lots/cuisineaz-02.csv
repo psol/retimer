@@ -1,0 +1,37 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-02-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/gateau-aux-fruits-rouges-50823.aspx;Gâteau aux fruits rouges;dessert;10;cuire;four;cuisson;1200;1200;;;
+cuisineaz-02-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/croque-oeuf-sur-le-plat-et-fromage-11924.aspx;Croque oeuf sur le plat;oeufs;2;cuire;poele;cuisson;300;300;;;environ
+cuisineaz-02-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/croque-oeuf-sur-le-plat-et-fromage-11924.aspx;Croque oeuf sur le plat;oeufs;8;cuire;autre;cuisson;;;;;quelques minutes
+cuisineaz-02-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/riz-facon-carbonara-64595.aspx;Riz façon carbonara;feculents;1;cuire;casserole;cuisson;600;600;;;
+cuisineaz-02-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/croquettes-fondantes-a-la-raclette-121913.aspx;Croquettes raclette;feculents;1;cuire;casserole;sans_duree;;;;;
+cuisineaz-02-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/croquettes-fondantes-a-la-raclette-121913.aspx;Croquettes raclette;feculents;3;frire;friteuse;cuisson;240;300;x2 par cote;;environ
+cuisineaz-02-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/moelleux-au-chocolat-coeur-nutella-55389.aspx;Moelleux au chocolat coeur Nutella;dessert;1;congeler;congelateur;attente;10800;10800;;;au moins
+cuisineaz-02-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/moelleux-au-chocolat-coeur-nutella-55389.aspx;Moelleux au chocolat coeur Nutella;dessert;6;cuire;four;cuisson;600;600;;;
+cuisineaz-02-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-a-la-biere-et-au-cheddar-pauvre-en-sel-63390.aspx;Soupe à la bière et au cheddar;soupe;3;cuire;casserole;cuisson;420;420;;;environ
+cuisineaz-02-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-a-la-biere-et-au-cheddar-pauvre-en-sel-63390.aspx;Soupe à la bière et au cheddar;soupe;3;cuire;casserole;cuisson;180;180;;;
+cuisineaz-02-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-a-la-biere-et-au-cheddar-pauvre-en-sel-63390.aspx;Soupe à la bière et au cheddar;soupe;4;mijoter;casserole;cuisson;300;300;;;
+cuisineaz-02-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/burritos-vegetariens-au-quinoa-epice-91654.aspx;Burritos végétariens au quinoa épicé;feculents;1;cuire;casserole;sans_duree;;;;;aucune duree
+cuisineaz-02-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/burritos-vegetariens-au-quinoa-epice-91654.aspx;Burritos végétariens au quinoa épicé;feculents;1;réchauffer;micro-ondes;sans_duree;;;;;aucune duree
+cuisineaz-02-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/tagliatelles-de-concombre-au-chevre-53385.aspx;Tagliatelles de concombre au chèvre;legumes;4;;;sans_duree;;;;;aucune duree
+cuisineaz-02-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-halloween-express-au-potiron-125745.aspx;Soupe halloween express au potiron;soupe;2;cuire;casserole;cuisson;;;;;quelques minutes
+cuisineaz-02-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-halloween-express-au-potiron-125745.aspx;Soupe halloween express au potiron;soupe;2;cuire;casserole;sans_duree;;;;;brièvement
+cuisineaz-02-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-halloween-express-au-potiron-125745.aspx;Soupe halloween express au potiron;soupe;3;cuire;casserole;cuisson;1200;1200;;;environ
+cuisineaz-02-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-halloween-express-au-potiron-125745.aspx;Soupe halloween express au potiron;soupe;6;dorer;poele;cuisson;;;;;quelques instants
+cuisineaz-02-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-halloween-express-au-potiron-125745.aspx;Soupe halloween express au potiron;soupe;6;griller;poele;sans_duree;;;;;
+cuisineaz-02-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/granola-maison-pour-la-rentree-recette-express-124797.aspx;Granola maison pour la rentrée;autre;5;cuire;four;cuisson;1200;1500;;750;environ, mi-cuisson
+cuisineaz-02-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/panna-cotta-fruitees-au-yaourt-de-chevre-87618.aspx;Panna cotta fruitées au yaourt de chèvre;dessert;1;ramollir;;attente;600;600;;;
+cuisineaz-02-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/panna-cotta-fruitees-au-yaourt-de-chevre-87618.aspx;Panna cotta fruitées au yaourt de chèvre;dessert;4;réfrigérer;refrigerateur;attente;10800;10800;;;
+cuisineaz-02-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-mache-a-ma-facon-69569.aspx;Salade de mâche à ma façon;legumes;7;;;sans_duree;;;;;aucune duree
+cuisineaz-02-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/carpaccio-de-st-jacques-accompagne-de-sorbet-tomates-basilic-et-eau-de-villee-119052.aspx;Carpaccio de St Jacques;poisson;5;blanchir;casserole;cuisson;10;10;;;
+cuisineaz-02-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-harengs-fumes-aux-oignons-83728.aspx;Salade de harengs fumés aux oignons;poisson;2;réfrigérer;refrigerateur;attente;86400;86400;;;au moins
+cuisineaz-02-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/le-kloug-du-pere-noel-est-une-ordure-a-l-airfryer-118324.aspx;Le Kloug du Père Noël à l'Airfryer;dessert;6;cuire;autre;cuisson;1800;2100;;;environ
+cuisineaz-02-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/charlottes-aux-pommes-en-verrines-57559.aspx;Charlottes aux pommes en verrines;dessert;2;revenir;poele;sans_duree;;;;;aucune duree
+cuisineaz-02-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/makis-au-nutella-r-92286.aspx;Makis au Nutella;autre;1;cuire;casserole;sans_duree;;;;;
+cuisineaz-02-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/makis-au-nutella-r-92286.aspx;Makis au Nutella;autre;2;congeler;congelateur;attente;900;900;;;
+cuisineaz-02-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/makis-au-nutella-r-92286.aspx;Makis au Nutella;autre;4;cuire;poele;sans_duree;;;;;
+cuisineaz-02-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-panais-artichaut-et-tartare-de-saint-jacques-91191.aspx;Velouté panais-artichaut et tartare de Saint-Jacques;soupe;1;revenir;cocotte;cuisson;180;180;;;
+cuisineaz-02-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-panais-artichaut-et-tartare-de-saint-jacques-91191.aspx;Velouté panais-artichaut et tartare de Saint-Jacques;soupe;2;cuire;cocotte;cuisson;1200;1200;;;
+cuisineaz-02-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartine-forestiere-95244.aspx;Tartine forestière;pain;1;griller;gril;sans_duree;;;;;aucune duree
+cuisineaz-02-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartine-forestiere-95244.aspx;Tartine forestière;pain;2;revenir;poele;sans_duree;;;;;aucune duree
+cuisineaz-02-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartine-forestiere-95244.aspx;Tartine forestière;pain;3;revenir;poele;sans_duree;;;;;aucune duree
+cuisineaz-02-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartare-de-saumon-fume-a-l-avocat-54503.aspx;Tartare de saumon fumé à l'avocat;poisson;5;;;sans_duree;;;;;aucune duree

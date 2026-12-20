@@ -1,0 +1,47 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-10-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/accras-de-morue-a-la-ciboulette-85402.aspx;Accras de morue;poisson;6;frire;;sans_duree;;;;;aucune duree
+cuisineaz-10-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-moelleuse-aux-pruneaux-et-maroille-38640.aspx;Tarte moelleuse aux pruneaux;autre;2;étuver;cocotte;cuisson;900;900;;;
+cuisineaz-10-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-moelleuse-aux-pruneaux-et-maroille-38640.aspx;Tarte moelleuse aux pruneaux;autre;4;cuire;four;cuisson;2100;2100;;;
+cuisineaz-10-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/verrines-de-boudin-blanc-pommes-et-noisettes-121615.aspx;Verrines de boudin blanc;viande;2;faire revenir;poele;sans_duree;;;;;
+cuisineaz-10-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/verrines-de-boudin-blanc-pommes-et-noisettes-121615.aspx;Verrines de boudin blanc;viande;2;cuire;poele;cuisson;;;;;quelques minutes
+cuisineaz-10-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/verrines-de-boudin-blanc-pommes-et-noisettes-121615.aspx;Verrines de boudin blanc;viande;3;mijoter;;cuisson;120;120;;;
+cuisineaz-10-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/verrines-de-boudin-blanc-pommes-et-noisettes-121615.aspx;Verrines de boudin blanc;viande;4;colorer;poele;cuisson;;;;;quelques minutes
+cuisineaz-10-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/couscous-royal-au-airfryer-117155.aspx;Couscous royal au airfryer;viande;3;dorer;autre;cuisson;;;;;quelques minutes
+cuisineaz-10-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/couscous-royal-au-airfryer-117155.aspx;Couscous royal au airfryer;viande;4;cuire;autre;cuisson;1200;1200;;;
+cuisineaz-10-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/couscous-royal-au-airfryer-117155.aspx;Couscous royal au airfryer;viande;5;cuire;;sans_duree;;;;;
+cuisineaz-10-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/pates-au-thon-au-cookeo-121819.aspx;Pâtes au thon Cookeo;feculents;2;dorer;autre;cuisson;120;120;;;
+cuisineaz-10-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/pates-au-thon-au-cookeo-121819.aspx;Pâtes au thon Cookeo;feculents;3;cuire;autre;cuisson;240;240;;;
+cuisineaz-10-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/cupcakes-a-la-vanille-et-au-chocolat-au-lait-92328.aspx;Cupcakes vanille chocolat au lait;patisserie;5;cuire;four;cuisson;1800;1800;;;environ
+cuisineaz-10-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/cupcakes-a-la-vanille-et-au-chocolat-au-lait-92328.aspx;Cupcakes vanille chocolat au lait;patisserie;5;cuire;four;cuisson;180;300;;;
+cuisineaz-10-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/cupcakes-a-la-vanille-et-au-chocolat-au-lait-92328.aspx;Cupcakes vanille chocolat au lait;patisserie;7;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit
+cuisineaz-10-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/cupcakes-a-la-vanille-et-au-chocolat-au-lait-92328.aspx;Cupcakes vanille chocolat au lait;patisserie;8;fouetter;autre;preparation;60;120;;;
+cuisineaz-10-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/paupiettes-de-poulet-au-chevre-frais-poivre-35753.aspx;Paupiettes de poulet au chèvre frais;volaille;3;dorer;poele;sans_duree;;;;;
+cuisineaz-10-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/paupiettes-de-poulet-au-chevre-frais-poivre-35753.aspx;Paupiettes de poulet au chèvre frais;volaille;4;mijoter;poele;cuisson;900;1200;;;
+cuisineaz-10-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-champignons-et-lentilles-63203.aspx;Gratin champignons et lentilles;feculents;4;faire revenir;casserole;cuisson;420;480;;;
+cuisineaz-10-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-champignons-et-lentilles-63203.aspx;Gratin champignons et lentilles;feculents;4;cuire;casserole;cuisson;900;1200;;;environ
+cuisineaz-10-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-champignons-et-lentilles-63203.aspx;Gratin champignons et lentilles;feculents;7;cuire;poele;cuisson;300;300;;;
+cuisineaz-10-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-champignons-et-lentilles-63203.aspx;Gratin champignons et lentilles;feculents;8;cuire;four;cuisson;900;900;;;
+cuisineaz-10-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/chicken-mcnuggets-la-sauce-deluxe-de-mcdonald-s-119650.aspx;Chicken McNuggets et sauce Deluxe;volaille;1;congeler;congelateur;attente;1800;3600;;;
+cuisineaz-10-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/chicken-mcnuggets-la-sauce-deluxe-de-mcdonald-s-119650.aspx;Chicken McNuggets et sauce Deluxe;volaille;3;frire;friteuse;sans_duree;;;;;
+cuisineaz-10-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/chicken-mcnuggets-la-sauce-deluxe-de-mcdonald-s-119650.aspx;Chicken McNuggets et sauce Deluxe;volaille;4;réfrigérer;refrigerateur;attente;3600;3600;;;au moins
+cuisineaz-10-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/terrine-de-brocoli-38872.aspx;Terrine de brocoli;legumes;2;cuire;;cuisson;480;480;;;
+cuisineaz-10-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/terrine-de-brocoli-38872.aspx;Terrine de brocoli;legumes;6;cuire;four;cuisson;2700;2700;;;
+cuisineaz-10-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/mijote-de-hareng-fume-116034.aspx;Mijoté de hareng fumé;poisson;2;cuire;cocotte;sans_duree;;;;;aucune duree
+cuisineaz-10-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-moka-31656.aspx;Crème de moka;dessert;1;fondre;casserole;sans_duree;;;;;
+cuisineaz-10-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-moka-31656.aspx;Crème de moka;dessert;5;refroidir;;attente;;;;;quelques heures
+cuisineaz-10-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/rostis-maison-123239.aspx;Rostis maison;feculents;3;cuire;poele;cuisson;240;240;;;
+cuisineaz-10-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/rostis-maison-123239.aspx;Rostis maison;feculents;3;cuire;poele;cuisson;180;180;;;
+cuisineaz-10-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/pommes-d-amour-croustillantes-aux-graines-85271.aspx;Pommes d'amour croustillantes;dessert;4;cuire;casserole;sans_duree;;;;;aucune duree
+cuisineaz-10-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-truite-fumee-aux-fleurs-55603.aspx;Salade de truite fumée aux fleurs;poisson;;;;sans_duree;;;;;aucune duree
+cuisineaz-10-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/epaule-d-agneau-a-la-cannetoise-5738.aspx;Epaule d'agneau à la cannetoise;viande;6;cuire;four;cuisson;2100;2100;;;
+cuisineaz-10-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/epaule-d-agneau-a-la-cannetoise-5738.aspx;Epaule d'agneau à la cannetoise;viande;7;reposer;four;attente;300;300;;;
+cuisineaz-10-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/spaghettis-bolognaise-maison-56002.aspx;Spaghettis bolognaise maison;feculents;2;faire revenir;poele;cuisson;180;180;;;
+cuisineaz-10-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/spaghettis-bolognaise-maison-56002.aspx;Spaghettis bolognaise maison;feculents;2;cuire;poele;cuisson;180;240;;;
+cuisineaz-10-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/spaghettis-bolognaise-maison-56002.aspx;Spaghettis bolognaise maison;feculents;3;mijoter;;cuisson;600;600;;;environ
+cuisineaz-10-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/spaghettis-bolognaise-maison-56002.aspx;Spaghettis bolognaise maison;feculents;4;cuire;casserole;sans_duree;;;;;
+cuisineaz-10-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/gateau-au-chocolat-et-aux-amandes-en-poudre-33791.aspx;Gâteau chocolat et amandes;patisserie;1;fondre;autre;sans_duree;;;;;
+cuisineaz-10-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/gateau-au-chocolat-et-aux-amandes-en-poudre-33791.aspx;Gâteau chocolat et amandes;patisserie;4;cuire;four;cuisson;3600;3600;;;
+cuisineaz-10-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/lasagne-aux-champignons-48090.aspx;Lasagnes aux champignons;feculents;3;cuire;four;cuisson;1800;1800;;;environ
+cuisineaz-10-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/saute-de-porc-a-la-tomate-d-agnes-7706.aspx;Sauté de porc à la tomate;viande;2;dorer;cocotte;sans_duree;;;;;
+cuisineaz-10-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/saute-de-porc-a-la-tomate-d-agnes-7706.aspx;Sauté de porc à la tomate;viande;3;faire revenir;cocotte;cuisson;300;600;;;
+cuisineaz-10-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/saute-de-porc-a-la-tomate-d-agnes-7706.aspx;Sauté de porc à la tomate;viande;6;mijoter;cocotte;cuisson;2400;2400;;;

@@ -1,0 +1,35 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-09-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/caramels-mous-au-chocolat-de-mon-enfance-91404.aspx;Caramels mous au chocolat;dessert;2;cuire;casserole;cuisson;120;180;;;
+cuisineaz-09-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/caramels-mous-au-chocolat-de-mon-enfance-91404.aspx;Caramels mous au chocolat;dessert;3;cuire;casserole;cuisson;1200;1200;;;environ
+cuisineaz-09-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/sapin-de-noel-leger-au-pesto-118847.aspx;Sapin de Noël léger au pesto;patisserie;8;cuire;four;cuisson;1200;1500;;;
+cuisineaz-09-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/carpaccio-vegetarien-pour-1-personne-120147.aspx;Carpaccio végétarien;legumes;;;;sans_duree;;;;;aucune duree
+cuisineaz-09-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/terrine-de-saumon-pour-entree-de-paques-a-preparer-la-veille-122551.aspx;Terrine de saumon de Pâques;poisson;5;cuire;four;cuisson;2700;2700;;;
+cuisineaz-09-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/terrine-de-saumon-pour-entree-de-paques-a-preparer-la-veille-122551.aspx;Terrine de saumon de Pâques;poisson;5;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit
+cuisineaz-09-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/wrap-apero-thon-avocat-facon-california-123627.aspx;Wrap apéro thon-avocat;poisson;5;reposer;;attente;;;;;quelques minutes
+cuisineaz-09-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-fenouil-croquant-117636.aspx;Salade de fenouil croquant;legumes;;;;sans_duree;;;;;aucune duree
+cuisineaz-09-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-au-chou-facile-et-rapide-37993.aspx;Soupe au chou facile;soupe;1;cuire;casserole;cuisson;600;600;;;
+cuisineaz-09-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-au-chou-facile-et-rapide-37993.aspx;Soupe au chou facile;soupe;5;cuire;casserole;cuisson;9000;9000;;;
+cuisineaz-09-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-au-chou-facile-et-rapide-37993.aspx;Soupe au chou facile;soupe;5;cuire;autre;cuisson;4500;4500;;;autocuiseur
+cuisineaz-09-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-de-saumon-et-poireaux-au-cookeo-122144.aspx;Risotto saumon et poireaux Cookeo;feculents;1;cuire;autre;cuisson;;;;;quelques minutes
+cuisineaz-09-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-de-saumon-et-poireaux-au-cookeo-122144.aspx;Risotto saumon et poireaux Cookeo;feculents;2;cuire;autre;cuisson;360;360;;;
+cuisineaz-09-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/cake-au-thon-moelleux-117583.aspx;Cake au thon moelleux;autre;5;cuire;four;cuisson;1800;1800;;;environ
+cuisineaz-09-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/porc-au-wok-minceur-120836.aspx;Porc au wok minceur;viande;2;dorer;autre;sans_duree;;;;;
+cuisineaz-09-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/porc-au-wok-minceur-120836.aspx;Porc au wok minceur;viande;2;sauter;autre;cuisson;;;;;plusieurs minutes
+cuisineaz-09-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/tiramisu-framboises-pralines-roses-et-liqueur-de-litchi-66788.aspx;Tiramisu framboises pralines;dessert;9;réfrigérer;refrigerateur;attente;14400;14400;;;au moins
+cuisineaz-09-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/navets-farcis-minceur-58055.aspx;Navets farcis minceur;viande;3;cuire;casserole;cuisson;1200;1200;;;
+cuisineaz-09-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/navets-farcis-minceur-58055.aspx;Navets farcis minceur;viande;9;cuire;four;cuisson;900;1200;;;
+cuisineaz-09-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/terrine-courgette-crabe-et-saumon-88858.aspx;Terrine courgette crabe et saumon;poisson;1;tremper;;attente;600;600;;;
+cuisineaz-09-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/terrine-courgette-crabe-et-saumon-88858.aspx;Terrine courgette crabe et saumon;poisson;3;fondre;micro-ondes;cuisson;15;15;;;
+cuisineaz-09-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/terrine-courgette-crabe-et-saumon-88858.aspx;Terrine courgette crabe et saumon;poisson;13;réfrigérer;refrigerateur;attente;21600;21600;;;au moins
+cuisineaz-09-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/sables-de-noel-121559.aspx;Sablés de Noël;patisserie;1;cuire;four;cuisson;600;600;;;
+cuisineaz-09-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/houmous-de-carottes-jaunes-roties-au-citron-confit-et-omelette-115946.aspx;Houmous de carottes jaunes;legumes;1;cuire;casserole;cuisson;1200;1200;;;
+cuisineaz-09-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/houmous-de-carottes-jaunes-roties-au-citron-confit-et-omelette-115946.aspx;Houmous de carottes jaunes;legumes;3;cuire;poele;cuisson;300;300;;;
+cuisineaz-09-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/sables-de-noel-a-la-vanille-ultra-fondants-121375.aspx;Sablés de Noël vanille;patisserie;1;reposer;refrigerateur;attente;3600;3600;;;
+cuisineaz-09-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/sables-de-noel-a-la-vanille-ultra-fondants-121375.aspx;Sablés de Noël vanille;patisserie;2;cuire;four;cuisson;720;900;;;
+cuisineaz-09-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/tortillas-de-pomme-de-terre-88889.aspx;Tortillas de pomme de terre;oeufs;3;cuire;poele;cuisson;300;300;;;
+cuisineaz-09-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/tortillas-de-pomme-de-terre-88889.aspx;Tortillas de pomme de terre;oeufs;3;cuire;poele;cuisson;900;900;;;
+cuisineaz-09-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/tortillas-de-pomme-de-terre-88889.aspx;Tortillas de pomme de terre;oeufs;4;cuire;four;cuisson;3600;3600;;;
+cuisineaz-09-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/cake-de-noel-aux-epices-facile-118819.aspx;Cake de Noël aux épices;patisserie;5;cuire;four;cuisson;2700;2700;;;environ
+cuisineaz-09-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepes-de-pomme-de-terre-aux-epinards-et-coriandre-31951.aspx;Crêpes de pomme de terre aux épinards;feculents;3;cuire;poele;cuisson;300;360;;;
+cuisineaz-09-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/bourek-a-la-sardine-88248.aspx;Bourek à la sardine;poisson;1;cuire;casserole;cuisson;600;600;;;
+cuisineaz-09-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/bourek-a-la-sardine-88248.aspx;Bourek à la sardine;poisson;11;frire;poele;sans_duree;;;;;

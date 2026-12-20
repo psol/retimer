@@ -1,0 +1,75 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+ricardo-04-01;ricardo;fr;https://www.ricardocuisine.com/recettes/5735-cupcakes-au-cacao;Cupcakes au cacao;patisserie;4;cuire;four;cuisson;1200;1200;;;
+ricardo-04-02;ricardo;fr;https://www.ricardocuisine.com/recettes/3945-bouillon-a-l-ail-roti-pour-fondue-de-viandes-et-gibiers;Bouillon à l'ail rôti;soupe;2;cuire;four;cuisson;3000;3000;;;environ
+ricardo-04-02;ricardo;fr;https://www.ricardocuisine.com/recettes/3945-bouillon-a-l-ail-roti-pour-fondue-de-viandes-et-gibiers;Bouillon à l'ail rôti;soupe;3;mijoter;casserole;cuisson;300;300;;;environ
+ricardo-04-03;ricardo;fr;https://www.ricardocuisine.com/recettes/8214-gigot-d-agneau-roti-au-porto-au-four;Gigot d'agneau rôti au porto;viande;4;dorer;cocotte;cuisson;120;180;;;
+ricardo-04-03;ricardo;fr;https://www.ricardocuisine.com/recettes/8214-gigot-d-agneau-roti-au-porto-au-four;Gigot d'agneau rôti au porto;viande;4;cuire;cocotte;cuisson;120;120;;;
+ricardo-04-03;ricardo;fr;https://www.ricardocuisine.com/recettes/8214-gigot-d-agneau-roti-au-porto-au-four;Gigot d'agneau rôti au porto;viande;4;cuire;cocotte;cuisson;120;120;;;
+ricardo-04-03;ricardo;fr;https://www.ricardocuisine.com/recettes/8214-gigot-d-agneau-roti-au-porto-au-four;Gigot d'agneau rôti au porto;viande;5;cuire;four;cuisson;7200;7200;;3600;mi-cuisson
+ricardo-04-03;ricardo;fr;https://www.ricardocuisine.com/recettes/8214-gigot-d-agneau-roti-au-porto-au-four;Gigot d'agneau rôti au porto;viande;5;cuire;four;cuisson;1800;1800;;;
+ricardo-04-04;ricardo;fr;https://www.ricardocuisine.com/recettes/5511-fond-de-homard;Fond de homard;soupe;1;faire revenir;casserole;cuisson;180;180;;;environ
+ricardo-04-04;ricardo;fr;https://www.ricardocuisine.com/recettes/5511-fond-de-homard;Fond de homard;soupe;1;cuire;casserole;cuisson;180;180;;;environ
+ricardo-04-04;ricardo;fr;https://www.ricardocuisine.com/recettes/5511-fond-de-homard;Fond de homard;soupe;2;mijoter;casserole;cuisson;5400;5400;;;environ
+ricardo-04-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11515-pennes-sauce-cremeuse-aux-poivrons-rotis-de-stefano-faita;Pennes sauce crémeuse aux poivrons rôtis;feculents;2;cuire;four;cuisson;900;900;;225;3 fois
+ricardo-04-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11515-pennes-sauce-cremeuse-aux-poivrons-rotis-de-stefano-faita;Pennes sauce crémeuse aux poivrons rôtis;feculents;3;reposer;;attente;1200;1800;;;
+ricardo-04-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11515-pennes-sauce-cremeuse-aux-poivrons-rotis-de-stefano-faita;Pennes sauce crémeuse aux poivrons rôtis;feculents;5;cuire;poele;cuisson;60;120;;;
+ricardo-04-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11515-pennes-sauce-cremeuse-aux-poivrons-rotis-de-stefano-faita;Pennes sauce crémeuse aux poivrons rôtis;feculents;5;cuire;poele;cuisson;180;180;;;
+ricardo-04-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11515-pennes-sauce-cremeuse-aux-poivrons-rotis-de-stefano-faita;Pennes sauce crémeuse aux poivrons rôtis;feculents;6;cuire;casserole;sans_duree;;;;;
+ricardo-04-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10999-trempette-a-la-mortadelle-miel-epice-aux-pistaches;Trempette à la mortadelle, miel épicé aux pistaches;autre;3;attendrir;poele;cuisson;120;120;;;
+ricardo-04-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6394-risotto-aux-champignons-et-a-la-pancetta;Risotto aux champignons et à la pancetta;feculents;1;cuire;poele;cuisson;60;60;;;
+ricardo-04-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6394-risotto-aux-champignons-et-a-la-pancetta;Risotto aux champignons et à la pancetta;feculents;2;chauffer;casserole;sans_duree;;;;;
+ricardo-04-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6394-risotto-aux-champignons-et-a-la-pancetta;Risotto aux champignons et à la pancetta;feculents;3;cuire;casserole;cuisson;60;60;;;
+ricardo-04-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6394-risotto-aux-champignons-et-a-la-pancetta;Risotto aux champignons et à la pancetta;feculents;4;cuire;casserole;cuisson;1080;1320;;;
+ricardo-04-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6394-risotto-aux-champignons-et-a-la-pancetta;Risotto aux champignons et à la pancetta;feculents;4;cuire;casserole;cuisson;60;60;;;environ
+ricardo-04-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11361-pain-de-viande-feuillete-a-la-dinde-et-au-porc;Pain de viande feuilleté à la dinde et au porc;viande;1;réhydrater;;attente;900;900;;;
+ricardo-04-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11361-pain-de-viande-feuillete-a-la-dinde-et-au-porc;Pain de viande feuilleté à la dinde et au porc;viande;3;attendrir;poele;cuisson;300;300;;;
+ricardo-04-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11361-pain-de-viande-feuillete-a-la-dinde-et-au-porc;Pain de viande feuilleté à la dinde et au porc;viande;5;réfrigérer;refrigerateur;attente;3600;3600;;;
+ricardo-04-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11361-pain-de-viande-feuillete-a-la-dinde-et-au-porc;Pain de viande feuilleté à la dinde et au porc;viande;9;réfrigérer;refrigerateur;attente;3600;3600;;;
+ricardo-04-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11361-pain-de-viande-feuillete-a-la-dinde-et-au-porc;Pain de viande feuilleté à la dinde et au porc;viande;12;cuire;four;cuisson;3600;3600;;;
+ricardo-04-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11361-pain-de-viande-feuillete-a-la-dinde-et-au-porc;Pain de viande feuilleté à la dinde et au porc;viande;12;reposer;;attente;900;900;;;
+ricardo-04-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11361-pain-de-viande-feuillete-a-la-dinde-et-au-porc;Pain de viande feuilleté à la dinde et au porc;viande;13;mijoter;poele;cuisson;900;900;;;
+ricardo-04-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10318-carres-aux-prunes;Carrés aux prunes;patisserie;5;cuire;four;cuisson;2700;2700;;;
+ricardo-04-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10318-carres-aux-prunes;Carrés aux prunes;patisserie;5;tiédir;;attente;900;900;;;
+ricardo-04-10;ricardo;fr;https://www.ricardocuisine.com/recettes/9959-dindon-farci-roti-le-meilleur;Dindon farci rôti;volaille;3;frotter;;preparation;120;120;;;
+ricardo-04-10;ricardo;fr;https://www.ricardocuisine.com/recettes/9959-dindon-farci-roti-le-meilleur;Dindon farci rôti;volaille;3;saumurer;refrigerateur;attente;172800;172800;;;
+ricardo-04-10;ricardo;fr;https://www.ricardocuisine.com/recettes/9959-dindon-farci-roti-le-meilleur;Dindon farci rôti;volaille;5;cuire;four;cuisson;720;720;;;
+ricardo-04-10;ricardo;fr;https://www.ricardocuisine.com/recettes/9959-dindon-farci-roti-le-meilleur;Dindon farci rôti;volaille;6;cuire;poele;cuisson;720;720;;;environ
+ricardo-04-10;ricardo;fr;https://www.ricardocuisine.com/recettes/9959-dindon-farci-roti-le-meilleur;Dindon farci rôti;volaille;7;mijoter;poele;cuisson;600;600;;;
+ricardo-04-10;ricardo;fr;https://www.ricardocuisine.com/recettes/9959-dindon-farci-roti-le-meilleur;Dindon farci rôti;volaille;7;réfrigérer;refrigerateur;attente;7200;7200;;;
+ricardo-04-10;ricardo;fr;https://www.ricardocuisine.com/recettes/9959-dindon-farci-roti-le-meilleur;Dindon farci rôti;volaille;11;cuire;four;cuisson;10800;10800;;;
+ricardo-04-10;ricardo;fr;https://www.ricardocuisine.com/recettes/9959-dindon-farci-roti-le-meilleur;Dindon farci rôti;volaille;12;mijoter;poele;cuisson;300;300;;;
+ricardo-04-11;ricardo;fr;https://www.ricardocuisine.com/recettes/8627-canapes-a-la-courge-rotie-et-a-l-agneau;Canapés à la courge rôtie et à l'agneau;autre;2;fondre;micro-ondes;sans_duree;;;;;
+ricardo-04-11;ricardo;fr;https://www.ricardocuisine.com/recettes/8627-canapes-a-la-courge-rotie-et-a-l-agneau;Canapés à la courge rôtie et à l'agneau;autre;3;cuire;four;cuisson;1800;1800;;900;mi-cuisson
+ricardo-04-11;ricardo;fr;https://www.ricardocuisine.com/recettes/8627-canapes-a-la-courge-rotie-et-a-l-agneau;Canapés à la courge rôtie et à l'agneau;autre;4;dorer;poele;cuisson;120;120;x2 par cote;;environ
+ricardo-04-11;ricardo;fr;https://www.ricardocuisine.com/recettes/8627-canapes-a-la-courge-rotie-et-a-l-agneau;Canapés à la courge rôtie et à l'agneau;autre;4;reposer;;attente;300;300;;;
+ricardo-04-12;ricardo;fr;https://www.ricardocuisine.com/recettes/5994-trempette-sucree;Trempette sucrée;dessert;1;tempérer;;attente;600;600;;;environ
+ricardo-04-13;ricardo;fr;https://www.ricardocuisine.com/recettes/11327-pates-aux-courgettes-et-a-la-feta-chair-de-saucisses-croustillante;Pâtes aux courgettes et à la feta;feculents;1;dessaler;;attente;300;300;;;
+ricardo-04-13;ricardo;fr;https://www.ricardocuisine.com/recettes/11327-pates-aux-courgettes-et-a-la-feta-chair-de-saucisses-croustillante;Pâtes aux courgettes et à la feta;feculents;2;cuire;casserole;sans_duree;;;;;
+ricardo-04-13;ricardo;fr;https://www.ricardocuisine.com/recettes/11327-pates-aux-courgettes-et-a-la-feta-chair-de-saucisses-croustillante;Pâtes aux courgettes et à la feta;feculents;3;cuire;poele;cuisson;480;480;;;
+ricardo-04-13;ricardo;fr;https://www.ricardocuisine.com/recettes/11327-pates-aux-courgettes-et-a-la-feta-chair-de-saucisses-croustillante;Pâtes aux courgettes et à la feta;feculents;4;attendrir;poele;cuisson;60;60;;;
+ricardo-04-13;ricardo;fr;https://www.ricardocuisine.com/recettes/11327-pates-aux-courgettes-et-a-la-feta-chair-de-saucisses-croustillante;Pâtes aux courgettes et à la feta;feculents;4;cuire;poele;cuisson;180;180;;;
+ricardo-04-13;ricardo;fr;https://www.ricardocuisine.com/recettes/11327-pates-aux-courgettes-et-a-la-feta-chair-de-saucisses-croustillante;Pâtes aux courgettes et à la feta;feculents;5;cuire;poele;cuisson;60;60;;;
+ricardo-04-14;ricardo;fr;https://www.ricardocuisine.com/recettes/9950-creme-glacee-a-la-vanille-sans-sorbetiere;Crème glacée à la vanille;dessert;3;congeler;congelateur;attente;21600;21600;;;
+ricardo-04-14;ricardo;fr;https://www.ricardocuisine.com/recettes/9950-creme-glacee-a-la-vanille-sans-sorbetiere;Crème glacée à la vanille;dessert;3;tempérer;;attente;;;;;quelques minutes
+ricardo-04-15;ricardo;fr;https://www.ricardocuisine.com/recettes/5132-croustillant-aux-bleuets-et-aux-pommes-version-encore-plus-sante;Croustillant aux bleuets et aux pommes;dessert;3;cuire;four;cuisson;3000;3000;;;environ
+ricardo-04-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10746-brownies-et-riz-croquant-au-caramel-sale;Brownies et riz croquant au caramel salé;patisserie;4;cuire;four;cuisson;1200;1500;;;
+ricardo-04-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10746-brownies-et-riz-croquant-au-caramel-sale;Brownies et riz croquant au caramel salé;patisserie;4;refroidir;;attente;3600;3600;;;environ
+ricardo-04-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10746-brownies-et-riz-croquant-au-caramel-sale;Brownies et riz croquant au caramel salé;patisserie;5;cuire;four;cuisson;1200;1500;;750;mi-cuisson
+ricardo-04-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10746-brownies-et-riz-croquant-au-caramel-sale;Brownies et riz croquant au caramel salé;patisserie;6;cuire;casserole;sans_duree;;;;;
+ricardo-04-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10746-brownies-et-riz-croquant-au-caramel-sale;Brownies et riz croquant au caramel salé;patisserie;7;cuire;casserole;sans_duree;;;;;
+ricardo-04-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10746-brownies-et-riz-croquant-au-caramel-sale;Brownies et riz croquant au caramel salé;patisserie;8;refroidir;;attente;3600;3600;;;environ
+ricardo-04-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10986-ris-de-veau-croustillants-salade-de-mais-de-pomme-et-de-chanterelles-puree-de-mais-souffle-de-jonathan-rassi;Ris de veau croustillants;viande;1;tremper;refrigerateur;attente;86400;86400;;;
+ricardo-04-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10986-ris-de-veau-croustillants-salade-de-mais-de-pomme-et-de-chanterelles-puree-de-mais-souffle-de-jonathan-rassi;Ris de veau croustillants;viande;2;mijoter;casserole;cuisson;300;300;;;
+ricardo-04-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10986-ris-de-veau-croustillants-salade-de-mais-de-pomme-et-de-chanterelles-puree-de-mais-souffle-de-jonathan-rassi;Ris de veau croustillants;viande;2;refroidir;;attente;300;300;;;environ
+ricardo-04-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10986-ris-de-veau-croustillants-salade-de-mais-de-pomme-et-de-chanterelles-puree-de-mais-souffle-de-jonathan-rassi;Ris de veau croustillants;viande;4;mijoter;casserole;cuisson;120;120;;;
+ricardo-04-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10986-ris-de-veau-croustillants-salade-de-mais-de-pomme-et-de-chanterelles-puree-de-mais-souffle-de-jonathan-rassi;Ris de veau croustillants;viande;7;cuire;poele;cuisson;360;420;;;
+ricardo-04-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10986-ris-de-veau-croustillants-salade-de-mais-de-pomme-et-de-chanterelles-puree-de-mais-souffle-de-jonathan-rassi;Ris de veau croustillants;viande;13;cuire;poele;cuisson;120;180;x2 par cote;;
+ricardo-04-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10986-ris-de-veau-croustillants-salade-de-mais-de-pomme-et-de-chanterelles-puree-de-mais-souffle-de-jonathan-rassi;Ris de veau croustillants;viande;13;arroser;poele;cuisson;60;60;;;
+ricardo-04-18;ricardo;fr;https://www.ricardocuisine.com/recettes/9752-crescentines-tigelle;Crescentines (tigelle);pain;2;lever;;attente;7200;7200;;;
+ricardo-04-18;ricardo;fr;https://www.ricardocuisine.com/recettes/9752-crescentines-tigelle;Crescentines (tigelle);pain;2;pétrir;;preparation;300;300;;;
+ricardo-04-18;ricardo;fr;https://www.ricardocuisine.com/recettes/9752-crescentines-tigelle;Crescentines (tigelle);pain;4;reposer;;attente;900;900;;;
+ricardo-04-18;ricardo;fr;https://www.ricardocuisine.com/recettes/9752-crescentines-tigelle;Crescentines (tigelle);pain;5;cuire;poele;cuisson;240;240;x2 par cote;;
+ricardo-04-19;ricardo;fr;https://www.ricardocuisine.com/recettes/10430-brownies-aux-friandises-au-beurre-d-arachide-et-au-chocolat;Brownies aux friandises au beurre d'arachide;patisserie;3;fouetter;;preparation;60;60;;;
+ricardo-04-19;ricardo;fr;https://www.ricardocuisine.com/recettes/10430-brownies-aux-friandises-au-beurre-d-arachide-et-au-chocolat;Brownies aux friandises au beurre d'arachide;patisserie;4;cuire;four;cuisson;1800;2100;;;
+ricardo-04-19;ricardo;fr;https://www.ricardocuisine.com/recettes/10430-brownies-aux-friandises-au-beurre-d-arachide-et-au-chocolat;Brownies aux friandises au beurre d'arachide;patisserie;4;refroidir;;attente;7200;7200;;;environ
+ricardo-04-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11093-pain-grille-et-beurre-d-escargot-de-lesley-chesterman;Pain grillé et beurre d'escargot;pain;3;cuire;gril;cuisson;120;180;;;

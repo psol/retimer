@@ -1,0 +1,78 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+ricardo-12-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11302-empanadas-au-boeuf-de-grecia;Empanadas au boeuf;viande;1;cuire;poele;cuisson;300;300;;;
+ricardo-12-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11302-empanadas-au-boeuf-de-grecia;Empanadas au boeuf;viande;1;tiédir;;attente;900;900;;;
+ricardo-12-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11302-empanadas-au-boeuf-de-grecia;Empanadas au boeuf;viande;2;mélanger;;preparation;120;120;;;
+ricardo-12-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11302-empanadas-au-boeuf-de-grecia;Empanadas au boeuf;viande;2;reposer;;attente;900;900;;;
+ricardo-12-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11302-empanadas-au-boeuf-de-grecia;Empanadas au boeuf;viande;6;frire;friteuse;cuisson;240;240;;120;mi-cuisson
+ricardo-12-02;ricardo;fr;https://www.ricardocuisine.com/recettes/10895-babyccino-a-la-citrouille-et-aux-epices;Babyccino citrouille;boisson;1;infuser;casserole;attente;600;600;;;
+ricardo-12-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10888-saumon-froid-au-genievre-et-a-l-aneth-salade-de-fenouil-et-de-haricots-verts;Saumon froid genievre;poisson;3;cuire;four;cuisson;1800;1800;;;
+ricardo-12-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10888-saumon-froid-au-genievre-et-a-l-aneth-salade-de-fenouil-et-de-haricots-verts;Saumon froid genievre;poisson;3;réfrigérer;refrigerateur;attente;7200;7200;;;
+ricardo-12-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10888-saumon-froid-au-genievre-et-a-l-aneth-salade-de-fenouil-et-de-haricots-verts;Saumon froid genievre;poisson;6;masser;;preparation;120;120;;;environ
+ricardo-12-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11221-burrata-aux-tomates-cerises-roties-au-prosciutto-et-au-cantaloup;Burrata tomates rôties;autre;3;cuire;barbecue;cuisson;300;300;;;
+ricardo-12-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10765-roti-de-cerf-d-anora-lia-collier;Rôti de cerf;viande;2;réfrigérer;refrigerateur;attente;10800;10800;;;
+ricardo-12-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10765-roti-de-cerf-d-anora-lia-collier;Rôti de cerf;viande;3;tempérer;;attente;3600;3600;;;
+ricardo-12-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10765-roti-de-cerf-d-anora-lia-collier;Rôti de cerf;viande;5;dorer;gril;cuisson;300;300;x2 par cote;;
+ricardo-12-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10765-roti-de-cerf-d-anora-lia-collier;Rôti de cerf;viande;7;cuire;four;cuisson;3600;3600;;;
+ricardo-12-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10765-roti-de-cerf-d-anora-lia-collier;Rôti de cerf;viande;7;reposer;;attente;600;600;;;
+ricardo-12-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10698-poudings-aux-pommes-a-la-friteuse-a-air-chaud-air-fryer;Poudings aux pommes;dessert;2;cuire;friteuse;cuisson;480;480;;;
+ricardo-12-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10698-poudings-aux-pommes-a-la-friteuse-a-air-chaud-air-fryer;Poudings aux pommes;dessert;6;cuire;friteuse;cuisson;480;480;;;
+ricardo-12-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10698-poudings-aux-pommes-a-la-friteuse-a-air-chaud-air-fryer;Poudings aux pommes;dessert;6;reposer;;attente;300;300;;;
+ricardo-12-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11514-salade-de-poulet-et-de-brocoli-vinaigrette-au-bacon;Salade poulet brocoli;volaille;1;cuire;poele;sans_duree;;;;;
+ricardo-12-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11514-salade-de-poulet-et-de-brocoli-vinaigrette-au-bacon;Salade poulet brocoli;volaille;4;blanchir;casserole;cuisson;240;240;;;environ
+ricardo-12-08;ricardo;fr;https://www.ricardocuisine.com/recettes/10383-pain-a-la-courgette-au-citron-et-au-pavot;Pain courgette citron pavot;patisserie;4;cuire;four;cuisson;3600;3600;;;
+ricardo-12-08;ricardo;fr;https://www.ricardocuisine.com/recettes/10383-pain-a-la-courgette-au-citron-et-au-pavot;Pain courgette citron pavot;patisserie;5;refroidir;;attente;10800;10800;;;environ
+ricardo-12-09;ricardo;fr;https://www.ricardocuisine.com/recettes/11222-salade-de-vermicelles-de-riz-au-poulet-et-aux-legumes-grilles;Salade vermicelles riz;volaille;1;macérer;refrigerateur;attente;1800;1800;;;
+ricardo-12-09;ricardo;fr;https://www.ricardocuisine.com/recettes/11222-salade-de-vermicelles-de-riz-au-poulet-et-aux-legumes-grilles;Salade vermicelles riz;volaille;2;gonfler;;attente;180;180;;;
+ricardo-12-09;ricardo;fr;https://www.ricardocuisine.com/recettes/11222-salade-de-vermicelles-de-riz-au-poulet-et-aux-legumes-grilles;Salade vermicelles riz;volaille;6;griller;barbecue;cuisson;300;300;x2 par cote;;
+ricardo-12-09;ricardo;fr;https://www.ricardocuisine.com/recettes/11222-salade-de-vermicelles-de-riz-au-poulet-et-aux-legumes-grilles;Salade vermicelles riz;volaille;6;cuire;barbecue;cuisson;120;180;x2 par cote;;
+ricardo-12-10;ricardo;fr;https://www.ricardocuisine.com/recettes/9973-risotto-aux-champignons-le-meilleur;Risotto aux champignons;feculents;2;cuire;poele;sans_duree;;;;;
+ricardo-12-10;ricardo;fr;https://www.ricardocuisine.com/recettes/9973-risotto-aux-champignons-le-meilleur;Risotto aux champignons;feculents;3;attendrir;casserole;sans_duree;;;;;
+ricardo-12-10;ricardo;fr;https://www.ricardocuisine.com/recettes/9973-risotto-aux-champignons-le-meilleur;Risotto aux champignons;feculents;3;réduire;casserole;sans_duree;;;;;
+ricardo-12-10;ricardo;fr;https://www.ricardocuisine.com/recettes/9973-risotto-aux-champignons-le-meilleur;Risotto aux champignons;feculents;3;cuire;casserole;cuisson;60;60;;;
+ricardo-12-10;ricardo;fr;https://www.ricardocuisine.com/recettes/9973-risotto-aux-champignons-le-meilleur;Risotto aux champignons;feculents;4;cuire;casserole;cuisson;1080;1200;;;
+ricardo-12-10;ricardo;fr;https://www.ricardocuisine.com/recettes/9973-risotto-aux-champignons-le-meilleur;Risotto aux champignons;feculents;4;reposer;;attente;120;120;;;
+ricardo-12-10;ricardo;fr;https://www.ricardocuisine.com/recettes/9973-risotto-aux-champignons-le-meilleur;Risotto aux champignons;feculents;4;remuer;;preparation;30;30;;;
+ricardo-12-11;ricardo;fr;https://www.ricardocuisine.com/recettes/9504-pickles-de-radis-express;Pickles de radis express;legumes;1;macérer;;attente;900;900;;;
+ricardo-12-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11540-bourgots-mayonnaise-a-l-oignon-et-echalotes-frites-de-colombe-st-pierre;Bourgots mayonnaise;autre;1;cuire;casserole;cuisson;900;900;;;
+ricardo-12-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11540-bourgots-mayonnaise-a-l-oignon-et-echalotes-frites-de-colombe-st-pierre;Bourgots mayonnaise;autre;7;frire;casserole;cuisson;180;180;;;environ
+ricardo-12-13;ricardo;fr;https://www.ricardocuisine.com/recettes/8650-roti-de-dinde-aux-dattes-et-aux-clementines;Rôti de dinde dattes;volaille;1;réfrigérer;refrigerateur;attente;43200;43200;;;
+ricardo-12-13;ricardo;fr;https://www.ricardocuisine.com/recettes/8650-roti-de-dinde-aux-dattes-et-aux-clementines;Rôti de dinde dattes;volaille;4;attendrir;poele;cuisson;600;600;;;
+ricardo-12-13;ricardo;fr;https://www.ricardocuisine.com/recettes/8650-roti-de-dinde-aux-dattes-et-aux-clementines;Rôti de dinde dattes;volaille;4;cuire;poele;sans_duree;;;;;
+ricardo-12-13;ricardo;fr;https://www.ricardocuisine.com/recettes/8650-roti-de-dinde-aux-dattes-et-aux-clementines;Rôti de dinde dattes;volaille;4;cuire;poele;cuisson;60;60;;;
+ricardo-12-13;ricardo;fr;https://www.ricardocuisine.com/recettes/8650-roti-de-dinde-aux-dattes-et-aux-clementines;Rôti de dinde dattes;volaille;4;réduire;poele;sans_duree;;;;;
+ricardo-12-13;ricardo;fr;https://www.ricardocuisine.com/recettes/8650-roti-de-dinde-aux-dattes-et-aux-clementines;Rôti de dinde dattes;volaille;4;réfrigérer;refrigerateur;attente;1800;1800;;;
+ricardo-12-13;ricardo;fr;https://www.ricardocuisine.com/recettes/8650-roti-de-dinde-aux-dattes-et-aux-clementines;Rôti de dinde dattes;volaille;7;dorer;poele;sans_duree;;;;;
+ricardo-12-13;ricardo;fr;https://www.ricardocuisine.com/recettes/8650-roti-de-dinde-aux-dattes-et-aux-clementines;Rôti de dinde dattes;volaille;7;cuire;four;cuisson;5400;5400;;;
+ricardo-12-13;ricardo;fr;https://www.ricardocuisine.com/recettes/8650-roti-de-dinde-aux-dattes-et-aux-clementines;Rôti de dinde dattes;volaille;7;reposer;;attente;900;900;;;
+ricardo-12-13;ricardo;fr;https://www.ricardocuisine.com/recettes/8650-roti-de-dinde-aux-dattes-et-aux-clementines;Rôti de dinde dattes;volaille;8;attendrir;poele;cuisson;300;300;;;
+ricardo-12-13;ricardo;fr;https://www.ricardocuisine.com/recettes/8650-roti-de-dinde-aux-dattes-et-aux-clementines;Rôti de dinde dattes;volaille;8;cuire;poele;cuisson;60;60;;;
+ricardo-12-13;ricardo;fr;https://www.ricardocuisine.com/recettes/8650-roti-de-dinde-aux-dattes-et-aux-clementines;Rôti de dinde dattes;volaille;8;mijoter;poele;cuisson;300;300;;;
+ricardo-12-13;ricardo;fr;https://www.ricardocuisine.com/recettes/8650-roti-de-dinde-aux-dattes-et-aux-clementines;Rôti de dinde dattes;volaille;9;reposer;;attente;300;300;;;
+ricardo-12-14;ricardo;fr;https://www.ricardocuisine.com/recettes/6476-cailles-confites;Cailles confites;volaille;1;réfrigérer;refrigerateur;attente;7200;86400;;;
+ricardo-12-14;ricardo;fr;https://www.ricardocuisine.com/recettes/6476-cailles-confites;Cailles confites;volaille;3;cuire;four;cuisson;10800;10800;;;
+ricardo-12-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10925-cocktails-au-pamplemousse-a-la-grenade-et-a-la-rose;Cocktails pamplemousse grenade;boisson;1;mijoter;casserole;cuisson;300;300;;;
+ricardo-12-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10925-cocktails-au-pamplemousse-a-la-grenade-et-a-la-rose;Cocktails pamplemousse grenade;boisson;2;réfrigérer;refrigerateur;attente;3600;3600;;;
+ricardo-12-16;ricardo;fr;https://www.ricardocuisine.com/recettes/9718-tartine-avec-un-reste-de-fondue-au-fromage;Tartine fondue;pain;;;;sans_duree;;;;;aucune duree
+ricardo-12-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9438-jujubes-pour-sportifs;Jujubes sportifs;dessert;2;gonfler;;attente;300;300;;;
+ricardo-12-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9438-jujubes-pour-sportifs;Jujubes sportifs;dessert;3;cuire;casserole;sans_duree;;;;;
+ricardo-12-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9438-jujubes-pour-sportifs;Jujubes sportifs;dessert;4;figer;;attente;36000;36000;;;environ
+ricardo-12-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10312-creme-glacee-toute-garnie-aux-amandes-et-au-caramel;Crème glacée amandes caramel;dessert;2;fondre;micro-ondes;cuisson;45;60;;;
+ricardo-12-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10312-creme-glacee-toute-garnie-aux-amandes-et-au-caramel;Crème glacée amandes caramel;dessert;4;figer;congelateur;attente;600;600;;;
+ricardo-12-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10312-creme-glacee-toute-garnie-aux-amandes-et-au-caramel;Crème glacée amandes caramel;dessert;6;congeler;congelateur;attente;10800;10800;;;
+ricardo-12-19;ricardo;fr;https://www.ricardocuisine.com/recettes/11019-poulet-braise-aux-poivrons-et-aux-saucisses-orge-aux-oignons-verts;Poulet braisé poivrons;volaille;2;attendrir;cocotte;sans_duree;;;;;
+ricardo-12-19;ricardo;fr;https://www.ricardocuisine.com/recettes/11019-poulet-braise-aux-poivrons-et-aux-saucisses-orge-aux-oignons-verts;Poulet braisé poivrons;volaille;3;infuser;;attente;300;300;;;
+ricardo-12-19;ricardo;fr;https://www.ricardocuisine.com/recettes/11019-poulet-braise-aux-poivrons-et-aux-saucisses-orge-aux-oignons-verts;Poulet braisé poivrons;volaille;4;cuire;four;cuisson;7200;7200;;;
+ricardo-12-19;ricardo;fr;https://www.ricardocuisine.com/recettes/11019-poulet-braise-aux-poivrons-et-aux-saucisses-orge-aux-oignons-verts;Poulet braisé poivrons;volaille;6;cuire;four;cuisson;1800;2700;;;
+ricardo-12-19;ricardo;fr;https://www.ricardocuisine.com/recettes/11019-poulet-braise-aux-poivrons-et-aux-saucisses-orge-aux-oignons-verts;Poulet braisé poivrons;volaille;7;mijoter;casserole;cuisson;1800;1800;;;
+ricardo-12-19;ricardo;fr;https://www.ricardocuisine.com/recettes/11019-poulet-braise-aux-poivrons-et-aux-saucisses-orge-aux-oignons-verts;Poulet braisé poivrons;volaille;7;reposer;;attente;600;600;;;
+ricardo-12-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10953-pot-pie-aux-champignons-et-a-l-orge;Pot pie champignons orge;autre;1;hydrater;;attente;900;900;;;
+ricardo-12-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10953-pot-pie-aux-champignons-et-a-l-orge;Pot pie champignons orge;autre;2;cuire;poele;cuisson;480;480;;;environ
+ricardo-12-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10953-pot-pie-aux-champignons-et-a-l-orge;Pot pie champignons orge;autre;3;attendrir;poele;sans_duree;;;;;
+ricardo-12-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10953-pot-pie-aux-champignons-et-a-l-orge;Pot pie champignons orge;autre;3;cuire;poele;cuisson;60;60;;;
+ricardo-12-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10953-pot-pie-aux-champignons-et-a-l-orge;Pot pie champignons orge;autre;3;réduire;poele;sans_duree;;;;;
+ricardo-12-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10953-pot-pie-aux-champignons-et-a-l-orge;Pot pie champignons orge;autre;3;mijoter;poele;cuisson;1200;1200;;;
+ricardo-12-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10953-pot-pie-aux-champignons-et-a-l-orge;Pot pie champignons orge;autre;4;mijoter;poele;cuisson;120;120;;;
+ricardo-12-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10953-pot-pie-aux-champignons-et-a-l-orge;Pot pie champignons orge;autre;4;réfrigérer;refrigerateur;attente;7200;7200;;;
+ricardo-12-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10953-pot-pie-aux-champignons-et-a-l-orge;Pot pie champignons orge;autre;7;réfrigérer;refrigerateur;attente;3600;3600;;;
+ricardo-12-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10953-pot-pie-aux-champignons-et-a-l-orge;Pot pie champignons orge;autre;12;cuire;four;cuisson;3000;3000;;;
+ricardo-12-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10953-pot-pie-aux-champignons-et-a-l-orge;Pot pie champignons orge;autre;12;reposer;;attente;300;300;;;

@@ -1,0 +1,47 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+guardian-05-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/congee-rice-porridge-recipe;Congee;feculents;15;mijoter;casserole;cuisson;1200;1800;;;
+guardian-02-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/11/seasonal-vegetable-tempura;Seasonal vegetable tempura;legumes;22;frire;casserole;cuisson;60;60;;;environ
+guardian-02-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/11/seasonal-vegetable-tempura;Seasonal vegetable tempura;legumes;22;frire;casserole;cuisson;120;120;;;au moins
+guardian-06-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/aug/14/tomato-galette-recipe-vegetarian-ottolenghi;Tomato galette;legumes;14;réfrigérer;refrigerateur;attente;1800;1800;;;
+guardian-06-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/aug/14/tomato-galette-recipe-vegetarian-ottolenghi;Tomato galette;legumes;17;cuire;four;cuisson;900;900;;;
+guardian-09-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jan/26/foodanddrink.recipe;Saffron pappardelle with spiced butter;feculents;25;infuser;autre;attente;600;600;;;
+guardian-09-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jan/26/foodanddrink.recipe;Saffron pappardelle with spiced butter;feculents;25;réfrigérer;refrigerateur;attente;1800;172800;;;
+guardian-09-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jan/26/foodanddrink.recipe;Saffron pappardelle with spiced butter;feculents;26;sécher;autre;attente;600;600;;;
+guardian-09-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jan/26/foodanddrink.recipe;Saffron pappardelle with spiced butter;feculents;27;griller;poele;sans_duree;;;;;
+guardian-09-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jan/26/foodanddrink.recipe;Saffron pappardelle with spiced butter;feculents;27;cuire;poele;cuisson;600;600;;;environ
+guardian-09-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jan/26/foodanddrink.recipe;Saffron pappardelle with spiced butter;feculents;28;cuire;casserole;cuisson;120;180;;;
+guardian-01-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/apr/21/foodanddrink.recipes;Royal potato salad;legumes;14;cuire;casserole;cuisson;30;120;;;
+guardian-01-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/apr/21/foodanddrink.recipes;Royal potato salad;legumes;15;cuire;casserole;cuisson;900;1200;;;
+guardian-01-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Marinated quails with fig and herb salad;volaille;27;griller;poele;cuisson;120;120;;;environ
+guardian-01-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Marinated quails with fig and herb salad;volaille;28;mixer;autre;preparation;;;;;quelques minutes
+guardian-01-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Marinated quails with fig and herb salad;volaille;29;mariner;refrigerateur;attente;3600;43200;;;une nuit
+guardian-01-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Marinated quails with fig and herb salad;volaille;30;griller;gril;cuisson;600;720;;;retourner 1 fois vers la fin
+guardian-01-19b;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Sugared figs with cheese and pink peppercorns;dessert;44;pocher;casserole;cuisson;120;120;x3 a x4 fournees;;environ
+guardian-01-19c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Fig, yogurt and almond cake;patisserie;64;cuire;four;cuisson;900;900;;;
+guardian-01-19c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Fig, yogurt and almond cake;patisserie;64;cuire;four;cuisson;2400;2700;;;environ
+guardian-01-19c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Fig, yogurt and almond cake;patisserie;65;caraméliser;casserole;sans_duree;;;;;
+guardian-01-19c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Fig, yogurt and almond cake;patisserie;65;dissoudre;casserole;sans_duree;;;;;
+guardian-01-19c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Fig, yogurt and almond cake;patisserie;65;réchauffer;casserole;sans_duree;;;;;
+guardian-11-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/09/yotam-ottolenghi-vegetarian;Sagnarelli with broad beans and pink peppercorns;feculents;14;blanchir;casserole;cuisson;30;30;;;
+guardian-11-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/09/yotam-ottolenghi-vegetarian;Sagnarelli with broad beans and pink peppercorns;feculents;15;sauter;casserole;cuisson;360;360;;;environ
+guardian-11-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/09/yotam-ottolenghi-vegetarian;Sagnarelli with broad beans and pink peppercorns;feculents;15;réduire;casserole;sans_duree;;;;;
+guardian-11-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/09/yotam-ottolenghi-vegetarian;Sagnarelli with broad beans and pink peppercorns;feculents;16;cuire;casserole;sans_duree;;;;;selon le paquet
+guardian-07-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/10/conchiglie-saffron-capers-raisins-recipe;Conchiglie with saffron, capers and raisins;feculents;16;sauter;poele;cuisson;60;120;;;
+guardian-07-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/10/conchiglie-saffron-capers-raisins-recipe;Conchiglie with saffron, capers and raisins;feculents;17;cuire;casserole;sans_duree;;;;;
+guardian-07-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/10/conchiglie-saffron-capers-raisins-recipe;Conchiglie with saffron, capers and raisins;feculents;17;réchauffer;poele;sans_duree;;;;;
+guardian-02-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/24/one-pot-recipe-yotam-ottolenghi;One-pan eggs with potatoes, onions and tahini;oeufs;16;cuire;poele;cuisson;1200;1200;;;
+guardian-02-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/24/one-pot-recipe-yotam-ottolenghi;One-pan eggs with potatoes, onions and tahini;oeufs;17;griller;poele;cuisson;180;240;;;
+guardian-02-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/24/one-pot-recipe-yotam-ottolenghi;One-pan eggs with potatoes, onions and tahini;oeufs;18;cuire;poele;cuisson;180;180;;;
+guardian-02-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/24/one-pot-recipe-yotam-ottolenghi;One-pan eggs with potatoes, onions and tahini;oeufs;18;cuire;poele;cuisson;120;120;;;
+guardian-05-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/13/curry-laksa-recipe-yotam-ottolenghi;Curry laksa;soupe;23;frire;casserole;cuisson;1200;1200;;;
+guardian-05-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/13/curry-laksa-recipe-yotam-ottolenghi;Curry laksa;soupe;23;mijoter;casserole;cuisson;1800;1800;;;
+guardian-05-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/13/curry-laksa-recipe-yotam-ottolenghi;Curry laksa;soupe;24;tremper;autre;cuisson;180;180;;;
+guardian-05-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/13/curry-laksa-recipe-yotam-ottolenghi;Curry laksa;soupe;24;blanchir;casserole;sans_duree;;;;;aussitot
+guardian-05-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/13/curry-laksa-recipe-yotam-ottolenghi;Curry laksa;soupe;24;cuire;casserole;cuisson;180;180;;;
+guardian-08-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/16/salsify-celeriac-lemon-aioli-recipe;Salsify and celeriac with boiled lemon aioli;legumes;15;mijoter;casserole;cuisson;1800;1800;;;
+guardian-08-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/16/salsify-celeriac-lemon-aioli-recipe;Salsify and celeriac with boiled lemon aioli;legumes;16;cuire;casserole;cuisson;360;480;;;
+guardian-08-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/16/salsify-celeriac-lemon-aioli-recipe;Salsify and celeriac with boiled lemon aioli;legumes;17;cuire;casserole;cuisson;600;600;;;environ
+guardian-01-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/nov/25/foodanddrink.recipes2;Chunky mash;legumes;13;cuire;four;cuisson;3600;3600;;1800;ail ajoute apres une demi-heure
+guardian-01-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/nov/25/foodanddrink.recipes2;Chunky mash;legumes;13;cuire;four;cuisson;1800;1800;;;
+guardian-01-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/nov/25/foodanddrink.recipes2;Chunky mash;legumes;14;cuire;casserole;cuisson;1800;1800;;;
+guardian-01-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/nov/25/foodanddrink.recipes2;Chunky mash;legumes;14;frire;poele;sans_duree;;;par fournees;;

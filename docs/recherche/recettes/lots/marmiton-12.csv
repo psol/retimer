@@ -1,0 +1,54 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-12-01;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-de-viande-a-la-pistache-d-hilda_37903.aspx;Pain de viande à la pistache;viande;6;rissoler;casserole;sans_duree;;;;;
+marmiton-12-01;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-de-viande-a-la-pistache-d-hilda_37903.aspx;Pain de viande à la pistache;viande;7;cuire;casserole;sans_duree;;;;;
+marmiton-12-02;marmiton;fr;https://www.marmiton.org/recettes/recette_penne-rigate-alla-norma_536579.aspx;Penne rigate alla norma;feculents;1;frire;;sans_duree;;;;;
+marmiton-12-02;marmiton;fr;https://www.marmiton.org/recettes/recette_penne-rigate-alla-norma_536579.aspx;Penne rigate alla norma;feculents;3;cuire;;sans_duree;;;;;
+marmiton-12-02;marmiton;fr;https://www.marmiton.org/recettes/recette_penne-rigate-alla-norma_536579.aspx;Penne rigate alla norma;feculents;4;revenir;;sans_duree;;;;;
+marmiton-12-02;marmiton;fr;https://www.marmiton.org/recettes/recette_penne-rigate-alla-norma_536579.aspx;Penne rigate alla norma;feculents;5;mijoter;;sans_duree;;;;;
+marmiton-12-03;marmiton;fr;https://www.marmiton.org/recettes/recette_omelette-italienne_57924.aspx;Omelette italienne;oeufs;1;fondre;poele;sans_duree;;;;;
+marmiton-12-03;marmiton;fr;https://www.marmiton.org/recettes/recette_omelette-italienne_57924.aspx;Omelette italienne;oeufs;2;cuire;;cuisson;60;60;;;
+marmiton-12-03;marmiton;fr;https://www.marmiton.org/recettes/recette_omelette-italienne_57924.aspx;Omelette italienne;oeufs;6;cuire;poele;sans_duree;;;;;
+marmiton-12-03;marmiton;fr;https://www.marmiton.org/recettes/recette_omelette-italienne_57924.aspx;Omelette italienne;oeufs;7;cuire;poele;sans_duree;;;;;
+marmiton-12-03;marmiton;fr;https://www.marmiton.org/recettes/recette_omelette-italienne_57924.aspx;Omelette italienne;oeufs;7;cuire;gril;sans_duree;;;;;
+marmiton-12-04;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-des-tropiques_63589.aspx;Quiche des tropiques;patisserie;6;cuire;four;cuisson;2700;2700;;;
+marmiton-12-05;marmiton;fr;https://www.marmiton.org/recettes/recette_belboula-soupe-d-orge-a-la-marocaine_538510.aspx;Belboula soupe d'orge;soupe;3;mijoter;casserole;cuisson;900;1200;;;environ
+marmiton-12-05;marmiton;fr;https://www.marmiton.org/recettes/recette_belboula-soupe-d-orge-a-la-marocaine_538510.aspx;Belboula soupe d'orge;soupe;4;cuire;casserole;cuisson;;;;;quelques minutes
+marmiton-12-06;marmiton;fr;https://www.marmiton.org/recettes/recette_oeufs-en-meurette-de-ma-maman_42411.aspx;Oeufs en meurette;oeufs;2;dorer;poele;sans_duree;;;;;
+marmiton-12-06;marmiton;fr;https://www.marmiton.org/recettes/recette_oeufs-en-meurette-de-ma-maman_42411.aspx;Oeufs en meurette;oeufs;3;revenir;poele;sans_duree;;;;;
+marmiton-12-06;marmiton;fr;https://www.marmiton.org/recettes/recette_oeufs-en-meurette-de-ma-maman_42411.aspx;Oeufs en meurette;oeufs;5;réduire;;cuisson;2700;2700;;;
+marmiton-12-06;marmiton;fr;https://www.marmiton.org/recettes/recette_oeufs-en-meurette-de-ma-maman_42411.aspx;Oeufs en meurette;oeufs;6;revenir;;sans_duree;;;;;
+marmiton-12-06;marmiton;fr;https://www.marmiton.org/recettes/recette_oeufs-en-meurette-de-ma-maman_42411.aspx;Oeufs en meurette;oeufs;6;griller;four;sans_duree;;;;;
+marmiton-12-06;marmiton;fr;https://www.marmiton.org/recettes/recette_oeufs-en-meurette-de-ma-maman_42411.aspx;Oeufs en meurette;oeufs;7;pocher;casserole;sans_duree;;;;;
+marmiton-12-07;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-pain-a-la-pate-a-choux-salee_529576.aspx;Gratin de pain à la tomate;pain;8;cuire;four;cuisson;1200;1200;;;
+marmiton-12-08;marmiton;fr;https://www.marmiton.org/recettes/recette_brioche-au-yaourt_53170.aspx;Brioche au yaourt;patisserie;3;cuire;autre;sans_duree;;;;;
+marmiton-12-09;marmiton;fr;https://www.marmiton.org/recettes/recette_ratatouille-confite-maison_31827.aspx;Ratatouille confite;legumes;2;mijoter;poele;cuisson;3600;3600;;;environ
+marmiton-12-09;marmiton;fr;https://www.marmiton.org/recettes/recette_ratatouille-confite-maison_31827.aspx;Ratatouille confite;legumes;3;cuire;poele;cuisson;900;1200;;;
+marmiton-12-09;marmiton;fr;https://www.marmiton.org/recettes/recette_ratatouille-confite-maison_31827.aspx;Ratatouille confite;legumes;3;cuire;poele;cuisson;2400;2400;;;
+marmiton-12-09;marmiton;fr;https://www.marmiton.org/recettes/recette_ratatouille-confite-maison_31827.aspx;Ratatouille confite;legumes;3;cuire;poele;cuisson;3600;3600;;;
+marmiton-12-09;marmiton;fr;https://www.marmiton.org/recettes/recette_ratatouille-confite-maison_31827.aspx;Ratatouille confite;legumes;4;cuire;poele;cuisson;3600;3600;;;
+marmiton-12-09;marmiton;fr;https://www.marmiton.org/recettes/recette_ratatouille-confite-maison_31827.aspx;Ratatouille confite;legumes;4;cuire;poele;cuisson;3600;3600;;;
+marmiton-12-09;marmiton;fr;https://www.marmiton.org/recettes/recette_ratatouille-confite-maison_31827.aspx;Ratatouille confite;legumes;5;reposer;;attente;28800;43200;;;une nuit
+marmiton-12-09;marmiton;fr;https://www.marmiton.org/recettes/recette_ratatouille-confite-maison_31827.aspx;Ratatouille confite;legumes;6;mijoter;;cuisson;10800;14400;;;
+marmiton-12-10;marmiton;fr;https://www.marmiton.org/recettes/recette_filets-de-poisson-impromptus-a-la-creme-et-aux-echalotes_32041.aspx;Filets de poisson impromptus;poisson;1;fondre;poele;sans_duree;;;;;
+marmiton-12-10;marmiton;fr;https://www.marmiton.org/recettes/recette_filets-de-poisson-impromptus-a-la-creme-et-aux-echalotes_32041.aspx;Filets de poisson impromptus;poisson;2;frémir;poele;cuisson;120;180;;;
+marmiton-12-10;marmiton;fr;https://www.marmiton.org/recettes/recette_filets-de-poisson-impromptus-a-la-creme-et-aux-echalotes_32041.aspx;Filets de poisson impromptus;poisson;3;frémir;poele;cuisson;300;600;;;
+marmiton-12-10;marmiton;fr;https://www.marmiton.org/recettes/recette_filets-de-poisson-impromptus-a-la-creme-et-aux-echalotes_32041.aspx;Filets de poisson impromptus;poisson;4;bouillir;poele;sans_duree;;;;;
+marmiton-12-10;marmiton;fr;https://www.marmiton.org/recettes/recette_filets-de-poisson-impromptus-a-la-creme-et-aux-echalotes_32041.aspx;Filets de poisson impromptus;poisson;5;cuire;four;cuisson;900;900;;;
+marmiton-12-11;marmiton;fr;https://www.marmiton.org/recettes/recette_concombres-farcis-au-thon_534044.aspx;Concombres farcis au thon;autre;;;;sans_duree;;;;;aucune duree
+marmiton-12-12;marmiton;fr;https://www.marmiton.org/recettes/recette_confiture-de-poivrons-au-safran_32938.aspx;Confiture de poivrons au safran;autre;1;cuire;;sans_duree;;;;;
+marmiton-12-12;marmiton;fr;https://www.marmiton.org/recettes/recette_confiture-de-poivrons-au-safran_32938.aspx;Confiture de poivrons au safran;autre;2;reposer;;attente;1200;1200;;;
+marmiton-12-12;marmiton;fr;https://www.marmiton.org/recettes/recette_confiture-de-poivrons-au-safran_32938.aspx;Confiture de poivrons au safran;autre;3;cuire;;cuisson;300;300;;;
+marmiton-12-13;marmiton;fr;https://www.marmiton.org/recettes/recette_vin-de-fraises_11104.aspx;Vin de fraises;boisson;2;reposer;;attente;86400;86400;;;
+marmiton-12-13;marmiton;fr;https://www.marmiton.org/recettes/recette_vin-de-fraises_11104.aspx;Vin de fraises;boisson;4;cuire;;sans_duree;;;;;
+marmiton-12-14;marmiton;fr;https://www.marmiton.org/recettes/recette_ruby-juice-fraise-pasteque-framboise_540267.aspx;Ruby Juice fraise pastèque framboise;boisson;;;;sans_duree;;;;;aucune duree
+marmiton-12-15;marmiton;fr;https://www.marmiton.org/recettes/recette_verrines-crevette-avocat-au-cookeo_539733.aspx;Verrines crevette avocat au Cookeo;poisson;4;cuire;autre;cuisson;600;600;;;
+marmiton-12-16;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-brocoli-thon-crevettes_33622.aspx;Quiche brocoli thon crevettes;patisserie;1;cuire;;cuisson;1200;1200;;;
+marmiton-12-16;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-brocoli-thon-crevettes_33622.aspx;Quiche brocoli thon crevettes;patisserie;3;revenir;;cuisson;300;300;;;environ
+marmiton-12-16;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-brocoli-thon-crevettes_33622.aspx;Quiche brocoli thon crevettes;patisserie;7;cuire;;cuisson;900;900;;;
+marmiton-12-17;marmiton;fr;https://www.marmiton.org/recettes/recette_gnocchis-de-pomme-de-terre_30193.aspx;Gnocchis de pomme de terre;feculents;1;cuire;;sans_duree;;;;;
+marmiton-12-17;marmiton;fr;https://www.marmiton.org/recettes/recette_gnocchis-de-pomme-de-terre_30193.aspx;Gnocchis de pomme de terre;feculents;5;cuire;casserole;cuisson;60;60;;;
+marmiton-12-18;marmiton;fr;https://www.marmiton.org/recettes/recette_galette-des-rois-cevenole-a-la-creme-de-marrons_33227.aspx;Galette des rois cévenole;patisserie;7;cuire;four;cuisson;1500;1500;;;environ
+marmiton-12-19;marmiton;fr;https://www.marmiton.org/recettes/recette_salade-de-courgette-acidulee_39257.aspx;Salade de courgette acidulée;legumes;;;;sans_duree;;;;;aucune duree
+marmiton-12-20;marmiton;fr;https://www.marmiton.org/recettes/recette_riz-au-lait-pour-machine-a-pain_59885.aspx;Riz au lait pour machine à pain;dessert;1;cuire;;cuisson;180;180;;;
+marmiton-12-20;marmiton;fr;https://www.marmiton.org/recettes/recette_riz-au-lait-pour-machine-a-pain_59885.aspx;Riz au lait pour machine à pain;dessert;4;cuire;autre;sans_duree;;;;;
+marmiton-12-20;marmiton;fr;https://www.marmiton.org/recettes/recette_riz-au-lait-pour-machine-a-pain_59885.aspx;Riz au lait pour machine à pain;dessert;5;cuire;autre;sans_duree;;;;;

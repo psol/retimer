@@ -1,0 +1,75 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+750g-01-01;750g;fr;https://www.750g.com/patissons-a-la-viande-r5415.htm;Pâtissons à la viande;viande;1;cuire;casserole;cuisson;1200;1200;;;
+750g-01-01;750g;fr;https://www.750g.com/patissons-a-la-viande-r5415.htm;Pâtissons à la viande;viande;1;cuire;autre;cuisson;420;420;;;variante autocuiseur
+750g-01-01;750g;fr;https://www.750g.com/patissons-a-la-viande-r5415.htm;Pâtissons à la viande;viande;2;revenir;poele;sans_duree;;;;;
+750g-01-01;750g;fr;https://www.750g.com/patissons-a-la-viande-r5415.htm;Pâtissons à la viande;viande;5;gratiner;four;sans_duree;;;;;
+750g-01-02;750g;fr;https://www.750g.com/courgette-patatouille-r5577.htm;Courgette-patatouille;legumes;1;bouillir;casserole;sans_duree;;;;;
+750g-01-02;750g;fr;https://www.750g.com/courgette-patatouille-r5577.htm;Courgette-patatouille;legumes;2;revenir;poele;sans_duree;;;;;
+750g-01-02;750g;fr;https://www.750g.com/courgette-patatouille-r5577.htm;Courgette-patatouille;legumes;2;cuire;poele;sans_duree;;;;;
+750g-01-03;750g;fr;https://www.750g.com/paella-a-ma-facon-r71796.htm;Paëlla à ma façon;feculents;1;dorer;poele;sans_duree;;;;;
+750g-01-03;750g;fr;https://www.750g.com/paella-a-ma-facon-r71796.htm;Paëlla à ma façon;feculents;2;mijoter;poele;cuisson;;;;;quelques minutes
+750g-01-03;750g;fr;https://www.750g.com/paella-a-ma-facon-r71796.htm;Paëlla à ma façon;feculents;2;revenir;poele;sans_duree;;;;;
+750g-01-03;750g;fr;https://www.750g.com/paella-a-ma-facon-r71796.htm;Paëlla à ma façon;feculents;3;cuire;poele;cuisson;900;900;;;environ
+750g-01-03;750g;fr;https://www.750g.com/paella-a-ma-facon-r71796.htm;Paëlla à ma façon;feculents;4;cuire;poele;cuisson;300;300;;;
+750g-01-04;750g;fr;https://www.750g.com/poelee-de-courgettes-et-carottes-en-julienne-r56061.htm;Poêlée courgettes carottes;legumes;1;revenir;poele;sans_duree;;;;;
+750g-01-04;750g;fr;https://www.750g.com/poelee-de-courgettes-et-carottes-en-julienne-r56061.htm;Poêlée courgettes carottes;legumes;2;cuire;poele;cuisson;300;600;;;
+750g-01-05;750g;fr;https://www.750g.com/paella-royale-de-fete-r64718.htm;Paella royale de fête;feculents;1;rissoler;poele;cuisson;1200;1200;;;
+750g-01-05;750g;fr;https://www.750g.com/paella-royale-de-fete-r64718.htm;Paella royale de fête;feculents;1;sauter;poele;cuisson;600;600;;;
+750g-01-05;750g;fr;https://www.750g.com/paella-royale-de-fete-r64718.htm;Paella royale de fête;feculents;2;cuire;poele;sans_duree;;;;;
+750g-01-05;750g;fr;https://www.750g.com/paella-royale-de-fete-r64718.htm;Paella royale de fête;feculents;2;cuire;poele;cuisson;600;600;;;
+750g-01-05;750g;fr;https://www.750g.com/paella-royale-de-fete-r64718.htm;Paella royale de fête;feculents;3;mijoter;poele;cuisson;1800;1800;;;
+750g-01-05;750g;fr;https://www.750g.com/paella-royale-de-fete-r64718.htm;Paella royale de fête;feculents;3;revenir;poele;cuisson;60;60;x2 par cote;;
+750g-01-05;750g;fr;https://www.750g.com/paella-royale-de-fete-r64718.htm;Paella royale de fête;feculents;3;cuire;poele;sans_duree;;;;;
+750g-01-06;750g;fr;https://www.750g.com/rochers-coco-et-chocolat-r205189.htm;Rochers coco chocolat;patisserie;8;cuire;four;cuisson;720;720;;;
+750g-01-07;750g;fr;https://www.750g.com/gnocchis-a-litalienne-r96482.htm;Gnocchis à l'italienne;feculents;1;revenir;poele;sans_duree;;;;;
+750g-01-07;750g;fr;https://www.750g.com/gnocchis-a-litalienne-r96482.htm;Gnocchis à l'italienne;feculents;1;revenir;poele;cuisson;;;;;quelques minutes
+750g-01-07;750g;fr;https://www.750g.com/gnocchis-a-litalienne-r96482.htm;Gnocchis à l'italienne;feculents;1;mijoter;poele;cuisson;900;900;;;
+750g-01-07;750g;fr;https://www.750g.com/gnocchis-a-litalienne-r96482.htm;Gnocchis à l'italienne;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-01-07;750g;fr;https://www.750g.com/gnocchis-a-litalienne-r96482.htm;Gnocchis à l'italienne;feculents;2;mijoter;poele;cuisson;180;240;;;
+750g-01-08;750g;fr;https://www.750g.com/tarte-aux-fruits-rouges-avec-creme-mascarpone-r25127.htm;Tarte fruits rouges mascarpone;dessert;1;cuire;four;sans_duree;;;;;
+750g-01-09;750g;fr;https://www.750g.com/lasagnes-au-saumon-fume-r208015.htm;Lasagnes saumon fumé;feculents;1;fouetter;casserole;cuisson;600;600;;;
+750g-01-09;750g;fr;https://www.750g.com/lasagnes-au-saumon-fume-r208015.htm;Lasagnes saumon fumé;feculents;2;revenir;poele;cuisson;120;120;;;
+750g-01-09;750g;fr;https://www.750g.com/lasagnes-au-saumon-fume-r208015.htm;Lasagnes saumon fumé;feculents;2;cuire;poele;cuisson;60;60;;;
+750g-01-09;750g;fr;https://www.750g.com/lasagnes-au-saumon-fume-r208015.htm;Lasagnes saumon fumé;feculents;7;cuire;four;cuisson;2400;3000;;;
+750g-01-10;750g;fr;https://www.750g.com/risotto-a-la-milanaise-r72184.htm;Risotto milanaise;feculents;2;revenir;poele;sans_duree;;;;;
+750g-01-10;750g;fr;https://www.750g.com/risotto-a-la-milanaise-r72184.htm;Risotto milanaise;feculents;3;cuire;casserole;sans_duree;;;;;
+750g-01-11;750g;fr;https://www.750g.com/risotto-crevettes-et-courgettes-r94422.htm;Risotto crevettes courgettes;feculents;1;cuire;casserole;cuisson;900;900;;;
+750g-01-11;750g;fr;https://www.750g.com/risotto-crevettes-et-courgettes-r94422.htm;Risotto crevettes courgettes;feculents;1;chauffer;casserole;cuisson;;;;;quelques minutes
+750g-01-11;750g;fr;https://www.750g.com/risotto-crevettes-et-courgettes-r94422.htm;Risotto crevettes courgettes;feculents;2;revenir;poele;sans_duree;;;;;
+750g-01-11;750g;fr;https://www.750g.com/risotto-crevettes-et-courgettes-r94422.htm;Risotto crevettes courgettes;feculents;2;revenir;poele;cuisson;60;60;;;
+750g-01-11;750g;fr;https://www.750g.com/risotto-crevettes-et-courgettes-r94422.htm;Risotto crevettes courgettes;feculents;2;nacrer;poele;cuisson;180;180;;;environ
+750g-01-11;750g;fr;https://www.750g.com/risotto-crevettes-et-courgettes-r94422.htm;Risotto crevettes courgettes;feculents;3;cuire;casserole;cuisson;1080;1080;;;environ
+750g-01-11;750g;fr;https://www.750g.com/risotto-crevettes-et-courgettes-r94422.htm;Risotto crevettes courgettes;feculents;4;sauter;poele;sans_duree;;;;;
+750g-01-12;750g;fr;https://www.750g.com/gateau-a-la-danette-au-chocolat-r52134.htm;Gâteau Danette chocolat;patisserie;2;cuire;four;cuisson;1500;1500;;;
+750g-01-13;750g;fr;https://www.750g.com/filet-de-boeuf-wellington-r23518.htm;Filet de bœuf Wellington;viande;4;rissoler;poele;sans_duree;;;;;
+750g-01-13;750g;fr;https://www.750g.com/filet-de-boeuf-wellington-r23518.htm;Filet de bœuf Wellington;viande;6;cuire;poele;cuisson;900;900;;;environ
+750g-01-13;750g;fr;https://www.750g.com/filet-de-boeuf-wellington-r23518.htm;Filet de bœuf Wellington;viande;6;cuire;poele;sans_duree;;;;;
+750g-01-13;750g;fr;https://www.750g.com/filet-de-boeuf-wellington-r23518.htm;Filet de bœuf Wellington;viande;11;saisir;poele;cuisson;120;120;;;environ
+750g-01-13;750g;fr;https://www.750g.com/filet-de-boeuf-wellington-r23518.htm;Filet de bœuf Wellington;viande;19;reposer;refrigerateur;attente;1800;1800;;;
+750g-01-13;750g;fr;https://www.750g.com/filet-de-boeuf-wellington-r23518.htm;Filet de bœuf Wellington;viande;27;reposer;refrigerateur;attente;900;1800;;;
+750g-01-13;750g;fr;https://www.750g.com/filet-de-boeuf-wellington-r23518.htm;Filet de bœuf Wellington;viande;34;cuire;four;cuisson;1500;1800;;;fourchette selon cuisson
+750g-01-13;750g;fr;https://www.750g.com/filet-de-boeuf-wellington-r23518.htm;Filet de bœuf Wellington;viande;35;reposer;;attente;600;600;;;
+750g-01-13;750g;fr;https://www.750g.com/filet-de-boeuf-wellington-r23518.htm;Filet de bœuf Wellington;viande;36;revenir;poele;sans_duree;;;;;
+750g-01-13;750g;fr;https://www.750g.com/filet-de-boeuf-wellington-r23518.htm;Filet de bœuf Wellington;viande;38;réduire;poele;sans_duree;;;;;
+750g-01-14;750g;fr;https://www.750g.com/aubergines-farcies-r99109.htm;Aubergines farcies bœuf;legumes;2;revenir;poele;sans_duree;;;;;
+750g-01-14;750g;fr;https://www.750g.com/aubergines-farcies-r99109.htm;Aubergines farcies bœuf;legumes;2;revenir;poele;cuisson;300;300;;;
+750g-01-14;750g;fr;https://www.750g.com/aubergines-farcies-r99109.htm;Aubergines farcies bœuf;legumes;3;cuire;four;cuisson;2400;2400;;;
+750g-01-15;750g;fr;https://www.750g.com/filet-mignon-au-lait-de-coco-r3783.htm;Filet mignon lait de coco;viande;1;revenir;poele;sans_duree;;;;;
+750g-01-15;750g;fr;https://www.750g.com/filet-mignon-au-lait-de-coco-r3783.htm;Filet mignon lait de coco;viande;1;revenir;poele;sans_duree;;;;;
+750g-01-15;750g;fr;https://www.750g.com/filet-mignon-au-lait-de-coco-r3783.htm;Filet mignon lait de coco;viande;4;mijoter;casserole;cuisson;2700;2700;;;
+750g-01-15;750g;fr;https://www.750g.com/filet-mignon-au-lait-de-coco-r3783.htm;Filet mignon lait de coco;viande;4;mijoter;casserole;cuisson;300;300;;;5 min avant la fin
+750g-01-16;750g;fr;https://www.750g.com/puree-de-pommes-de-terre-et-de-carottes-r6335.htm;Purée pommes de terre carottes;feculents;1;cuire;casserole;cuisson;900;900;;;saler au bout de 15 min
+750g-01-17;750g;fr;https://www.750g.com/risotto-leger-aux-noix-de-grenoble-aop-r204585.htm;Risotto noix de Grenoble;feculents;2;revenir;casserole;sans_duree;;;;;
+750g-01-17;750g;fr;https://www.750g.com/risotto-leger-aux-noix-de-grenoble-aop-r204585.htm;Risotto noix de Grenoble;feculents;3;revenir;casserole;sans_duree;;;;;
+750g-01-17;750g;fr;https://www.750g.com/risotto-leger-aux-noix-de-grenoble-aop-r204585.htm;Risotto noix de Grenoble;feculents;5;cuire;casserole;cuisson;1200;1200;;;environ
+750g-01-18;750g;fr;https://www.750g.com/magret-de-canard-roti-r14792.htm;Magret de canard rôti;volaille;2;colorer;cocotte;sans_duree;;;;;
+750g-01-18;750g;fr;https://www.750g.com/magret-de-canard-roti-r14792.htm;Magret de canard rôti;volaille;2;cuire;four;cuisson;300;300;;;environ
+750g-01-18;750g;fr;https://www.750g.com/magret-de-canard-roti-r14792.htm;Magret de canard rôti;volaille;3;reposer;;attente;;;;;quelques minutes
+750g-01-18;750g;fr;https://www.750g.com/magret-de-canard-roti-r14792.htm;Magret de canard rôti;volaille;3;rechauffer;four;cuisson;180;180;;;
+750g-01-19;750g;fr;https://www.750g.com/les-palets-bretons-r47409.htm;Palets bretons;patisserie;2;reposer;refrigerateur;attente;7200;7200;;;
+750g-01-19;750g;fr;https://www.750g.com/les-palets-bretons-r47409.htm;Palets bretons;patisserie;4;cuire;four;cuisson;900;900;;;environ
+750g-01-20;750g;fr;https://www.750g.com/risotto-aux-courgettes-poivrons-grilles-et-tomates-sechees-r72001.htm;Risotto courgettes poivrons;feculents;1;revenir;poele;cuisson;300;300;;;
+750g-01-20;750g;fr;https://www.750g.com/risotto-aux-courgettes-poivrons-grilles-et-tomates-sechees-r72001.htm;Risotto courgettes poivrons;feculents;2;revenir;poele;sans_duree;;;;;
+750g-01-20;750g;fr;https://www.750g.com/risotto-aux-courgettes-poivrons-grilles-et-tomates-sechees-r72001.htm;Risotto courgettes poivrons;feculents;2;cuire;poele;sans_duree;;;;;
+750g-01-20;750g;fr;https://www.750g.com/risotto-aux-courgettes-poivrons-grilles-et-tomates-sechees-r72001.htm;Risotto courgettes poivrons;feculents;3;cuire;poele;sans_duree;;;;;
+750g-01-20;750g;fr;https://www.750g.com/risotto-aux-courgettes-poivrons-grilles-et-tomates-sechees-r72001.htm;Risotto courgettes poivrons;feculents;4;cuire;poele;cuisson;300;300;;;5 min avant la fin

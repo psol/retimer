@@ -1,0 +1,75 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+guardian-03-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/10/barley-tomato-garlic-risotto-ottolenghi;Barley, tomato and garlic risotto;feculents;17;faire revenir;casserole;cuisson;120;120;;;environ
+guardian-03-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/10/barley-tomato-garlic-risotto-ottolenghi;Barley, tomato and garlic risotto;feculents;17;cuire;casserole;cuisson;3000;3600;;;
+guardian-03-02a;guardian;en;https://www.theguardian.com/theguardian/2008/jan/05/weekend7.weekend5;Stuffed onions;legumes;16;blanchir;casserole;cuisson;180;240;;;
+guardian-03-02a;guardian;en;https://www.theguardian.com/theguardian/2008/jan/05/weekend7.weekend5;Stuffed onions;legumes;17;cuire;four;cuisson;2700;3000;;;
+guardian-03-03a;guardian;en;https://www.theguardian.com/theguardian/2007/sep/29/weekend7.weekend6;Egg and pecorino pizza;pain;14;pétrir;;preparation;480;600;;;
+guardian-03-03a;guardian;en;https://www.theguardian.com/theguardian/2007/sep/29/weekend7.weekend6;Egg and pecorino pizza;pain;15;lever;;attente;3600;7200;;;
+guardian-03-03a;guardian;en;https://www.theguardian.com/theguardian/2007/sep/29/weekend7.weekend6;Egg and pecorino pizza;pain;16;lever;;attente;1800;1800;;;environ
+guardian-03-03a;guardian;en;https://www.theguardian.com/theguardian/2007/sep/29/weekend7.weekend6;Egg and pecorino pizza;pain;18;cuire;casserole;sans_duree;;;;;
+guardian-03-03a;guardian;en;https://www.theguardian.com/theguardian/2007/sep/29/weekend7.weekend6;Egg and pecorino pizza;pain;19;cuire;four;cuisson;720;900;;;
+guardian-03-03a;guardian;en;https://www.theguardian.com/theguardian/2007/sep/29/weekend7.weekend6;Egg and pecorino pizza;pain;20;cuire;four;cuisson;300;300;;;
+guardian-03-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/23/yotam-ottolenghi-new-vegetarian;Jersey royals with samphire and radishes;legumes;19;mijoter;casserole;cuisson;;;;;quelques minutes
+guardian-03-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/23/yotam-ottolenghi-new-vegetarian;Jersey royals with samphire and radishes;legumes;19;blanchir;casserole;cuisson;120;120;;;
+guardian-03-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/23/yotam-ottolenghi-new-vegetarian;Jersey royals with samphire and radishes;legumes;20;frire;poele;cuisson;180;180;;;
+guardian-03-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/30/squid.recipes;Calamari fritti with cucumber salad;poisson;32;frire;casserole;cuisson;60;120;;;
+guardian-03-05b;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/30/squid.recipes;Char-grilled squid with chana dal and preserved lemon;poisson;46;griller;gril;cuisson;1500;1800;;;
+guardian-03-05b;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/30/squid.recipes;Char-grilled squid with chana dal and preserved lemon;poisson;47;cuire;casserole;cuisson;1500;1500;;;environ
+guardian-03-05b;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/30/squid.recipes;Char-grilled squid with chana dal and preserved lemon;poisson;49;préchauffer;poele;cuisson;300;300;;;environ
+guardian-03-05b;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/30/squid.recipes;Char-grilled squid with chana dal and preserved lemon;poisson;49;griller;poele;cuisson;60;120;;;au plus
+guardian-03-05c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/30/squid.recipes;Squid with sweet potato and lemon salsa;poisson;68;mijoter;casserole;cuisson;300;420;;;
+guardian-03-05c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/30/squid.recipes;Squid with sweet potato and lemon salsa;poisson;70;reposer;;attente;7200;7200;;;environ
+guardian-03-05c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/30/squid.recipes;Squid with sweet potato and lemon salsa;poisson;71;griller;poele;cuisson;60;60;x2 par cote;;environ
+guardian-03-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/09/new.vegetarian.yotam.ottolenghi;Fried butter beans with feta;legumes;14;tremper;;attente;28800;43200;;;une nuit
+guardian-03-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/09/new.vegetarian.yotam.ottolenghi;Fried butter beans with feta;legumes;14;cuire;casserole;cuisson;2400;2400;;;au moins
+guardian-03-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/09/new.vegetarian.yotam.ottolenghi;Fried butter beans with feta;legumes;14;cuire;casserole;cuisson;3600;3600;;;au moins
+guardian-03-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/09/new.vegetarian.yotam.ottolenghi;Fried butter beans with feta;legumes;15;frire;poele;cuisson;60;120;x2 par cote;;
+guardian-03-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/09/new.vegetarian.yotam.ottolenghi;Fried butter beans with feta;legumes;15;faire sauter;poele;cuisson;60;60;;;
+guardian-03-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/nov/13/thai-rice-noodle-mango-salad-ottolenghi;Rice noodles, mango and butter bean salad;feculents;20;réduire;casserole;cuisson;1800;2400;;;
+guardian-03-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/nov/13/thai-rice-noodle-mango-salad-ottolenghi;Rice noodles, mango and butter bean salad;feculents;21;cuire;casserole;sans_duree;;;;;
+guardian-03-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/13/vegetarian.cheese;Goat's cheese soufflés with vanilla poached peach;oeufs;16;pocher;casserole;cuisson;900;900;;;
+guardian-03-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/13/vegetarian.cheese;Goat's cheese soufflés with vanilla poached peach;oeufs;18;cuire;casserole;cuisson;120;120;;;
+guardian-03-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/13/vegetarian.cheese;Goat's cheese soufflés with vanilla poached peach;oeufs;18;cuire;casserole;cuisson;180;180;;;
+guardian-03-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/13/vegetarian.cheese;Goat's cheese soufflés with vanilla poached peach;oeufs;19;cuire;four;cuisson;600;720;;;
+guardian-03-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/13/vegetarian.cheese;Goat's cheese soufflés with vanilla poached peach;oeufs;20;reposer;four;attente;600;600;;;
+guardian-03-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/13/vegetarian.cheese;Goat's cheese soufflés with vanilla poached peach;oeufs;20;réchauffer;four;cuisson;480;480;;;
+guardian-03-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink19;Rocket and walnut pesto;sauce;;;;sans_duree;;;;;aucune duree
+guardian-03-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/01/caponata-recipe-yotam-ottolenghi;Caponata;legumes;18;frire;poele;cuisson;300;420;;;
+guardian-03-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/01/caponata-recipe-yotam-ottolenghi;Caponata;legumes;18;égoutter;;attente;;;;;quelques minutes
+guardian-03-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/01/caponata-recipe-yotam-ottolenghi;Caponata;legumes;19;frire;poele;cuisson;180;180;;;
+guardian-03-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/01/caponata-recipe-yotam-ottolenghi;Caponata;legumes;19;cuire;poele;cuisson;120;120;;;
+guardian-03-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/01/caponata-recipe-yotam-ottolenghi;Caponata;legumes;20;faire revenir;poele;cuisson;420;420;;;
+guardian-03-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/01/caponata-recipe-yotam-ottolenghi;Caponata;legumes;20;mijoter;poele;cuisson;600;600;;;
+guardian-03-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink5;Marinated peppers with pecorino;legumes;20;rôtir;four;cuisson;2100;2100;;;
+guardian-03-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink5;Marinated peppers with pecorino;legumes;20;reposer;;attente;1200;1200;;;environ
+guardian-03-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink5;Marinated peppers with pecorino;legumes;20;mariner;;attente;3600;3600;;;au moins
+guardian-03-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink5;Marinated peppers with pecorino;legumes;20;mariner;;attente;28800;43200;;;une nuit
+guardian-03-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/irish-porridge-banana-mango;Irish oat porridge with banana, mango and coconut milk;feculents;12;cuire;casserole;cuisson;1500;1800;;;
+guardian-03-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/irish-porridge-banana-mango;Irish oat porridge with banana, mango and coconut milk;feculents;12;cuire;casserole;cuisson;600;900;;;si préparé la veille
+guardian-03-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/oct/23/aubergine-with-herbs-recipe-ottolenghi;Aubergine with herbs;legumes;11;rôtir;four;cuisson;1800;1800;;;environ
+guardian-03-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/oct/23/aubergine-with-herbs-recipe-ottolenghi;Aubergine with herbs;legumes;12;frire;casserole;cuisson;60;60;;;environ
+guardian-03-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jul/05/recipe.foodanddrink;Swiss chard cakes with sorrel yogurt sauce;legumes;20;cuire;casserole;cuisson;240;240;;;
+guardian-03-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jul/05/recipe.foodanddrink;Swiss chard cakes with sorrel yogurt sauce;legumes;20;cuire;casserole;cuisson;180;180;;;
+guardian-03-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jul/05/recipe.foodanddrink;Swiss chard cakes with sorrel yogurt sauce;legumes;21;frire;poele;cuisson;60;120;;;
+guardian-03-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jul/05/recipe.foodanddrink;Swiss chard cakes with sorrel yogurt sauce;legumes;22;frire;poele;cuisson;120;120;x2 par cote;;
+guardian-03-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/14/crespeou-vegetarian-ottolenghi;Crespéou;oeufs;22;faire revenir;poele;cuisson;600;600;;;
+guardian-03-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/14/crespeou-vegetarian-ottolenghi;Crespéou;oeufs;22;cuire;poele;cuisson;300;300;;;
+guardian-03-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/14/crespeou-vegetarian-ottolenghi;Crespéou;oeufs;23;faire revenir;poele;cuisson;300;300;;;
+guardian-03-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/14/crespeou-vegetarian-ottolenghi;Crespéou;oeufs;23;cuire;poele;cuisson;600;600;;;
+guardian-03-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/14/crespeou-vegetarian-ottolenghi;Crespéou;oeufs;25;cuire;poele;sans_duree;;;;;
+guardian-03-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/14/crespeou-vegetarian-ottolenghi;Crespéou;oeufs;25;cuire;four;cuisson;720;720;;;
+guardian-03-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink6;Chargrilled peach and speck;autre;16;préchauffer;poele;cuisson;;;;;quelques minutes
+guardian-03-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink6;Chargrilled peach and speck;autre;16;griller;poele;cuisson;60;60;x2 par cote;;
+guardian-03-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/mushrooms-sourdough-croutons-recipe;Mushrooms with sourdough croutons;legumes;14;faire revenir;poele;cuisson;60;60;;;
+guardian-03-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/mushrooms-sourdough-croutons-recipe;Mushrooms with sourdough croutons;legumes;14;frire;poele;cuisson;180;240;;;
+guardian-03-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/mushrooms-sourdough-croutons-recipe;Mushrooms with sourdough croutons;legumes;15;saisir;poele;cuisson;300;300;;;environ
+guardian-03-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/mushrooms-sourdough-croutons-recipe;Mushrooms with sourdough croutons;legumes;15;cuire;poele;cuisson;180;180;;;
+guardian-03-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/mushrooms-sourdough-croutons-recipe;Mushrooms with sourdough croutons;legumes;16;cuire;poele;cuisson;;;;;quelques minutes
+guardian-03-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/nov/10/foodanddrink.recipes1;Quince and Dolcelatte salad;autre;20;cuire;four;cuisson;7200;7200;;;
+guardian-03-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/nov/10/foodanddrink.recipes1;Quince and Dolcelatte salad;autre;21;torréfier;casserole;cuisson;120;180;;;
+guardian-03-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/nov/20/halloumi-chicory-pomegranate-walnut-recipe;Warm halloumi and chicory with pomegranate and walnut;legumes;14;frire;poele;cuisson;60;60;x2 par cote;;
+guardian-03-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/nov/20/halloumi-chicory-pomegranate-walnut-recipe;Warm halloumi and chicory with pomegranate and walnut;legumes;15;cuire;poele;cuisson;60;60;;;environ
+guardian-03-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/feb/17/foodanddrink.recipes;Smoky frittata;oeufs;12;cuire;casserole;sans_duree;;;;;
+guardian-03-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/feb/17/foodanddrink.recipes;Smoky frittata;oeufs;13;frire;poele;cuisson;300;300;;;environ
+guardian-03-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/feb/17/foodanddrink.recipes;Smoky frittata;oeufs;13;cuire;poele;cuisson;300;300;;;environ
+guardian-03-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/feb/17/foodanddrink.recipes;Smoky frittata;oeufs;13;cuire;four;cuisson;600;720;;;

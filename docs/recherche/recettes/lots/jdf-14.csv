@@ -1,0 +1,54 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-14-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356758-pizza-aux-bonbons;Pizza aux bonbons;patisserie;1;cuire;four;cuisson;600;900;;;
+jdf-14-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356758-pizza-aux-bonbons;Pizza aux bonbons;patisserie;2;fondre;micro-ondes;sans_duree;;;;;
+jdf-14-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/347933-verrine-blanche-a-la-peche-speculoos;Verrine blanche à la pêche-spéculoos;dessert;;;;sans_duree;;;;;aucune duree
+jdf-14-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/337628-soupe-de-poisson-balik-corbasi;Soupe de poisson (balik çorbasi);soupe;2;cuire;poele;cuisson;600;900;;;
+jdf-14-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/337628-soupe-de-poisson-balik-corbasi;Soupe de poisson (balik çorbasi);soupe;4;faire bouillir;casserole;cuisson;120;120;;;
+jdf-14-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/337628-soupe-de-poisson-balik-corbasi;Soupe de poisson (balik çorbasi);soupe;5;réchauffer;;sans_duree;;;;;
+jdf-14-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/337628-soupe-de-poisson-balik-corbasi;Soupe de poisson (balik çorbasi);soupe;5;réchauffer;;sans_duree;;;;;
+jdf-14-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/358853-tartines-de-pain-de-seigle-chevre-miel-et-jambon;Tartines de pain de seigle, chèvre, miel et jambon;autre;4;cuire;four;cuisson;120;120;;;
+jdf-14-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/358853-tartines-de-pain-de-seigle-chevre-miel-et-jambon;Tartines de pain de seigle, chèvre, miel et jambon;autre;4;griller;gril;cuisson;300;300;;;
+jdf-14-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3134202-salade-d-asperges-ornithogales-aux-tomates-sechees;Salade d'asperges ornithogales aux tomates séchées;legumes;1;blanchir;casserole;cuisson;180;240;;;
+jdf-14-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343260-poulet-fafa;Poulet fafa;volaille;2;cuire;casserole;cuisson;600;600;;;
+jdf-14-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343260-poulet-fafa;Poulet fafa;volaille;4;dorer;cocotte;cuisson;600;600;;;
+jdf-14-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343260-poulet-fafa;Poulet fafa;volaille;5;cuire;cocotte;cuisson;600;600;;;environ
+jdf-14-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343260-poulet-fafa;Poulet fafa;volaille;6;cuire;cocotte;cuisson;300;300;;;
+jdf-14-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3222488-cheesecake-fondant;Cheesecake fondant;patisserie;1;cuire;four;cuisson;600;600;;;
+jdf-14-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3222488-cheesecake-fondant;Cheesecake fondant;patisserie;3;cuire;four;cuisson;3000;3600;;;environ
+jdf-14-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3222488-cheesecake-fondant;Cheesecake fondant;patisserie;3;refroidir;four;attente;3600;3600;;;environ
+jdf-14-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3222488-cheesecake-fondant;Cheesecake fondant;patisserie;4;réfrigérer;refrigerateur;attente;14400;14400;;;au moins
+jdf-14-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3222488-cheesecake-fondant;Cheesecake fondant;patisserie;4;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit
+jdf-14-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/348681-omelette-aux-legumes-facon-gratin;Omelette aux légumes façon gratin;oeufs;1;cuire;four;cuisson;1200;1200;;;
+jdf-14-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343575-croquettes-d-igname;Croquettes d'igname;feculents;1;faire bouillir;casserole;cuisson;300;600;;;
+jdf-14-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343575-croquettes-d-igname;Croquettes d'igname;feculents;2;cuire;vapeur;cuisson;;;;;quelques minutes
+jdf-14-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343575-croquettes-d-igname;Croquettes d'igname;feculents;3;cuire;poele;cuisson;120;180;x2 par cote;;
+jdf-14-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3112865-salade-tiede-de-chicons-laitue-et-figues-sauce-au-cambozola;Salade tiède de chicons, laitue et figues, sauce au cambozola;legumes;2;fondre;poele;cuisson;300;300;;;
+jdf-14-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3112865-salade-tiede-de-chicons-laitue-et-figues-sauce-au-cambozola;Salade tiède de chicons, laitue et figues, sauce au cambozola;legumes;2;cuire;poele;cuisson;300;300;;;
+jdf-14-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3112865-salade-tiede-de-chicons-laitue-et-figues-sauce-au-cambozola;Salade tiède de chicons, laitue et figues, sauce au cambozola;legumes;3;cuire;poele;cuisson;120;180;;;
+jdf-14-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3112865-salade-tiede-de-chicons-laitue-et-figues-sauce-au-cambozola;Salade tiède de chicons, laitue et figues, sauce au cambozola;legumes;4;fondre;poele;sans_duree;;;;;
+jdf-14-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/324134-cake-aux-courgettes-et-lardons;Cake aux courgettes et lardons;autre;1;revenir;poele;cuisson;300;300;;;
+jdf-14-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/324134-cake-aux-courgettes-et-lardons;Cake aux courgettes et lardons;autre;1;cuire;poele;cuisson;600;600;;;
+jdf-14-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/324134-cake-aux-courgettes-et-lardons;Cake aux courgettes et lardons;autre;3;cuire;four;cuisson;2400;2400;;;environ
+jdf-14-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/331558-saumon-a-la-sauce-tomate;Saumon à la sauce tomate;poisson;3;cuire;poele;sans_duree;;;;;
+jdf-14-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/331558-saumon-a-la-sauce-tomate;Saumon à la sauce tomate;poisson;4;réduire;poele;sans_duree;;;;;
+jdf-14-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3104469-curd-d-oranges-sanguines-bio-sans-gluten-sans-oeufs-et-sans-lait;Curd d'oranges sanguines;dessert;1;chauffer;casserole;sans_duree;;;;;
+jdf-14-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3104469-curd-d-oranges-sanguines-bio-sans-gluten-sans-oeufs-et-sans-lait;Curd d'oranges sanguines;dessert;2;cuire;casserole;cuisson;120;120;;;environ
+jdf-14-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3126442-concombre-farci-facon-cannelloni-et-tomates-fraiches;Concombre farci façon cannelloni et tomates fraîches;autre;;;;sans_duree;;;;;aucune duree
+jdf-14-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/319966-tournedos-et-artichauts-poeles-sauce-bordelaise;Tournedos et artichauts poêlés, sauce bordelaise;viande;1;mijoter;casserole;cuisson;300;300;;;
+jdf-14-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/319966-tournedos-et-artichauts-poeles-sauce-bordelaise;Tournedos et artichauts poêlés, sauce bordelaise;viande;2;dorer;poele;sans_duree;;;;;
+jdf-14-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/319966-tournedos-et-artichauts-poeles-sauce-bordelaise;Tournedos et artichauts poêlés, sauce bordelaise;viande;3;cuire;casserole;sans_duree;;;;;
+jdf-14-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/319966-tournedos-et-artichauts-poeles-sauce-bordelaise;Tournedos et artichauts poêlés, sauce bordelaise;viande;3;suer;poele;sans_duree;;;;;
+jdf-14-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/319966-tournedos-et-artichauts-poeles-sauce-bordelaise;Tournedos et artichauts poêlés, sauce bordelaise;viande;3;dorer;poele;sans_duree;;;;;
+jdf-14-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/319966-tournedos-et-artichauts-poeles-sauce-bordelaise;Tournedos et artichauts poêlés, sauce bordelaise;viande;4;cuire;poele;sans_duree;;;;;
+jdf-14-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/350079-delice-de-poires-creme-d-amande-et-chocolat;Délice de poires, crème d'amande et chocolat;dessert;2;fondre;casserole;sans_duree;;;;;
+jdf-14-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/311040-agneau-au-cumin-et-oignons-confits;Agneau au cumin et oignons confits;viande;2;dorer;poele;cuisson;600;600;;;
+jdf-14-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/311040-agneau-au-cumin-et-oignons-confits;Agneau au cumin et oignons confits;viande;2;cuire;poele;cuisson;600;600;;;au besoin
+jdf-14-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/311040-agneau-au-cumin-et-oignons-confits;Agneau au cumin et oignons confits;viande;3;mijoter;poele;cuisson;5400;5400;;;environ
+jdf-14-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/311040-agneau-au-cumin-et-oignons-confits;Agneau au cumin et oignons confits;viande;4;cuire;poele;sans_duree;;;;;
+jdf-14-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/324849-galettes-de-pommes-de-terre-alsacienne;Galettes de pommes de terre alsacienne;feculents;3;griller;poele;sans_duree;;;;;
+jdf-14-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3126764-tartiflette-au-morbier-ou-morbiflette;Tartiflette au Morbier ou Morbiflette;feculents;1;cuire;casserole;sans_duree;;;;;
+jdf-14-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3126764-tartiflette-au-morbier-ou-morbiflette;Tartiflette au Morbier ou Morbiflette;feculents;3;revenir;poele;sans_duree;;;;;
+jdf-14-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3126764-tartiflette-au-morbier-ou-morbiflette;Tartiflette au Morbier ou Morbiflette;feculents;3;dorer;poele;sans_duree;;;;;
+jdf-14-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3126764-tartiflette-au-morbier-ou-morbiflette;Tartiflette au Morbier ou Morbiflette;feculents;4;mijoter;poele;cuisson;1200;1200;;;environ
+jdf-14-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3126764-tartiflette-au-morbier-ou-morbiflette;Tartiflette au Morbier ou Morbiflette;feculents;5;gratiner;four;cuisson;900;1200;;;
+jdf-14-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/335265-soupe-au-lait;Soupe au lait;soupe;1;cuire;casserole;cuisson;300;300;;;environ

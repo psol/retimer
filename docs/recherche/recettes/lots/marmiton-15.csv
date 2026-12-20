@@ -1,0 +1,44 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-15-01;marmiton;fr;https://www.marmiton.org/recettes/recette_saucisses-knacki-crispy_536769.aspx;Saucisses Knacki Crispy;viande;4;cuire;four;cuisson;600;600;;;
+marmiton-15-02;marmiton;fr;https://www.marmiton.org/recettes/recette_choux-farcis-comme-ici-en-limousin_534726.aspx;Choux farcis comme au Limousin;viande;1;blanchir;casserole;cuisson;240;300;;;
+marmiton-15-02;marmiton;fr;https://www.marmiton.org/recettes/recette_choux-farcis-comme-ici-en-limousin_534726.aspx;Choux farcis comme au Limousin;viande;3;faire suer;cocotte;sans_duree;;;;;
+marmiton-15-02;marmiton;fr;https://www.marmiton.org/recettes/recette_choux-farcis-comme-ici-en-limousin_534726.aspx;Choux farcis comme au Limousin;viande;3;cuire;cocotte;cuisson;120;120;;;
+marmiton-15-02;marmiton;fr;https://www.marmiton.org/recettes/recette_choux-farcis-comme-ici-en-limousin_534726.aspx;Choux farcis comme au Limousin;viande;8;cuire;four;cuisson;1800;1800;;;
+marmiton-15-02;marmiton;fr;https://www.marmiton.org/recettes/recette_choux-farcis-comme-ici-en-limousin_534726.aspx;Choux farcis comme au Limousin;viande;8;cuire;four;cuisson;4200;4200;;;
+marmiton-15-03;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-bourguignon-simple_13320.aspx;Boeuf bourguignon simple;viande;2;rissoler;;sans_duree;;;;;
+marmiton-15-03;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-bourguignon-simple_13320.aspx;Boeuf bourguignon simple;viande;3;cuire;;cuisson;10800;10800;;;
+marmiton-15-04;marmiton;fr;https://www.marmiton.org/recettes/recette_gnocchis-verts-au-brocoli_529897.aspx;Gnocchis verts au brocoli;feculents;1;cuire;vapeur;cuisson;600;600;;;
+marmiton-15-04;marmiton;fr;https://www.marmiton.org/recettes/recette_gnocchis-verts-au-brocoli_529897.aspx;Gnocchis verts au brocoli;feculents;6;cuire;casserole;sans_duree;;;;;
+marmiton-15-04;marmiton;fr;https://www.marmiton.org/recettes/recette_gnocchis-verts-au-brocoli_529897.aspx;Gnocchis verts au brocoli;feculents;7;griller;poele;sans_duree;;;;;
+marmiton-15-05;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-aux-poireaux-tomates-et-bacon_52047.aspx;Tarte aux poireaux, tomates et bacon;patisserie;3;faire revenir;poele;cuisson;1200;1200;;;
+marmiton-15-05;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-aux-poireaux-tomates-et-bacon_52047.aspx;Tarte aux poireaux, tomates et bacon;patisserie;4;mijoter;poele;cuisson;300;300;;;environ
+marmiton-15-05;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-aux-poireaux-tomates-et-bacon_52047.aspx;Tarte aux poireaux, tomates et bacon;patisserie;6;cuire;four;cuisson;1500;1500;;;environ
+marmiton-15-06;marmiton;fr;https://www.marmiton.org/recettes/recette_oeufs-chocolat-croustillants_535397.aspx;Oeufs chocolat croustillants;dessert;4;congeler;congelateur;attente;10800;10800;;;au moins
+marmiton-15-07;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-raisins_41309.aspx;Gratin de raisins;dessert;3;fouetter;casserole;preparation;600;600;;;environ
+marmiton-15-07;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-raisins_41309.aspx;Gratin de raisins;dessert;4;dorer;four;cuisson;;;;;quelques minutes
+marmiton-15-08;marmiton;fr;https://www.marmiton.org/recettes/recette_fondue-au-bouillon_42275.aspx;Fondue au bouillon;viande;2;faire frémir;casserole;sans_duree;;;;;
+marmiton-15-09;marmiton;fr;https://www.marmiton.org/recettes/recette_sandwich-naan-au-poulet-sauce-tikka-masala-patak-s_528700.aspx;Sandwich naan au poulet sauce Tikka Masala;volaille;1;saisir;casserole;cuisson;;;;;quelques minutes
+marmiton-15-09;marmiton;fr;https://www.marmiton.org/recettes/recette_sandwich-naan-au-poulet-sauce-tikka-masala-patak-s_528700.aspx;Sandwich naan au poulet sauce Tikka Masala;volaille;3;faire chauffer;casserole;cuisson;;;;;quelques instants
+marmiton-15-09;marmiton;fr;https://www.marmiton.org/recettes/recette_sandwich-naan-au-poulet-sauce-tikka-masala-patak-s_528700.aspx;Sandwich naan au poulet sauce Tikka Masala;volaille;8;chauffer;four;sans_duree;;;;;
+marmiton-15-10;marmiton;fr;https://www.marmiton.org/recettes/recette_epluchage-facile-des-courges-et-potirons_32983.aspx;Épluchage facile des courges et potirons;legumes;1;cuire;autre;cuisson;900;900;;;
+marmiton-15-11;marmiton;fr;https://www.marmiton.org/recettes/recette_brochettes-de-champignons_61773.aspx;Brochettes de champignons;legumes;3;mariner;;attente;900;900;;;
+marmiton-15-11;marmiton;fr;https://www.marmiton.org/recettes/recette_brochettes-de-champignons_61773.aspx;Brochettes de champignons;legumes;5;cuire;barbecue;cuisson;600;900;;;
+marmiton-15-12;marmiton;fr;https://www.marmiton.org/recettes/recette_barquettes-au-chocolat_537291.aspx;Barquettes au chocolat;patisserie;4;cuire;four;cuisson;600;600;;;
+marmiton-15-13;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-marengo_37135.aspx;Boeuf marengo;viande;1;faire revenir;cocotte;sans_duree;;;;;
+marmiton-15-13;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-marengo_37135.aspx;Boeuf marengo;viande;2;faire revenir;cocotte;cuisson;300;300;;;
+marmiton-15-13;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-marengo_37135.aspx;Boeuf marengo;viande;4;mijoter;cocotte;cuisson;7200;7200;;;
+marmiton-15-14;marmiton;fr;https://www.marmiton.org/recettes/recette_palourdes-farcies-au-beurre-persille-et-aux-noisettes_540415.aspx;Palourdes farcies au beurre persillé et aux noisettes;poisson;1;dégorger;;attente;3600;7200;;;
+marmiton-15-14;marmiton;fr;https://www.marmiton.org/recettes/recette_palourdes-farcies-au-beurre-persille-et-aux-noisettes_540415.aspx;Palourdes farcies au beurre persillé et aux noisettes;poisson;6;cuire;cocotte;cuisson;240;300;;;
+marmiton-15-14;marmiton;fr;https://www.marmiton.org/recettes/recette_palourdes-farcies-au-beurre-persille-et-aux-noisettes_540415.aspx;Palourdes farcies au beurre persillé et aux noisettes;poisson;7;tiédir;;attente;;;;;quelques instants
+marmiton-15-14;marmiton;fr;https://www.marmiton.org/recettes/recette_palourdes-farcies-au-beurre-persille-et-aux-noisettes_540415.aspx;Palourdes farcies au beurre persillé et aux noisettes;poisson;11;cuire;four;cuisson;300;420;;;
+marmiton-15-15;marmiton;fr;https://www.marmiton.org/recettes/recette_jus-de-carottes-au-yaourt_53706.aspx;Jus de carottes au yaourt;boisson;1;bouillir;;sans_duree;;;;;
+marmiton-15-16;marmiton;fr;https://www.marmiton.org/recettes/recette_creme-de-nougat_537121.aspx;Crème de nougat;dessert;1;fondre;casserole;sans_duree;;;;;
+marmiton-15-16;marmiton;fr;https://www.marmiton.org/recettes/recette_creme-de-nougat_537121.aspx;Crème de nougat;dessert;3;cuire;casserole;cuisson;600;600;;;environ
+marmiton-15-16;marmiton;fr;https://www.marmiton.org/recettes/recette_creme-de-nougat_537121.aspx;Crème de nougat;dessert;4;reposer;refrigerateur;attente;7200;7200;;;au moins
+marmiton-15-17;marmiton;fr;https://www.marmiton.org/recettes/recette_oeufs-durs-graves_57760.aspx;Oeufs durs gravés;oeufs;4;bouillir;casserole;cuisson;720;720;;;
+marmiton-15-18;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-thon-tomates-et-mozzarella_37146.aspx;Quiche thon, tomates et mozzarella;patisserie;7;cuire;four;cuisson;2400;2400;;;environ
+marmiton-15-19;marmiton;fr;https://www.marmiton.org/recettes/recette_filets-de-rouget-spaghettis-de-courgettes-par_531359.aspx;Filets de rouget, spaghettis de courgettes;poisson;3;cuire;barbecue;cuisson;180;240;;;
+marmiton-15-20;marmiton;fr;https://www.marmiton.org/recettes/recette_caviar-d-aubergine-epice-a-la-marocaine_538348.aspx;Caviar d'aubergine épicé à la marocaine;legumes;1;cuire;casserole;cuisson;1200;1200;;;
+marmiton-15-20;marmiton;fr;https://www.marmiton.org/recettes/recette_caviar-d-aubergine-epice-a-la-marocaine_538348.aspx;Caviar d'aubergine épicé à la marocaine;legumes;2;faire suer;poele;sans_duree;;;;;
+marmiton-15-20;marmiton;fr;https://www.marmiton.org/recettes/recette_caviar-d-aubergine-epice-a-la-marocaine_538348.aspx;Caviar d'aubergine épicé à la marocaine;legumes;3;réduire;poele;sans_duree;;;;;
+marmiton-15-20;marmiton;fr;https://www.marmiton.org/recettes/recette_caviar-d-aubergine-epice-a-la-marocaine_538348.aspx;Caviar d'aubergine épicé à la marocaine;legumes;3;mijoter;poele;cuisson;900;900;;;environ

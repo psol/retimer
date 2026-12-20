@@ -1,0 +1,45 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-06-01;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-aux-courgettes-et-au-roquefort_29183.aspx;quiche courgettes roquefort;patisserie;2;précuire;;cuisson;300;300;;;environ
+marmiton-06-01;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-aux-courgettes-et-au-roquefort_29183.aspx;quiche courgettes roquefort;patisserie;3;cuire;casserole;cuisson;600;720;;;
+marmiton-06-01;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-aux-courgettes-et-au-roquefort_29183.aspx;quiche courgettes roquefort;patisserie;6;cuire;four;cuisson;1800;1800;;;environ
+marmiton-06-02;marmiton;fr;https://www.marmiton.org/recettes/recette_mousseline-de-chou-fleur-a-la-ciboulette_56647.aspx;mousseline chou-fleur ciboulette;legumes;3;cuire;vapeur;cuisson;420;480;;;
+marmiton-06-03;marmiton;fr;https://www.marmiton.org/recettes/recette_madeleines-coque-caramel_533269.aspx;madeleines coque caramel;patisserie;3;mélanger;;preparation;120;300;;;
+marmiton-06-03;marmiton;fr;https://www.marmiton.org/recettes/recette_madeleines-coque-caramel_533269.aspx;madeleines coque caramel;patisserie;5;cuire;four;cuisson;600;720;;;
+marmiton-06-04;marmiton;fr;https://www.marmiton.org/recettes/recette_batons-aux-graines-de-sesame_51820.aspx;bâtons graines de sésame;patisserie;7;cuire;four;cuisson;900;1500;;;selon le four
+marmiton-06-05;marmiton;fr;https://www.marmiton.org/recettes/recette_galette-de-courgettes-et-mozzarella_42001.aspx;galette courgettes mozzarella;legumes;2;cuire;vapeur;cuisson;900;900;;;
+marmiton-06-05;marmiton;fr;https://www.marmiton.org/recettes/recette_galette-de-courgettes-et-mozzarella_42001.aspx;galette courgettes mozzarella;legumes;7;cuire;poele;cuisson;180;300;;;
+marmiton-06-06;marmiton;fr;https://www.marmiton.org/recettes/recette_galette-des-rois-au-chocolat-sans-frangipane-simpliste_66046.aspx;galette des rois chocolat;patisserie;2;fondre;micro-ondes;sans_duree;;;;;
+marmiton-06-06;marmiton;fr;https://www.marmiton.org/recettes/recette_galette-des-rois-au-chocolat-sans-frangipane-simpliste_66046.aspx;galette des rois chocolat;patisserie;10;cuire;four;cuisson;1200;1200;;;
+marmiton-06-07;marmiton;fr;https://www.marmiton.org/recettes/recette_chips-de-riz_539903.aspx;chips de riz;feculents;1;cuire;casserole;sans_duree;;;;;
+marmiton-06-07;marmiton;fr;https://www.marmiton.org/recettes/recette_chips-de-riz_539903.aspx;chips de riz;feculents;4;cuire;four;cuisson;10800;10800;;;environ
+marmiton-06-07;marmiton;fr;https://www.marmiton.org/recettes/recette_chips-de-riz_539903.aspx;chips de riz;feculents;5;frire;friteuse;sans_duree;;;;;
+marmiton-06-08;marmiton;fr;https://www.marmiton.org/recettes/recette_lapin-aux-pruneaux_35815.aspx;lapin aux pruneaux;viande;1;faire revenir;cocotte;sans_duree;;;;;
+marmiton-06-08;marmiton;fr;https://www.marmiton.org/recettes/recette_lapin-aux-pruneaux_35815.aspx;lapin aux pruneaux;viande;2;cuire;cocotte;cuisson;180;180;;;
+marmiton-06-08;marmiton;fr;https://www.marmiton.org/recettes/recette_lapin-aux-pruneaux_35815.aspx;lapin aux pruneaux;viande;5;cuire;cocotte;cuisson;3000;3600;;;
+marmiton-06-09;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-thon-et-pousses-de-soja_59226.aspx;pâtes thon pousses de soja;feculents;1;cuire;casserole;sans_duree;;;;;
+marmiton-06-09;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-thon-et-pousses-de-soja_59226.aspx;pâtes thon pousses de soja;feculents;2;faire revenir;poele;sans_duree;;;;;
+marmiton-06-09;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-thon-et-pousses-de-soja_59226.aspx;pâtes thon pousses de soja;feculents;4;cuire;poele;cuisson;300;300;;;environ
+marmiton-06-09;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-thon-et-pousses-de-soja_59226.aspx;pâtes thon pousses de soja;feculents;4;mijoter;poele;cuisson;300;300;;;
+marmiton-06-09;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-thon-et-pousses-de-soja_59226.aspx;pâtes thon pousses de soja;feculents;5;cuire;poele;cuisson;180;240;;;environ
+marmiton-06-10;marmiton;fr;https://www.marmiton.org/recettes/recette_papillote-de-poisson-au-airfryer_537173.aspx;papillote poisson airfryer;poisson;3;cuire;friteuse;cuisson;1500;1500;;;
+marmiton-06-11;marmiton;fr;https://www.marmiton.org/recettes/recette_creme-patissiere_35195.aspx;crème pâtissière;dessert;3;chauffer;casserole;cuisson;180;240;;;
+marmiton-06-11;marmiton;fr;https://www.marmiton.org/recettes/recette_creme-patissiere_35195.aspx;crème pâtissière;dessert;4;cuire;casserole;sans_duree;;;;;
+marmiton-06-12;marmiton;fr;https://www.marmiton.org/recettes/recette_joues-de-porc-confites-au-cidre_40485.aspx;joues de porc confites cidre;viande;1;faire revenir;;cuisson;600;600;;;environ
+marmiton-06-12;marmiton;fr;https://www.marmiton.org/recettes/recette_joues-de-porc-confites-au-cidre_40485.aspx;joues de porc confites cidre;viande;4;faire revenir;;sans_duree;;;;;
+marmiton-06-12;marmiton;fr;https://www.marmiton.org/recettes/recette_joues-de-porc-confites-au-cidre_40485.aspx;joues de porc confites cidre;viande;4;faire revenir;;cuisson;600;600;;;environ
+marmiton-06-12;marmiton;fr;https://www.marmiton.org/recettes/recette_joues-de-porc-confites-au-cidre_40485.aspx;joues de porc confites cidre;viande;6;mijoter;;cuisson;5400;5400;;;
+marmiton-06-12;marmiton;fr;https://www.marmiton.org/recettes/recette_joues-de-porc-confites-au-cidre_40485.aspx;joues de porc confites cidre;viande;7;cuire;;cuisson;1800;1800;;;au moins
+marmiton-06-12;marmiton;fr;https://www.marmiton.org/recettes/recette_joues-de-porc-confites-au-cidre_40485.aspx;joues de porc confites cidre;viande;8;réduire;casserole;sans_duree;;;;;
+marmiton-06-13;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-de-legumes-au-kiri-pour-les-enfants_53872.aspx;soupe légumes kiri;soupe;3;cuire;casserole;cuisson;1200;1200;;;environ
+marmiton-06-14;marmiton;fr;https://www.marmiton.org/recettes/recette_shrubb-boisson-de-noel-aux-antilles_33221.aspx;shrubb boisson de Noël;boisson;1;macérer;;attente;432000;432000;;;
+marmiton-06-14;marmiton;fr;https://www.marmiton.org/recettes/recette_shrubb-boisson-de-noel-aux-antilles_33221.aspx;shrubb boisson de Noël;boisson;2;macérer;;attente;259200;345600;;;
+marmiton-06-15;marmiton;fr;https://www.marmiton.org/recettes/recette_cornichons-au-vinaigre_30084.aspx;cornichons au vinaigre;legumes;1;dégorger;;attente;28800;43200;;;une nuit
+marmiton-06-16;marmiton;fr;https://www.marmiton.org/recettes/recette_emince-de-poulet-croustillant-au-parmesan_540142.aspx;émincé poulet parmesan;volaille;5;cuire;;cuisson;720;900;;450;mi-cuisson
+marmiton-06-17;marmiton;fr;https://www.marmiton.org/recettes/recette_roule-au-jambon-cru-et-au-fromage_27089.aspx;roulé jambon cru fromage;patisserie;8;cuire;four;sans_duree;;;;;
+marmiton-06-18;marmiton;fr;https://www.marmiton.org/recettes/recette_pavlova-aux-fraises-framboises-et-creme-fouettee_540041.aspx;pavlova fraises framboises;dessert;;;;sans_duree;;;;;aucune duree
+marmiton-06-19;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-a-la-courgette-et-aux-legumes_61137.aspx;tarte courgette légumes;patisserie;2;faire revenir;poele;sans_duree;;;;;
+marmiton-06-19;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-a-la-courgette-et-aux-legumes_61137.aspx;tarte courgette légumes;patisserie;2;cuire;poele;cuisson;600;600;;;
+marmiton-06-19;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-a-la-courgette-et-aux-legumes_61137.aspx;tarte courgette légumes;patisserie;3;cuire;poele;cuisson;300;300;;;
+marmiton-06-19;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-a-la-courgette-et-aux-legumes_61137.aspx;tarte courgette légumes;patisserie;6;cuire;four;cuisson;1800;1800;;;
+marmiton-06-20;marmiton;fr;https://www.marmiton.org/recettes/recette_bouchees-aux-poireaux-et-parmesan_35394.aspx;bouchées poireaux parmesan;legumes;2;faire fondre;;cuisson;;;;;quelques minutes
+marmiton-06-20;marmiton;fr;https://www.marmiton.org/recettes/recette_bouchees-aux-poireaux-et-parmesan_35394.aspx;bouchées poireaux parmesan;legumes;7;cuire;four;cuisson;1200;1500;;;

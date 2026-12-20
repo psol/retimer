@@ -1,0 +1,43 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-04-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3104115-verrine-de-perles-du-japon-au-lait-de-coco-et-framboises;Verrine perles du Japon coco framboises;dessert;1;cuire;casserole;cuisson;900;900;;;
+jdf-01-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/315851-ananas-poele-caramel-au-beurre-sale;Ananas poêlé caramel beurre salé;dessert;2;caraméliser;poele;sans_duree;;;;;
+jdf-01-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/315851-ananas-poele-caramel-au-beurre-sale;Ananas poêlé caramel beurre salé;dessert;3;cuire;poele;cuisson;300;300;;;environ
+jdf-01-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/315851-ananas-poele-caramel-au-beurre-sale;Ananas poêlé caramel beurre salé;dessert;3;mijoter;poele;cuisson;300;300;;;
+ricardo-02-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10806-nouilles-froides-au-sesame-et-au-tofu-fume;Nouilles froides sésame tofu fumé;feculents;1;cuire;casserole;cuisson;300;300;;;environ
+ricardo-02-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10806-nouilles-froides-au-sesame-et-au-tofu-fume;Nouilles froides sésame tofu fumé;feculents;2;attendrir;casserole;cuisson;300;300;;;
+ricardo-01-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11205-ceviche-de-poisson-blanc-au-concombre-au-citron-a-la-pomme-verte-et-au-basilic;Ceviche poisson blanc concombre pomme basilic;poisson;2;réfrigérer;refrigerateur;attente;600;600;;;
+750g-01-07;750g;fr;https://www.750g.com/gnocchis-a-litalienne-r96482.htm;Gnocchis à l'italienne;feculents;1;revenir;poele;cuisson;;;;;quelques minutes
+750g-01-07;750g;fr;https://www.750g.com/gnocchis-a-litalienne-r96482.htm;Gnocchis à l'italienne;feculents;1;mijoter;poele;cuisson;900;900;;;
+750g-01-07;750g;fr;https://www.750g.com/gnocchis-a-litalienne-r96482.htm;Gnocchis à l'italienne;feculents;2;mijoter;poele;cuisson;180;240;;;
+ricardo-02-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11036-casserole-de-haricots-blancs-a-la-pancetta-et-aux-courgettes;Casserole haricots blancs pancetta courgettes;legumes;1;macérer;;attente;300;300;;;
+ricardo-02-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11036-casserole-de-haricots-blancs-a-la-pancetta-et-aux-courgettes;Casserole haricots blancs pancetta courgettes;legumes;2;dorer;poele;sans_duree;;;;;
+ricardo-02-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11036-casserole-de-haricots-blancs-a-la-pancetta-et-aux-courgettes;Casserole haricots blancs pancetta courgettes;legumes;3;cuire;poele;cuisson;480;480;;;
+ricardo-02-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11036-casserole-de-haricots-blancs-a-la-pancetta-et-aux-courgettes;Casserole haricots blancs pancetta courgettes;legumes;4;mijoter;poele;cuisson;120;180;;;
+ricardo-13-10;ricardo;fr;https://www.ricardocuisine.com/recettes/3800-lapin-au-septieme-ciel;Lapin au septième ciel;viande;1;dorer;cocotte;cuisson;900;900;;;environ
+ricardo-13-10;ricardo;fr;https://www.ricardocuisine.com/recettes/3800-lapin-au-septieme-ciel;Lapin au septième ciel;viande;1;revenir;cocotte;cuisson;300;300;;;environ
+ricardo-13-10;ricardo;fr;https://www.ricardocuisine.com/recettes/3800-lapin-au-septieme-ciel;Lapin au septième ciel;viande;1;mijoter;cocotte;cuisson;1500;1500;;180;environ
+jdf-05-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353033-soupe-froide-de-concombre-menthe-et-brochette-de-saint-jacques-au-sesame;Soupe froide concombre menthe brochettes saint-jacques;poisson;4;revenir;;sans_duree;;;;;
+jdf-05-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353033-soupe-froide-de-concombre-menthe-et-brochette-de-saint-jacques-au-sesame;Soupe froide concombre menthe brochettes saint-jacques;poisson;5;cuire;;cuisson;1200;1200;;;environ
+jdf-05-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353033-soupe-froide-de-concombre-menthe-et-brochette-de-saint-jacques-au-sesame;Soupe froide concombre menthe brochettes saint-jacques;poisson;5;cuire;poele;cuisson;120;120;x2 par cote;;
+750g-07-16;750g;fr;https://www.750g.com/spaghetti-au-thon-a-litalienne-r73931.htm;Spaghetti au thon à l'italienne;feculents;1;revenir;poele;sans_duree;;;;;
+750g-07-16;750g;fr;https://www.750g.com/spaghetti-au-thon-a-litalienne-r73931.htm;Spaghetti au thon à l'italienne;feculents;2;cuire;poele;cuisson;300;300;;;
+750g-07-16;750g;fr;https://www.750g.com/spaghetti-au-thon-a-litalienne-r73931.htm;Spaghetti au thon à l'italienne;feculents;3;mijoter;poele;cuisson;900;900;;;environ
+750g-07-16;750g;fr;https://www.750g.com/spaghetti-au-thon-a-litalienne-r73931.htm;Spaghetti au thon à l'italienne;feculents;4;cuire;casserole;sans_duree;;;;;temps du paquet moins 1 minute
+jdf-02-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3137536-smoothie-fraisilic-a-la-fraise-et-basilic;Smoothie fraise basilic;boisson;;;;sans_duree;;;;;aucune duree
+jdf-07-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/308543-buns-au-citron;Buns au citron;patisserie;3;cuire;four;cuisson;1200;1500;;;
+jdf-02-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/351750-croque-monsieur-et-croque-madame;Croque-madame;autre;4;cuire;poele;sans_duree;;;;;
+jdf-02-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/351750-croque-monsieur-et-croque-madame;Croque-madame;autre;5;cuire;four;cuisson;900;900;;;
+marmiton-05-05;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-dauphinois-revisite-au-airfryer_537278.aspx;Gratin dauphinois au Airfryer;legumes;6;cuire;friteuse;cuisson;1800;1800;;;
+ricardo-12-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11514-salade-de-poulet-et-de-brocoli-vinaigrette-au-bacon;Salade poulet brocoli vinaigrette bacon;volaille;1;cuire;poele;sans_duree;;;;;
+ricardo-12-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11514-salade-de-poulet-et-de-brocoli-vinaigrette-au-bacon;Salade poulet brocoli vinaigrette bacon;volaille;4;blanchir;casserole;cuisson;240;240;;;environ
+jdf-03-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3105077-cocktail-zeste-exotique;Cocktail zeste exotique;boisson;;;;sans_duree;;;;;aucune duree
+cuisineaz-04-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/pintade-a-l-ail-facile-a-faire-116827.aspx;Pintade à l'ail;volaille;3;saisir;poele;sans_duree;;;;;
+cuisineaz-04-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/pintade-a-l-ail-facile-a-faire-116827.aspx;Pintade à l'ail;volaille;4;rôtir;four;cuisson;2700;3600;;;environ
+cuisineaz-04-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/pintade-a-l-ail-facile-a-faire-116827.aspx;Pintade à l'ail;volaille;5;reposer;;attente;600;600;;;
+marmiton-05-06;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-chou-fleur-recette-italienne_32668.aspx;Pâtes au chou-fleur;feculents;1;cuire;casserole;sans_duree;;;;;
+marmiton-05-06;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-chou-fleur-recette-italienne_32668.aspx;Pâtes au chou-fleur;feculents;2;revenir;;sans_duree;;;;;
+marmiton-05-06;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-chou-fleur-recette-italienne_32668.aspx;Pâtes au chou-fleur;feculents;3;cuire;casserole;sans_duree;;;;;
+marmiton-05-06;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-chou-fleur-recette-italienne_32668.aspx;Pâtes au chou-fleur;feculents;4;revenir;;cuisson;;;;;quelques minutes
+marmiton-05-06;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-chou-fleur-recette-italienne_32668.aspx;Pâtes au chou-fleur;feculents;5;dorer;poele;sans_duree;;;;;
+marmiton-04-08;marmiton;fr;https://www.marmiton.org/recettes/recette_risotto-saumon-asperges_539943.aspx;Risotto saumon asperges;poisson;3;dorer;autre;cuisson;300;300;;;
+marmiton-04-08;marmiton;fr;https://www.marmiton.org/recettes/recette_risotto-saumon-asperges_539943.aspx;Risotto saumon asperges;poisson;4;cuire;autre;cuisson;720;720;;;

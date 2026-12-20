@@ -1,0 +1,65 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-14-01;marmiton;fr;https://www.marmiton.org/recettes/recette_magret-de-canard-sauce-aux-poivres_54654.aspx;Magret de canard sauce aux poivres;viande;2;cuire;poele;cuisson;300;360;;;
+marmiton-14-01;marmiton;fr;https://www.marmiton.org/recettes/recette_magret-de-canard-sauce-aux-poivres_54654.aspx;Magret de canard sauce aux poivres;viande;4;cuire;poele;cuisson;360;360;;;
+marmiton-14-01;marmiton;fr;https://www.marmiton.org/recettes/recette_magret-de-canard-sauce-aux-poivres_54654.aspx;Magret de canard sauce aux poivres;viande;6;épaissir;poele;sans_duree;;;;;
+marmiton-14-02;marmiton;fr;https://www.marmiton.org/recettes/recette_muffins-fromage-et-noix_28500.aspx;Muffins fromage et noix;patisserie;3;cuire;four;cuisson;600;600;;;
+marmiton-14-02;marmiton;fr;https://www.marmiton.org/recettes/recette_muffins-fromage-et-noix_28500.aspx;Muffins fromage et noix;patisserie;3;cuire;four;cuisson;600;600;;;
+marmiton-14-03;marmiton;fr;https://www.marmiton.org/recettes/recette_merlu-en-croute-d-herbes-courgette-sauce-citronnee_530184.aspx;Filet de merlu en croûte d'herbes;poisson;3;revenir;casserole;sans_duree;;;;;
+marmiton-14-03;marmiton;fr;https://www.marmiton.org/recettes/recette_merlu-en-croute-d-herbes-courgette-sauce-citronnee_530184.aspx;Filet de merlu en croûte d'herbes;poisson;3;réduire;casserole;sans_duree;;;;;
+marmiton-14-03;marmiton;fr;https://www.marmiton.org/recettes/recette_merlu-en-croute-d-herbes-courgette-sauce-citronnee_530184.aspx;Filet de merlu en croûte d'herbes;poisson;3;cuire;casserole;sans_duree;;;;;
+marmiton-14-03;marmiton;fr;https://www.marmiton.org/recettes/recette_merlu-en-croute-d-herbes-courgette-sauce-citronnee_530184.aspx;Filet de merlu en croûte d'herbes;poisson;4;cuire;casserole;cuisson;600;600;;;environ
+marmiton-14-03;marmiton;fr;https://www.marmiton.org/recettes/recette_merlu-en-croute-d-herbes-courgette-sauce-citronnee_530184.aspx;Filet de merlu en croûte d'herbes;poisson;4;réduire;casserole;sans_duree;;;;;
+marmiton-14-03;marmiton;fr;https://www.marmiton.org/recettes/recette_merlu-en-croute-d-herbes-courgette-sauce-citronnee_530184.aspx;Filet de merlu en croûte d'herbes;poisson;6;saisir;poele;sans_duree;;;;;
+marmiton-14-03;marmiton;fr;https://www.marmiton.org/recettes/recette_merlu-en-croute-d-herbes-courgette-sauce-citronnee_530184.aspx;Filet de merlu en croûte d'herbes;poisson;6;cuire;poele;cuisson;30;30;;;
+marmiton-14-04;marmiton;fr;https://www.marmiton.org/recettes/recette_omelette-espagnole-facon-jose_61051.aspx;Omelette espagnole façon Jose;oeufs;2;reposer;;attente;600;600;;;
+marmiton-14-04;marmiton;fr;https://www.marmiton.org/recettes/recette_omelette-espagnole-facon-jose_61051.aspx;Omelette espagnole façon Jose;oeufs;2;griller;four;sans_duree;;;;;
+marmiton-14-04;marmiton;fr;https://www.marmiton.org/recettes/recette_omelette-espagnole-facon-jose_61051.aspx;Omelette espagnole façon Jose;oeufs;4;sauter;poele;sans_duree;;;;;
+marmiton-14-04;marmiton;fr;https://www.marmiton.org/recettes/recette_omelette-espagnole-facon-jose_61051.aspx;Omelette espagnole façon Jose;oeufs;7;refroidir;;attente;1500;1500;;;au moins
+marmiton-14-04;marmiton;fr;https://www.marmiton.org/recettes/recette_omelette-espagnole-facon-jose_61051.aspx;Omelette espagnole façon Jose;oeufs;8;mijoter;casserole;sans_duree;;;;;
+marmiton-14-04;marmiton;fr;https://www.marmiton.org/recettes/recette_omelette-espagnole-facon-jose_61051.aspx;Omelette espagnole façon Jose;oeufs;11;cuire;poele;sans_duree;;;;;
+marmiton-14-05;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-banane-noix-de-coco_31497.aspx;Tarte banane noix de coco;dessert;1;cuire;four;cuisson;900;900;;;
+marmiton-14-05;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-banane-noix-de-coco_31497.aspx;Tarte banane noix de coco;dessert;2;épaissir;casserole;sans_duree;;;;;
+marmiton-14-05;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-banane-noix-de-coco_31497.aspx;Tarte banane noix de coco;dessert;5;cuire;four;cuisson;600;600;;;
+marmiton-14-06;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-de-lotte-a-l-imperiale_12826.aspx;Pain de lotte à l'impériale;poisson;1;réfrigérer;refrigerateur;attente;;;;;la veille
+marmiton-14-06;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-de-lotte-a-l-imperiale_12826.aspx;Pain de lotte à l'impériale;poisson;2;cuire;casserole;sans_duree;;;;;
+marmiton-14-06;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-de-lotte-a-l-imperiale_12826.aspx;Pain de lotte à l'impériale;poisson;5;cuire;four;cuisson;2400;2400;;;environ
+marmiton-14-07;marmiton;fr;https://www.marmiton.org/recettes/recette_veloute-tomates-lentilles-pois-chiches_42211.aspx;Velouté tomates lentilles pois chiches;soupe;4;revenir;cocotte;sans_duree;;;;;
+marmiton-14-07;marmiton;fr;https://www.marmiton.org/recettes/recette_veloute-tomates-lentilles-pois-chiches_42211.aspx;Velouté tomates lentilles pois chiches;soupe;5;revenir;cocotte;cuisson;;;;;quelques minutes
+marmiton-14-07;marmiton;fr;https://www.marmiton.org/recettes/recette_veloute-tomates-lentilles-pois-chiches_42211.aspx;Velouté tomates lentilles pois chiches;soupe;7;mijoter;casserole;cuisson;1200;1200;;;
+marmiton-14-07;marmiton;fr;https://www.marmiton.org/recettes/recette_veloute-tomates-lentilles-pois-chiches_42211.aspx;Velouté tomates lentilles pois chiches;soupe;9;gratiner;four;cuisson;180;180;;;
+marmiton-14-08;marmiton;fr;https://www.marmiton.org/recettes/recette_schankala-beignets-d-alsace_27605.aspx;Schankala (beignets d'Alsace);dessert;3;frire;friteuse;sans_duree;;;;;
+marmiton-14-09;marmiton;fr;https://www.marmiton.org/recettes/recette_raclette-vegetarienne_537128.aspx;Raclette végétarienne;autre;1;cuire;casserole;cuisson;1200;1200;;;
+marmiton-14-09;marmiton;fr;https://www.marmiton.org/recettes/recette_raclette-vegetarienne_537128.aspx;Raclette végétarienne;autre;4;griller;gril;cuisson;600;600;;;
+marmiton-14-09;marmiton;fr;https://www.marmiton.org/recettes/recette_raclette-vegetarienne_537128.aspx;Raclette végétarienne;autre;5;cuire;autre;cuisson;180;180;;;
+marmiton-14-10;marmiton;fr;https://www.marmiton.org/recettes/recette_filet-de-saumon-pommes-de-terre-grenailles_539092.aspx;Filet de saumon pommes de terre grenailles;poisson;3;cuire;friteuse;cuisson;1200;1200;;600;mi-cuisson
+marmiton-14-10;marmiton;fr;https://www.marmiton.org/recettes/recette_filet-de-saumon-pommes-de-terre-grenailles_539092.aspx;Filet de saumon pommes de terre grenailles;poisson;4;préchauffer;friteuse;cuisson;180;180;;;
+marmiton-14-10;marmiton;fr;https://www.marmiton.org/recettes/recette_filet-de-saumon-pommes-de-terre-grenailles_539092.aspx;Filet de saumon pommes de terre grenailles;poisson;6;cuire;friteuse;cuisson;720;720;;;
+marmiton-14-10;marmiton;fr;https://www.marmiton.org/recettes/recette_filet-de-saumon-pommes-de-terre-grenailles_539092.aspx;Filet de saumon pommes de terre grenailles;poisson;6;cuire;friteuse;cuisson;1200;1200;;600;mi-cuisson
+marmiton-14-11;marmiton;fr;https://www.marmiton.org/recettes/recette_calamars-a-la-bolognaise_41260.aspx;Calamars à la bolognaise;poisson;3;blanchir;casserole;cuisson;240;240;;;
+marmiton-14-11;marmiton;fr;https://www.marmiton.org/recettes/recette_calamars-a-la-bolognaise_41260.aspx;Calamars à la bolognaise;poisson;5;revenir;poele;sans_duree;;;;;
+marmiton-14-11;marmiton;fr;https://www.marmiton.org/recettes/recette_calamars-a-la-bolognaise_41260.aspx;Calamars à la bolognaise;poisson;7;cuire;casserole;sans_duree;;;;;
+marmiton-14-11;marmiton;fr;https://www.marmiton.org/recettes/recette_calamars-a-la-bolognaise_41260.aspx;Calamars à la bolognaise;poisson;8;mijoter;casserole;cuisson;3600;3600;;;
+marmiton-14-12;marmiton;fr;https://www.marmiton.org/recettes/recette_salade-d-artichauts-et-champignons_13557.aspx;Salade d'artichauts et champignons;legumes;;;;sans_duree;;;;;aucune duree
+marmiton-14-13;marmiton;fr;https://www.marmiton.org/recettes/recette_roule-de-crepes-choco-noisette_535020.aspx;Roulé de crêpes au chocolat et aux noisettes;dessert;1;cuire;poele;sans_duree;;;;;
+marmiton-14-13;marmiton;fr;https://www.marmiton.org/recettes/recette_roule-de-crepes-choco-noisette_535020.aspx;Roulé de crêpes au chocolat et aux noisettes;dessert;2;fondre;micro-ondes;cuisson;20;30;;;environ
+marmiton-14-13;marmiton;fr;https://www.marmiton.org/recettes/recette_roule-de-crepes-choco-noisette_535020.aspx;Roulé de crêpes au chocolat et aux noisettes;dessert;2;chauffer;casserole;sans_duree;;;;;
+marmiton-14-13;marmiton;fr;https://www.marmiton.org/recettes/recette_roule-de-crepes-choco-noisette_535020.aspx;Roulé de crêpes au chocolat et aux noisettes;dessert;5;sortir;;attente;1800;1800;;;au moins
+marmiton-14-13;marmiton;fr;https://www.marmiton.org/recettes/recette_roule-de-crepes-choco-noisette_535020.aspx;Roulé de crêpes au chocolat et aux noisettes;dessert;6;réchauffer;micro-ondes;cuisson;;;;;quelques secondes
+marmiton-14-14;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-croustillant-courgettes-chevre_52212.aspx;Gratin croustillant courgettes chèvre;legumes;4;griller;poele;sans_duree;;;;;
+marmiton-14-14;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-croustillant-courgettes-chevre_52212.aspx;Gratin croustillant courgettes chèvre;legumes;6;cuire;four;cuisson;1800;1800;;;environ
+marmiton-14-15;marmiton;fr;https://www.marmiton.org/recettes/recette_salade-tiede-de-quinoa-aux-legumes-vapeur-livoo_536417.aspx;Salade tiède de quinoa aux légumes vapeur;feculents;2;cuire;vapeur;sans_duree;;;;;
+marmiton-14-15;marmiton;fr;https://www.marmiton.org/recettes/recette_salade-tiede-de-quinoa-aux-legumes-vapeur-livoo_536417.aspx;Salade tiède de quinoa aux légumes vapeur;feculents;3;cuire;vapeur;cuisson;600;600;;;environ
+marmiton-14-16;marmiton;fr;https://www.marmiton.org/recettes/recette_oeufs-brouilles-au-surimi_58293.aspx;Oeufs brouillés au surimi;oeufs;2;fondre;poele;sans_duree;;;;;
+marmiton-14-16;marmiton;fr;https://www.marmiton.org/recettes/recette_oeufs-brouilles-au-surimi_58293.aspx;Oeufs brouillés au surimi;oeufs;7;cuire;poele;sans_duree;;;;;
+marmiton-14-17;marmiton;fr;https://www.marmiton.org/recettes/recette_chipolatas-au-riz_61817.aspx;Chipolatas au riz;viande;1;cuire;casserole;sans_duree;;;;;
+marmiton-14-17;marmiton;fr;https://www.marmiton.org/recettes/recette_chipolatas-au-riz_61817.aspx;Chipolatas au riz;viande;2;cuire;poele;cuisson;600;600;;;environ
+marmiton-14-17;marmiton;fr;https://www.marmiton.org/recettes/recette_chipolatas-au-riz_61817.aspx;Chipolatas au riz;viande;5;gratiner;gril;sans_duree;;;;;
+marmiton-14-18;marmiton;fr;https://www.marmiton.org/recettes/recette_creme-patissiere-au-micro-ondes_30764.aspx;Crème pâtissière au micro-ondes;patisserie;2;cuire;micro-ondes;cuisson;150;150;;;
+marmiton-14-18;marmiton;fr;https://www.marmiton.org/recettes/recette_creme-patissiere-au-micro-ondes_30764.aspx;Crème pâtissière au micro-ondes;patisserie;3;cuire;micro-ondes;cuisson;150;150;;;
+marmiton-14-18;marmiton;fr;https://www.marmiton.org/recettes/recette_creme-patissiere-au-micro-ondes_30764.aspx;Crème pâtissière au micro-ondes;patisserie;4;reposer;;attente;300;300;;;
+marmiton-14-19;marmiton;fr;https://www.marmiton.org/recettes/recette_filet-mignon-de-porc-au-lait_63982.aspx;Filet mignon de porc au lait;viande;1;revenir;casserole;sans_duree;;;;;
+marmiton-14-19;marmiton;fr;https://www.marmiton.org/recettes/recette_filet-mignon-de-porc-au-lait_63982.aspx;Filet mignon de porc au lait;viande;2;revenir;casserole;sans_duree;;;;;
+marmiton-14-19;marmiton;fr;https://www.marmiton.org/recettes/recette_filet-mignon-de-porc-au-lait_63982.aspx;Filet mignon de porc au lait;viande;5;mijoter;casserole;cuisson;1800;1800;;;
+marmiton-14-19;marmiton;fr;https://www.marmiton.org/recettes/recette_filet-mignon-de-porc-au-lait_63982.aspx;Filet mignon de porc au lait;viande;5;mijoter;casserole;cuisson;1800;2400;;;environ
+marmiton-14-20;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-tomates-sechees-et-a-la-mozzarella_36449.aspx;Pâtes aux tomates séchées et mozzarella;feculents;1;cuire;casserole;sans_duree;;;;;
+marmiton-14-20;marmiton;fr;https://www.marmiton.org/recettes/recette_pates-au-tomates-sechees-et-a-la-mozzarella_36449.aspx;Pâtes aux tomates séchées et mozzarella;feculents;3;réchauffer;casserole;cuisson;60;120;;;

@@ -1,0 +1,71 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+750g-09-01;750g;fr;https://www.750g.com/comment-faire-un-tian-de-legumes-qui-ne-soit-pas-sec-r200204.htm;Tian de légumes;legumes;4;faire revenir;poele;cuisson;180;180;;;
+750g-09-01;750g;fr;https://www.750g.com/comment-faire-un-tian-de-legumes-qui-ne-soit-pas-sec-r200204.htm;Tian de légumes;legumes;14;cuire;four;cuisson;1800;1800;;;environ
+750g-09-02;750g;fr;https://www.750g.com/carbonara-vegetarienne-r202631.htm;Carbonara végétarienne;feculents;4;faire revenir;poele;cuisson;300;300;;;
+750g-09-02;750g;fr;https://www.750g.com/carbonara-vegetarienne-r202631.htm;Carbonara végétarienne;feculents;4;rissoler;poele;cuisson;300;300;;;
+750g-09-02;750g;fr;https://www.750g.com/carbonara-vegetarienne-r202631.htm;Carbonara végétarienne;feculents;7;cuire;casserole;sans_duree;;;;;
+750g-09-03;750g;fr;https://www.750g.com/shortbread-millionnaire-r45089.htm;Shortbread Millionnaire;patisserie;1;cuire;four;cuisson;1500;1800;;;
+750g-09-03;750g;fr;https://www.750g.com/shortbread-millionnaire-r45089.htm;Shortbread Millionnaire;patisserie;2;cuire;casserole;sans_duree;;;;;
+750g-09-03;750g;fr;https://www.750g.com/shortbread-millionnaire-r45089.htm;Shortbread Millionnaire;patisserie;2;reposer;;attente;7200;7200;;;au moins
+750g-09-03;750g;fr;https://www.750g.com/shortbread-millionnaire-r45089.htm;Shortbread Millionnaire;patisserie;3;réfrigérer;refrigerateur;attente;;;;;plusieurs heures
+750g-09-04;750g;fr;https://www.750g.com/puree-de-pommes-de-terre-au-monsieur-cuisine-r208841.htm;Purée Monsieur Cuisine;feculents;3;cuire;vapeur;cuisson;900;900;;;
+750g-09-04;750g;fr;https://www.750g.com/puree-de-pommes-de-terre-au-monsieur-cuisine-r208841.htm;Purée Monsieur Cuisine;feculents;5;hacher;autre;preparation;6;6;;;
+750g-09-04;750g;fr;https://www.750g.com/puree-de-pommes-de-terre-au-monsieur-cuisine-r208841.htm;Purée Monsieur Cuisine;feculents;7;mélanger;autre;preparation;10;10;;;
+750g-09-04;750g;fr;https://www.750g.com/puree-de-pommes-de-terre-au-monsieur-cuisine-r208841.htm;Purée Monsieur Cuisine;feculents;8;cuire;autre;cuisson;1620;1620;;;
+750g-09-04;750g;fr;https://www.750g.com/puree-de-pommes-de-terre-au-monsieur-cuisine-r208841.htm;Purée Monsieur Cuisine;feculents;9;mixer;autre;preparation;40;40;;;
+750g-09-05;750g;fr;https://www.750g.com/pates-maison-a-la-semoule-r100096.htm;Pâtes maison à la semoule;feculents;2;pétrir;autre;preparation;180;240;;;
+750g-09-05;750g;fr;https://www.750g.com/pates-maison-a-la-semoule-r100096.htm;Pâtes maison à la semoule;feculents;3;reposer;;attente;7200;7200;;;
+750g-09-06;750g;fr;https://www.750g.com/tarte-a-la-banane-r2227.htm;Tarte à la banane;patisserie;6;cuire;four;cuisson;1800;1800;;;environ
+750g-09-07;750g;fr;https://www.750g.com/tagliatelles-aux-crevettes-et-au-parmesan-r83502.htm;Tagliatelles crevettes;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-09-07;750g;fr;https://www.750g.com/tagliatelles-aux-crevettes-et-au-parmesan-r83502.htm;Tagliatelles crevettes;feculents;1;faire revenir;poele;cuisson;180;240;;;
+750g-09-07;750g;fr;https://www.750g.com/tagliatelles-aux-crevettes-et-au-parmesan-r83502.htm;Tagliatelles crevettes;feculents;2;cuire;;sans_duree;;;;;
+750g-09-08;750g;fr;https://www.750g.com/pates-a-la-sauce-rose-bien-cremeuse-r208558.htm;Pâtes sauce rose;feculents;1;rissoler;poele;sans_duree;;;;;
+750g-09-08;750g;fr;https://www.750g.com/pates-a-la-sauce-rose-bien-cremeuse-r208558.htm;Pâtes sauce rose;feculents;1;cuire;poele;cuisson;600;600;;;environ
+750g-09-08;750g;fr;https://www.750g.com/pates-a-la-sauce-rose-bien-cremeuse-r208558.htm;Pâtes sauce rose;feculents;1;cuire;poele;cuisson;;;;;quelques minutes
+750g-09-08;750g;fr;https://www.750g.com/pates-a-la-sauce-rose-bien-cremeuse-r208558.htm;Pâtes sauce rose;feculents;2;cuire;casserole;cuisson;600;600;;;généralement
+750g-09-09;750g;fr;https://www.750g.com/paella-a-ma-facon-r51702.htm;Paëlla;feculents;2;cuire;poele;cuisson;600;900;;;
+750g-09-09;750g;fr;https://www.750g.com/paella-a-ma-facon-r51702.htm;Paëlla;feculents;3;cuire;poele;cuisson;180;180;;;
+750g-09-09;750g;fr;https://www.750g.com/paella-a-ma-facon-r51702.htm;Paëlla;feculents;4;cuire;poele;cuisson;180;180;;;3 mm lu comme 3 min
+750g-09-09;750g;fr;https://www.750g.com/paella-a-ma-facon-r51702.htm;Paëlla;feculents;5;cuire;poele;cuisson;900;900;;;environ
+750g-09-09;750g;fr;https://www.750g.com/paella-a-ma-facon-r51702.htm;Paëlla;feculents;6;porter à ébullition;poele;cuisson;600;600;;;10 mm lu comme 10 min
+750g-09-09;750g;fr;https://www.750g.com/paella-a-ma-facon-r51702.htm;Paëlla;feculents;7;mijoter;poele;cuisson;600;600;;;
+750g-09-09;750g;fr;https://www.750g.com/paella-a-ma-facon-r51702.htm;Paëlla;feculents;8;cuire;poele;sans_duree;;;;;
+750g-09-09;750g;fr;https://www.750g.com/paella-a-ma-facon-r51702.htm;Paëlla;feculents;9;reposer;;attente;600;600;;;
+750g-09-10;750g;fr;https://www.750g.com/roti-de-rosbeef-charolais-a-la-sauce-au-roquefort-r81286.htm;Rôti de rosbeef;viande;1;tempérer;;attente;3600;3600;;;
+750g-09-10;750g;fr;https://www.750g.com/roti-de-rosbeef-charolais-a-la-sauce-au-roquefort-r81286.htm;Rôti de rosbeef;viande;1;dorer;casserole;sans_duree;;;;;
+750g-09-10;750g;fr;https://www.750g.com/roti-de-rosbeef-charolais-a-la-sauce-au-roquefort-r81286.htm;Rôti de rosbeef;viande;2;cuire;four;cuisson;1200;1200;;;
+750g-09-10;750g;fr;https://www.750g.com/roti-de-rosbeef-charolais-a-la-sauce-au-roquefort-r81286.htm;Rôti de rosbeef;viande;2;cuire;four;cuisson;600;600;;;
+750g-09-11;750g;fr;https://www.750g.com/pates-fraiches-aux-epinards-petoncles-et-tomates-confites-r205827.htm;Pâtes fraîches épinards pétoncles;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-09-11;750g;fr;https://www.750g.com/pates-fraiches-aux-epinards-petoncles-et-tomates-confites-r205827.htm;Pâtes fraîches épinards pétoncles;feculents;1;cuire;poele;cuisson;;;;;quelques minutes
+750g-09-11;750g;fr;https://www.750g.com/pates-fraiches-aux-epinards-petoncles-et-tomates-confites-r205827.htm;Pâtes fraîches épinards pétoncles;feculents;2;saisir;poele;sans_duree;;;;;
+750g-09-11;750g;fr;https://www.750g.com/pates-fraiches-aux-epinards-petoncles-et-tomates-confites-r205827.htm;Pâtes fraîches épinards pétoncles;feculents;2;cuire;poele;cuisson;;;;;quelques minutes
+750g-09-12;750g;fr;https://www.750g.com/pommes-de-terre-au-four-facon-raclette-vege-r209858.htm;Pommes de terre façon raclette;feculents;1;cuire;casserole;cuisson;1200;1200;;;environ
+750g-09-12;750g;fr;https://www.750g.com/pommes-de-terre-au-four-facon-raclette-vege-r209858.htm;Pommes de terre façon raclette;feculents;4;cuire;four;cuisson;600;600;;;
+750g-09-12;750g;fr;https://www.750g.com/pommes-de-terre-au-four-facon-raclette-vege-r209858.htm;Pommes de terre façon raclette;feculents;6;cuire;four;cuisson;600;600;;;
+750g-09-13;750g;fr;https://www.750g.com/filet-mignon-champignons-moutarde-r68004.htm;Filet mignon champignons;viande;2;colorer;poele;cuisson;;;;;quelques minutes
+750g-09-13;750g;fr;https://www.750g.com/filet-mignon-champignons-moutarde-r68004.htm;Filet mignon champignons;viande;3;mijoter;poele;cuisson;1800;1800;;;environ
+750g-09-13;750g;fr;https://www.750g.com/filet-mignon-champignons-moutarde-r68004.htm;Filet mignon champignons;viande;4;cuire;poele;cuisson;;;;;quelques instants
+750g-09-14;750g;fr;https://www.750g.com/tarte-aux-pommes-r78625.htm;Tarte sablée aux pommes;patisserie;4;reposer;refrigerateur;attente;1800;1800;;;au moins
+750g-09-14;750g;fr;https://www.750g.com/tarte-aux-pommes-r78625.htm;Tarte sablée aux pommes;patisserie;6;faire bouillir;casserole;sans_duree;;;;;
+750g-09-14;750g;fr;https://www.750g.com/tarte-aux-pommes-r78625.htm;Tarte sablée aux pommes;patisserie;9;cuire;casserole;cuisson;300;300;;;au maximum
+750g-09-14;750g;fr;https://www.750g.com/tarte-aux-pommes-r78625.htm;Tarte sablée aux pommes;patisserie;13;cuire;four;cuisson;1200;1200;;;
+750g-09-14;750g;fr;https://www.750g.com/tarte-aux-pommes-r78625.htm;Tarte sablée aux pommes;patisserie;14;chauffer;casserole;sans_duree;;;;;
+750g-09-15;750g;fr;https://www.750g.com/roti-de-veau-r84654.htm;Rôti de veau;viande;5;cuire;four;cuisson;900;900;;;
+750g-09-16;750g;fr;https://www.750g.com/risotto-a-la-milanaise-r9379.htm;Risotto à la milanaise;feculents;1;suer;casserole;sans_duree;;;;;
+750g-09-16;750g;fr;https://www.750g.com/risotto-a-la-milanaise-r9379.htm;Risotto à la milanaise;feculents;1;suer;casserole;cuisson;120;120;;;
+750g-09-16;750g;fr;https://www.750g.com/risotto-a-la-milanaise-r9379.htm;Risotto à la milanaise;feculents;1;réduire;casserole;sans_duree;;;;;
+750g-09-16;750g;fr;https://www.750g.com/risotto-a-la-milanaise-r9379.htm;Risotto à la milanaise;feculents;2;cuire;casserole;cuisson;1080;1080;;;
+750g-09-16;750g;fr;https://www.750g.com/risotto-a-la-milanaise-r9379.htm;Risotto à la milanaise;feculents;2;infuser;;attente;120;120;;;dans les 18 min
+750g-09-17;750g;fr;https://www.750g.com/filet-mignon-sauce-miel-moutarde-r82792.htm;Filet mignon miel-moutarde;viande;1;faire revenir;poele;sans_duree;;;;;
+750g-09-17;750g;fr;https://www.750g.com/filet-mignon-sauce-miel-moutarde-r82792.htm;Filet mignon miel-moutarde;viande;2;faire revenir;poele;sans_duree;;;;;
+750g-09-17;750g;fr;https://www.750g.com/filet-mignon-sauce-miel-moutarde-r82792.htm;Filet mignon miel-moutarde;viande;4;mijoter;poele;cuisson;2100;2100;;;selon la taille du filet
+750g-09-17;750g;fr;https://www.750g.com/filet-mignon-sauce-miel-moutarde-r82792.htm;Filet mignon miel-moutarde;viande;5;reposer;;attente;600;600;;;
+750g-09-18;750g;fr;https://www.750g.com/cannelloni-facile-et-rapide-r62187.htm;Cannelloni;feculents;1;faire revenir;poele;sans_duree;;;;;
+750g-09-18;750g;fr;https://www.750g.com/cannelloni-facile-et-rapide-r62187.htm;Cannelloni;feculents;1;faire revenir;casserole;sans_duree;;;;;
+750g-09-18;750g;fr;https://www.750g.com/cannelloni-facile-et-rapide-r62187.htm;Cannelloni;feculents;1;mijoter;casserole;cuisson;600;600;;;
+750g-09-18;750g;fr;https://www.750g.com/cannelloni-facile-et-rapide-r62187.htm;Cannelloni;feculents;1;cuire;casserole;cuisson;300;300;;;
+750g-09-18;750g;fr;https://www.750g.com/cannelloni-facile-et-rapide-r62187.htm;Cannelloni;feculents;3;cuire;four;cuisson;600;600;;;
+750g-09-18;750g;fr;https://www.750g.com/cannelloni-facile-et-rapide-r62187.htm;Cannelloni;feculents;3;cuire;four;cuisson;1200;1200;;;
+750g-09-19;750g;fr;https://www.750g.com/gateau-aux-noix-r1532.htm;Gâteau aux noix;patisserie;5;cuire;four;cuisson;2700;2700;;;
+750g-09-20;750g;fr;https://www.750g.com/chapon-roti-au-four-r1426.htm;Chapon rôti;volaille;14;cuire;four;cuisson;900;900;;;environ
+750g-09-20;750g;fr;https://www.750g.com/chapon-roti-au-four-r1426.htm;Chapon rôti;volaille;18;cuire;four;cuisson;9000;9000;;;environ

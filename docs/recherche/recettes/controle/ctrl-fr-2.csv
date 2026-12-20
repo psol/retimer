@@ -1,0 +1,60 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-14-16;marmiton;fr;https://www.marmiton.org/recettes/recette_oeufs-brouilles-au-surimi_58293.aspx;Oeufs brouillés au surimi;oeufs;2;fondre;poele;sans_duree;;;;;aucune duree
+marmiton-14-16;marmiton;fr;https://www.marmiton.org/recettes/recette_oeufs-brouilles-au-surimi_58293.aspx;Oeufs brouillés au surimi;oeufs;6;cuire;poele;sans_duree;;;;;aucune duree
+750g-02-07;750g;fr;https://www.750g.com/boeuf-glace-miel-et-moutarde-r23534.htm;Bœuf glacé miel et moutarde;viande;1;saisir;poele;cuisson;120;120;x2 par cote;;
+750g-02-07;750g;fr;https://www.750g.com/boeuf-glace-miel-et-moutarde-r23534.htm;Bœuf glacé miel et moutarde;viande;1;cuire;poele;cuisson;240;360;x2 par cote;;variante a point
+750g-02-07;750g;fr;https://www.750g.com/boeuf-glace-miel-et-moutarde-r23534.htm;Bœuf glacé miel et moutarde;viande;1;cuire;poele;cuisson;120;180;x2 par cote;;variante saignant
+750g-02-07;750g;fr;https://www.750g.com/boeuf-glace-miel-et-moutarde-r23534.htm;Bœuf glacé miel et moutarde;viande;3;mijoter;poele;cuisson;240;240;;;
+ricardo-15-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10617-tartare-de-saumon-a-la-mangue-sauce-au-cari;Tartare de saumon à la mangue;poisson;2;macérer;;attente;300;300;;;
+cuisineaz-08-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/cocas-de-soubressade-92216.aspx;Cocas de soubressade;autre;1;reposer;refrigerateur;attente;3600;3600;;;
+cuisineaz-08-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/cocas-de-soubressade-92216.aspx;Cocas de soubressade;autre;5;frire;friteuse;cuisson;120;120;;;environ
+jdf-12-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110549-souffle-glace-au-chocolat;Soufflé glacé au chocolat;dessert;1;fondre;casserole;sans_duree;;;;;variante micro-ondes
+jdf-12-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110549-souffle-glace-au-chocolat;Soufflé glacé au chocolat;dessert;1;chauffer;casserole;sans_duree;;;;;
+jdf-12-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110549-souffle-glace-au-chocolat;Soufflé glacé au chocolat;dessert;2;cuire;casserole;sans_duree;;;;;
+jdf-12-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110549-souffle-glace-au-chocolat;Soufflé glacé au chocolat;dessert;4;fondre;;sans_duree;;;;;
+jdf-12-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110549-souffle-glace-au-chocolat;Soufflé glacé au chocolat;dessert;5;congeler;congelateur;attente;28800;43200;;;une nuit
+jdf-12-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110549-souffle-glace-au-chocolat;Soufflé glacé au chocolat;dessert;5;reposer;;attente;600;600;;;
+cuisineaz-14-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/croissant-a-la-bisque-de-homard-48471.aspx;Croissant à la bisque de homard;autre;3;griller;four;cuisson;900;900;;;
+cuisineaz-04-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/lotte-a-la-provencale-90980.aspx;Lotte à la provençale;poisson;2;cuire;autre;cuisson;300;300;;;AutoCook
+cuisineaz-04-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/lotte-a-la-provencale-90980.aspx;Lotte à la provençale;poisson;3;cuire;autre;cuisson;120;120;;;2 min avant la fin de la cuisson de 5 min
+cuisineaz-04-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/lotte-a-la-provencale-90980.aspx;Lotte à la provençale;poisson;4;cuire;autre;cuisson;900;900;;;AutoCook
+cuisineaz-04-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/lotte-a-la-provencale-90980.aspx;Lotte à la provençale;poisson;4;cuire;vapeur;cuisson;600;600;;;variante AutoCook Pro vapeur sous pression
+cuisineaz-04-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/lotte-a-la-provencale-90980.aspx;Lotte à la provençale;poisson;5;griller;;sans_duree;;;;;
+jdf-10-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109183-gateau-de-crepes-soufflees-a-la-pate-a-tartiner-par-claire-heitzler;Gâteau de crêpes soufflées à la pâte à tartiner;patisserie;2;bouillir;casserole;sans_duree;;;;;
+jdf-10-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109183-gateau-de-crepes-soufflees-a-la-pate-a-tartiner-par-claire-heitzler;Gâteau de crêpes soufflées à la pâte à tartiner;patisserie;5;cuire;four;cuisson;180;180;x4;;environ, operation repetee 3 fois (etape 7), 4 petites crepes
+jdf-10-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109183-gateau-de-crepes-soufflees-a-la-pate-a-tartiner-par-claire-heitzler;Gâteau de crêpes soufflées à la pâte à tartiner;patisserie;8;cuire;four;sans_duree;;;;;
+cuisineaz-02-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/burritos-vegetariens-au-quinoa-epice-91654.aspx;Burritos végétariens au quinoa épicé;feculents;1;cuire;casserole;sans_duree;;;;;aucune duree, mi-cuisson sans duree
+cuisineaz-02-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/burritos-vegetariens-au-quinoa-epice-91654.aspx;Burritos végétariens au quinoa épicé;feculents;1;réchauffer;micro-ondes;sans_duree;;;;;aucune duree
+750g-08-08;750g;fr;https://www.750g.com/courge-butternut-farcie-r31510.htm;Courge butternut farcie;legumes;2;revenir;poele;cuisson;300;300;;;
+750g-08-08;750g;fr;https://www.750g.com/courge-butternut-farcie-r31510.htm;Courge butternut farcie;legumes;3;cuire;poele;cuisson;300;300;;;
+750g-08-08;750g;fr;https://www.750g.com/courge-butternut-farcie-r31510.htm;Courge butternut farcie;legumes;6;cuire;four;cuisson;3600;3600;;;
+750g-08-08;750g;fr;https://www.750g.com/courge-butternut-farcie-r31510.htm;Courge butternut farcie;legumes;7;griller;four;cuisson;300;300;;;
+750g-15-05;750g;fr;https://www.750g.com/puree-de-topinambours-r13177.htm;Purée de topinambours;legumes;2;cuire;casserole;cuisson;1200;1500;;;
+ricardo-04-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10999-trempette-a-la-mortadelle-miel-epice-aux-pistaches;Trempette à la mortadelle;autre;3;attendrir;poele;cuisson;120;120;;;
+ricardo-04-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10999-trempette-a-la-mortadelle-miel-epice-aux-pistaches;Trempette à la mortadelle;autre;3;bouillir;poele;sans_duree;;;;;
+ricardo-04-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11515-pennes-sauce-cremeuse-aux-poivrons-rotis-de-stefano-faita;Pennes sauce crémeuse aux poivrons rôtis;feculents;2;rôtir;four;cuisson;900;900;;225;3 fois
+ricardo-04-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11515-pennes-sauce-cremeuse-aux-poivrons-rotis-de-stefano-faita;Pennes sauce crémeuse aux poivrons rôtis;feculents;3;reposer;;attente;1200;1800;;;
+ricardo-04-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11515-pennes-sauce-cremeuse-aux-poivrons-rotis-de-stefano-faita;Pennes sauce crémeuse aux poivrons rôtis;feculents;5;dorer;poele;sans_duree;;;;;
+ricardo-04-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11515-pennes-sauce-cremeuse-aux-poivrons-rotis-de-stefano-faita;Pennes sauce crémeuse aux poivrons rôtis;feculents;5;cuire;poele;cuisson;60;120;;;
+ricardo-04-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11515-pennes-sauce-cremeuse-aux-poivrons-rotis-de-stefano-faita;Pennes sauce crémeuse aux poivrons rôtis;feculents;5;cuire;poele;cuisson;180;180;;;
+ricardo-04-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11515-pennes-sauce-cremeuse-aux-poivrons-rotis-de-stefano-faita;Pennes sauce crémeuse aux poivrons rôtis;feculents;6;cuire;casserole;sans_duree;;;;;
+marmiton-01-12;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-d-etrilles_12031.aspx;Soupe d'étrilles;soupe;1;revenir;casserole;sans_duree;;;;;
+marmiton-01-12;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-d-etrilles_12031.aspx;Soupe d'étrilles;soupe;1;cuire;casserole;sans_duree;;;;;
+marmiton-01-12;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-d-etrilles_12031.aspx;Soupe d'étrilles;soupe;3;revenir;casserole;cuisson;600;600;;;
+marmiton-01-12;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-d-etrilles_12031.aspx;Soupe d'étrilles;soupe;3;cuire;casserole;cuisson;1800;1800;;;
+marmiton-01-12;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-d-etrilles_12031.aspx;Soupe d'étrilles;soupe;4;réduire;casserole;sans_duree;;;;;
+marmiton-01-12;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-d-etrilles_12031.aspx;Soupe d'étrilles;soupe;5;cuire;casserole;sans_duree;;;;;facultatif
+750g-13-20;750g;fr;https://www.750g.com/montecao-r55896.htm;Montécao;patisserie;3;cuire;four;cuisson;600;600;;;
+750g-14-11;750g;fr;https://www.750g.com/courgettes-farcies-au-quinoa-r13958.htm;Courgettes farcies au quinoa;legumes;1;cuire;casserole;sans_duree;;;;;aucune duree
+750g-14-11;750g;fr;https://www.750g.com/courgettes-farcies-au-quinoa-r13958.htm;Courgettes farcies au quinoa;legumes;2;cuire;casserole;sans_duree;;;;;aucune duree
+750g-14-11;750g;fr;https://www.750g.com/courgettes-farcies-au-quinoa-r13958.htm;Courgettes farcies au quinoa;legumes;2;revenir;poele;sans_duree;;;;;aucune duree
+750g-01-04;750g;fr;https://www.750g.com/poelee-de-courgettes-et-carottes-en-julienne-r56061.htm;Poêlée de courgettes et carottes en julienne;legumes;1;revenir;poele;sans_duree;;;;;
+750g-01-04;750g;fr;https://www.750g.com/poelee-de-courgettes-et-carottes-en-julienne-r56061.htm;Poêlée de courgettes et carottes en julienne;legumes;2;cuire;poele;cuisson;300;600;;;
+750g-01-11;750g;fr;https://www.750g.com/risotto-crevettes-et-courgettes-r94422.htm;Risotto crevettes et courgettes;feculents;1;cuire;casserole;cuisson;900;900;;;
+750g-01-11;750g;fr;https://www.750g.com/risotto-crevettes-et-courgettes-r94422.htm;Risotto crevettes et courgettes;feculents;1;chauffer;casserole;cuisson;;;;;quelques minutes
+750g-01-11;750g;fr;https://www.750g.com/risotto-crevettes-et-courgettes-r94422.htm;Risotto crevettes et courgettes;feculents;2;revenir;poele;sans_duree;;;;;
+750g-01-11;750g;fr;https://www.750g.com/risotto-crevettes-et-courgettes-r94422.htm;Risotto crevettes et courgettes;feculents;2;revenir;poele;cuisson;60;60;;;
+750g-01-11;750g;fr;https://www.750g.com/risotto-crevettes-et-courgettes-r94422.htm;Risotto crevettes et courgettes;feculents;2;nacrer;poele;cuisson;180;180;;;environ
+750g-01-11;750g;fr;https://www.750g.com/risotto-crevettes-et-courgettes-r94422.htm;Risotto crevettes et courgettes;feculents;3;cuire;poele;cuisson;1080;1080;;;environ
+750g-01-11;750g;fr;https://www.750g.com/risotto-crevettes-et-courgettes-r94422.htm;Risotto crevettes et courgettes;feculents;4;sauter;poele;sans_duree;;;;;
+cuisineaz-07-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-betteraves-legere-55121.aspx;Salade de betteraves légère;legumes;;;;sans_duree;;;;;aucune duree

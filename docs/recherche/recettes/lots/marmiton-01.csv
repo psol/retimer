@@ -1,0 +1,54 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-01-01;marmiton;fr;https://www.marmiton.org/recettes/recette_mouna-comme-a-alger_28700.aspx;Mouna comme à Alger;patisserie;4;lever;;attente;3600;3600;;;
+marmiton-01-01;marmiton;fr;https://www.marmiton.org/recettes/recette_mouna-comme-a-alger_28700.aspx;Mouna comme à Alger;patisserie;5;lever;;attente;1800;1800;;;
+marmiton-01-01;marmiton;fr;https://www.marmiton.org/recettes/recette_mouna-comme-a-alger_28700.aspx;Mouna comme à Alger;patisserie;7;cuire;four;cuisson;2400;2400;;;
+marmiton-01-02;marmiton;fr;https://www.marmiton.org/recettes/recette_moules-a-l-africaine-htieuf_530198.aspx;Moules à l'africaine;poisson;5;dorer;four;cuisson;900;900;;450;mi-cuisson
+marmiton-01-02;marmiton;fr;https://www.marmiton.org/recettes/recette_moules-a-l-africaine-htieuf_530198.aspx;Moules à l'africaine;poisson;6;revenir;casserole;sans_duree;;;;;
+marmiton-01-02;marmiton;fr;https://www.marmiton.org/recettes/recette_moules-a-l-africaine-htieuf_530198.aspx;Moules à l'africaine;poisson;6;réduire;casserole;sans_duree;;;;;
+marmiton-01-02;marmiton;fr;https://www.marmiton.org/recettes/recette_moules-a-l-africaine-htieuf_530198.aspx;Moules à l'africaine;poisson;8;mijoter;casserole;cuisson;300;300;;;
+marmiton-01-03;marmiton;fr;https://www.marmiton.org/recettes/recette_croquetas-au-poulet-de-lola_54853.aspx;Croquetas au poulet;volaille;2;réfrigérer;refrigerateur;attente;28800;28800;;;environ
+marmiton-01-03;marmiton;fr;https://www.marmiton.org/recettes/recette_croquetas-au-poulet-de-lola_54853.aspx;Croquetas au poulet;volaille;5;frire;poele;sans_duree;;;;;
+marmiton-01-04;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-a-la-courgette-et-au-chevre_11479.aspx;Tarte courgette et chèvre;legumes;1;revenir;poele;sans_duree;;;;;
+marmiton-01-04;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-a-la-courgette-et-au-chevre_11479.aspx;Tarte courgette et chèvre;legumes;7;cuire;four;cuisson;1800;2400;;;
+marmiton-01-05;marmiton;fr;https://www.marmiton.org/recettes/recette_raviolis-a-la-courge-sauce-aux-noix-de-la-region-paca_532384.aspx;Raviolis à la courge, sauce aux noix;feculents;2;cuire;vapeur;cuisson;1200;1200;;;
+marmiton-01-05;marmiton;fr;https://www.marmiton.org/recettes/recette_raviolis-a-la-courge-sauce-aux-noix-de-la-region-paca_532384.aspx;Raviolis à la courge, sauce aux noix;feculents;3;revenir;;sans_duree;;;;;
+marmiton-01-05;marmiton;fr;https://www.marmiton.org/recettes/recette_raviolis-a-la-courge-sauce-aux-noix-de-la-region-paca_532384.aspx;Raviolis à la courge, sauce aux noix;feculents;3;dessécher;;sans_duree;;;;;
+marmiton-01-05;marmiton;fr;https://www.marmiton.org/recettes/recette_raviolis-a-la-courge-sauce-aux-noix-de-la-region-paca_532384.aspx;Raviolis à la courge, sauce aux noix;feculents;10;cuire;casserole;cuisson;240;240;;;environ
+marmiton-01-06;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-facon-raclette_57142.aspx;Gratin façon raclette;feculents;2;revenir;poele;sans_duree;;;;;
+marmiton-01-06;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-facon-raclette_57142.aspx;Gratin façon raclette;feculents;5;cuire;four;cuisson;3600;3600;;;
+marmiton-01-07;marmiton;fr;https://www.marmiton.org/recettes/recette_bambaloni-beignet-tunisien_40698.aspx;Bambaloni (beignet tunisien);patisserie;2;chauffer;casserole;cuisson;900;900;;;
+marmiton-01-07;marmiton;fr;https://www.marmiton.org/recettes/recette_bambaloni-beignet-tunisien_40698.aspx;Bambaloni (beignet tunisien);patisserie;3;frire;casserole;sans_duree;;;;;
+marmiton-01-08;marmiton;fr;https://www.marmiton.org/recettes/recette_salade-de-tomates-burrata-olives-jambon-cru_528371.aspx;Salade tomates, burrata, jambon cru;legumes;6;griller;;sans_duree;;;;;
+marmiton-01-09;marmiton;fr;https://www.marmiton.org/recettes/recette_tiramisu-frais_11137.aspx;Tiramisu frais;dessert;5;réfrigérer;refrigerateur;attente;7200;7200;;;
+marmiton-01-10;marmiton;fr;https://www.marmiton.org/recettes/recette_poelee-de-raviolis-aux-epices_533124.aspx;Poêlée de raviolis aux épices;feculents;1;revenir;poele;cuisson;300;300;;;
+marmiton-01-10;marmiton;fr;https://www.marmiton.org/recettes/recette_poelee-de-raviolis-aux-epices_533124.aspx;Poêlée de raviolis aux épices;feculents;1;mijoter;poele;sans_duree;;;;;
+marmiton-01-10;marmiton;fr;https://www.marmiton.org/recettes/recette_poelee-de-raviolis-aux-epices_533124.aspx;Poêlée de raviolis aux épices;feculents;2;cuire;casserole;cuisson;240;240;;;
+marmiton-01-10;marmiton;fr;https://www.marmiton.org/recettes/recette_poelee-de-raviolis-aux-epices_533124.aspx;Poêlée de raviolis aux épices;feculents;3;cuire;poele;sans_duree;;;;;
+marmiton-01-11;marmiton;fr;https://www.marmiton.org/recettes/recette_potage-poireaux-carottes-pommes-de-terre_65812.aspx;Potage poireaux-carottes-pommes de terre;soupe;2;revenir;casserole;sans_duree;;;;;
+marmiton-01-11;marmiton;fr;https://www.marmiton.org/recettes/recette_potage-poireaux-carottes-pommes-de-terre_65812.aspx;Potage poireaux-carottes-pommes de terre;soupe;4;cuire;casserole;cuisson;1800;1800;;;
+marmiton-01-11;marmiton;fr;https://www.marmiton.org/recettes/recette_potage-poireaux-carottes-pommes-de-terre_65812.aspx;Potage poireaux-carottes-pommes de terre;soupe;4;cuire;cocotte;cuisson;900;900;;;variante
+marmiton-01-12;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-d-etrilles_12031.aspx;Soupe d'étrilles;soupe;1;revenir;;sans_duree;;;;;
+marmiton-01-12;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-d-etrilles_12031.aspx;Soupe d'étrilles;soupe;1;flamber;;sans_duree;;;;;
+marmiton-01-12;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-d-etrilles_12031.aspx;Soupe d'étrilles;soupe;3;revenir;;cuisson;600;600;;;
+marmiton-01-12;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-d-etrilles_12031.aspx;Soupe d'étrilles;soupe;3;cuire;;cuisson;1800;1800;;;
+marmiton-01-12;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-d-etrilles_12031.aspx;Soupe d'étrilles;soupe;4;réduire;;sans_duree;;;;;
+marmiton-01-12;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-d-etrilles_12031.aspx;Soupe d'étrilles;soupe;5;cuire;casserole;sans_duree;;;;;
+marmiton-01-13;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-aux-fanes-de-carottes-ou-verdure_32403.aspx;Soupe aux fanes de carottes;soupe;3;revenir;cocotte;cuisson;120;120;;;
+marmiton-01-13;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-aux-fanes-de-carottes-ou-verdure_32403.aspx;Soupe aux fanes de carottes;soupe;4;revenir;cocotte;cuisson;300;300;;;
+marmiton-01-13;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-aux-fanes-de-carottes-ou-verdure_32403.aspx;Soupe aux fanes de carottes;soupe;6;cuire;cocotte;cuisson;1800;1800;;;
+marmiton-01-13;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-aux-fanes-de-carottes-ou-verdure_32403.aspx;Soupe aux fanes de carottes;soupe;7;cuire;cocotte;cuisson;300;300;;;
+marmiton-01-14;marmiton;fr;https://www.marmiton.org/recettes/recette_mes-pains-aux-fruits-secs-pour-le-foie-gras-map_66192.aspx;Pains aux fruits secs (MAP);pain;3;pétrir;autre;preparation;5400;5400;;;
+marmiton-01-14;marmiton;fr;https://www.marmiton.org/recettes/recette_mes-pains-aux-fruits-secs-pour-le-foie-gras-map_66192.aspx;Pains aux fruits secs (MAP);pain;6;lever;;attente;1800;1800;;;environ
+marmiton-01-14;marmiton;fr;https://www.marmiton.org/recettes/recette_mes-pains-aux-fruits-secs-pour-le-foie-gras-map_66192.aspx;Pains aux fruits secs (MAP);pain;9;cuire;four;cuisson;1200;1200;;;environ
+marmiton-01-15;marmiton;fr;https://www.marmiton.org/recettes/recette_lasagne-de-crepes-avec-feta-miel-et-pistaches_535072.aspx;Lasagne de crêpes feta, miel, pistaches;autre;4;reposer;;attente;3600;3600;;;environ
+marmiton-01-15;marmiton;fr;https://www.marmiton.org/recettes/recette_lasagne-de-crepes-avec-feta-miel-et-pistaches_535072.aspx;Lasagne de crêpes feta, miel, pistaches;autre;5;cuire;poele;cuisson;120;120;par crêpe;;environ
+marmiton-01-15;marmiton;fr;https://www.marmiton.org/recettes/recette_lasagne-de-crepes-avec-feta-miel-et-pistaches_535072.aspx;Lasagne de crêpes feta, miel, pistaches;autre;8;cuire;four;cuisson;1200;1500;;;
+marmiton-01-15;marmiton;fr;https://www.marmiton.org/recettes/recette_lasagne-de-crepes-avec-feta-miel-et-pistaches_535072.aspx;Lasagne de crêpes feta, miel, pistaches;autre;9;refroidir;;attente;;;;;quelques minutes
+marmiton-01-16;marmiton;fr;https://www.marmiton.org/recettes/recette_apple-cake-express-a-la-poele_538191.aspx;Apple cake express à la poêle;patisserie;3;cuire;poele;cuisson;420;420;;;environ
+marmiton-01-16;marmiton;fr;https://www.marmiton.org/recettes/recette_apple-cake-express-a-la-poele_538191.aspx;Apple cake express à la poêle;patisserie;4;cuire;poele;cuisson;420;420;;;
+marmiton-01-17;marmiton;fr;https://www.marmiton.org/recettes/recette_magret-de-canard-au-miel-et-au-citron-et-sa-fondue-de-navets_12571.aspx;Magret de canard miel citron;volaille;1;cuire;;cuisson;2400;2400;;;environ
+marmiton-01-17;marmiton;fr;https://www.marmiton.org/recettes/recette_magret-de-canard-au-miel-et-au-citron-et-sa-fondue-de-navets_12571.aspx;Magret de canard miel citron;volaille;2;poêler;poele;cuisson;600;600;;300;mi-cuisson
+marmiton-01-17;marmiton;fr;https://www.marmiton.org/recettes/recette_magret-de-canard-au-miel-et-au-citron-et-sa-fondue-de-navets_12571.aspx;Magret de canard miel citron;volaille;2;caraméliser;poele;sans_duree;;;;;
+marmiton-01-18;marmiton;fr;https://www.marmiton.org/recettes/recette_golden-juice-carotte-orange-gingembre_540256.aspx;Golden Juice carotte orange gingembre;boisson;;;;sans_duree;;;;;aucune duree
+marmiton-01-19;marmiton;fr;https://www.marmiton.org/recettes/recette_conejo-al-ajillo-espagne_12971.aspx;Conejo al ajillo;viande;2;cuire;poele;sans_duree;;;;;
+marmiton-01-20;marmiton;fr;https://www.marmiton.org/recettes/recette_brouillade-a-la-coquille-oeufs-brouilles-cremeux_33306.aspx;Brouillade à la coquille;oeufs;6;cuire;casserole;sans_duree;;;;;

@@ -1,0 +1,97 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+guardian-01-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/dec/20/vegetarian-vegetables-recipe-aubergine-croquettes;Aubergine croquettes;legumes;22;cuire;four;cuisson;1800;1800;;;
+guardian-01-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/dec/20/vegetarian-vegetables-recipe-aubergine-croquettes;Aubergine croquettes;legumes;26;frire;casserole;cuisson;60;60;x2 par cote;;
+guardian-01-02a;guardian;en;https://www.theguardian.com/theguardian/2007/nov/03/weekend7.weekend4;Potato and amaranth cakes;feculents;27;reduire;casserole;cuisson;300;300;;;environ
+guardian-01-02a;guardian;en;https://www.theguardian.com/theguardian/2007/nov/03/weekend7.weekend4;Potato and amaranth cakes;feculents;28;cuire;casserole;cuisson;1200;1500;;;
+guardian-01-02a;guardian;en;https://www.theguardian.com/theguardian/2007/nov/03/weekend7.weekend4;Potato and amaranth cakes;feculents;29;frire;poele;sans_duree;;;;;
+guardian-01-02a;guardian;en;https://www.theguardian.com/theguardian/2007/nov/03/weekend7.weekend4;Potato and amaranth cakes;feculents;29;griller;poele;sans_duree;;;;;
+guardian-01-02a;guardian;en;https://www.theguardian.com/theguardian/2007/nov/03/weekend7.weekend4;Potato and amaranth cakes;feculents;30;frire;poele;sans_duree;;;;;
+guardian-01-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/02/aubergine-kuku-recipe-vegetarian-cooking;Aubergine kuku;oeufs;14;faire revenir;poele;cuisson;420;420;;;
+guardian-01-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/02/aubergine-kuku-recipe-vegetarian-cooking;Aubergine kuku;oeufs;15;cuire;poele;cuisson;600;600;;;environ
+guardian-01-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/02/aubergine-kuku-recipe-vegetarian-cooking;Aubergine kuku;oeufs;17;cuire;four;cuisson;1800;2400;;;
+guardian-01-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/apr/18/vegetarian-yotam-ottolenghi;Turkish-style baked eggs;oeufs;11;faire revenir;poele;cuisson;300;300;;;environ
+guardian-01-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/apr/18/vegetarian-yotam-ottolenghi;Turkish-style baked eggs;oeufs;12;cuire;four;cuisson;600;900;;;
+guardian-01-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/apr/18/vegetarian-yotam-ottolenghi;Turkish-style baked eggs;oeufs;14;frire;casserole;cuisson;60;120;;;
+guardian-01-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/apr/18/vegetarian-yotam-ottolenghi;Turkish-style baked eggs;oeufs;14;cuire;casserole;cuisson;;;;;quelques secondes
+guardian-01-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink7;Roast chicken and jasmine rice;volaille;21;rôtir;four;cuisson;600;600;;;
+guardian-01-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink7;Roast chicken and jasmine rice;volaille;21;rôtir;four;cuisson;2100;2400;;;
+guardian-01-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink7;Roast chicken and jasmine rice;volaille;22;cuire;casserole;cuisson;840;840;;;
+guardian-01-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink7;Roast chicken and jasmine rice;volaille;22;cuire;casserole;cuisson;2400;2400;;;
+guardian-01-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink7;Roast chicken and jasmine rice;volaille;22;égoutter;;attente;;;;;quelques minutes
+guardian-01-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/13/foodanddrink.recipes1;Sweet and sour tagine;legumes;24;faire revenir;casserole;cuisson;600;600;;;
+guardian-01-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/13/foodanddrink.recipes1;Sweet and sour tagine;legumes;24;cuire;casserole;cuisson;300;300;;;
+guardian-01-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/13/foodanddrink.recipes1;Sweet and sour tagine;legumes;24;mijoter;casserole;cuisson;720;720;;;
+guardian-01-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/13/foodanddrink.recipes1;Sweet and sour tagine;legumes;24;cuire;casserole;cuisson;720;720;;;
+guardian-01-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/31/sprouting-broccoli-sesame-yotam-ottolenghi;Sprouting broccoli with sweet sesame sauce;legumes;19;blanchir;casserole;cuisson;180;300;;;
+guardian-01-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/31/sprouting-broccoli-sesame-yotam-ottolenghi;Sprouting broccoli with sweet sesame sauce;legumes;19;cuire;casserole;cuisson;120;120;;;
+guardian-01-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/31/sprouting-broccoli-sesame-yotam-ottolenghi;Sprouting broccoli with sweet sesame sauce;legumes;19;cuire;casserole;cuisson;120;180;;;
+guardian-01-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/28/brocolli-gorgonzola-pie-vegetarian-recipe;Broccoli and gorgonzola pie;legumes;14;congeler;congelateur;attente;600;600;;;
+guardian-01-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/28/brocolli-gorgonzola-pie-vegetarian-recipe;Broccoli and gorgonzola pie;legumes;15;cuire;four;cuisson;900;1200;;;
+guardian-01-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/28/brocolli-gorgonzola-pie-vegetarian-recipe;Broccoli and gorgonzola pie;legumes;15;cuire;four;cuisson;300;300;;;environ
+guardian-01-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/28/brocolli-gorgonzola-pie-vegetarian-recipe;Broccoli and gorgonzola pie;legumes;16;cuire;casserole;cuisson;120;120;;;
+guardian-01-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/28/brocolli-gorgonzola-pie-vegetarian-recipe;Broccoli and gorgonzola pie;legumes;17;faire revenir;poele;cuisson;600;900;;;
+guardian-01-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/28/brocolli-gorgonzola-pie-vegetarian-recipe;Broccoli and gorgonzola pie;legumes;19;cuire;four;cuisson;1800;1800;;;
+guardian-01-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/28/root-mash-braised-shallots-recipe-ottoleghi;Root mash with wine-braised shallots;legumes;22;faire revenir;poele;cuisson;300;300;;;
+guardian-01-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/28/root-mash-braised-shallots-recipe-ottoleghi;Root mash with wine-braised shallots;legumes;22;mijoter;casserole;cuisson;3600;3600;;;
+guardian-01-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/28/root-mash-braised-shallots-recipe-ottoleghi;Root mash with wine-braised shallots;legumes;22;réduire;casserole;sans_duree;;;;;
+guardian-01-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/28/root-mash-braised-shallots-recipe-ottoleghi;Root mash with wine-braised shallots;legumes;23;cuire;casserole;cuisson;1500;1500;;;environ
+guardian-01-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/28/root-mash-braised-shallots-recipe-ottoleghi;Root mash with wine-braised shallots;legumes;24;cuire;casserole;cuisson;600;600;;;
+guardian-01-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/28/root-mash-braised-shallots-recipe-ottoleghi;Root mash with wine-braised shallots;legumes;24;cuire;casserole;cuisson;600;900;;;
+guardian-01-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/06/mutton-curry-carrot-spread-recipes;Mutton, potato and lime curry;viande;18;mariner;refrigerateur;attente;7200;7200;;;au moins
+guardian-01-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/06/mutton-curry-carrot-spread-recipes;Mutton, potato and lime curry;viande;19;saisir;casserole;sans_duree;;;;;
+guardian-01-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/06/mutton-curry-carrot-spread-recipes;Mutton, potato and lime curry;viande;19;mijoter;casserole;cuisson;10800;10800;;;environ
+guardian-01-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/06/mutton-curry-carrot-spread-recipes;Mutton, potato and lime curry;viande;20;frire;poele;cuisson;600;600;;;
+guardian-01-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/06/mutton-curry-carrot-spread-recipes;Mutton, potato and lime curry;viande;21;cuire;poele;cuisson;180;180;;;
+guardian-01-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/06/mutton-curry-carrot-spread-recipes;Mutton, potato and lime curry;viande;21;faire revenir;poele;cuisson;60;60;;;
+guardian-01-10b;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/06/mutton-curry-carrot-spread-recipes;Crushed carrots with yoghurt and pistachios;legumes;37;faire revenir;poele;cuisson;360;360;;;
+guardian-01-10b;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/06/mutton-curry-carrot-spread-recipes;Crushed carrots with yoghurt and pistachios;legumes;37;cuire;poele;cuisson;1500;1500;;;
+guardian-01-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/oct/07/foodanddrink.shopping3;Mixed grill with parsley pesto;legumes;17;griller;poele;cuisson;60;600;;;
+guardian-01-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/01/foodanddrink.shopping1;Caramelised garlic tart;autre;17;réfrigérer;refrigerateur;attente;1200;1200;;;
+guardian-01-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/01/foodanddrink.shopping1;Caramelised garlic tart;autre;17;cuire;four;cuisson;1200;1200;;;
+guardian-01-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/01/foodanddrink.shopping1;Caramelised garlic tart;autre;17;cuire;four;cuisson;900;900;;;
+guardian-01-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/01/foodanddrink.shopping1;Caramelised garlic tart;autre;18;rôtir;four;cuisson;1800;1800;;;
+guardian-01-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/01/foodanddrink.shopping1;Caramelised garlic tart;autre;18;blanchir;casserole;cuisson;180;180;;;
+guardian-01-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/01/foodanddrink.shopping1;Caramelised garlic tart;autre;18;frire;poele;cuisson;120;120;;;
+guardian-01-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/01/foodanddrink.shopping1;Caramelised garlic tart;autre;18;mijoter;casserole;cuisson;600;600;;;
+guardian-01-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/01/foodanddrink.shopping1;Caramelised garlic tart;autre;18;mijoter;casserole;cuisson;600;600;;;
+guardian-01-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/01/foodanddrink.shopping1;Caramelised garlic tart;autre;20;cuire;four;cuisson;2100;2700;;;
+guardian-01-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/apr/21/foodanddrink.recipes;Royal potato salad;feculents;14;cuire;casserole;cuisson;30;120;;;
+guardian-01-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/apr/21/foodanddrink.recipes;Royal potato salad;feculents;15;cuire;casserole;cuisson;900;1200;;;
+guardian-01-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/oct/06/foodanddrink.recipes;Smoky gratinated fennel;legumes;13;griller;autre;cuisson;840;960;;;
+guardian-01-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/oct/06/foodanddrink.recipes;Smoky gratinated fennel;legumes;13;griller;gril;cuisson;0;3600;;;jusqu'à une heure
+guardian-01-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/oct/06/foodanddrink.recipes;Smoky gratinated fennel;legumes;14;cuire;casserole;cuisson;300;300;;;
+guardian-01-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/oct/06/foodanddrink.recipes;Smoky gratinated fennel;legumes;16;cuire;casserole;cuisson;120;120;;;au moins
+guardian-01-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/oct/06/foodanddrink.recipes;Smoky gratinated fennel;legumes;16;cuire;casserole;sans_duree;;;;;
+guardian-01-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/oct/06/foodanddrink.recipes;Smoky gratinated fennel;legumes;16;cuire;four;cuisson;1200;1200;;;
+guardian-01-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/nov/25/foodanddrink.recipes2;Chunky mash;legumes;13;cuire;four;cuisson;3600;3600;;;
+guardian-01-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/nov/25/foodanddrink.recipes2;Chunky mash;legumes;13;cuire;four;cuisson;1800;1800;;;
+guardian-01-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/nov/25/foodanddrink.recipes2;Chunky mash;legumes;14;cuire;casserole;cuisson;1800;1800;;;
+guardian-01-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/nov/25/foodanddrink.recipes2;Chunky mash;legumes;14;frire;poele;sans_duree;;;;;
+guardian-01-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/21/yogurt-flatbreads-mushroom-ragout;Yogurt flatbreads with mushroom ragout;pain;23;pétrir;;preparation;60;60;;;
+guardian-01-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/21/yogurt-flatbreads-mushroom-ragout;Yogurt flatbreads with mushroom ragout;pain;23;réfrigérer;refrigerateur;attente;3600;3600;;;
+guardian-01-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/21/yogurt-flatbreads-mushroom-ragout;Yogurt flatbreads with mushroom ragout;pain;24;cuire;casserole;cuisson;3000;4200;;;
+guardian-01-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/21/yogurt-flatbreads-mushroom-ragout;Yogurt flatbreads with mushroom ragout;pain;25;faire revenir;poele;cuisson;240;240;;;
+guardian-01-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/21/yogurt-flatbreads-mushroom-ragout;Yogurt flatbreads with mushroom ragout;pain;25;mijoter;poele;cuisson;300;300;;;
+guardian-01-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/21/yogurt-flatbreads-mushroom-ragout;Yogurt flatbreads with mushroom ragout;pain;25;mijoter;poele;cuisson;600;600;;;
+guardian-01-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/21/yogurt-flatbreads-mushroom-ragout;Yogurt flatbreads with mushroom ragout;pain;26;frire;poele;cuisson;120;120;x2 par cote;;
+guardian-01-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/07/rice-cakes-leeks-egg-vegetarian-ottolenghi;Fried rice cakes with creamed leeks and egg;feculents;13;infuser;;attente;;;;;quelques minutes
+guardian-01-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/07/rice-cakes-leeks-egg-vegetarian-ottolenghi;Fried rice cakes with creamed leeks and egg;feculents;14;faire revenir;poele;cuisson;180;180;;;
+guardian-01-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/07/rice-cakes-leeks-egg-vegetarian-ottolenghi;Fried rice cakes with creamed leeks and egg;feculents;14;mijoter;poele;cuisson;600;600;;;environ
+guardian-01-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/07/rice-cakes-leeks-egg-vegetarian-ottolenghi;Fried rice cakes with creamed leeks and egg;feculents;15;frire;poele;cuisson;240;240;x2 par cote;;environ
+guardian-01-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/nov/07/rice-cakes-leeks-egg-vegetarian-ottolenghi;Fried rice cakes with creamed leeks and egg;feculents;16;frire;poele;sans_duree;;;;;
+guardian-01-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jan/12/recipe.foodanddrink;Sweet winter slaw;legumes;23;réduire;casserole;cuisson;300;600;;;
+guardian-01-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jan/12/recipe.foodanddrink;Sweet winter slaw;legumes;24;griller;poele;cuisson;;;;;quelques minutes
+guardian-01-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jan/12/recipe.foodanddrink;Sweet winter slaw;legumes;24;caraméliser;poele;cuisson;60;120;;;
+guardian-01-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Marinated quails with fig and herb salad;volaille;27;griller;poele;cuisson;120;120;;;environ
+guardian-01-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Marinated quails with fig and herb salad;volaille;28;mixer;;preparation;;;;;quelques minutes
+guardian-01-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Marinated quails with fig and herb salad;volaille;29;mariner;refrigerateur;attente;3600;3600;;;
+guardian-01-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Marinated quails with fig and herb salad;volaille;29;mariner;refrigerateur;attente;28800;43200;;;une nuit
+guardian-01-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Marinated quails with fig and herb salad;volaille;30;griller;gril;cuisson;600;720;;;
+guardian-01-19b;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Sugared figs with cheese and pink peppercorns;dessert;44;pocher;casserole;cuisson;120;120;;;environ
+guardian-01-19c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Fig, yogurt and almond cake;patisserie;64;cuire;four;cuisson;900;900;;;
+guardian-01-19c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Fig, yogurt and almond cake;patisserie;64;cuire;four;cuisson;2400;2700;;;environ
+guardian-01-19c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Fig, yogurt and almond cake;patisserie;65;caraméliser;casserole;sans_duree;;;;;
+guardian-01-19c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Fig, yogurt and almond cake;patisserie;65;dissoudre;casserole;sans_duree;;;;;
+guardian-01-19c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/23/yotam.ottolenghi.recipes;Fig, yogurt and almond cake;patisserie;65;réchauffer;casserole;sans_duree;;;;;
+guardian-01-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/feb/02/recipe.vegetarian;Leek fritters;legumes;31;faire revenir;poele;cuisson;900;900;;;environ
+guardian-01-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/feb/02/recipe.vegetarian;Leek fritters;legumes;33;frire;poele;cuisson;120;180;x2 par cote;;
