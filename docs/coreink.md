@@ -247,7 +247,7 @@ dans la file d'événements entre `input` et la boucle principale
    (CST-04) compte les valeurs réellement appliquées, quelle que soit la
    cadence de `input`.
 4. Temps de lecture : la boucle principale signale à la file la fin de
-   chaque dessin de l'écran (`event_queue_display_end`) ; la file ne livre
+   chaque dessin de l'écran (`event_queue_hold_repeats`) ; la file ne livre
    pas de répétition avant `CST_HOLD_READ_MS` après cet instant. La boucle
    principale est bloquée pendant le dessin : elle ne prélève rien, et il n'y
    a pas besoin d'un indicateur « écran occupé ». La cadence est celle de

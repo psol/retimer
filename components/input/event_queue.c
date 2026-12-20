@@ -60,7 +60,7 @@ void event_queue_push(event_queue_t *q, input_event_t ev)
     q->count++;
 }
 
-void event_queue_display_end(event_queue_t *q, int64_t now)
+void event_queue_hold_repeats(event_queue_t *q, int64_t now)
 {
     q->ready_ms = now + q->read_ms;
 }

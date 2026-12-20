@@ -160,7 +160,7 @@ static void show_screen(int64_t now)
     if (kind != EINK_NONE) {
         /* INK-76 : le temps de lecture court depuis la fin du dessin. */
         xSemaphoreTake(input_lock, portMAX_DELAY);
-        event_queue_display_end(&input_queue, power_now_ms());
+        event_queue_hold_repeats(&input_queue, power_now_ms());
         xSemaphoreGive(input_lock);
     }
     rtc.displayed = image;

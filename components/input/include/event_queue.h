@@ -43,8 +43,12 @@ void event_queue_init(event_queue_t *q, int64_t read_ms);
 /* Dépose un événement de `input` (répétition : ev.repeat > 0). */
 void event_queue_push(event_queue_t *q, input_event_t ev);
 
-/* La boucle principale signale la fin d'un dessin de l'écran. */
-void event_queue_display_end(event_queue_t *q, int64_t now);
+/*
+ * Retient les répétitions pendant le temps de lecture, à partir de maintenant :
+ * la boucle principale l'appelle à la fin de chaque dessin de l'écran. La
+ * file ne connaît pas l'écran, seulement ce délai.
+ */
+void event_queue_hold_repeats(event_queue_t *q, int64_t now);
 
 /*
  * Prélève au plus max événements, dans l'ordre. Une répétition dont le temps

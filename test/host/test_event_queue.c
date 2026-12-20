@@ -57,7 +57,7 @@ static void test_INK_76_REG_03_repeats_numbered_when_kept(void)
 /* INK-76 : la répétition attend le temps de lecture après la fin du dessin. */
 static void test_INK_76_repeat_waits_for_read_time(void)
 {
-    event_queue_display_end(&q, 1000);
+    event_queue_hold_repeats(&q, 1000);
     event_queue_push(&q, ev(EV_TOTAL_PLUS, 1));
     TEST_ASSERT_EQUAL(0, event_queue_pop(&q, 1000 + CST_HOLD_READ_MS - 1, out, 16));
     TEST_ASSERT_TRUE(event_queue_pending(&q));
@@ -70,7 +70,7 @@ static void test_INK_76_repeat_waits_for_read_time(void)
  */
 static void test_INK_76_distinct_presses_never_lost_or_delayed(void)
 {
-    event_queue_display_end(&q, 1000);
+    event_queue_hold_repeats(&q, 1000);
     event_queue_push(&q, ev(EV_TOTAL_PLUS, 1)); /* retenue */
     for (int i = 0; i < 4; i++) {
         event_queue_push(&q, ev(EV_TOTAL_PLUS, 0));
@@ -92,7 +92,7 @@ static void test_INK_76_distinct_presses_never_lost_or_delayed(void)
  */
 static void test_INK_76_release_drops_pending_repeat_then_short_press(void)
 {
-    event_queue_display_end(&q, 1000);
+    event_queue_hold_repeats(&q, 1000);
     event_queue_push(&q, ev(EV_TOTAL_PLUS, 1));
     event_queue_push(&q, ev(EV_RELEASED, 0));
     event_queue_push(&q, ev(EV_TOTAL_PLUS, 0));
@@ -155,7 +155,7 @@ static int run_held_wheel(int draw_ms)
         if (steps == 1) {
             draws++;
             draw_end = t + draw_ms;
-            event_queue_display_end(&eq, draw_end);
+            event_queue_hold_repeats(&eq, draw_end);
             last_drawn = m.total_ms;
         }
     }
