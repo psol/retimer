@@ -182,6 +182,18 @@ static uint32_t fx_adjust_reminder(ktimer_t *m, const fx_ctx_t *c)
     return SIGNAL_NONE;
 }
 
+/*
+ * REG-07 : R sans intervalle réglable annule le rappel en cours (comme
+ * ACQ-02), sans régler, suspendre ni révéler. Sans rappel, aucun effet.
+ */
+static uint32_t fx_cancel_reminder(ktimer_t *m, const fx_ctx_t *c)
+{
+    (void)c;
+    m->interval_ms = 0;
+    m->reminder_ms = KTIMER_NEVER;
+    return SIGNAL_NONE;
+}
+
 /* INK-63 : de ZÉRO seulement ; rappel 1:00, globale 2:00. */
 static uint32_t fx_link_enter(ktimer_t *m, const fx_ctx_t *c)
 {
@@ -397,6 +409,20 @@ static bool g_linked_continues(const guard_ctx_t *g)
     return !g_linked_end(g);
 }
 
+/*
+ * REG-07 : la globale (réglée, ou temps restant en décompte) ne laisse
+ * aucun intervalle de rappel réglable.
+ */
+static int64_t total_for_reminder(const ktimer_t *m, int64_t now)
+{
+    return is_countdown(m->state) ? m->end_ms - now : m->total_ms;
+}
+
+static bool g_no_interval(const guard_ctx_t *g)
+{
+    return !adjust_reminder_available(total_for_reminder(g->m, g->now));
+}
+
 /* INK-73 : la globale visée est en précis, ou en partiel. */
 static bool g_total_precise(const guard_ctx_t *g)
 {
@@ -490,6 +516,7 @@ static const transition_t TABLE[] = {
     /* RÉGLAGE */
     {SET, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {SET, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
+    {SET, KEV_REMINDER, g_no_interval, fx_cancel_reminder, SET}, /* REG-07 */
     {SET, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
     {SET, KEV_RELEASED, g_total_positive, fx_arm_start, ST},
     {SET, KEV_RELEASED, g_total_zero, fx_to_zero, Z},
@@ -497,6 +524,7 @@ static const transition_t TABLE[] = {
     /* DÉMARRAGE */
     {ST, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {ST, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
+    {ST, KEV_REMINDER, g_no_interval, fx_cancel_reminder, ST}, /* REG-07 */
     {ST, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
     {ST, KEV_PROGRAM, g_not_suspended, fx_load_program, SET},
     {ST, KEV_LIMIT, NULL, fx_start, DP},
@@ -520,6 +548,7 @@ static const transition_t TABLE[] = {
     {DP, KEV_REMINDER, g_held_repeat, NULL, DP},
     {DP, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {DP, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
+    {DP, KEV_REMINDER, g_no_interval, fx_cancel_reminder, DP}, /* REG-07 */
     {DP, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
     {DP, KEV_RELEASED, g_precise_held, fx_precise_release, DP},
     {DP, KEV_PRECISE_END, NULL, fx_precise_end, D},
@@ -531,6 +560,7 @@ static const transition_t TABLE[] = {
     {D, KEV_TOTAL_UP, g_total_partial, fx_reveal, DP},
     {D, KEV_TOTAL_DOWN, g_total_precise, fx_adjust_total, SET},
     {D, KEV_TOTAL_DOWN, g_total_partial, fx_reveal, DP},
+    {D, KEV_REMINDER, g_no_interval, fx_cancel_reminder, D}, /* REG-07 */
     {D, KEV_REMINDER, g_reminder_precise, fx_adjust_reminder, SET},
     {D, KEV_REMINDER, g_reminder_partial, fx_reveal, DP},
     {D, KEV_REMINDER_DUE, NULL, fx_reminder_due, R},
@@ -541,6 +571,7 @@ static const transition_t TABLE[] = {
     {R, KEV_TOTAL_UP, g_total_partial, fx_reveal, RP},
     {R, KEV_TOTAL_DOWN, g_total_precise, fx_adjust_total, SET},
     {R, KEV_TOTAL_DOWN, g_total_partial, fx_reveal, RP},
+    {R, KEV_REMINDER, g_no_interval, fx_cancel_reminder, D}, /* REG-07, ACQ-03 */
     {R, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
     {R, KEV_ACKNOWLEDGE, NULL, fx_acknowledge, D},
     {R, KEV_TOTAL_DUE, NULL, fx_finish, OV},
@@ -551,6 +582,7 @@ static const transition_t TABLE[] = {
     {RP, KEV_REMINDER, g_held_repeat, NULL, RP},
     {RP, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {RP, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
+    {RP, KEV_REMINDER, g_no_interval, fx_cancel_reminder, DP}, /* REG-07, ACQ-03 */
     {RP, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
     {RP, KEV_ACKNOWLEDGE, NULL, fx_acknowledge, DP},
     {RP, KEV_RELEASED, g_precise_held, fx_precise_release, RP},
@@ -730,6 +762,7 @@ void ktimer_view(const ktimer_t *m, int64_t now,
     view->gauge_shown = false;
     view->gauge_filled = 0;
     view->gauge_steps = 0;
+    view->reminder_unavailable = false;
     /* INK-06 : précis hors décompte. */
     view->total_level = LEVEL_PRECISE;
     view->reminder_level = LEVEL_PRECISE;
@@ -804,6 +837,19 @@ void ktimer_view(const ktimer_t *m, int64_t now,
 
     case STATE_COUNT:
         break;
+    }
+
+    /*
+     * INK-75 : R sans effet (REG-07) = rappel à l'arrêt, aucun intervalle
+     * réglable ; en Réglage, Démarrage et Décompte seulement. Le seuil tombe
+     * sur le changement de seconde affiché (précis dès moins de 2 min).
+     */
+    if ((m->state == STATE_SETTING || m->state == STATE_STARTING ||
+         m->state == STATE_COUNTDOWN_PRECISE ||
+         m->state == STATE_COUNTDOWN) &&
+        view->reminder == REMINDER_OFF &&
+        !adjust_reminder_available(view->total_ms)) {
+        view->reminder_unavailable = true;
     }
 }
 

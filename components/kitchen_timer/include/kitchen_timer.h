@@ -174,6 +174,12 @@ typedef struct {
      * écoulée depuis la dernière action (INK-62).
      */
     bool gauge_shown;
+    /*
+     * INK-75 : le bouton du rappel est sans effet (REG-07) : rappel à
+     * l'arrêt et aucun intervalle réglable sous la globale. La zone du
+     * rappel est alors grisée. Seulement en Réglage, Démarrage, Décompte.
+     */
+    bool reminder_unavailable;
     int gauge_filled;
     int gauge_steps;
     /*

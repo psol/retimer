@@ -51,12 +51,11 @@ static void test_INK_60_actions_reach_the_machine(void)
     r = press(EV_RELEASED, 0, T0 + 100);
     TEST_ASSERT_EQUAL(STATE_STARTING, r.after);
 
+    /* REG-07 : 5 s ne laissent aucun intervalle ; R est sans effet. */
     r = press(EV_NEXT_REMINDER, 0, T0 + 200);
-    TEST_ASSERT_EQUAL(STATE_SETTING, r.after);
-    TEST_ASSERT_EQUAL_INT64(adjust_next_reminder(0, m.total_ms),
-                            m.interval_ms);
+    TEST_ASSERT_EQUAL(STATE_STARTING, r.after);
+    TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
 
-    /* Le rappel dépasse 5 s : la liste est vide sous la globale, pas d'effet. */
     press(EV_TOTAL_MINUS, 0, T0 + 300);
     TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
 }

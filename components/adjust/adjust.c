@@ -136,3 +136,8 @@ adjust_values_t adjust_apply(adjust_values_t in, adjust_action_t action,
     out.reminder_ms = adjust_next_reminder(in.reminder_ms, in.total_ms);
     return out;
 }
+
+bool adjust_reminder_available(int64_t total_ms)
+{
+    return adjust_reminder_below(total_ms) > 0;
+}

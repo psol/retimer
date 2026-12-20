@@ -64,7 +64,6 @@ NOT_ON_HOST = {
 
 # Exigences pas encore implémentées, avec l'étape qui les attend (docs/PLAN.md).
 SPEC_NOT_YET = {
-    "REG-07": "étape 2 (R sans effet dans la dernière minute)",
 }
 
 # ---- Exceptions de docs/EINK.md ------------------------------------------
@@ -84,7 +83,6 @@ INK_BOARD_ONLY = {
 
 # Besoins pas encore implémentés, avec ce qui les attend (docs/PLAN.md).
 INK_NOT_YET = {
-    "INK-75": "étape 2 (rappel indisponible, grisé)",
     "INK-76": "étape 3 (molette tenue : chaque valeur est vue)",
 }
 
