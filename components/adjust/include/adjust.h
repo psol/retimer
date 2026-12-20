@@ -30,7 +30,27 @@ typedef struct {
     size_t acceleration_count;
     int64_t repeat_delay_ms; /* appui bref ou long : délai de la 1re répétition */
     int64_t hold_read_ms;    /* temps de lecture d'une valeur (INK-76) */
+    /*
+     * Molette tenue, profils d'essai (étape 4), tous facultatifs (NULL, 0) :
+     * - jalons : à partir de la première répétition, la globale passe au
+     *   jalon strictement au-delà de la valeur affichée, dans le sens du
+     *   geste ; au-delà du dernier, un jalon tous les `milestone_tail_ms` ;
+     * - pas minimal selon la durée du maintien (profil D).
+     */
+    const int64_t *milestones; /* croissants */
+    size_t milestone_count;
+    int64_t milestone_tail_ms;
+    const cst_hold_floor_t *hold_floors;
+    size_t hold_floor_count;
 } adjust_profile_t;
+
+/*
+ * Profils du firmware d'essai (RETIMER_TRIAL_PROFILES) : A, B, C, E (jalons) et
+ * D (pas ronds). Toujours compilés, pour les tests sur l'hôte.
+ */
+size_t adjust_trial_profile_count(void);
+const adjust_profile_t *adjust_trial_profile(size_t index);
+char adjust_trial_profile_letter(size_t index);
 
 /* Profil par défaut : CST_TOTAL_TIERS, CST_ACCELERATION, CST_REPEAT_DELAY_MS,
  * CST_HOLD_READ_MS. */
