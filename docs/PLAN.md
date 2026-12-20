@@ -52,7 +52,7 @@ une vérification ancienne n'est reprise que si l'étape touche le code
 qu'elle couvrait et qu'un test sur l'hôte ne suffit pas, et on le dit dans
 la pull request.
 
-- [ ] **1. Retirer le code mort des alertes** (`kitchen_timer`, `constants`,
+- [x] **1. Retirer le code mort des alertes** (`kitchen_timer`, `constants`,
   `signals`, `main`, tests). Les alertes sont fixes (CST-06, sans
   clignotement) et la LED est désactivée (INK-40), mais le code qui les
   ferait clignoter ou briller reste, désactivé par les constantes :
@@ -66,7 +66,7 @@ la pull request.
   continue d'éteindre la LED au démarrage.
   - Carte : une séance courte (rappel, fin) sans différence visible.
 
-- [ ] **2. R sans effet dans la dernière minute** (`adjust`,
+- [x] **2. R sans effet dans la dernière minute** (`adjust`,
   `kitchen_timer`, `render`, `tools/coverage.py`). Implémenter REG-07 et
   INK-75, déjà écrits (SPEC.md, EINK.md sections 9 et 14) : quand aucun
   intervalle de rappel n'est inférieur à la globale (1 min ou moins), R

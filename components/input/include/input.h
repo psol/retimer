@@ -15,6 +15,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+#include "adjust.h"
+
 typedef enum {
     BUTTON_UP = 0,   /* molette haut */
     BUTTON_PUSH,     /* appui sur la molette */
@@ -58,9 +60,35 @@ typedef struct {
     input_button_state_t buttons[BUTTON_COUNT];
     /* Un bouton compté était enfoncé au dernier appel (pour EV_RELEASED). */
     bool held;
+    /*
+     * État de l'écran (INK-76), donné par input_display_begin/end : mise à
+     * jour en cours, fin de la dernière, nombre de mises à jour commencées.
+     */
+    bool display_busy;
+    int64_t display_end_ms;
+    uint32_t display_updates;
+    /* Mises à jour comptées et instant de la dernière répétition émise. */
+    uint32_t repeat_updates;
+    int64_t repeat_emit_ms;
+    const adjust_profile_t *profile;
 } input_t;
 
 void input_init(input_t *s);
+
+/*
+ * Profil de répétition (délai de la première répétition, temps de lecture) ;
+ * NULL : profil par défaut. Appeler après input_init.
+ */
+void input_set_profile(input_t *s, const adjust_profile_t *profile);
+
+/*
+ * INK-76 : `main` signale le début et la fin de chaque mise à jour de
+ * l'écran (BUSY). Molette tenue, une répétition n'est émise que si l'écran
+ * est libre, que la dernière mise à jour est finie depuis le temps de
+ * lecture, et que la répétition précédente a été dessinée.
+ */
+void input_display_begin(input_t *s);
+void input_display_end(input_t *s, int64_t now);
 
 /*
  * Traite l'état des boutons (masque INPUT_MASK des boutons enfoncés) à
@@ -84,7 +112,10 @@ void input_ignore_until_release(input_t *s, input_button_t button);
 /* Vrai tant qu'un bouton est enfoncé ou qu'un changement est en attente. */
 bool input_busy(const input_t *s);
 
-/* Instant de la prochaine répétition, ou INT64_MAX. */
+/*
+ * Instant à partir duquel la prochaine répétition peut partir, ou INT64_MAX
+ * (elle attend en outre la fin de la mise à jour de l'écran).
+ */
 int64_t input_next_wakeup(const input_t *s);
 
 #endif /* INPUT_H */

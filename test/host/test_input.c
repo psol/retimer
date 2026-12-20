@@ -100,8 +100,11 @@ static void test_INK_61_released_after_repeats(void)
     read_input(t0, UP);
     TEST_ASSERT_EQUAL(1, read_input(t0 + CST_REPEAT_DELAY_MS, UP));
     TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
-    TEST_ASSERT_EQUAL(1, read_input(t0 + CST_REPEAT_DELAY_MS +
-                                        CST_REPEAT_PERIOD_MS, UP));
+    /* La répétition 1 est dessinée, puis lue : la suivante peut partir. */
+    input_display_begin(&s);
+    input_display_end(&s, t0 + CST_REPEAT_DELAY_MS + 100);
+    TEST_ASSERT_EQUAL(1, read_input(t0 + CST_REPEAT_DELAY_MS + 100 +
+                                        CST_HOLD_READ_MS, UP));
     TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
     TEST_ASSERT_EQUAL(1, release(t0 + 2000));
     TEST_ASSERT_EQUAL(EV_RELEASED, ev[0].type);
@@ -182,14 +185,97 @@ static void test_REG_03_repeat_while_held(void)
     TEST_ASSERT_EQUAL(0, read_input(t0 + CST_REPEAT_DELAY_MS - 1, UP));
     TEST_ASSERT_EQUAL(1, read_input(t0 + CST_REPEAT_DELAY_MS, UP));
     TEST_ASSERT_EQUAL_UINT32(1, ev[0].repeat);
-    int64_t t = t0 + CST_REPEAT_DELAY_MS + CST_REPEAT_PERIOD_MS;
-    TEST_ASSERT_EQUAL_INT64(t, input_next_wakeup(&s));
+    /* La répétition 1 n'est pas dessinée : la 2 attend (INK-76). */
+    int64_t t = t0 + CST_REPEAT_DELAY_MS + 10;
+    TEST_ASSERT_EQUAL(0, read_input(t, UP));
+    input_display_begin(&s);
+    input_display_end(&s, t + 330);
+    TEST_ASSERT_EQUAL(0, read_input(t + 330 + CST_HOLD_READ_MS - 1, UP));
+    t = t + 330 + CST_HOLD_READ_MS;
     TEST_ASSERT_EQUAL(1, read_input(t, UP));
     TEST_ASSERT_EQUAL_UINT32(2, ev[0].repeat);
     /* Le relâchement arrête la répétition. */
     TEST_ASSERT_EQUAL(1, release(t + 10));
     TEST_ASSERT_EQUAL_INT64(INT64_MAX, input_next_wakeup(&s));
     TEST_ASSERT_FALSE(input_busy(&s));
+}
+
+/*
+ * INK-76 : molette tenue, la répétition suivante n'est émise qu'une fois la
+ * mise à jour de l'écran finie et la valeur restée visible CST_HOLD_READ_MS ;
+ * le rythme est celui de l'écran, quelle que soit sa durée.
+ */
+static void test_INK_76_repeat_follows_the_display(void)
+{
+    int64_t t = 0;
+    read_input(t, UP);
+    read_input(t + CST_DEBOUNCE_MS, UP);
+    t = CST_DEBOUNCE_MS;
+    /* Le premier cran provoque une mise à jour de 330 ms. */
+    input_display_begin(&s);
+    input_display_end(&s, t + 120);
+    /* Première répétition : après le délai, écran libre. */
+    t += CST_REPEAT_DELAY_MS;
+    TEST_ASSERT_EQUAL(1, read_input(t, UP));
+    TEST_ASSERT_EQUAL_UINT32(1, ev[0].repeat);
+    /* Elle déclenche une mise à jour de 650 ms (écran plus lent). */
+    input_display_begin(&s);
+    for (int64_t dt = 0; dt < 650; dt += 20) {
+        TEST_ASSERT_EQUAL(0, read_input(t + dt, UP)); /* écran occupé */
+    }
+    input_display_end(&s, t + 650);
+    TEST_ASSERT_EQUAL(0, read_input(t + 650 + CST_HOLD_READ_MS - 1, UP));
+    TEST_ASSERT_EQUAL(1, read_input(t + 650 + CST_HOLD_READ_MS, UP));
+    TEST_ASSERT_EQUAL_UINT32(2, ev[0].repeat);
+}
+
+/* INK-76 : sans mise à jour (borne atteinte), la molette ne reste pas bloquée. */
+static void test_INK_76_repeat_not_stuck_without_update(void)
+{
+    read_input(0, UP);
+    read_input(CST_DEBOUNCE_MS, UP);
+    int64_t t = CST_DEBOUNCE_MS + CST_REPEAT_DELAY_MS;
+    TEST_ASSERT_EQUAL(1, read_input(t, UP));
+    TEST_ASSERT_EQUAL(0, read_input(t + CST_HOLD_STALL_MS - 1, UP));
+    TEST_ASSERT_EQUAL(1, read_input(t + CST_HOLD_STALL_MS, UP));
+}
+
+/*
+ * INK-76 : un appui distinct n'est jamais perdu, écran occupé ou non :
+ * quatre appuis brefs pendant une mise à jour, quatre événements.
+ */
+static void test_INK_76_distinct_presses_never_lost(void)
+{
+    input_display_begin(&s);
+    int64_t t = 0;
+    int count = 0;
+    for (int i = 0; i < 4; i++) {
+        read_input(t, UP);
+        count += (int)read_input(t + CST_DEBOUNCE_MS, UP);
+        TEST_ASSERT_EQUAL_UINT32(0, ev[0].repeat);
+        read_input(t + 60, 0);
+        read_input(t + 60 + CST_DEBOUNCE_MS, 0);
+        t += 100;
+    }
+    TEST_ASSERT_EQUAL(4, count);
+}
+
+/* INK-76 : le profil donne le délai de la première répétition et le temps de lecture. */
+static void test_INK_76_profile_sets_delays(void)
+{
+    adjust_profile_t p = *adjust_default_profile();
+    p.repeat_delay_ms = 300;
+    p.hold_read_ms = 50;
+    input_set_profile(&s, &p);
+    read_input(0, UP);
+    read_input(CST_DEBOUNCE_MS, UP);
+    TEST_ASSERT_EQUAL(0, read_input(CST_DEBOUNCE_MS + 299, UP));
+    TEST_ASSERT_EQUAL(1, read_input(CST_DEBOUNCE_MS + 300, UP));
+    int64_t t = CST_DEBOUNCE_MS + 300;
+    input_display_begin(&s);
+    input_display_end(&s, t + 100);
+    TEST_ASSERT_EQUAL(0, read_input(t + 149, UP));
+    TEST_ASSERT_EQUAL(1, read_input(t + 150, UP));
 }
 
 /* Un nouvel appui repart du premier rang (pas d'accélération). */
@@ -260,6 +346,10 @@ int main(void)
     RUN_TEST(test_debounce);
     RUN_TEST(test_REG_03_repeat_while_held);
     RUN_TEST(test_REG_03_new_press_starts_over);
+    RUN_TEST(test_INK_76_repeat_follows_the_display);
+    RUN_TEST(test_INK_76_repeat_not_stuck_without_update);
+    RUN_TEST(test_INK_76_distinct_presses_never_lost);
+    RUN_TEST(test_INK_76_profile_sets_delays);
     RUN_TEST(test_INK_68_wake_press_is_ignored_until_release);
     RUN_TEST(test_power_on_press_is_ignored);
     RUN_TEST(test_two_buttons);

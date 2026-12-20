@@ -3,13 +3,41 @@
 
 #include "constants.h"
 
+static const adjust_profile_t DEFAULT_PROFILE = {
+    .tiers = CST_TOTAL_TIERS,
+    .acceleration = CST_ACCELERATION,
+    .repeat_delay_ms = CST_REPEAT_DELAY_MS,
+    .hold_read_ms = CST_HOLD_READ_MS,
+};
+static adjust_profile_t default_profile; /* complété au premier appel */
+static const adjust_profile_t *current;
+
+const adjust_profile_t *adjust_default_profile(void)
+{
+    default_profile = DEFAULT_PROFILE;
+    default_profile.tier_count = CST_TOTAL_TIER_COUNT;
+    default_profile.acceleration_count = CST_ACCELERATION_COUNT;
+    return &default_profile;
+}
+
+void adjust_set_profile(const adjust_profile_t *profile)
+{
+    current = profile;
+}
+
+const adjust_profile_t *adjust_profile(void)
+{
+    return current != NULL ? current : adjust_default_profile();
+}
+
 /* REG-02 : pas selon la valeur de départ (CST-03). */
 static int64_t step_for_value(int64_t value_ms)
 {
-    int64_t step_size = CST_TOTAL_TIERS[0].step_ms;
-    for (size_t i = 0; i < CST_TOTAL_TIER_COUNT; i++) {
-        if (value_ms >= CST_TOTAL_TIERS[i].threshold_ms) {
-            step_size = CST_TOTAL_TIERS[i].step_ms;
+    const adjust_profile_t *p = adjust_profile();
+    int64_t step_size = p->tiers[0].step_ms;
+    for (size_t i = 0; i < p->tier_count; i++) {
+        if (value_ms >= p->tiers[i].threshold_ms) {
+            step_size = p->tiers[i].step_ms;
         }
     }
     return step_size;
@@ -19,9 +47,10 @@ static int64_t step_for_value(int64_t value_ms)
 static int64_t multiplier(uint32_t repeat)
 {
     uint32_t mult = 1;
-    for (size_t i = 0; i < CST_ACCELERATION_COUNT; i++) {
-        if (repeat >= CST_ACCELERATION[i].from_repeat) {
-            mult = CST_ACCELERATION[i].multiplier;
+    const adjust_profile_t *p = adjust_profile();
+    for (size_t i = 0; i < p->acceleration_count; i++) {
+        if (repeat >= p->acceleration[i].from_repeat) {
+            mult = p->acceleration[i].multiplier;
         }
     }
     return (int64_t)mult;

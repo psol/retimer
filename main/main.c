@@ -154,7 +154,18 @@ static void show_screen(int64_t now)
         options.negative = true;
         render_draw(&negative, &view, &options);
     }
+    /* INK-76 : la saisie sait quand l'écran est occupé (molette tenue). */
+    if (kind != EINK_NONE) {
+        xSemaphoreTake(input_lock, portMAX_DELAY);
+        input_display_begin(&input);
+        xSemaphoreGive(input_lock);
+    }
     eink_show(image.bytes, negative.bytes, kind);
+    if (kind != EINK_NONE) {
+        xSemaphoreTake(input_lock, portMAX_DELAY);
+        input_display_end(&input, power_now_ms());
+        xSemaphoreGive(input_lock);
+    }
     rtc.displayed = image;
 }
 
