@@ -247,6 +247,16 @@ static void test_REG_05_reminder_below(void)
     TEST_ASSERT_EQUAL_INT64(0, adjust_reminder_below(0));
 }
 
+/* REG-07 : aucun intervalle réglable quand la globale vaut 1 min ou moins. */
+static void test_REG_07_reminder_available(void)
+{
+    TEST_ASSERT_FALSE(adjust_reminder_available(0));
+    TEST_ASSERT_FALSE(adjust_reminder_available(S(45)));
+    TEST_ASSERT_FALSE(adjust_reminder_available(M(1)));
+    TEST_ASSERT_TRUE(adjust_reminder_available(M(1) + 1));
+    TEST_ASSERT_TRUE(adjust_reminder_available(H(2)));
+}
+
 /* INK-64 : R part de l'intervalle réglé, pas du temps restant. */
 static void test_REG_06_INK_64_reminder_starts_from_set_interval(void)
 {
@@ -376,6 +386,7 @@ int main(void)
     RUN_TEST(test_INK_63_linked_setting_wraps_to_zero);
     RUN_TEST(test_INK_64_leaving_linked_setting);
     RUN_TEST(test_INK_63_linked_setting_only_from_zero);
+    RUN_TEST(test_REG_07_reminder_available);
     RUN_TEST(test_PLG_04_invariant_over_random_actions);
     return UNITY_END();
 }

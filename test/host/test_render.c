@@ -526,6 +526,64 @@ static void test_PLG_03_short_countdown_without_reminder(void)
     snapshot("10_short_countdown");
 }
 
+/*
+ * INK-75 : la zone du rappel grisée est une trame d'un point noir sur deux ;
+ * le reste de l'écran (globale, séparateur) ne change pas.
+ */
+static void test_INK_75_unavailable_reminder_zone_is_gray(void)
+{
+    int64_t start_value = start_countdown(S(45), 0);
+    int64_t t = start_value + S(12) + 300;
+    ktimer_view(&m, t, &view);
+    TEST_ASSERT_TRUE(view.reminder_unavailable);
+    render_draw(&image, &view, &options);
+    render_image_t gray = image;
+    view.reminder_unavailable = false;
+    render_draw(&image, &view, &options);
+    render_image_t solid = image;
+
+    int solid_ink = 0;
+    int gray_ink = 0;
+    for (int y = 0; y < RENDER_HEIGHT; y++) {
+        for (int x = 0; x < RENDER_WIDTH; x++) {
+            bool g = render_pixel(&gray, x, y);
+            bool b = render_pixel(&solid, x, y);
+            if (y < RENDER_SEPARATOR_Y + 2) {
+                TEST_ASSERT_EQUAL(b, g); /* globale et séparateur intacts */
+                continue;
+            }
+            solid_ink += b;
+            gray_ink += g;
+            /* Trame : seuls les points noirs de parité paire restent. */
+            TEST_ASSERT_EQUAL(b && (x + y) % 2 == 0, g);
+        }
+    }
+    TEST_ASSERT_TRUE(solid_ink > 0);
+    TEST_ASSERT_TRUE(gray_ink > solid_ink / 4);
+    TEST_ASSERT_TRUE(gray_ink < solid_ink * 3 / 4);
+}
+
+/* INK-75 : réglage de 45 s (micro-ondes) : zone du rappel grisée. */
+static void test_INK_75_setting_without_reminder_is_gray(void)
+{
+    fixture_setting(&m, S(45), 0);
+    draw(T0);
+    snapshot("20_setting_last_minute_reminder_gray");
+}
+
+/* INK-75 : rappel en cours dans la dernière minute : noir plein. */
+static void test_INK_75_running_reminder_in_last_minute_is_black(void)
+{
+    int64_t start_value = start_countdown(M(3), 0);
+    int64_t end = start_value + M(3);
+    ktimer_advance(&m, end - S(21));
+    m.interval_ms = M(1);
+    m.reminder_ms = end - S(10);
+    draw(end - S(20));
+    TEST_ASSERT_FALSE(view.reminder_unavailable);
+    snapshot("21_last_minute_reminder_running");
+}
+
 /* Définies plus bas, avec les tests de la bande libre (INK-52). */
 static int ink_height(int x0, int x1, int y0, int y1);
 static void assert_blank(int x0, int x1, int y0, int y1);
@@ -1025,6 +1083,9 @@ int main(void)
     RUN_TEST(test_ETA_28_INK_67_overrun_expired_screen);
     RUN_TEST(test_INK_66_bell_replaces_the_reminder_label);
     RUN_TEST(test_PLG_03_short_countdown_without_reminder);
+    RUN_TEST(test_INK_75_unavailable_reminder_zone_is_gray);
+    RUN_TEST(test_INK_75_setting_without_reminder_is_gray);
+    RUN_TEST(test_INK_75_running_reminder_in_last_minute_is_black);
     RUN_TEST(test_CMD_08_INK_53_ERR_07_battery_levels);
     RUN_TEST(test_CMD_08_no_icon_when_level_unknown);
     RUN_TEST(test_CMD_08_INK_70_battery_frozen_in_sleep);

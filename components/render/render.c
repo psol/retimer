@@ -88,6 +88,21 @@ static void invert_rows(render_image_t *im, int y0, int y1)
     }
 }
 
+/*
+ * INK-75 : grise les lignes y0 à y1 incluses, avec une trame d'un point noir
+ * sur deux (damier) : on ne garde que les points noirs de parité paire.
+ */
+static void gray_rows(render_image_t *im, int y0, int y1)
+{
+    for (int y = y0; y <= y1; y++) {
+        for (int x = 0; x < RENDER_WIDTH; x++) {
+            if ((x + y) % 2 != 0) {
+                plot(im, x, y, false);
+            }
+        }
+    }
+}
+
 /* ---- Chiffres à segments ------------------------------------------------ */
 
 /*
@@ -715,6 +730,9 @@ void render_draw(render_image_t *im, const ktimer_view_t *view,
         total_zone(im, view);
         rectangle(im, 0, RENDER_SEPARATOR_Y, RENDER_WIDTH, 2);
         reminder_zone(im, view);
+        if (view->reminder_unavailable) {
+            gray_rows(im, REMINDER_ZONE_Y, RENDER_HEIGHT - 1); /* INK-75 */
+        }
         break;
 
     case STATE_COUNT:

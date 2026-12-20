@@ -88,4 +88,11 @@ adjust_values_t adjust_apply(adjust_values_t in, adjust_action_t action,
  */
 int64_t adjust_reminder_below(int64_t total_ms);
 
+/*
+ * REG-07 : vrai si la liste du rappel offre au moins un intervalle
+ * réglable sous cette globale (strictement inférieur, PLG-04) ; faux quand
+ * la globale vaut le plus petit intervalle ou moins, donc 1 min ou moins.
+ */
+bool adjust_reminder_available(int64_t total_ms);
+
 #endif /* ADJUST_H */

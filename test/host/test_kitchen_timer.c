@@ -1364,20 +1364,206 @@ static void test_GEN_05_each_timer_contributes(void)
                             ktimer_next_wakeup(&m, start_value + S(20)));
 }
 
-/* GEN-05 : pendant une alerte, réveil pour l'éclat de la LED (CST-06). */
-static void test_GEN_05_CST_06_wakeup_for_led_flashes(void)
+/* ---- R dans la dernière minute (REG-07, INK-75) -------------------------- */
+
+/*
+ * REG-07 : décompte de 45 s sans rappel, R ne fait rien : ni suspension, ni
+ * révélation, ni réglage ; l'état et l'échéance restent. Vaut en précis
+ * comme en partiel (aucune révélation possible, INK-73).
+ */
+static void test_REG_07_R_without_interval_does_nothing_in_countdown(void)
 {
-    if (!CST_ALERT_LED) {
-        TEST_IGNORE_MESSAGE("LED désactivée dans les constantes");
+    int64_t start_value = start_countdown(S(45), 0);
+    int64_t end = start_value + S(45);
+    press(KEV_REMINDER, start_value + S(5));
+    release(start_value + S(5));
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+    TEST_ASSERT_FALSE(m.suspended);
+    TEST_ASSERT_EQUAL_INT64(end, m.end_ms);
+    TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+
+    /* Après les 15 s du temps précis : DÉCOMPTE ; R ne révèle pas non plus. */
+    ktimer_advance(&m, start_value + S(20));
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN, m.state);
+    press(KEV_REMINDER, start_value + S(21));
+    release(start_value + S(21));
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN, m.state);
+    TEST_ASSERT_FALSE(m.suspended);
+    TEST_ASSERT_EQUAL_INT64(end, m.end_ms);
+}
+
+/* REG-07 : un rappel en cours est annulé, sans suspendre ni révéler. */
+static void test_REG_07_R_cancels_running_reminder_without_suspending(void)
+{
+    int64_t start_value = start_countdown(M(3), 0);
+    int64_t end = start_value + M(3);
+    int64_t t = end - S(20);
+    ktimer_advance(&m, t - 1);
+    /* Rappel en cours dans la dernière minute (ex. repart d'un acquittement). */
+    m.interval_ms = M(1);
+    m.reminder_ms = end - S(10);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN, m.state);
+    look(t);
+    TEST_ASSERT_EQUAL(REMINDER_RUNNING, view.reminder);
+    TEST_ASSERT_FALSE(view.reminder_unavailable); /* INK-75 : en noir */
+
+    press(KEV_REMINDER, t);
+    release(t);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN, m.state);
+    TEST_ASSERT_FALSE(m.suspended);
+    TEST_ASSERT_EQUAL_INT64(end, m.end_ms);
+    TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+    TEST_ASSERT_EQUAL_INT64(KTIMER_NEVER, m.reminder_ms);
+    look(t);
+    TEST_ASSERT_EQUAL(REMINDER_OFF, view.reminder);
+    TEST_ASSERT_TRUE(view.reminder_unavailable);
+    /* La fin sonne à l'heure, sans rappel entre-temps. */
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE, ktimer_advance(&m, end - 1));
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_END_RING, ktimer_advance(&m, end));
+}
+
+/* REG-07, ACQ-03 : R pendant l'alerte du rappel l'acquitte et l'annule. */
+static void test_REG_07_R_acknowledges_and_cancels_reminder_alert(void)
+{
+    int64_t start_value = start_countdown(M(2), M(1));
+    int64_t end = start_value + M(2);
+    /* Le rappel sonne à 1:00 de la fin : la globale ne laisse aucun intervalle. */
+    TEST_ASSERT_EQUAL_UINT32(SIGNAL_REMINDER_RING,
+                             ktimer_advance(&m, start_value + M(1)));
+    TEST_ASSERT_EQUAL(STATE_REMINDER, m.state);
+    press(KEV_REMINDER, start_value + M(1) + S(2));
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN, m.state);
+    TEST_ASSERT_FALSE(m.suspended);
+    TEST_ASSERT_EQUAL_INT64(end, m.end_ms);
+    look(start_value + M(1) + S(2));
+    TEST_ASSERT_FALSE(view.reminder_alert);
+    TEST_ASSERT_EQUAL(REMINDER_OFF, view.reminder);
+    TEST_ASSERT_TRUE(view.reminder_unavailable);
+
+    /* Même chose avec le temps précis (RAPPEL PRÉCIS → DÉCOMPTE PRÉCIS). */
+    int64_t t = fixture_countdown(&m, T0, M(2), M(1));
+    ktimer_advance(&m, t + M(1));
+    m.state = STATE_REMINDER_PRECISE;
+    m.precise_until_ms = t + M(1) + S(15);
+    press(KEV_REMINDER, t + M(1) + S(2));
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+    TEST_ASSERT_FALSE(m.suspended);
+    TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+}
+
+/*
+ * REG-07 : en réglage de 45 s (micro-ondes), R ne règle rien et, en
+ * Démarrage, ne relance pas le délai : la jauge continue.
+ */
+static void test_REG_07_R_without_interval_in_setting_and_starting(void)
+{
+    press(KEV_TOTAL_UP, T0); /* 5 s */
+    for (int i = 0; i < 8; i++) {
+        press_n(KEV_TOTAL_UP, T0 + 100 * (i + 1), 1);
     }
-    int64_t start_value = start_countdown(M(1), 0);
+    int64_t total = m.total_ms;
+    TEST_ASSERT_TRUE(total > 0 && total <= M(1));
+    press(KEV_REMINDER, T0 + 1000);
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(total, m.total_ms);
+    TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+
+    release(T0 + 2000);
+    TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
+    int64_t limit = m.limit_ms;
+    int64_t last = m.last_action_ms;
+    press(KEV_REMINDER, T0 + 3000);
+    release(T0 + 3000);
+    TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(limit, m.limit_ms);
+    TEST_ASSERT_EQUAL_INT64(last, m.last_action_ms);
+    TEST_ASSERT_EQUAL_INT64(total, m.total_ms);
+    look(T0 + 3000);
+    TEST_ASSERT_TRUE(view.gauge_shown);
+    TEST_ASSERT_EQUAL_INT(1, view.gauge_filled);
+}
+
+/* REG-07 : le seuil est « le plus petit intervalle ou moins » (1 min). */
+static void test_REG_07_threshold_is_smallest_interval(void)
+{
+    TEST_ASSERT_FALSE(adjust_reminder_available(0));
+    TEST_ASSERT_FALSE(adjust_reminder_available(M(1)));
+    TEST_ASSERT_TRUE(adjust_reminder_available(M(1) + 1));
+
+    /* 1:05 réglé : R règle le rappel à 1 min (comme avant). */
+    fixture_setting(&m, M(1) + S(5), 0);
+    press(KEV_REMINDER, T0);
+    TEST_ASSERT_EQUAL_INT64(M(1), m.interval_ms);
+    /* 1:00 réglé : R ne règle rien. */
+    fixture_setting(&m, M(1), 0);
+    press(KEV_REMINDER, T0);
+    TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
+}
+
+/*
+ * INK-75 : le grisé suit la condition à la seconde affichée, sans mise à
+ * jour de plus : à 01:01 R règle encore (noir), à 01:00 il est sans effet
+ * (grisé), et ce changement tombe sur un changement de seconde de la globale.
+ */
+static void test_INK_75_gray_starts_with_the_second_that_shows_01_00(void)
+{
+    int64_t start_value = start_countdown(M(5), 0);
+    int64_t end = start_value + M(5);
+    ktimer_advance(&m, start_value + S(20));
+    look(end - S(60) - 1);
+    TEST_ASSERT_FALSE(view.reminder_unavailable);
+    look(end - S(60));
+    TEST_ASSERT_TRUE(view.reminder_unavailable);
+    int64_t w = ktimer_next_wakeup(&m, end - S(60) - 500);
+    TEST_ASSERT_EQUAL_INT64(end - S(60), w);
+    /* Avant : R règle encore (suspend, MOD-05). */
+    int64_t t = end - S(90);
+    press(KEV_REMINDER, t);
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(M(1), m.interval_ms);
+}
+
+/* INK-75 : grisé partout où R est sans effet et le rappel à l'arrêt. */
+static void test_INK_75_unavailable_only_where_R_has_no_effect(void)
+{
+    /* Réglage de 45 s, démarrage : grisé. */
+    fixture_setting(&m, S(45), 0);
+    look(T0);
+    TEST_ASSERT_TRUE(view.reminder_unavailable);
+    fixture_starting(&m, T0, S(45), 0);
+    look(T0);
+    TEST_ASSERT_TRUE(view.reminder_unavailable);
+    /* Globale qui permet un rappel : noir. */
+    fixture_setting(&m, M(5), 0);
+    look(T0);
+    TEST_ASSERT_FALSE(view.reminder_unavailable);
+    /* ZÉRO : R règle (réglage lié), noir. */
+    ktimer_init(&m);
+    look(T0);
+    TEST_ASSERT_FALSE(view.reminder_unavailable);
+    /* Réglage lié : noir. */
+    press(KEV_REMINDER, T0);
+    TEST_ASSERT_EQUAL(STATE_LINKED_SETTING, m.state);
+    look(T0);
+    TEST_ASSERT_FALSE(view.reminder_unavailable);
+    /* Rappel réglé ou en cours : noir. */
+    int64_t start_value = start_countdown(M(2), M(1));
+    look(start_value + S(10));
+    TEST_ASSERT_FALSE(view.reminder_unavailable);
     ktimer_advance(&m, start_value + M(1));
-    TEST_ASSERT_EQUAL_INT64(start_value + M(1) + CST_ALERT_LED_PERIOD_MS,
-                            ktimer_next_wakeup(&m, start_value + M(1) + 1));
-    look(start_value + M(1) + CST_ALERT_LED_PERIOD_MS);
-    TEST_ASSERT_TRUE(view.led_flash);
-    look(start_value + M(1) + CST_ALERT_LED_PERIOD_MS + CST_ALERT_LED_FLASH_MS);
-    TEST_ASSERT_FALSE(view.led_flash);
+    look(start_value + M(1));
+    TEST_ASSERT_TRUE(view.reminder_alert);
+    TEST_ASSERT_FALSE(view.reminder_unavailable);
+    /* Dépassement, Veille : noir. */
+    start_value = start_countdown(S(30), 0);
+    ktimer_advance(&m, start_value + S(31));
+    TEST_ASSERT_EQUAL(STATE_OVERRUN, m.state);
+    look(start_value + S(31));
+    TEST_ASSERT_FALSE(view.reminder_unavailable);
+    ktimer_init(&m);
+    m.state = STATE_SLEEP;
+    look(T0);
+    TEST_ASSERT_FALSE(view.reminder_unavailable);
 }
 
 /* ---- La table (INK-60) ---------------------------------------------------- */
@@ -2102,22 +2288,19 @@ static void test_INK_30_no_blink_during_start_delay(void)
     }
 }
 
-/* INK-40 : la LED n'est pas utilisée, ni aux rappels ni à la fin. */
+/* INK-40 : aucune LED : la vue n'en porte plus, l'alerte ne passe que par l'écran. */
 static void test_INK_40_no_led_during_alerts(void)
 {
-    TEST_ASSERT_FALSE(CST_ALERT_LED);
     int64_t start_value = start_countdown(M(10), M(2));
     ktimer_advance(&m, start_value + M(2));
     for (int64_t t = start_value + M(2); t < start_value + M(3); t += 50) {
         look(t);
         TEST_ASSERT_TRUE(view.reminder_alert);
-        TEST_ASSERT_FALSE(view.led_flash);
     }
     ktimer_advance(&m, start_value + M(10));
     for (int64_t t = start_value + M(10); t < start_value + M(11); t += 50) {
         look(t);
         TEST_ASSERT_TRUE(view.end_alert);
-        TEST_ASSERT_FALSE(view.led_flash);
     }
 }
 
@@ -2127,8 +2310,6 @@ static void test_INK_40_no_led_during_alerts(void)
  */
 static void test_INK_42_inverted_alert_is_steady(void)
 {
-    TEST_ASSERT_EQUAL_INT64(0, CST_REMINDER_ALERT_PERIOD_MS);
-    TEST_ASSERT_EQUAL_INT64(0, CST_END_ALERT_PERIOD_MS);
     int64_t start_value = start_countdown(M(10), M(2));
     int64_t alert = start_value + M(2);
     ktimer_advance(&m, alert);
@@ -2226,7 +2407,6 @@ int main(void)
     RUN_TEST(test_GEN_05_wakeup_each_second_at_precise_level);
     RUN_TEST(test_INK_05_GEN_05_wakeup_on_level_change);
     RUN_TEST(test_GEN_05_each_timer_contributes);
-    RUN_TEST(test_GEN_05_CST_06_wakeup_for_led_flashes);
     RUN_TEST(test_INK_60_pairs_without_row_have_no_effect);
     RUN_TEST(test_INK_60_internal_events_are_not_inputs);
     RUN_TEST(test_INK_61_release_in_countdown_has_no_effect);
@@ -2270,5 +2450,12 @@ int main(void)
     RUN_TEST(test_INK_30_no_blink_during_start_delay);
     RUN_TEST(test_INK_40_no_led_during_alerts);
     RUN_TEST(test_INK_42_inverted_alert_is_steady);
+    RUN_TEST(test_REG_07_R_without_interval_does_nothing_in_countdown);
+    RUN_TEST(test_REG_07_R_cancels_running_reminder_without_suspending);
+    RUN_TEST(test_REG_07_R_acknowledges_and_cancels_reminder_alert);
+    RUN_TEST(test_REG_07_R_without_interval_in_setting_and_starting);
+    RUN_TEST(test_REG_07_threshold_is_smallest_interval);
+    RUN_TEST(test_INK_75_gray_starts_with_the_second_that_shows_01_00);
+    RUN_TEST(test_INK_75_unavailable_only_where_R_has_no_effect);
     return UNITY_END();
 }

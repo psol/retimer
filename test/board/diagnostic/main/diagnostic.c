@@ -28,6 +28,7 @@
 #include "esp_system.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
+#include "sdkconfig.h"
 #include "freertos/task.h"
 #include "input_hw.h"
 #include "kitchen_timer.h"
@@ -181,7 +182,11 @@ static void step_led(void)
     ESP_LOGI(TAG, "LED : GPIO 10 à 1 pendant 3 s. Allumée ?");
     gpio_set_level(10, 1);
     vTaskDelay(pdMS_TO_TICKS(3000));
-    signals_led(false);
+#if CONFIG_RETIMER_LED_ACTIVE_LOW
+    gpio_set_level(10, 1); /* éteinte */
+#else
+    gpio_set_level(10, 0);
+#endif
 }
 
 static void step_buttons(void)

@@ -164,7 +164,7 @@ typedef struct {
     bool overrun_expired;
     int64_t overrun_ms;
     ktimer_level_t overrun_level;
-    /* Phase d'un motif d'alerte clignotant (CST-06) : zone inversée ou non. */
+    /* CST-06, INK-41 : la zone d'alerte est inversée (alerte fixe, sans clignotement). */
     bool alert_inverted;
     /*
      * DEM-02 : jauge de démarrage (docs/EINK.md, INK-32 à INK-38), montrée
@@ -174,6 +174,12 @@ typedef struct {
      * écoulée depuis la dernière action (INK-62).
      */
     bool gauge_shown;
+    /*
+     * INK-75 : le bouton du rappel est sans effet (REG-07) : rappel à
+     * l'arrêt et aucun intervalle réglable sous la globale. La zone du
+     * rappel est alors grisée. Seulement en Réglage, Démarrage, Décompte.
+     */
+    bool reminder_unavailable;
     int gauge_filled;
     int gauge_steps;
     /*
@@ -182,8 +188,6 @@ typedef struct {
      */
     ktimer_level_t total_level;
     ktimer_level_t reminder_level;
-    /* CST-06 : instant d'un éclat de la LED, en complément d'une alerte. */
-    bool led_flash;
 } ktimer_view_t;
 
 /*

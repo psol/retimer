@@ -331,16 +331,15 @@ forme).
 ## 8. Alertes à l'écran
 
 - **INK-40. Pas de LED.** La LED du CoreInk est trop petite pour être vue
-  : elle n'est pas utilisée (`CST_ALERT_LED` à `false`,
-  CMD-07).
+  : elle n'est pas utilisée (CMD-07) ; le firmware se contente de
+  l'éteindre au démarrage.
 - **INK-41. Inversion.** Le signal passe par l'écran, en inversant le noir et le
   blanc :
   - alerte de rappel : seule la zone du rappel (en bas) est inversée ;
   - alerte de fin : tout l'écran est inversé.
 - **INK-42. Persistance.** L'image inversée reste affichée sans consommer, ce
   qui convient à une alerte persistante et non intrusive (GEN-04). Le motif est
-  fixe (`CST_REMINDER_ALERT_PERIOD_MS` et `CST_END_ALERT_PERIOD_MS` à 0) ; un
-  motif clignotant lent est à décider en essai (CST-06).
+  fixe, sans clignotement (CST-06).
 - **INK-43. À vérifier en essai.** L'inversion est visible de loin et ne
   laisse pas de traces (INK-21).
 
@@ -451,7 +450,6 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | `CST_START_DELAY_MS` | 4 s (CST-01 de SPEC.md), soit 3 crans | INK-33 |
 | `CST_DISPLAY_REST_DELAY_MS`, délai avant l'extinction des pompes de l'écran, compté depuis la dernière action | 10 s | INK-77 |
 | `CST_HOLD_READ_MS`, temps de lecture d'une valeur, molette tenue | 200 ms, à essayer | INK-76 |
-| `CST_ALERT_LED` | `false` | INK-40 |
 | `CST_BATTERY_66_MV`, `CST_BATTERY_33_MV`, `CST_BATTERY_10_MV` | 4 000, 3 830, 3 750 mV mesurés, calibrés sur une décharge (docs/mesures.md) | INK-53, CST-09 |
 | `CST_BATTERY_HYSTERESIS_MV` | 40 mV | INK-53 |
 
