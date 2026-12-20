@@ -219,8 +219,8 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
 - **INK-78. Complet à la sortie du grisé du rappel.** Un rafraîchissement
   complet est fait quand la zone du rappel cesse d'être grisée (INK-75), par
   exemple quand la globale passe de 0:59 à 1:00 au réglage : sinon la trame
-  grise laisse une rémanence qui rend le texte noir peu lisible (essai du
-  20 décembre 2026). L'entrée dans le grisé n'en demande pas.
+  grise laisse une rémanence qui rend le texte noir peu lisible (vue à
+  l'essai). L'entrée dans le grisé n'en demande pas.
 
 - **INK-22. Complet toutes les 24 h.** Une image qui reste affichée sans
   changement est rafraîchie (complet) au moins toutes les 24 h, sinon
@@ -382,7 +382,8 @@ forme).
   d'intervalle réglable (un appui l'annulerait, REG-07), rappel à l'arrêt
   quand la globale permet encore d'en régler un. Le passage au grisé se fait
   avec la mise à jour de la seconde où la condition devient vraie : il ne
-  demande aucune mise à jour de plus.
+  demande aucune mise à jour de plus. Le retour du grisé au noir, lui,
+  demande un rafraîchissement complet (INK-78).
 
 ## 10. Commandes du CoreInk
 
