@@ -246,7 +246,7 @@ obtenue) par hypothèse : même fabricant, même génération.
 | Au moins 180 s d'intervalle « après une série de mises à jour » | guide Good Display (« Update Intervals ») ; absent de la fiche. Même chiffre dans la [FAQ Waveshare 1,54"](https://docs.waveshare.com/1.54inch_e-Paper_E/FAQ), qui le limite au rafraîchissement complet (« sauf les produits qui gèrent le partiel ») | **Écart assumé**, surtout pour le complet : on met à jour chaque seconde en précis (INK-19). |
 | « Intervalle recommandé : (15s / time) » ; « éviter les rafraîchissements fréquents prolongés » | [documentation M5Stack CoreInk](https://docs.m5stack.com/en/core/coreink), Tutorial > Notes. Formule ambiguë (nous la lisons « une mise à jour toutes les 15 s »), sans distinction complet / partiel, sans raison chiffrée | **Écart assumé** (INK-19). C'est l'origine du « 15 s » de `docs/coreink.md`. |
 | Rafraîchir au moins toutes les 24 h | fiche, section 16, point 5 (lue le 2 décembre 2026, en anglais) : « If the EPD Panel / Module is not refreshed every 24 hours, a phenomena known as "Ghosting" or "Image Sticking" may occur. » et « It is recommended to refreshed the ESL / EPD Tag every 24 hours in use case. » ; le guide la limite aux écrans couleur | **Suivi** : INK-22. La fiche ne distingue pas écran alimenté et écran stocké, et recommande de stocker l'écran avec une image entièrement blanche. Le texte parle d'étiquettes (« ESL / EPD Tag ») : il ressemble à un passage repris d'une autre gamme. Observation de Benoît (2 décembre 2026) : la carte est restée plusieurs années coupée avec une image affichée sans qu'elle s'incruste, et 3 à 4 rafraîchissements complets l'ont nettoyée : le risque est plutôt théorique sur cet écran neuf ; il peut augmenter avec l'âge. |
-| Veille profonde de l'écran entre deux mises à jour espacées | guide (« Deep Sleep Mode ») | Appliqué en pratique entre les mises à jour. |
+| Veille profonde de l'écran entre deux mises à jour espacées | guide (« Deep Sleep Mode ») | **Adapté** : au calme, seules les pompes de l'écran sont éteintes entre deux mises à jour (INK-77) ; le contrôleur n'est endormi qu'en VEILLE et à l'arrêt. |
 | 0 à 50 °C en fonctionnement | fiche, section 7-1 | Une cuisine convient, pas un four ouvert. |
 | Durée de vie : 1 000 000 de cycles ou 5 ans | fiche, section 8.1 | Non mesurée chez nous (INK-19). |
 | Éviter chaleur, humidité, soleil, néons prolongés | fiche, section 16 | Aucune mesure prévue. |
@@ -449,6 +449,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | période du complet à l'arrêt (réveil par la RTC, carte éteinte sur batterie) | 24 h | INK-22 |
 | entrées du journal des rafraîchissements | 50 | INK-23 |
 | `CST_START_DELAY_MS` | 4 s (CST-01 de SPEC.md), soit 3 crans | INK-33 |
+| `CST_DISPLAY_REST_DELAY_MS`, délai avant l'extinction des pompes de l'écran, compté depuis la dernière action | 10 s | INK-77 |
 | `CST_HOLD_READ_MS`, temps de lecture d'une valeur, molette tenue | 200 ms, à essayer | INK-76 |
 | `CST_ALERT_LED` | `false` | INK-40 |
 | `CST_BATTERY_66_MV`, `CST_BATTERY_33_MV`, `CST_BATTERY_10_MV` | 4 000, 3 830, 3 750 mV mesurés, calibrés sur une décharge (docs/mesures.md) | INK-53, CST-09 |
@@ -602,7 +603,7 @@ quand SPEC.md en faisait une transition (ETA-15, ETA-16).
 - **INK-71. Pas d'extinction manuelle.** Maintenir le bouton marche n'éteint
   plus la carte : en cuisine, une fois la cuisson finie, on sert le plat, on
   n'éteint pas la minuterie. L'arrêt est automatique, CST-12 après la dernière action
-  (ETA-29), donc 28 min de VEILLE après ZÉRO. Les durées de veille seront revues pour l'autonomie.
+  (ETA-29), donc 28 min de VEILLE après ZÉRO.
 - **INK-72. Dernier programme (P).** Le bouton au-dessus de l'écran recharge
   le dernier programme (DEM-07) en ZÉRO, en DÉMARRAGE et en DÉMARRAGE LIÉ
   avant tout départ, et en DÉPASSEMENT ; sans programme mémorisé, il ramène
@@ -621,6 +622,23 @@ quand SPEC.md en faisait une transition (ETA-15, ETA-16).
   sert ainsi deux besoins : voir les secondes, ou préparer un réglage. Le
   niveau qui décide est celui de la minuterie visée (G+ et G− : la globale ;
   R : le rappel), INK-04 restant tel quel.
+- **INK-77. Pompes de l'écran éteintes au calme.** Pour déplacer les
+  pigments, l'écran a besoin de hautes tensions, que son contrôleur produit
+  avec des pompes de charge et qui ne servent que pendant une mise à jour.
+  Comme le processeur se met en veille entre deux événements (colonne
+  « Carte » des états ci-dessous, GEN-05), ces pompes ne restent pas
+  allumées entre deux mises à jour : au calme, elles sont éteintes. Seules
+  les pompes s'arrêtent : le contrôleur, lui, reste alimenté et garde ses
+  réglages, et une mise à jour rallume les pompes sans le réinitialiser.
+  L'extinction ne ralentit pas la réponse aux gestes : tant que
+  l'utilisateur agit sur les commandes, et pendant un court délai après sa
+  dernière action (section 11), les pompes restent allumées et chaque cran
+  s'affiche sans attendre leur rallumage ; seules les mises à jour
+  automatiques du décompte, que personne n'attend, le paient. Ce délai ne
+  dépend pas de l'état de la machine, seulement des actions de
+  l'utilisateur. En VEILLE et à l'arrêt, le contrôleur lui-même est endormi.
+  Mécanisme, délais mesurés et variantes écartées : [coreink.md](coreink.md),
+  section 6.
 
 ### Diagramme
 
@@ -703,6 +721,10 @@ stateDiagram-v2
 
 RÉGLAGE LIÉ et DÉMARRAGE LIÉ s'affichent comme RÉGLAGE et DÉMARRAGE, mais
 leurs transitions diffèrent (bouton R, sortie par G±, P ou le départ).
+
+La colonne « Carte » dit comment dort le processeur. Les pompes de l'écran,
+elles, s'éteignent au calme selon INK-77, quel que soit l'état ; en VEILLE
+et à l'arrêt, le contrôleur de l'écran est lui-même endormi.
 
 ### Transitions
 

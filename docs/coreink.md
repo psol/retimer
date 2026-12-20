@@ -1079,7 +1079,7 @@ convertisseurs à condensateurs commutés (voir
 <https://fr.wikipedia.org/wiki/Pompe_de_charge>). `POWER_ON` les démarre,
 `POWER_OFF` les arrête ; elles ne servent que pendant une mise à jour.
 
-**Réalisation de la piste 2** (étape 2 du plan, 19 décembre 2026) : au calme,
+**Réalisation de la piste 2** (INK-77 ; étape 2 du plan, 19 décembre 2026) : au calme,
 le contrôleur dort pompes de charge éteintes (`EINK_CMD_POWER_OFF`, précédé de
 la polarité « sans ancienne image » 0xF7, comme `setPowerSave` de M5GFX) ;
 une mise à jour le rallume (polarité 0xD7 de B3, puis `EINK_CMD_POWER_ON`,

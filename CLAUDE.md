@@ -24,8 +24,9 @@ technique. Jusqu'au 12 décembre 2026, il se voulait indépendant du matériel ;
 il a été aligné sur le CoreInk quand on a décidé d'y rester, pour ne plus
 documenter d'écarts.
 
-- **Partie 1** : ce qui est établi. **Partie 2** : ce qui reste à définir
-  (matériel `MAT`, constantes `CST`, comportements à valider en essai `OUV`).
+- **Partie 1** : ce qui est établi, dont le matériel (CoreInk) et les
+  constantes retenues. **Partie 2** : ce qui reste à définir (constantes
+  `CST` et comportements `OUV` à valider en essai).
 - Chaque exigence porte un **identifiant stable** (`DEM-01`, `ACQ-04`…), jamais
   réutilisé ni renuméroté. On les cite dans les commits, les pull requests, les
   tests et les commentaires du code (« Implémente DEM-01 »). Une exigence

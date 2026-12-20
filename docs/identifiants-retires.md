@@ -59,12 +59,14 @@ Règles :
 | MAT-10 | Alimentation, piles du commerce de préférence | 12 décembre 2026 | Batterie LiPo interne de 390 mAh (limite connue, CLAUDE.md). |
 | MAT-11 | Boîtier | 12 décembre 2026 | Boîtier du CoreInk, écran de 0 à 50 °C (CLAUDE.md). |
 | MAT-12 | Affichage en Veille selon la technologie d'écran | 12 décembre 2026 | ETA-08, EINK.md, INK-68. |
+| OUV-01 | Modifier une minuterie dont l'échéance n'est pas acquittée vaut-il acquittement ? A priori oui | 20 décembre 2026 | ACQ-03 confirmé (oui), tel que réalisé par la machine à états des écrans (EINK.md, section 14). |
 | OUV-02 | Répartition de la modification du rappel entre temps restant et intervalle suivant | 6 décembre 2026 | MOD-06. |
 | OUV-03 | Geste et seuils du capteur « mains sales » | 12 décembre 2026 | Hors périmètre : HP-04. |
 | OUV-04 | Limiter la durée de l'alerte de fin non acquittée ? | 23 novembre 2026 | ECH-09, ETA-28, CST-10. |
 | OUV-05 | Reprendre un décompte interrompu par une coupure d'alimentation ? | 23 novembre 2026 | ERR-09. |
 | OUV-06 | Que montre l'affichage en Veille et en Terminé ? | 23 novembre 2026 | ETA-08, ETA-09. |
 | OUV-07 | En Terminé, une rotation acquitte-t-elle et commence-t-elle un réglage ? | 6 décembre 2026 | ETA-27 : l'action arrête le chronomètre et ramène à zéro, sans régler. |
+| OUV-08 | Après ACQ-02, peut-on réactiver la minuterie rappel pendant le même décompte ? A priori oui | 20 décembre 2026 | MOD-04 confirmé (oui), tel que réalisé par la machine à états des écrans (EINK.md, section 14). |
 | OUV-09 | Le capteur « mains sales » est-il actif hors alerte ? | 23 novembre 2026 | Tranché par ACQ-09, puis hors périmètre : HP-04. |
 
 ## EINK.md
