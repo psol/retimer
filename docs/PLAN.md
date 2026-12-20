@@ -81,7 +81,7 @@ la pull request.
   `INK_NOT_YET`.
   - Carte : groupée avec la soirée de l'étape 5 (la trame se lit-elle ?).
 
-- [ ] **3. Molette tenue : chaque valeur est vue** (`input`, `adjust`,
+- [x] **3. Molette tenue : chaque valeur est vue** (`input`, `adjust`,
   `constants`, `main`, `tools/coverage.py`). Implémenter INK-76 selon
   l'algorithme de `docs/coreink.md`, section 2, « Molette tenue et mises
   à jour de l'écran » : la molette tenue n'est pas interprétée pendant une
