@@ -37,6 +37,8 @@ The prototype is archived under the [`v1.1` tag](https://github.com/psol/retimer
 
 ## Version 2 (in progress)
 
+![Retimer version 2 on the M5Stack CoreInk, counting down in front of a pan](docs/img/retimer_3041.jpg)
+
 The new Retimer is designed from a written specification. Its goals:
 
 - **Two timers**: a total timer, plus an optional reminder that repeats during
@@ -56,6 +58,15 @@ display, three-way wheel, buzzer) that was available at no cost. It started as
 a tactical choice to find out whether e-ink suits a kitchen timer; it proved
 good enough, so the project stays on it and adjusts to it.
 
+The settings are grounded in real recipes. To choose how the wheel steps
+through durations, and which round values it should jump to when held, we
+analysed the cooking times of 1,757 recipes (1,520 French recipes from five
+sites, 237 Yotam Ottolenghi recipes from the Guardian), separating timed
+cooking from preparation and from "until golden" cues. Eight values (10, 5,
+2, 15, 20, 1, 30 and 3 minutes) cover 76% of cooking times; above 5 minutes,
+every time is a whole minute. The method, tools, data and summary (in
+French) are in [docs/recherche/recettes/](docs/recherche/recettes/synthese.md).
+
 Firmware: C11 on ESP-IDF. The timer logic is independent from the hardware and
 is unit-tested on the development machine. The whole toolchain runs natively on
 Apple Silicon Macs, without Rosetta.
@@ -71,6 +82,7 @@ Project documents (in French):
 - [docs/PLAN.md](docs/PLAN.md): what remains to be done;
 - [CLAUDE.md](CLAUDE.md): working rules, hardware choice and software architecture;
 - [docs/comparaison-materiel.md](docs/comparaison-materiel.md): hardware comparison.
+- [docs/recherche/recettes/synthese.md](docs/recherche/recettes/synthese.md): cooking times found in 1,757 recipes, used to choose the wheel steps and round values.
 
 ## Built with AI
 

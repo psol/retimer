@@ -210,6 +210,52 @@ nombre de cycles n'est pas le premier risque : la rémanence, les UV et la
 température passent avant. Aucune mesure directe n'est prévue (décision de
 Benoît, 29/11/2026).
 
+### Molette tenue et mises à jour de l'écran (INK-76)
+
+*Décidé le 20 décembre 2026, avant l'implémentation (planification de la
+molette, étape 3 de docs/PLAN.md).*
+
+**Pourquoi un mécanisme fondé sur l'état.** Une mise à jour partielle prend
+environ 330 ms (455 à 503 ms si les pompes de charge étaient éteintes, essai
+C2, section 6), alors que la molette tenue répétait toutes les 150 ms
+(`CST_REPEAT_PERIOD_MS`) : une valeur sur deux n'était jamais dessinée, et
+avec l'accélération (×6 au-delà de 20 min, +6 min par répétition) on lâchait
+au hasard, 10 à 20 min trop loin. Régler la période de répétition sur une
+durée mesurée serait fragile : l'autre modèle du CoreInk (GDEY0154D67, voir
+« Deux modèles selon la date de fabrication ») ou un autre écran aurait
+d'autres durées. On se fonde donc sur l'état de l'écran, et non sur une
+durée.
+
+**Algorithme.**
+
+1. `main` signale à `input` le début de chaque mise à jour de l'écran (écran
+   occupé), puis sa fin, quand le contrôleur relâche BUSY ; `input` note
+   l'instant de la fin.
+2. Molette tenue : la première répétition attend toujours
+   `CST_REPEAT_DELAY_MS` après l'appui (elle distingue l'appui bref de
+   l'appui long). Ensuite, une répétition n'est émise que si l'écran n'est
+   pas occupé **et** si la fin de la dernière mise à jour remonte à au moins
+   `CST_HOLD_READ_MS`, le temps de lecture (un anti-rebond de l'affichage).
+   Il n'y a plus de période de répétition fixe : `CST_REPEAT_PERIOD_MS`
+   disparaît.
+3. Chaque répétition émise change la valeur et provoque une mise à jour, qui
+   rend l'écran occupé : la répétition suivante attend sa fin, plus
+   `CST_HOLD_READ_MS`. La cadence est celle de l'écran, quelle qu'elle soit.
+4. Un appui distinct (relâché puis appuyé de nouveau) est toujours émis tout
+   de suite, que l'écran soit occupé ou non (INK-61) : la machine l'applique
+   aussitôt, et l'image suivante montre le résultat. Plusieurs appuis brefs
+   pendant une même mise à jour sont tous appliqués ; l'image suivante
+   montre leur cumul.
+5. `input` reste sans matériel : l'état de l'écran lui est passé comme une
+   donnée (occupé, instant de la fin), ce qui se teste sur l'hôte avec un
+   écran simulé.
+
+**Le temps de lecture.** Sans lui, la valeur suivante serait demandée dès la
+fin du dessin, et chaque valeur ne resterait visible que le temps de la mise
+à jour suivante. C'est lui qui laisse le temps de décider de relâcher.
+Valeur de départ : 200 ms, à régler pendant la soirée d'essais comparatifs ;
+la valeur retenue est dans docs/EINK.md, section 11.
+
 ## 3. Alimentation
 
 - Batterie LiPo 390 mAh, 3,7 V (doc). Chargeur TP4057 (schéma, `TP40P57`).

@@ -175,6 +175,13 @@ limites :
   et à 00:00 aucun rappel ne serait réglable ; le bouton monte donc la
   globale avec lui, à deux fois le rappel. En cuisine, le rappel se règle presque toujours sur quelques
   valeurs rondes. Règles de détail : docs/EINK.md, INK-63 et INK-64.
+- **REG-07.** **Quand la minuterie globale ne laisse plus aucun intervalle
+  de rappel réglable** (elle vaut le plus petit intervalle de la liste ou
+  moins, PLG-04), le bouton du rappel annule le rappel en cours s'il y en a
+  un (il passe à l'arrêt, comme ACQ-02), et n'a sinon aucun effet : il ne
+  règle rien, ne suspend pas le décompte et ne relance pas le délai de
+  démarrage (DEM-01). Cela vaut en réglage comme en décompte. Affichage :
+  docs/EINK.md, INK-75.
 
 ## 5. Démarrage
 
