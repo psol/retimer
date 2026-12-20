@@ -137,6 +137,22 @@ donc en un seul endroit, sans toucher au code. Un journal qui n'écrit rien
          -D "SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.quiet" build
   ```
 
+- **Firmware d'essai à profils** (`RETIMER_TRIAL_PROFILES`, étapes 4 et 5 du
+  plan de l'itération molette), journal actif, à ne flasher que pour la soirée
+  d'essais comparatifs : il embarque huit profils de réglage à la molette (A, B,
+  C, E à jalons, D à pas ronds, F, G et H à jalons avec un saut de 30 min par P (F) ou par l'appui de la molette (G, et H qui retire 30 min si le dernier geste descendait) pendant un réglage, `components/adjust/adjust_trial.c`). P, à ZÉRO,
+  passe au profil suivant au lieu de recharger le dernier programme ; une
+  lettre entre la jauge et la batterie dit le profil (il survit à la veille
+  profonde, un allumage repart de A) ; le journal note chaque geste (appui,
+  répétition, relâchement avec la valeur réglée) et chaque valeur affichée :
+
+  ```
+  idf.py -B build-trial -D SDKCONFIG=build-trial/sdkconfig \
+         -D CMAKE_C_FLAGS=-DRETIMER_TRIAL_PROFILES build
+  ```
+
+  La version normale ne change pas. L'option disparaît ou reste à l'étape 6.
+
 - Piège : `sdkconfig` est généré au premier `idf.py build` et ne relit plus
   les fichiers `sdkconfig.defaults*` ensuite. Pour changer de version dans un
   même dossier de construction, supprimer son `sdkconfig` (d'où le fichier
