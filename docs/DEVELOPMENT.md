@@ -72,8 +72,7 @@ touche au matériel.
   -DCMAKE_C_FLAGS=--coverage -DCMAKE_EXE_LINKER_FLAGS=--coverage`, puis
   `cmake --build /tmp/cov`, `ctest --test-dir /tmp/cov` et `gcovr -r .
   /tmp/cov --filter components/`. Les lignes non couvertes sont des gardes
-  défensives, ou du code que les constantes actuelles désactivent : motif
-  d'alerte clignotant (CST-06, période 0) et éclat de la LED (INK-40). Ce que
+  défensives. Ce que
   `main` et les pilotes font encore se vérifie sur la carte.
 - **Qualité** : avertissements traités comme des erreurs (`-Wall -Wextra
   -Werror`), et AddressSanitizer et UndefinedBehaviorSanitizer activés sur

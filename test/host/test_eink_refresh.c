@@ -109,13 +109,13 @@ static void test_INK_21_B5_full_refresh_around_inverted_alert(void)
     TEST_ASSERT_EQUAL(EINK_PARTIAL, update_of(&end));
 }
 
-/* Une alerte dans sa phase non inversée (motif clignotant) compte normale. */
+/* Une alerte non inversée compte comme un affichage normal. */
 static void test_INK_21_B5_non_inverted_phase_counts_as_normal(void)
 {
     ktimer_view_t normal = alert_view(false, false, false);
-    ktimer_view_t off_phase = alert_view(true, false, false);
+    ktimer_view_t other = alert_view(true, false, false);
     first_display(&normal);
-    TEST_ASSERT_FALSE(full(&off_phase));
+    TEST_ASSERT_FALSE(full(&other));
 }
 
 /* Avec la vraie minuterie : entrée en alerte de fin, puis acquittement. */

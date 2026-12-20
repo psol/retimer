@@ -156,13 +156,6 @@ static void show_screen(int64_t now)
     }
     eink_show(image.bytes, negative.bytes, kind);
     rtc.displayed = image;
-
-    /* CST-06 : éclat de la LED en complément d'une alerte. */
-    if (view.led_flash) {
-        signals_led(true);
-        vTaskDelay(pdMS_TO_TICKS(CST_ALERT_LED_FLASH_MS));
-        signals_led(false);
-    }
 }
 
 /*

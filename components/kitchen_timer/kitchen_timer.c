@@ -58,19 +58,6 @@ ktimer_level_t ktimer_overrun_level(int64_t elapsed_ms)
     return LEVEL_PRECISE;
 }
 
-/* Phase d'un motif clignotant : vrai pendant la seconde moitié. */
-static bool off_phase(int64_t start, int64_t period, int64_t now)
-{
-    if (period <= 0) {
-        return false;
-    }
-    int64_t elapsed = now - start;
-    if (elapsed < 0) {
-        elapsed = 0;
-    }
-    return (elapsed % period) >= period / 2;
-}
-
 /*
  * INK-33 : la jauge pleine compte un cran de moins que de secondes dans le
  * délai de démarrage ; le dernier cran tomberait au départ, quand la jauge
@@ -94,20 +81,6 @@ static int gauge_filled(const ktimer_t *m, int64_t now)
     int64_t filled = elapsed / SECOND_MS;
     return filled > GAUGE_STEPS ? GAUGE_STEPS : (int)filled;
 }
-
-/* CST-06 : la LED brille brièvement au début de chaque période. */
-static bool is_led_flash(int64_t start, int64_t now)
-{
-    if (!CST_ALERT_LED || CST_ALERT_LED_PERIOD_MS <= 0) {
-        return false;
-    }
-    int64_t elapsed = now - start;
-    if (elapsed < 0) {
-        return false;
-    }
-    return (elapsed % CST_ALERT_LED_PERIOD_MS) < CST_ALERT_LED_FLASH_MS;
-}
-
 
 /*
  * Niveaux de chaque minuterie d'après le temps restant (INK-04, INK-05). Le
@@ -760,7 +733,6 @@ void ktimer_view(const ktimer_t *m, int64_t now,
     /* INK-06 : précis hors décompte. */
     view->total_level = LEVEL_PRECISE;
     view->reminder_level = LEVEL_PRECISE;
-    view->led_flash = false;
 
     switch (m->state) {
     case STATE_ZERO:
@@ -802,9 +774,7 @@ void ktimer_view(const ktimer_t *m, int64_t now,
             view->reminder = REMINDER_ALERT;
             view->reminder_ms = 0;
             view->reminder_alert = true;
-            view->alert_inverted = !off_phase(
-                m->alert_start_ms, CST_REMINDER_ALERT_PERIOD_MS, now);
-            view->led_flash = is_led_flash(m->alert_start_ms, now);
+            view->alert_inverted = true; /* CST-06 : alerte fixe */
         } else if (m->interval_ms == 0) {
             view->reminder = REMINDER_OFF; /* ACQ-02, ECH-07 : « 00:00 » */
             view->reminder_ms = 0;
@@ -822,11 +792,9 @@ void ktimer_view(const ktimer_t *m, int64_t now,
 
     case STATE_OVERRUN: /* ETA-09 : « 00:00 », chronomètre (ECH-09) */
         view->end_alert = true;
-        view->led_flash = is_led_flash(m->alert_start_ms, now);
         view->reminder = REMINDER_OFF;
         view->reminder_ms = 0;
-        view->alert_inverted = !off_phase(
-            m->alert_start_ms, CST_END_ALERT_PERIOD_MS, now);
+        view->alert_inverted = true; /* CST-06 : alerte fixe */
         view->overrun_shown = true;
         view->overrun_ms = now > m->alert_start_ms
                                ? (now - m->alert_start_ms) / SECOND_MS * SECOND_MS
@@ -871,24 +839,6 @@ static int64_t next_change(int64_t deadline, int64_t now,
     int64_t unit = level_unit(level);
     int64_t seconds = precise_seconds(remaining);
     return deadline - ((seconds / unit) * unit - 1) * SECOND_MS;
-}
-
-/* Prochain changement de phase d'un motif de période donnée. */
-static int64_t next_phase(int64_t start, int64_t period,
-                          int64_t now)
-{
-    if (period <= 0) {
-        return KTIMER_NEVER;
-    }
-    int64_t half = period / 2;
-    if (half <= 0) {
-        half = 1;
-    }
-    int64_t elapsed = now - start;
-    if (elapsed < 0) {
-        return start;
-    }
-    return start + (elapsed / half + 1) * half;
 }
 
 /* Prochain instant debut + k × periode strictement après maintenant. */
@@ -984,26 +934,12 @@ int64_t ktimer_next_wakeup(const ktimer_t *m, int64_t now)
                                         view.reminder_level,
                                         CST_REMINDER_TENS_ABOVE_MS));
         }
-        if (view.reminder_alert) {
-            t = min64(t, next_phase(m->alert_start_ms,
-                                    CST_REMINDER_ALERT_PERIOD_MS, now));
-            if (CST_ALERT_LED) {
-                t = min64(t, next_multiple(m->alert_start_ms,
-                                           CST_ALERT_LED_PERIOD_MS, now));
-            }
-        }
         break;
 
     case STATE_OVERRUN:
         t = m->limit_ms;
         /* INK-67 : le chronomètre change à chaque seconde, dizaine ou minute. */
         t = min64(t, overrun_next_change(m, now, view.overrun_level));
-        t = min64(t, next_phase(m->alert_start_ms,
-                                CST_END_ALERT_PERIOD_MS, now));
-        if (CST_ALERT_LED) {
-            t = min64(t, next_multiple(m->alert_start_ms,
-                                       CST_ALERT_LED_PERIOD_MS, now));
-        }
         break;
     }
     return t;

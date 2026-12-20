@@ -22,6 +22,16 @@
 #define PWM_RESOLUTION LEDC_TIMER_10_BIT
 #define PWM_HALF ((1u << 10) / 2) /* rapport cyclique de 50 % */
 
+/* INK-40 : la LED n'est jamais allumée ; on ne fait que l'éteindre. */
+static void led_off(void)
+{
+#if CONFIG_RETIMER_LED_ACTIVE_LOW
+    gpio_set_level(PIN_LED, 1);
+#else
+    gpio_set_level(PIN_LED, 0);
+#endif
+}
+
 void signals_init(void)
 {
     ledc_timer_config_t timer = {
@@ -47,7 +57,7 @@ void signals_init(void)
         .mode = GPIO_MODE_OUTPUT,
     };
     gpio_config(&led);
-    signals_led(false);
+    led_off();
 }
 
 void signals_ring(const cst_note_t *notes, size_t count)
@@ -64,13 +74,4 @@ void signals_ring(const cst_note_t *notes, size_t count)
     }
     ledc_set_duty(PWM_MODE, PWM_CHANNEL, 0);
     ledc_update_duty(PWM_MODE, PWM_CHANNEL);
-}
-
-void signals_led(bool on)
-{
-#if CONFIG_RETIMER_LED_ACTIVE_LOW
-    gpio_set_level(PIN_LED, on ? 0 : 1);
-#else
-    gpio_set_level(PIN_LED, on ? 1 : 0);
-#endif
 }

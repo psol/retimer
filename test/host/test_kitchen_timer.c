@@ -1364,22 +1364,6 @@ static void test_GEN_05_each_timer_contributes(void)
                             ktimer_next_wakeup(&m, start_value + S(20)));
 }
 
-/* GEN-05 : pendant une alerte, réveil pour l'éclat de la LED (CST-06). */
-static void test_GEN_05_CST_06_wakeup_for_led_flashes(void)
-{
-    if (!CST_ALERT_LED) {
-        TEST_IGNORE_MESSAGE("LED désactivée dans les constantes");
-    }
-    int64_t start_value = start_countdown(M(1), 0);
-    ktimer_advance(&m, start_value + M(1));
-    TEST_ASSERT_EQUAL_INT64(start_value + M(1) + CST_ALERT_LED_PERIOD_MS,
-                            ktimer_next_wakeup(&m, start_value + M(1) + 1));
-    look(start_value + M(1) + CST_ALERT_LED_PERIOD_MS);
-    TEST_ASSERT_TRUE(view.led_flash);
-    look(start_value + M(1) + CST_ALERT_LED_PERIOD_MS + CST_ALERT_LED_FLASH_MS);
-    TEST_ASSERT_FALSE(view.led_flash);
-}
-
 /* ---- La table (INK-60) ---------------------------------------------------- */
 
 /* Met la minuterie dans l'état demandé, par les gestes ou la fixture. */
@@ -2102,22 +2086,19 @@ static void test_INK_30_no_blink_during_start_delay(void)
     }
 }
 
-/* INK-40 : la LED n'est pas utilisée, ni aux rappels ni à la fin. */
+/* INK-40 : aucune LED : la vue n'en porte plus, l'alerte ne passe que par l'écran. */
 static void test_INK_40_no_led_during_alerts(void)
 {
-    TEST_ASSERT_FALSE(CST_ALERT_LED);
     int64_t start_value = start_countdown(M(10), M(2));
     ktimer_advance(&m, start_value + M(2));
     for (int64_t t = start_value + M(2); t < start_value + M(3); t += 50) {
         look(t);
         TEST_ASSERT_TRUE(view.reminder_alert);
-        TEST_ASSERT_FALSE(view.led_flash);
     }
     ktimer_advance(&m, start_value + M(10));
     for (int64_t t = start_value + M(10); t < start_value + M(11); t += 50) {
         look(t);
         TEST_ASSERT_TRUE(view.end_alert);
-        TEST_ASSERT_FALSE(view.led_flash);
     }
 }
 
@@ -2127,8 +2108,6 @@ static void test_INK_40_no_led_during_alerts(void)
  */
 static void test_INK_42_inverted_alert_is_steady(void)
 {
-    TEST_ASSERT_EQUAL_INT64(0, CST_REMINDER_ALERT_PERIOD_MS);
-    TEST_ASSERT_EQUAL_INT64(0, CST_END_ALERT_PERIOD_MS);
     int64_t start_value = start_countdown(M(10), M(2));
     int64_t alert = start_value + M(2);
     ktimer_advance(&m, alert);
@@ -2226,7 +2205,6 @@ int main(void)
     RUN_TEST(test_GEN_05_wakeup_each_second_at_precise_level);
     RUN_TEST(test_INK_05_GEN_05_wakeup_on_level_change);
     RUN_TEST(test_GEN_05_each_timer_contributes);
-    RUN_TEST(test_GEN_05_CST_06_wakeup_for_led_flashes);
     RUN_TEST(test_INK_60_pairs_without_row_have_no_effect);
     RUN_TEST(test_INK_60_internal_events_are_not_inputs);
     RUN_TEST(test_INK_61_release_in_countdown_has_no_effect);
