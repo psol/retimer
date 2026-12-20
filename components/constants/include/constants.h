@@ -123,15 +123,13 @@ extern const size_t CST_ACCELERATION_COUNT;
  *   bref de l'appui long) ;
  * - CST_HOLD_READ_MS : temps de lecture d'une valeur, laissé après la fin de
  *   la mise à jour de l'écran avant la valeur suivante (200 ms pour
- *   commencer, à régler en essai, EINK.md section 11) ;
- * - CST_HOLD_STALL_MS : garde technique, si une répétition ne provoque aucune
- *   mise à jour de l'écran (valeur inchangée, borne atteinte), la suivante
- *   n'attend pas plus longtemps que cela.
- * Il n'y a plus de période de répétition fixe : le rythme est celui de l'écran.
+ *   commencer, à régler en essai, EINK.md section 11).
+ * Il n'y a plus de période de répétition fixe : `input` signale la
+ * répétition à chaque lecture, la file d'événements (event_queue.h) n'en garde
+ * qu'une en attente, et le rythme est celui de l'écran.
  */
 #define CST_REPEAT_DELAY_MS 500
 #define CST_HOLD_READ_MS 200
-#define CST_HOLD_STALL_MS 1000
 
 /* Anti-rebond des boutons. */
 #define CST_DEBOUNCE_MS 20

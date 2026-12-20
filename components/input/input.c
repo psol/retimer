@@ -45,11 +45,6 @@ void input_init(input_t *s)
         s->buttons[i].counted = false;
     }
     s->held = false;
-    s->display_busy = false;
-    s->display_end_ms = INT64_MIN / 2;
-    s->display_updates = 0;
-    s->repeat_updates = 0;
-    s->repeat_emit_ms = INT64_MIN / 2;
     s->profile = NULL;
 }
 
@@ -61,36 +56,6 @@ static const adjust_profile_t *profile_of(const input_t *s)
 void input_set_profile(input_t *s, const adjust_profile_t *profile)
 {
     s->profile = profile;
-}
-
-void input_display_begin(input_t *s)
-{
-    s->display_busy = true;
-    s->display_updates++;
-}
-
-void input_display_end(input_t *s, int64_t now)
-{
-    s->display_busy = false;
-    s->display_end_ms = now;
-}
-
-/*
- * INK-76 : la répétition suivante attend que l'écran soit libre, que la
- * dernière mise à jour soit finie depuis le temps de lecture, et que la
- * répétition précédente ait été dessinée (ou, faute de mise à jour,
- * CST_HOLD_STALL_MS).
- */
-static bool display_allows_repeat(const input_t *s, int64_t now)
-{
-    if (s->display_busy) {
-        return false;
-    }
-    if (s->display_updates == s->repeat_updates &&
-        now - s->repeat_emit_ms < CST_HOLD_STALL_MS) {
-        return false; /* la répétition précédente n'est pas encore dessinée */
-    }
-    return now - s->display_end_ms >= profile_of(s)->hold_read_ms;
 }
 
 static size_t emit(input_type_t type, uint32_t repeat,
@@ -139,17 +104,12 @@ size_t input_process(input_t *s, int64_t now, uint32_t pressed,
         }
 
         /*
-         * Répétition au maintien (REG-03), au rythme de l'écran (INK-76) :
-         * elle reste due (next_repeat_ms ne bouge pas) tant que l'écran ne
-         * la permet pas, et sa suivante ne part qu'après son dessin.
+         * Répétition au maintien (REG-03) : après le délai, une répétition à
+         * chaque lecture. Le rythme est celui de l'écran (INK-76) : la file
+         * d'événements n'en garde qu'une en attente.
          */
-        if (b->stable && now >= b->next_repeat_ms &&
-            display_allows_repeat(s, now)) {
-            b->repeat++;
-            n = emit(type_of((input_button_t)i), b->repeat, out, n,
-                     max);
-            s->repeat_updates = s->display_updates;
-            s->repeat_emit_ms = now;
+        if (b->stable && now >= b->next_repeat_ms) {
+            n = emit(type_of((input_button_t)i), 1, out, n, max);
         }
     }
 

@@ -226,29 +226,40 @@ durée mesurée serait fragile : l'autre modèle du CoreInk (GDEY0154D67, voir
 d'autres durées. On se fonde donc sur l'état de l'écran, et non sur une
 durée.
 
-**Algorithme.**
+**Algorithme.** Décidé le 20 décembre 2026, après relecture de l'implémentation
+avec Benoît : le mécanisme initial (`main` signalait à `input` « écran
+occupé » et l'instant de la fin) laissait une fenêtre entre l'émission d'une
+répétition et le début de sa mise à jour, qu'il fallait combler par une garde
+de temps, dépendante de la vitesse du matériel. Il est remplacé par un filtre
+dans la file d'événements entre `input` et la boucle principale
+(`event_queue.c`, sans matériel, testée sur l'hôte).
 
-1. `main` signale à `input` le début de chaque mise à jour de l'écran (écran
-   occupé), puis sa fin, quand le contrôleur relâche BUSY ; `input` note
-   l'instant de la fin.
-2. Molette tenue : la première répétition attend toujours
+1. Molette tenue : la première répétition attend toujours
    `CST_REPEAT_DELAY_MS` après l'appui (elle distingue l'appui bref de
-   l'appui long). Ensuite, une répétition n'est émise que si l'écran n'est
-   pas occupé **et** si la fin de la dernière mise à jour remonte à au moins
-   `CST_HOLD_READ_MS`, le temps de lecture (un anti-rebond de l'affichage).
-   Il n'y a plus de période de répétition fixe : `CST_REPEAT_PERIOD_MS`
-   disparaît.
-3. Chaque répétition émise change la valeur et provoque une mise à jour, qui
-   rend l'écran occupé : la répétition suivante attend sa fin, plus
-   `CST_HOLD_READ_MS`. La cadence est celle de l'écran, quelle qu'elle soit.
-4. Un appui distinct (relâché puis appuyé de nouveau) est toujours émis tout
-   de suite, que l'écran soit occupé ou non (INK-61) : la machine l'applique
-   aussitôt, et l'image suivante montre le résultat. Plusieurs appuis brefs
-   pendant une même mise à jour sont tous appliqués ; l'image suivante
-   montre leur cumul.
-5. `input` reste sans matériel : l'état de l'écran lui est passé comme une
-   donnée (occupé, instant de la fin), ce qui se teste sur l'hôte avec un
-   écran simulé.
+   l'appui long). Ensuite, `input` signale une répétition à chaque lecture
+   des boutons : il n'y a plus de période de répétition fixe
+   (`CST_REPEAT_PERIOD_MS` disparaît) et `input` ne connaît pas l'écran.
+2. La file ne garde qu'**une** répétition en attente : les suivantes sont
+   écartées. Elle ne peut donc pas déborder (16 éléments suffisent) et
+   plusieurs valeurs ne sont jamais appliquées d'un coup, sans avoir été
+   vues.
+3. La file numérote les répétitions gardées 1, 2, 3… : l'accélération
+   (CST-04) compte les valeurs réellement appliquées, quelle que soit la
+   cadence de `input`.
+4. Temps de lecture : la boucle principale signale à la file la fin de
+   chaque dessin de l'écran (`event_queue_display_end`) ; la file ne livre
+   pas de répétition avant `CST_HOLD_READ_MS` après cet instant. La boucle
+   principale est bloquée pendant le dessin : elle ne prélève rien, et il n'y
+   a pas besoin d'un indicateur « écran occupé ». La cadence est celle de
+   l'écran, quelle qu'elle soit.
+5. Un appui distinct (relâché puis appuyé de nouveau) est toujours livré tout
+   de suite, dans l'ordre, que l'écran soit occupé ou non (INK-61) : quatre
+   appuis brefs, quatre pas. Un relâchement écarte la répétition en
+   attente, qui n'a été ni appliquée ni dessinée : la valeur réglée au
+   relâchement est celle qui est affichée.
+6. `input` et la file restent sans matériel : l'état de l'écran n'est passé
+   que comme l'instant de la fin du dernier dessin, ce qui se teste sur
+   l'hôte (`test_event_queue.c`, avec un écran simulé de durée variable).
 
 **Le temps de lecture.** Sans lui, la valeur suivante serait demandée dès la
 fin du dessin, et chaque valeur ne resterait visible que le temps de la mise
