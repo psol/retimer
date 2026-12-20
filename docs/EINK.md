@@ -369,6 +369,15 @@ forme).
   garde l'image, elle n'est mise à jour que lorsque le niveau change, jamais à
   chaque seconde ; une hystérésis sur les seuils évite qu'une mesure qui
   oscille autour d'un seuil la fasse changer d'une minute à l'autre.
+- **INK-75. Rappel indisponible, grisé.** Quand le bouton du rappel est sans
+  effet (REG-07 : rappel à l'arrêt, globale trop courte pour en régler un),
+  la zone du rappel (libellé « RAPPEL » et `00:00`) est grisée : une trame
+  d'un point noir sur deux. Partout ailleurs, la zone du rappel est en noir
+  plein : rappel réglé, rappel en cours même quand la globale ne laisse plus
+  d'intervalle réglable (un appui l'annulerait, REG-07), rappel à l'arrêt
+  quand la globale permet encore d'en régler un. Le passage au grisé se fait
+  avec la mise à jour de la seconde où la condition devient vraie : il ne
+  demande aucune mise à jour de plus.
 
 ## 10. Commandes du CoreInk
 
@@ -386,8 +395,8 @@ dessous. Chaque commande se trouve ainsi à côté de la valeur qu'elle règle.
 | Commande CoreInk | Fonction | Besoin |
 |---|---|---|
 | Molette haut / bas | Augmente / diminue la minuterie globale, à partir de la valeur affichée. | CMD-01, REG-01 |
-| Molette maintenue en haut ou en bas | Répétition dont le pas grandit avec la durée du maintien. | REG-03 |
-| Bouton sous la molette (bouton marche), appui court | Chaque appui passe à l'intervalle de rappel suivant dans une liste prédéfinie, puis revient à « arrêt » après le dernier. | CMD-02, REG-06, INK-64 |
+| Molette maintenue en haut ou en bas | Répétition dont le pas grandit avec la durée du maintien ; chaque valeur est affichée avant la suivante. | REG-03, INK-76 |
+| Bouton sous la molette (bouton marche), appui court | Chaque appui passe à l'intervalle de rappel suivant dans une liste prédéfinie, puis revient à « arrêt » après le dernier ; sans effet quand la globale ne laisse plus d'intervalle réglable, sauf pour annuler un rappel en cours. | CMD-02, REG-06, REG-07, INK-64, INK-75 |
 | Appui sur la molette | Acquitte l'échéance en attente. | CMD-03 |
 | Bouton sous la molette, depuis 00:00 / 00:00 | Réglage lié : le rappel monte et la globale vaut deux fois le rappel. | REG-06, INK-63 |
 | Bouton au-dessus de l'écran | Recharge le dernier programme. | CMD-09, INK-72 |
@@ -396,6 +405,16 @@ La liste des intervalles de rappel est une table de constantes (GEN-06, valeur
 en section 11). Elle s'arrête aux intervalles inférieurs à la minuterie globale
 affichée : avec 2:00, seul 1 min est proposé (soirée 2), sauf en réglage lié
 (INK-63, INK-64).
+
+- **INK-76. Molette tenue : chaque valeur est vue.** Tant qu'on tient la
+  molette, la globale ne passe à la valeur suivante qu'une fois la valeur en
+  cours dessinée à l'écran et restée visible un court instant (section 11).
+  On voit ainsi chacune des valeurs par lesquelles passe le réglage, et on
+  peut relâcher sur celle qu'on lit : la valeur réglée au relâchement est
+  celle qui est affichée. Le rythme de la répétition suit donc celui de
+  l'écran. Les appuis brefs ne sont jamais perdus : chacun change la valeur,
+  même s'il arrive pendant que l'écran se dessine (quatre appuis brefs,
+  quatre pas).
 
 Particularités de la carte :
 
@@ -430,6 +449,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | période du complet à l'arrêt (réveil par la RTC, carte éteinte sur batterie) | 24 h | INK-22 |
 | entrées du journal des rafraîchissements | 50 | INK-23 |
 | `CST_START_DELAY_MS` | 4 s (CST-01 de SPEC.md), soit 3 crans | INK-33 |
+| `CST_HOLD_READ_MS`, temps de lecture d'une valeur, molette tenue | 200 ms, à essayer | INK-76 |
 | `CST_ALERT_LED` | `false` | INK-40 |
 | `CST_BATTERY_66_MV`, `CST_BATTERY_33_MV`, `CST_BATTERY_10_MV` | 4 000, 3 830, 3 750 mV mesurés, calibrés sur une décharge (docs/mesures.md) | INK-53, CST-09 |
 | `CST_BATTERY_HYSTERESIS_MV` | 40 mV | INK-53 |
@@ -646,11 +666,11 @@ stateDiagram-v2
     DECOMPTE --> DPREC : G+ G− R, minuterie visée en partiel
     DECOMPTE --> RAPPEL : échéance du rappel
     DPREC --> RPREC : échéance du rappel
-    RAPPEL --> DECOMPTE : A
+    RAPPEL --> DECOMPTE : A, ou R sans intervalle réglable
     RAPPEL --> REGLAGE : G+ G− globale en précis, R
     RAPPEL --> RPREC : G+ G− globale en partiel
     RPREC --> REGLAGE : G+ G− R
-    RPREC --> DPREC : A
+    RPREC --> DPREC : A, ou R sans intervalle réglable
     RPREC --> RAPPEL : fin des 15 s
     RPREC --> DEPASS : échéance de la globale
     DECOMPTE --> DEPASS : échéance de la globale
@@ -670,12 +690,12 @@ stateDiagram-v2
 | ARRÊT | Écran d'arrêt, N/B (INK-69) | Masquée | Non | Coupée ; RTC armée si la batterie dépassait le seuil (section 11). Sur USB, la carte ne peut pas être coupée : elle dort, et le bouton marche la réveille (coreink.md, section 3) |
 | RÉVEIL RTC | Écran d'arrêt, redessiné en complet (INK-22) | Masquée | Non (mesurée) | Allumée quelques secondes, sans son |
 | ZÉRO | `00:00` / `00:00`, N/B | Masquée (INK-38) | Oui | Veille légère |
-| RÉGLAGE | Un bouton est tenu : valeurs en précis, N/B ; décompte suspendu s'il y en avait un | Masquée | Oui | Éveillée |
-| DÉMARRAGE | Relâché, globale non nulle : valeurs en précis | Vide, puis un cran par seconde | Oui | Veille légère |
+| RÉGLAGE | Un bouton est tenu : valeurs en précis, N/B ; décompte suspendu s'il y en avait un ; zone du rappel grisée quand R est sans effet (INK-75) | Masquée | Oui | Éveillée |
+| DÉMARRAGE | Relâché, globale non nulle : valeurs en précis ; zone du rappel grisée quand R est sans effet (INK-75) | Vide, puis un cran par seconde | Oui | Veille légère |
 | RÉGLAGE LIÉ | Comme RÉGLAGE (bouton R tenu) | Masquée | Oui | Éveillée |
 | DÉMARRAGE LIÉ | Comme DÉMARRAGE | Comme DÉMARRAGE | Oui | Veille légère |
-| DÉCOMPTE PRÉCIS | Le décompte tourne, les deux minuteries en précis (15 s) | Masquée | Oui | Veille légère |
-| DÉCOMPTE | Chaque minuterie à son niveau (INK-04, INK-05), N/B | Masquée | Oui | Veille légère |
+| DÉCOMPTE PRÉCIS | Le décompte tourne, les deux minuteries en précis (15 s) ; zone du rappel grisée quand R est sans effet (INK-75) | Masquée | Oui | Veille légère |
+| DÉCOMPTE | Chaque minuterie à son niveau (INK-04, INK-05), N/B ; zone du rappel grisée quand R est sans effet (INK-75) | Masquée | Oui | Veille légère |
 | RAPPEL | Comme DÉCOMPTE, zone du rappel en B/N | Masquée | Oui | Veille légère |
 | RAPPEL PRÉCIS | Comme RAPPEL, les deux minuteries en précis (15 s) | Masquée | Oui | Veille légère |
 | DÉPASSEMENT | Tout l'écran en B/N : `00:00`, cloche et chronomètre (INK-67) | Masquée | Oui, en B/N | Veille légère |
@@ -699,9 +719,11 @@ leurs transitions diffèrent (bouton R, sortie par G±, P ou le départ).
 | ZÉRO | G−, A | Aucun effet, sauf le délai d'inactivité, relancé (ETA-33) | ZÉRO |
 | ZÉRO | 2 min sans action (CST-02) | Retour en Veille (ETA-12, ERR-01) | VEILLE |
 | RÉGLAGE | Répétition (molette tenue) | Règle | RÉGLAGE |
+| RÉGLAGE | R, aucun intervalle réglable (REG-07) | Annule le rappel d'un décompte suspendu s'il y en a un ; sinon aucun effet | RÉGLAGE |
 | RÉGLAGE | R | Règle le rappel, règle normale (INK-64) ; jamais de réglage lié (INK-63) | RÉGLAGE |
 | RÉGLAGE | Relâché, globale non nulle | Jauge vide (ETA-11) | DÉMARRAGE |
 | RÉGLAGE | Relâché, globale nulle | Arrêt du décompte s'il y en avait un (ACQ-01, ETA-25) ; rappel à l'arrêt | ZÉRO |
+| DÉMARRAGE | R, aucun intervalle réglable (REG-07) | Annule le rappel d'un décompte suspendu s'il y en a un ; sinon aucun effet ; la jauge continue | DÉMARRAGE |
 | DÉMARRAGE | G+, G−, R | Règle ; jauge masquée (ETA-13) | RÉGLAGE |
 | DÉMARRAGE | P, aucun décompte suspendu | Charge le dernier programme ; sans programme mémorisé, `00:00` / `00:00` (INK-72, ETA-32) | RÉGLAGE |
 | DÉMARRAGE | 4 s après le relâchement (CST-01) | Le décompte part, ou reprend s'il était suspendu ; au premier départ, le programme est mémorisé (DEM-07, ETA-14) | DÉCOMPTE PRÉCIS |
@@ -711,6 +733,7 @@ leurs transitions diffèrent (bouton R, sortie par G±, P ou le départ).
 | DÉMARRAGE LIÉ | G+, G− | Règle, règle normale (INK-64, ETA-13) | RÉGLAGE |
 | DÉMARRAGE LIÉ | P | Charge le dernier programme ; sans programme mémorisé, `00:00` / `00:00` (INK-72, ETA-32) | RÉGLAGE |
 | DÉMARRAGE LIÉ | 4 s après le relâchement | Le décompte part ; programme mémorisé (ETA-14) | DÉCOMPTE PRÉCIS |
+| DÉCOMPTE PRÉCIS, DÉCOMPTE | R, aucun intervalle réglable (REG-07) | Annule le rappel en cours s'il y en a un, sans suspendre ni révéler, et la zone du rappel passe en grisé (INK-75) ; sinon aucun effet | inchangé |
 | DÉCOMPTE PRÉCIS | G+, G−, R | Suspend le décompte et règle (MOD-05, ETA-31) | RÉGLAGE |
 | DÉCOMPTE PRÉCIS | 15 s après le départ, la reprise ou le relâchement de la révélation (INK-65) | Chaque minuterie reprend son niveau | DÉCOMPTE |
 | DÉCOMPTE | G+ ou G−, globale en précis ; R, rappel en précis ou sans temps restant (`00:00`, INK-73) | Suspend le décompte et règle (INK-73, MOD-05, ETA-31) | RÉGLAGE |
@@ -718,6 +741,7 @@ leurs transitions diffèrent (bouton R, sortie par G±, P ou le départ).
 | DÉCOMPTE | Échéance du rappel | Sonnerie de rappel, zone du rappel en B/N (ECH-01, ETA-15) | RAPPEL |
 | DÉCOMPTE PRÉCIS | Échéance du rappel | Sonnerie de rappel, zone du rappel en B/N ; le temps précis continue jusqu'au même instant (ETA-15) | RAPPEL PRÉCIS |
 | RAPPEL | A | Le rappel repart de l'appui (ECH-05), ou passe à l'arrêt si sa prochaine échéance tomberait à la fin ou après (ECH-07) (ETA-16) | DÉCOMPTE |
+| RAPPEL, RAPPEL PRÉCIS | R, aucun intervalle réglable (REG-07) | Acquitte le rappel (ACQ-03) et l'annule, sans suspendre ni régler ; zone du rappel grisée (INK-75) | DÉCOMPTE, DÉCOMPTE PRÉCIS |
 | RAPPEL | G+ ou G−, globale en précis ; R (rappel sans temps restant) | Acquitte le rappel (ACQ-03) ; suspend le décompte, rappel compris (MOD-05), et règle ; le rappel repartira de la reprise (ECH-05) (ETA-31) | RÉGLAGE |
 | RAPPEL | G+ ou G−, globale en partiel | Révélation : montre les secondes sans régler, sans suspendre et sans acquitter (INK-73) | RAPPEL PRÉCIS |
 | RAPPEL PRÉCIS | G+, G−, R | Comme RAPPEL en précis : acquitte, suspend et règle (ETA-31) | RÉGLAGE |
