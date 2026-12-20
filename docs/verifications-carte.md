@@ -610,7 +610,7 @@ Test de régression en une manipulation, le 20/12/2026, avec le commit 6a261b5 (
 | S3-3 | Molette bas tenue, relâchée vers 2:00. | Idem. | OK |
 | S3-4 | Appui bref pendant le dessin d'une répétition. | Aucun appui perdu. | OK sans certitude à la milliseconde (couvert par les tests hôte). |
 | S3-5 | Molettes, R (rappel), appui sur la molette après tout cela. | Rien ne se bloque. | OK. L'appui sur la molette reste incertain : défaut matériel connu (la molette bouge parfois vers le haut), pas une régression. |
-| S3-6 | Monter la globale de 0:50 à 1:10 (6e7b0c0), puis redescendre. | Rappel grisé sous 1:00 ; complet à 1:00 en montant, texte net ; sans complet en redescendant (INK-78). | Montée OK (complet visible, noir lisible). |
+| S3-6 | Monter la globale de 0:50 à 1:10 (6e7b0c0), puis redescendre. | Rappel grisé sous 1:00 ; complet à 1:00 en montant, texte net ; sans complet en redescendant (INK-78). | OK : montée avec complet visible et noir lisible ; redescente grisée, sans complet. |
 
 ## Ce que les résultats changent
 
