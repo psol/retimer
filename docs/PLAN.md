@@ -39,8 +39,11 @@ consommation »). Ses quatre premières étapes (veille légère pendant la mise
 à jour de l'écran, contrôleur de l'écran endormi, au plus une mise à jour
 par seconde, journal série désactivable) sont réalisées et effacées
 (historique : `git log`). L'audit de qualité du 19 décembre 2026 y a
-ajouté le retrait du code mort ; viennent ensuite les essais en cuisine et
-leurs suites. Les renvois « étape 4 », « étape 9 » de
+ajouté le retrait du code mort. Viennent ensuite le bouton du rappel dans la
+dernière minute et le réglage à la molette (étapes 2 à 6, planifiés le
+20 décembre 2026 avec Benoît, à partir de l'étude des durées de cuisson de
+`docs/recherche/recettes/synthese.md`), puis les essais en cuisine et leurs
+suites. Les renvois « étape 4 », « étape 9 » de
 `verifications-carte.md` désignent la numérotation de plans précédents.
 
 **Ne pas refaire ce qui est déjà validé** (demande de Benoît, 6 décembre
@@ -63,13 +66,103 @@ la pull request.
   continue d'éteindre la LED au démarrage.
   - Carte : une séance courte (rappel, fin) sans différence visible.
 
-- [ ] **2. Essais d'utilisation, tour suivant.** Quelques jours en cuisine
+- [ ] **2. R sans effet dans la dernière minute** (`adjust`,
+  `kitchen_timer`, `render`, `tools/coverage.py`). Implémenter REG-07 et
+  INK-75, déjà écrits (SPEC.md, EINK.md sections 9 et 14) : quand aucun
+  intervalle de rappel n'est inférieur à la globale (1 min ou moins), R
+  annule un rappel en cours, sans suspendre ni révéler, et n'a sinon aucun
+  effet (ni réglage, ni suspension, ni jauge relancée) ; rappel à
+  l'arrêt, la zone du rappel est grisée (trame d'un point noir sur deux,
+  libellé et `00:00`) ; partout ailleurs elle reste en noir plein. Gardes
+  de la table de `kitchen_timer` (lignes REG-07 de la table des
+  transitions), tests de la machine, nouvelle image de référence (rappel
+  grisé dans la dernière minute) relue par Benoît, planche de
+  `docs/ecrans/` régénérée. REG-07 sort de `SPEC_NOT_YET`, INK-75 de
+  `INK_NOT_YET`.
+  - Carte : groupée avec la soirée de l'étape 5 (la trame se lit-elle ?).
+
+- [ ] **3. Molette tenue : chaque valeur est vue** (`input`, `adjust`,
+  `constants`, `main`, `tools/coverage.py`). Implémenter INK-76 selon
+  l'algorithme de `docs/coreink.md`, section 2, « Molette tenue et mises
+  à jour de l'écran » : la molette tenue n'est pas interprétée pendant une
+  mise à jour de l'écran ni pendant le temps de lecture qui la suit
+  (`CST_HOLD_READ_MS`, 200 ms pour commencer) ; plus de période de
+  répétition fixe ; un appui distinct n'est jamais perdu (quatre appuis
+  brefs, quatre pas). Les constantes du réglage (paliers de pas,
+  accélération, délai de répétition, temps de lecture) passent dans un
+  profil (`adjust_profile_t`) donné à `adjust` et `input`, la table
+  actuelle restant le profil par défaut : pas d'autre changement de
+  comportement. Tests sur l'hôte avec un écran simulé occupé. INK-76 sort
+  de `INK_NOT_YET`.
+  - Carte : groupée avec la soirée de l'étape 5.
+
+- [ ] **4. Firmware d'essai à profils** (`adjust`, `constants`, `main`,
+  `controller`, `render`, CI). Option de compilation
+  `RETIMER_TRIAL_PROFILES` (comme `RETIMER_FAST_TIMINGS`) qui embarque
+  quatre profils, tous avec les pas à trois paliers retenus par Benoît :
+  5 s sous 1 min, 30 s de 1 à 5 min, 1 min au-delà (toute minute entière
+  doit rester atteignable : 11 min, 1 h 11). Un appui bref avance d'un
+  pas ; molette tenue :
+  - **A, B, C : jalons.** La globale passe de jalon en jalon, une valeur
+    par image (INK-76), dans les deux sens, chaque fois au jalon
+    strictement au-delà de la valeur affichée : de 4 h 34, l'appui long
+    mène à 5 h 00 (vers le bas, à 4 h 30), après le pas immédiat de
+    l'appui (INK-61). Listes jusqu'à 3 h, puis toutes les 30 min jusqu'à
+    24 h :
+    A = 1, 2, 3, 4, 5, 8, 10, 15, 20, 25, 30, 40, 45 min, 1 h, 1 h 15,
+    1 h 30, 2 h, 2 h 30, 3 h (89 % des cuissons de l'étude tombent dessus) ;
+    B = A avec 6, 7, 9, 11 et 14 min (temps des paquets de pâtes) ;
+    C = chaque minute jusqu'à 15 min, chaque 5 min jusqu'à 1 h, chaque
+    quart d'heure jusqu'à 3 h.
+  - **D : multiplicateur aux valeurs rondes.** Le pas grandit avec la
+    durée du maintien, mais passe au pas rond suivant (1 min, puis 5 min,
+    puis 15 min) au lieu d'un multiple ×6.
+
+  Le bouton P, à ZÉRO, passe au profil suivant au lieu de recharger le
+  dernier programme ; une lettre dans un coin de l'écran dit le profil.
+  Le journal série reste actif dans cette version et note chaque geste
+  (appui, relâchement, valeur affichée, valeur au relâchement). La CI la
+  compile ; la version normale ne change pas. Tests sur l'hôte des
+  parcours de jalons (dans les deux sens, depuis une valeur hors jalon)
+  et des pas.
+  - Carte : vérification rapide du changement de profil et du journal, au
+    début de la soirée de l'étape 5.
+
+- [ ] **5. Soirée d'essais comparatifs** (une seule manipulation,
+  protocole dans `verifications-carte.md`, Mac branché pour le journal).
+  Pour chaque profil, dans un ordre alterné : une dizaine de cibles tirées
+  des durées fréquentes, dans et hors des jalons (3 min 30, 6 min, 9 min,
+  11 min, 14 min, 25 min, 35 min, 45 min, 1 h 11, 2 h 30, et une
+  modification en décompte de 18:-- à 25 min), puis une note de 1 à 5. On
+  y règle aussi le temps de lecture d'INK-76 et on vérifie le rappel grisé
+  de l'étape 2. Livrable : rapport d'essai (corrections comptées dans le
+  journal), profil choisi.
+  - Critère de sortie : un profil et un temps de lecture choisis par
+    Benoît, rappel grisé lisible.
+
+- [ ] **6. Pas et jalons retenus** (SPEC.md et EINK.md avec l'accord de
+  Benoît, `constants`, `adjust`, tests). Le profil choisi devient le
+  profil par défaut. Besoins : CST-03 devient « 5 s à partir de 0 ; 30 s à
+  partir de 1 min ; 1 min à partir de 5 min » ; REG-02 perd l'exemple
+  « partant de 2 h, 5 min » (même principe, même identifiant) ; PLG-01 et
+  PLG-03 ne changent pas. Si les jalons l'emportent, REG-03 et CST-04 sont
+  retirés (journal des identifiants retirés) et remplacés par REG-08
+  (appui bref = un pas ; molette tenue = jalon suivant strictement
+  au-delà de la valeur affichée, dans les deux sens) et CST-13 (la liste
+  des jalons) ; si le multiplicateur l'emporte, REG-03 reste et CST-04
+  prend les nouvelles valeurs. EINK.md, section 11 : valeurs retenues
+  (pas, jalons ou multiplicateur, temps de lecture). L'option d'essai
+  reste ou part (décision de Benoît).
+  - Carte : rien de nouveau si le profil est celui de la soirée.
+
+- [ ] **7. Essais d'utilisation, tour suivant.** Quelques jours en cuisine
   (DEVELOPMENT.md, section 2), avec la nouvelle machine et les économies
-  d'énergie. Livrable : rapport d'essai. À observer en particulier : la cloche et la
+  d'énergie, le rappel grisé et le réglage à la molette retenus aux
+  étapes 2 à 6. Livrable : rapport d'essai. À observer en particulier : la cloche et la
   lune, la jauge au relâchement, la suspension pendant un réglage, le
   réglage lié, la durée de la Veille, la réactivité de l'écran et de la
   molette.
-- [ ] **3. Correctifs.** Tri du rapport, corrections, constantes, évolutions
+- [ ] **8. Correctifs.** Tri du rapport, corrections, constantes, évolutions
   de SPEC.md avec l'accord de Benoît (DEVELOPMENT.md, section 3).
 
 ## 2. Étapes reportées
@@ -79,26 +172,9 @@ réalisée vient ici, avec l'accord de Benoît.
 
 ## 3. Évolutions et ajustements déjà notés
 
-Notés pendant les vérifications sur la carte (soirée 1, 23 novembre 2026), à
-traiter dans une étape suivante, après les essais. Le dernier programme,
-l'extinction automatique et le premier appui au réveil ont été réalisés par
-l'itération précédente.
-
-- **Accélération de la molette** (ajustement, CST-04) : elle accélère trop vite
-  sur les petites valeurs. Pistes : faire dépendre l'accélération de la valeur
-  (petits pas sous 1 à 2 min), ou allonger les paliers de maintien.
-- **Campagne d'essais du réglage à la molette** (demande de Benoît, soirée 2) :
-  molette maintenue, « ça saute ultra vite ». Préparer un firmware d'essai où
-  les constantes du réglage (CST-03 paliers, CST-04 accélération, délai et
-  période de répétition) se changent sans recompiler, par exemple par des
-  jeux de valeurs choisis au bouton au-dessus de l'écran ou par la console
-  série, avec un journal de chaque essai. Puis une soirée dédiée pour choisir
-  les valeurs.
-- **R quand il reste moins d'une minute de globale** (Benoît, 19 décembre
-  2026, à réfléchir) : aujourd'hui, appuyer sur R dans ce cas arrête la
-  globale et relance un décompte, sans lancer aucun rappel. Piste de
-  Benoît : un état de la machine où le bouton du rappel est ignoré dans
-  cette configuration.
+Aucun pour l'instant. Les points notés jusqu'ici (accélération de la
+molette, campagne d'essais du réglage, R quand il reste moins d'une minute)
+sont repris par les étapes 2 à 6.
 
 **Critères de sortie** des essais : aucun défaut bloquant ou gênant ouvert, les
 OUV et CST concernés tranchés, les points d'observation du CoreInk renseignés.
