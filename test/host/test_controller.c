@@ -621,11 +621,11 @@ static void test_INK_68_GEN_05_wait_mode_by_state(void)
 }
 
 /*
- * GEN-05, étape 2 : pompes de charge de l'écran. Sans action de
+ * INK-77, GEN-05 : pompes de charge de l'écran. Sans action de
  * l'utilisateur (allumage, décompte au calme), elles s'éteignent dès la
  * mise à jour faite.
  */
-static void test_GEN_05_display_rests_at_once_without_input(void)
+static void test_INK_77_GEN_05_display_rests_at_once_without_input(void)
 {
     int64_t wakeup = T0 + S(1);
     TEST_ASSERT_TRUE(controller_display_rest(&c, true, T0, &wakeup));
@@ -638,7 +638,7 @@ static void test_GEN_05_display_rests_at_once_without_input(void)
  * avancé à l'instant de les éteindre, CST_DISPLAY_REST_DELAY_MS après la
  * dernière action.
  */
-static void test_GEN_05_display_stays_on_while_handling(void)
+static void test_INK_77_GEN_05_display_stays_on_while_handling(void)
 {
     press(EV_TOTAL_PLUS, 0, T0);
     int64_t wakeup = KTIMER_NEVER;
@@ -659,7 +659,7 @@ static void test_GEN_05_display_stays_on_while_handling(void)
 }
 
 /* Pompes déjà éteintes : rien à faire, pas de réveil pour elles. */
-static void test_GEN_05_display_off_needs_nothing(void)
+static void test_INK_77_GEN_05_display_off_needs_nothing(void)
 {
     press(EV_TOTAL_PLUS, 0, T0);
     int64_t wakeup = KTIMER_NEVER;
@@ -669,7 +669,7 @@ static void test_GEN_05_display_off_needs_nothing(void)
 }
 
 /* Le bouton qui réveille la carte de la Veille compte comme une action. */
-static void test_GEN_05_wake_button_counts_as_handling(void)
+static void test_INK_77_GEN_05_wake_button_counts_as_handling(void)
 {
     m.state = STATE_SLEEP;
     controller_result_t r;
@@ -704,9 +704,9 @@ int main(void)
     RUN_TEST(test_ERR_09_program_survives_power_loss);
     RUN_TEST(test_ERR_09_empty_flash_gives_no_program);
     RUN_TEST(test_INK_68_GEN_05_wait_mode_by_state);
-    RUN_TEST(test_GEN_05_display_rests_at_once_without_input);
-    RUN_TEST(test_GEN_05_display_stays_on_while_handling);
-    RUN_TEST(test_GEN_05_display_off_needs_nothing);
-    RUN_TEST(test_GEN_05_wake_button_counts_as_handling);
+    RUN_TEST(test_INK_77_GEN_05_display_rests_at_once_without_input);
+    RUN_TEST(test_INK_77_GEN_05_display_stays_on_while_handling);
+    RUN_TEST(test_INK_77_GEN_05_display_off_needs_nothing);
+    RUN_TEST(test_INK_77_GEN_05_wake_button_counts_as_handling);
     return UNITY_END();
 }

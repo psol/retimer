@@ -140,7 +140,7 @@ extern const size_t CST_ACCELERATION_COUNT;
 #define CST_MIN_SLEEP_MS 20
 
 /*
- * Pompes de charge du contrôleur de l'écran (docs/coreink.md, section 6,
+ * Pompes de charge du contrôleur de l'écran (INK-77 ; docs/coreink.md, section 6,
  * piste 2) : les rallumer retarde une mise à jour de 130 à 180 ms (essai
  * C2 du 19 décembre 2026). Elles restent allumées tant que l'utilisateur
  * manipule et s'éteignent ce délai après sa dernière action.
