@@ -149,6 +149,7 @@ static void show_screen(int64_t now)
                           sizeof image.bytes) != 0,
         .inverted = render_is_inverted(&view),
         .idle = view.state == STATE_SLEEP,
+        .dimmed = view.reminder_unavailable, /* INK-78 */
     };
     eink_update_t kind = eink_refresh_choose(&refresh, &frame);
     if (kind == EINK_FULL) {

@@ -216,6 +216,12 @@ minuterie (SPEC.md), ni l'électronique (`docs/coreink.md`).
   l'entrée et à la sortie d'une alerte inversée (noir et blanc inversés), pour
   éviter la rémanence vue à l'essai B5.
 
+- **INK-78. Complet à la sortie du grisé du rappel.** Un rafraîchissement
+  complet est fait quand la zone du rappel cesse d'être grisée (INK-75), par
+  exemple quand la globale passe de 0:59 à 1:00 au réglage : sinon la trame
+  grise laisse une rémanence qui rend le texte noir peu lisible (essai du
+  20 décembre 2026). L'entrée dans le grisé n'en demande pas.
+
 - **INK-22. Complet toutes les 24 h.** Une image qui reste affichée sans
   changement est rafraîchie (complet) au moins toutes les 24 h, sinon
   rémanence (« ghosting » ou « image collée », fiche du GDEY0154D67,

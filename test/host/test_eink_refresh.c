@@ -65,6 +65,7 @@ static eink_update_t choose(const ktimer_view_t *v, bool changed)
         .changed = changed,
         .inverted = render_is_inverted(v),
         .idle = v->state == STATE_SLEEP,
+        .dimmed = v->reminder_unavailable,
     };
     return eink_refresh_choose(&r, &frame);
 }
@@ -107,6 +108,22 @@ static void test_INK_21_B5_full_refresh_around_inverted_alert(void)
     eink_refresh_init(&r);
     first_display(&reminder);
     TEST_ASSERT_EQUAL(EINK_PARTIAL, update_of(&end));
+}
+
+/*
+ * INK-78 : complet à la sortie du grisé de la zone du rappel (0:59 → 1:00 au
+ * réglage), pas à l'entrée, ni tant que la zone reste grisée.
+ */
+static void test_INK_78_full_refresh_when_leaving_dimmed_reminder(void)
+{
+    ktimer_view_t normal = alert_view(false, false, false);
+    ktimer_view_t dimmed = normal;
+    dimmed.reminder_unavailable = true;
+    first_display(&normal);
+    TEST_ASSERT_FALSE(full(&dimmed));  /* entrée : partiel */
+    TEST_ASSERT_FALSE(full(&dimmed));  /* reste grisé : partiel */
+    TEST_ASSERT_TRUE(full(&normal));   /* sortie : complet */
+    TEST_ASSERT_FALSE(full(&normal));
 }
 
 /* Une alerte non inversée compte comme un affichage normal. */
@@ -328,6 +345,7 @@ int main(void)
     UNITY_BEGIN();
     RUN_TEST(test_INK_21_B5_full_refresh_around_inverted_alert);
     RUN_TEST(test_INK_21_B5_non_inverted_phase_counts_as_normal);
+    RUN_TEST(test_INK_78_full_refresh_when_leaving_dimmed_reminder);
     RUN_TEST(test_INK_21_B5_with_timer);
     RUN_TEST(test_INK_20_first_display_is_full);
     RUN_TEST(test_INK_20_bound_is_constant);

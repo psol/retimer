@@ -27,6 +27,7 @@ typedef struct {
     bool changed;  /* elle diffère de l'image affichée */
     bool inverted; /* alerte inversée, noir et blanc échangés (INK-41) */
     bool idle;     /* écran de la Veille */
+    bool dimmed;   /* zone du rappel grisée (INK-75) */
 } eink_frame_t;
 
 /*
@@ -37,6 +38,7 @@ typedef struct {
     bool screen_known; /* faux jusqu'au premier complet */
     bool was_inverted; /* dernière image affichée en alerte inversée */
     bool was_idle;     /* dernière image affichée : la Veille */
+    bool was_dimmed;   /* dernière image affichée : rappel grisé */
     uint32_t partials; /* partiels consécutifs depuis le dernier complet */
     /*
      * Borne des partiels consécutifs : CST_DISPLAY_PARTIALS_BEFORE_FULL,
@@ -55,6 +57,8 @@ void eink_refresh_init(eink_refresh_t *r);
  * - à l'entrée et à la sortie d'une alerte inversée, sinon l'image
  *   précédente reste visible en blanc sur noir (INK-21, vérification B5 du
  *   23 novembre 2026) ;
+ * - à la sortie du grisé de la zone du rappel : la trame laisse sinon une
+ *   rémanence qui rend le texte noir peu lisible (INK-78) ;
  * - quand `partials_before_full` partiels se sont suivis (INK-20).
  * Un complet remet le compteur de partiels à zéro. La décision est retenue :
  * l'appelant doit faire la mise à jour rendue.
