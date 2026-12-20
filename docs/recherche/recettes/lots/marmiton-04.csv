@@ -1,0 +1,47 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-04-01;marmiton;fr;https://www.marmiton.org/recettes/recette_gateau-d-aubergines-a-la-semoule_61243.aspx;Gâteau d'aubergines à la semoule;legumes;7;cuire;four;cuisson;3600;3600;;;
+marmiton-04-01;marmiton;fr;https://www.marmiton.org/recettes/recette_gateau-d-aubergines-a-la-semoule_61243.aspx;Gâteau d'aubergines à la semoule;legumes;8;cuire;four;cuisson;3600;3600;;;
+marmiton-04-02;marmiton;fr;https://www.marmiton.org/recettes/recette_gaufres-salees-bacon-oeuf-poche_530330.aspx;Gaufres salées bacon & oeuf poché;feculents;4;cuire;autre;cuisson;;;;;quelques minutes
+marmiton-04-02;marmiton;fr;https://www.marmiton.org/recettes/recette_gaufres-salees-bacon-oeuf-poche_530330.aspx;Gaufres salées bacon & oeuf poché;feculents;6;cuire;casserole;cuisson;120;120;;;
+marmiton-04-03;marmiton;fr;https://www.marmiton.org/recettes/recette_petits-pains-au-chocolat-brioches-a-la-map-et-au-four-d-elvire_58496.aspx;Petits pains au chocolat briochés;patisserie;1;pétrir;autre;preparation;5400;5400;;;
+marmiton-04-03;marmiton;fr;https://www.marmiton.org/recettes/recette_petits-pains-au-chocolat-brioches-a-la-map-et-au-four-d-elvire_58496.aspx;Petits pains au chocolat briochés;patisserie;8;lever;;attente;3000;3000;;;
+marmiton-04-03;marmiton;fr;https://www.marmiton.org/recettes/recette_petits-pains-au-chocolat-brioches-a-la-map-et-au-four-d-elvire_58496.aspx;Petits pains au chocolat briochés;patisserie;8;préchauffer;four;cuisson;180;240;;;
+marmiton-04-03;marmiton;fr;https://www.marmiton.org/recettes/recette_petits-pains-au-chocolat-brioches-a-la-map-et-au-four-d-elvire_58496.aspx;Petits pains au chocolat briochés;patisserie;9;cuire;four;cuisson;1200;1200;;;
+marmiton-04-04;marmiton;fr;https://www.marmiton.org/recettes/recette_boulettes-de-boeuf-menthe-curry_39344.aspx;Boulettes de boeuf menthe curry;viande;2;reposer;refrigerateur;attente;1800;1800;;;
+marmiton-04-04;marmiton;fr;https://www.marmiton.org/recettes/recette_boulettes-de-boeuf-menthe-curry_39344.aspx;Boulettes de boeuf menthe curry;viande;3;cuire;poele;cuisson;60;60;;;
+marmiton-04-04;marmiton;fr;https://www.marmiton.org/recettes/recette_boulettes-de-boeuf-menthe-curry_39344.aspx;Boulettes de boeuf menthe curry;viande;3;cuire;poele;cuisson;600;600;;;environ
+marmiton-04-05;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-chou-fleur-au-airfryer_537426.aspx;Gratin de chou-fleur au Airfryer;legumes;1;cuire;vapeur;cuisson;900;900;;;
+marmiton-04-05;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-chou-fleur-au-airfryer_537426.aspx;Gratin de chou-fleur au Airfryer;legumes;3;cuire;friteuse;cuisson;1200;1200;;;
+marmiton-04-06;marmiton;fr;https://www.marmiton.org/recettes/recette_tortiglioni-alla-carbonara_540217.aspx;Tortiglioni alla Carbonara;feculents;1;cuire;casserole;sans_duree;;;;;
+marmiton-04-06;marmiton;fr;https://www.marmiton.org/recettes/recette_tortiglioni-alla-carbonara_540217.aspx;Tortiglioni alla Carbonara;feculents;3;revenir;poele;sans_duree;;;;;
+marmiton-04-06;marmiton;fr;https://www.marmiton.org/recettes/recette_tortiglioni-alla-carbonara_540217.aspx;Tortiglioni alla Carbonara;feculents;4;fouetter;;preparation;180;180;;;
+marmiton-04-07;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-aux-aubergines_12463.aspx;Tarte aux aubergines;legumes;1;cuire;cocotte;cuisson;900;900;;;
+marmiton-04-07;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-aux-aubergines_12463.aspx;Tarte aux aubergines;legumes;2;revenir;poele;sans_duree;;;;;
+marmiton-04-07;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-aux-aubergines_12463.aspx;Tarte aux aubergines;legumes;3;cuire;four;cuisson;600;600;;;
+marmiton-04-07;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-aux-aubergines_12463.aspx;Tarte aux aubergines;legumes;7;cuire;four;cuisson;1800;2400;;;
+marmiton-04-08;marmiton;fr;https://www.marmiton.org/recettes/recette_risotto-saumon-asperges_539943.aspx;Risotto saumon asperges;feculents;3;dorer;autre;cuisson;300;300;;;
+marmiton-04-08;marmiton;fr;https://www.marmiton.org/recettes/recette_risotto-saumon-asperges_539943.aspx;Risotto saumon asperges;feculents;4;cuire;autre;cuisson;720;720;;;
+marmiton-04-09;marmiton;fr;https://www.marmiton.org/recettes/recette_charlotte-legere-aux-fruits-rouges-sans-gelatine_31872.aspx;Charlotte légère aux fruits rouges (sans gélatine);dessert;6;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit, au moins
+marmiton-04-10;marmiton;fr;https://www.marmiton.org/recettes/recette_couronne-aperitive_536772.aspx;Couronne apéritive;autre;2;cuire;four;cuisson;900;900;;;
+marmiton-04-11;marmiton;fr;https://www.marmiton.org/recettes/recette_sauce-arrabiata_51224.aspx;Sauce arrabiata;sauce;1;revenir;poele;sans_duree;;;;;
+marmiton-04-11;marmiton;fr;https://www.marmiton.org/recettes/recette_sauce-arrabiata_51224.aspx;Sauce arrabiata;sauce;2;cuire;poele;cuisson;180;180;;;
+marmiton-04-11;marmiton;fr;https://www.marmiton.org/recettes/recette_sauce-arrabiata_51224.aspx;Sauce arrabiata;sauce;3;cuire;poele;cuisson;;;;;quelques minutes
+marmiton-04-11;marmiton;fr;https://www.marmiton.org/recettes/recette_sauce-arrabiata_51224.aspx;Sauce arrabiata;sauce;4;cuire;poele;cuisson;300;600;;;
+marmiton-04-12;marmiton;fr;https://www.marmiton.org/recettes/recette_vinaigrette-raffinee_40861.aspx;Vinaigrette raffinée;sauce;;;;sans_duree;;;;;aucune duree
+marmiton-04-13;marmiton;fr;https://www.marmiton.org/recettes/recette_couscous-au-pois-chiche-facile_538505.aspx;Couscous au pois chiche facile;feculents;2;suer;cocotte;cuisson;180;180;;;environ
+marmiton-04-13;marmiton;fr;https://www.marmiton.org/recettes/recette_couscous-au-pois-chiche-facile_538505.aspx;Couscous au pois chiche facile;feculents;3;mijoter;cocotte;cuisson;900;900;;;
+marmiton-04-13;marmiton;fr;https://www.marmiton.org/recettes/recette_couscous-au-pois-chiche-facile_538505.aspx;Couscous au pois chiche facile;feculents;3;cuire;cocotte;cuisson;600;600;;;
+marmiton-04-13;marmiton;fr;https://www.marmiton.org/recettes/recette_couscous-au-pois-chiche-facile_538505.aspx;Couscous au pois chiche facile;feculents;3;cuire;cocotte;cuisson;180;180;;;
+marmiton-04-13;marmiton;fr;https://www.marmiton.org/recettes/recette_couscous-au-pois-chiche-facile_538505.aspx;Couscous au pois chiche facile;feculents;4;gonfler;;attente;;;;;quelques minutes
+marmiton-04-14;marmiton;fr;https://www.marmiton.org/recettes/recette_poulet-a-l-orange-rapide-et-facile_57400.aspx;Poulet à l'orange rapide et facile;volaille;5;cuire;autre;cuisson;1500;1500;;;
+marmiton-04-15;marmiton;fr;https://www.marmiton.org/recettes/recette_bricks-au-poulet-et-au-curry_36211.aspx;Bricks au poulet et au curry;volaille;2;mariner;;attente;1800;1800;;;
+marmiton-04-15;marmiton;fr;https://www.marmiton.org/recettes/recette_bricks-au-poulet-et-au-curry_36211.aspx;Bricks au poulet et au curry;volaille;3;cuire;poele;cuisson;120;180;;;
+marmiton-04-15;marmiton;fr;https://www.marmiton.org/recettes/recette_bricks-au-poulet-et-au-curry_36211.aspx;Bricks au poulet et au curry;volaille;6;cuire;four;cuisson;900;1200;;;
+marmiton-04-16;marmiton;fr;https://www.marmiton.org/recettes/recette_tourte-aux-epinards-facile_51932.aspx;Tourte aux épinards facile;viande;9;cuire;four;cuisson;2700;2700;;;
+marmiton-04-17;marmiton;fr;https://www.marmiton.org/recettes/recette_le-coffre-aux-tresors-de-chocolat_52947.aspx;Le coffre aux trésors de chocolat;dessert;5;cuire;four;cuisson;2700;3600;;;
+marmiton-04-18;marmiton;fr;https://www.marmiton.org/recettes/recette_taboule-noir-aux-herbes_539415.aspx;Taboulé noir aux herbes;feculents;1;cuire;casserole;cuisson;1080;1200;;;
+marmiton-04-18;marmiton;fr;https://www.marmiton.org/recettes/recette_taboule-noir-aux-herbes_539415.aspx;Taboulé noir aux herbes;feculents;9;reposer;refrigerateur;attente;900;900;;;
+marmiton-04-19;marmiton;fr;https://www.marmiton.org/recettes/recette_aumonieres-de-saint-jacques-aux-champignons_51721.aspx;Aumonières de Saint Jacques aux champignons;poisson;3;cuire;poele;cuisson;180;180;x2 par cote;;
+marmiton-04-19;marmiton;fr;https://www.marmiton.org/recettes/recette_aumonieres-de-saint-jacques-aux-champignons_51721.aspx;Aumonières de Saint Jacques aux champignons;poisson;4;réduire;poele;sans_duree;;;;;
+marmiton-04-19;marmiton;fr;https://www.marmiton.org/recettes/recette_aumonieres-de-saint-jacques-aux-champignons_51721.aspx;Aumonières de Saint Jacques aux champignons;poisson;6;cuire;four;cuisson;900;1200;;;
+marmiton-04-20;marmiton;fr;https://www.marmiton.org/recettes/recette_tartare-vegetarien-de-betteraves-rouges-au-fromage-de-chevre_31529.aspx;Tartare végétarien de betteraves rouges;legumes;2;macérer;;attente;;;;;durée non chiffrée (reste de la préparation)

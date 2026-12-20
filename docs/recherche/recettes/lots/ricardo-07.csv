@@ -1,0 +1,64 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+ricardo-07-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11250-dahl-de-lentilles-beluga-de-colombe-st-pierre;Dahl lentilles béluga;legumes;1;cuire;poele;cuisson;60;60;;;
+ricardo-07-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11250-dahl-de-lentilles-beluga-de-colombe-st-pierre;Dahl lentilles béluga;legumes;1;mijoter;poele;cuisson;600;900;;;
+ricardo-07-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11250-dahl-de-lentilles-beluga-de-colombe-st-pierre;Dahl lentilles béluga;legumes;2;cuire;poele;cuisson;600;720;;;
+ricardo-07-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11005-biscuits-a-la-citrouille-et-aux-epices;Biscuits citrouille et épices;patisserie;5;réfrigérer;refrigerateur;attente;7200;7200;;;
+ricardo-07-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11005-biscuits-a-la-citrouille-et-aux-epices;Biscuits citrouille et épices;patisserie;8;cuire;four;cuisson;600;600;;;
+ricardo-07-03;ricardo;fr;https://www.ricardocuisine.com/recettes/6156-risotto-au-four-au-poireau-et-aux-epinards;Risotto au four poireau épinards;feculents;3;cuire;casserole;cuisson;60;60;;;
+ricardo-07-03;ricardo;fr;https://www.ricardocuisine.com/recettes/6156-risotto-au-four-au-poireau-et-aux-epinards;Risotto au four poireau épinards;feculents;3;cuire;four;cuisson;1200;1200;;;environ
+ricardo-07-03;ricardo;fr;https://www.ricardocuisine.com/recettes/6156-risotto-au-four-au-poireau-et-aux-epinards;Risotto au four poireau épinards;feculents;4;mélanger;;preparation;60;60;;;
+ricardo-07-04;ricardo;fr;https://www.ricardocuisine.com/recettes/4170-marinade-a-frotter-au-laurier-pour-porc-boeuf-et-volaille-;Marinade au laurier;autre;;;;sans_duree;;;;;aucune duree
+ricardo-07-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10535-croissants-aux-pistache-de-laura-beaule;Croissants aux pistaches;patisserie;1;chauffer;casserole;sans_duree;;;;;
+ricardo-07-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10535-croissants-aux-pistache-de-laura-beaule;Croissants aux pistaches;patisserie;3;broyer;autre;preparation;120;120;;;
+ricardo-07-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10535-croissants-aux-pistache-de-laura-beaule;Croissants aux pistaches;patisserie;4;crémer;autre;preparation;120;180;;;
+ricardo-07-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10535-croissants-aux-pistache-de-laura-beaule;Croissants aux pistaches;patisserie;8;cuire;four;cuisson;900;900;;;
+ricardo-07-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10535-croissants-aux-pistache-de-laura-beaule;Croissants aux pistaches;patisserie;9;refroidir;;attente;300;300;;;
+ricardo-07-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11164-popcorn-tajin-et-lime;Popcorn Tajín lime;autre;1;faire éclater;casserole;sans_duree;;;;;
+ricardo-07-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11164-popcorn-tajin-et-lime;Popcorn Tajín lime;autre;2;fondre;casserole;sans_duree;;;;;
+ricardo-07-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11038-palette-de-veau-a-la-sauge-et-a-l-orange-chou-noir-de-toscane-de-luca-cianciulli;Palette de veau sauge orange;viande;3;dorer;cocotte;cuisson;300;300;x2 par cote;;
+ricardo-07-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11038-palette-de-veau-a-la-sauge-et-a-l-orange-chou-noir-de-toscane-de-luca-cianciulli;Palette de veau sauge orange;viande;4;cuire;four;cuisson;10800;10800;;;
+ricardo-07-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11038-palette-de-veau-a-la-sauge-et-a-l-orange-chou-noir-de-toscane-de-luca-cianciulli;Palette de veau sauge orange;viande;5;reposer;;attente;1800;1800;;;
+ricardo-07-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11038-palette-de-veau-a-la-sauge-et-a-l-orange-chou-noir-de-toscane-de-luca-cianciulli;Palette de veau sauge orange;viande;6;cuire;poele;sans_duree;;;;;
+ricardo-07-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11038-palette-de-veau-a-la-sauge-et-a-l-orange-chou-noir-de-toscane-de-luca-cianciulli;Palette de veau sauge orange;viande;8;blanchir;casserole;cuisson;600;600;;;
+ricardo-07-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11038-palette-de-veau-a-la-sauge-et-a-l-orange-chou-noir-de-toscane-de-luca-cianciulli;Palette de veau sauge orange;viande;9;cuire;poele;cuisson;180;240;;;
+ricardo-07-08;ricardo;fr;https://www.ricardocuisine.com/recettes/10572-tacos-au-tofu-cinq-epices;Tacos tofu cinq-épices;legumes;2;cuire;poele;cuisson;480;480;;;
+ricardo-07-08;ricardo;fr;https://www.ricardocuisine.com/recettes/10572-tacos-au-tofu-cinq-epices;Tacos tofu cinq-épices;legumes;3;réchauffer;poele;cuisson;15;15;x2 par cote;;
+ricardo-07-09;ricardo;fr;https://www.ricardocuisine.com/recettes/11046-pain-farci-au-fromage-et-ses-deux-garnitures-poire-bleu-et-champignons;Pain farci fromage poire-bleu champignons;pain;3;cuire;four;cuisson;900;900;;;
+ricardo-07-09;ricardo;fr;https://www.ricardocuisine.com/recettes/11046-pain-farci-au-fromage-et-ses-deux-garnitures-poire-bleu-et-champignons;Pain farci fromage poire-bleu champignons;pain;4;cuire;four;cuisson;600;600;;;
+ricardo-07-09;ricardo;fr;https://www.ricardocuisine.com/recettes/11046-pain-farci-au-fromage-et-ses-deux-garnitures-poire-bleu-et-champignons;Pain farci fromage poire-bleu champignons;pain;5;mijoter;casserole;cuisson;240;240;;;
+ricardo-07-09;ricardo;fr;https://www.ricardocuisine.com/recettes/11046-pain-farci-au-fromage-et-ses-deux-garnitures-poire-bleu-et-champignons;Pain farci fromage poire-bleu champignons;pain;7;dorer;poele;sans_duree;;;;;
+ricardo-07-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10611-caramel-aux-epices;Caramel aux épices;dessert;1;infuser;;attente;300;300;;;
+ricardo-07-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10611-caramel-aux-epices;Caramel aux épices;dessert;3;cuire;casserole;sans_duree;;;;;
+ricardo-07-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10611-caramel-aux-epices;Caramel aux épices;dessert;4;cuire;casserole;sans_duree;;;;;
+ricardo-07-11;ricardo;fr;https://www.ricardocuisine.com/recettes/4200-marinade-thaie;Marinade thaïe;autre;;;;sans_duree;;;;;aucune duree
+ricardo-07-12;ricardo;fr;https://www.ricardocuisine.com/recettes/6392-risotto-de-base;Risotto de base;feculents;1;cuire;casserole;cuisson;60;60;;;
+ricardo-07-12;ricardo;fr;https://www.ricardocuisine.com/recettes/6392-risotto-de-base;Risotto de base;feculents;2;cuire;casserole;cuisson;1080;1320;;;
+ricardo-07-13;ricardo;fr;https://www.ricardocuisine.com/recettes/3620-soupe-sagamite;Soupe sagamité;soupe;1;cuire;casserole;cuisson;60;60;;;
+ricardo-07-13;ricardo;fr;https://www.ricardocuisine.com/recettes/3620-soupe-sagamite;Soupe sagamité;soupe;1;mijoter;casserole;cuisson;1800;1800;;;
+ricardo-07-13;ricardo;fr;https://www.ricardocuisine.com/recettes/3620-soupe-sagamite;Soupe sagamité;soupe;1;mijoter;casserole;cuisson;1800;1800;;;environ
+ricardo-07-13;ricardo;fr;https://www.ricardocuisine.com/recettes/3620-soupe-sagamite;Soupe sagamité;soupe;1;cuire;casserole;cuisson;300;300;;;
+ricardo-07-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11175-lasagnes-dumplings;Lasagnes dumplings;viande;3;cuire;vapeur;cuisson;1200;1500;;;
+ricardo-07-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11175-lasagnes-dumplings;Lasagnes dumplings;viande;4;reposer;;attente;300;300;;;
+ricardo-07-15;ricardo;fr;https://www.ricardocuisine.com/recettes/11187-frites-parmesan-et-citron-a-la-friteuse-a-air-chaud-air-fryer;Frites parmesan citron friteuse à air;feculents;3;cuire;friteuse;cuisson;1800;1800;;900;mi-cuisson
+ricardo-07-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11028-macarons-a-la-noix-de-coco-et-au-citron;Macarons noix de coco citron;patisserie;5;cuire;four;cuisson;1080;1200;;;
+ricardo-07-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11028-macarons-a-la-noix-de-coco-et-au-citron;Macarons noix de coco citron;patisserie;5;refroidir;;attente;1800;1800;;;environ
+ricardo-07-17;ricardo;fr;https://www.ricardocuisine.com/recettes/7868-yogourt-grec-maison;Yogourt grec maison;autre;1;chauffer;casserole;sans_duree;;;;;
+ricardo-07-17;ricardo;fr;https://www.ricardocuisine.com/recettes/7868-yogourt-grec-maison;Yogourt grec maison;autre;3;fermenter;;attente;18000;18000;;;
+ricardo-07-17;ricardo;fr;https://www.ricardocuisine.com/recettes/7868-yogourt-grec-maison;Yogourt grec maison;autre;4;égoutter;refrigerateur;attente;14400;14400;;;
+ricardo-07-18;ricardo;fr;https://www.ricardocuisine.com/recettes/8916-dindon-roti-farci-au-porc-et-aux-fruits-seches;Dindon rôti farci porc fruits séchés;volaille;2;frotter;;preparation;120;120;;;
+ricardo-07-18;ricardo;fr;https://www.ricardocuisine.com/recettes/8916-dindon-roti-farci-au-porc-et-aux-fruits-seches;Dindon rôti farci porc fruits séchés;volaille;2;réfrigérer;refrigerateur;attente;172800;172800;;;
+ricardo-07-18;ricardo;fr;https://www.ricardocuisine.com/recettes/8916-dindon-roti-farci-au-porc-et-aux-fruits-seches;Dindon rôti farci porc fruits séchés;volaille;3;mijoter;casserole;cuisson;300;300;;;
+ricardo-07-18;ricardo;fr;https://www.ricardocuisine.com/recettes/8916-dindon-roti-farci-au-porc-et-aux-fruits-seches;Dindon rôti farci porc fruits séchés;volaille;3;réfrigérer;refrigerateur;attente;7200;7200;;;
+ricardo-07-18;ricardo;fr;https://www.ricardocuisine.com/recettes/8916-dindon-roti-farci-au-porc-et-aux-fruits-seches;Dindon rôti farci porc fruits séchés;volaille;7;cuire;four;cuisson;3600;3600;;;
+ricardo-07-18;ricardo;fr;https://www.ricardocuisine.com/recettes/8916-dindon-roti-farci-au-porc-et-aux-fruits-seches;Dindon rôti farci porc fruits séchés;volaille;7;cuire;four;cuisson;8100;8100;;;
+ricardo-07-18;ricardo;fr;https://www.ricardocuisine.com/recettes/8916-dindon-roti-farci-au-porc-et-aux-fruits-seches;Dindon rôti farci porc fruits séchés;volaille;8;dorer;poele;sans_duree;;;;;
+ricardo-07-18;ricardo;fr;https://www.ricardocuisine.com/recettes/8916-dindon-roti-farci-au-porc-et-aux-fruits-seches;Dindon rôti farci porc fruits séchés;volaille;9;mijoter;poele;cuisson;900;900;;;
+ricardo-07-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7551-croustade-aux-pommes-et-a-la-noix-de-coco;Croustade pommes noix de coco;dessert;3;cuire;poele;cuisson;300;300;;;environ
+ricardo-07-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7551-croustade-aux-pommes-et-a-la-noix-de-coco;Croustade pommes noix de coco;dessert;3;cuire;poele;cuisson;60;60;;;
+ricardo-07-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7551-croustade-aux-pommes-et-a-la-noix-de-coco;Croustade pommes noix de coco;dessert;4;cuire;four;cuisson;1500;1500;;;
+ricardo-07-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10923-tarte-flapper;Tarte Flapper;patisserie;3;cuire;four;cuisson;720;720;;;
+ricardo-07-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10923-tarte-flapper;Tarte Flapper;patisserie;4;cuire;casserole;sans_duree;;;;;
+ricardo-07-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10923-tarte-flapper;Tarte Flapper;patisserie;6;cuire;casserole;sans_duree;;;;;
+ricardo-07-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10923-tarte-flapper;Tarte Flapper;patisserie;9;cuire;four;cuisson;1800;1800;;;
+ricardo-07-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10923-tarte-flapper;Tarte Flapper;patisserie;9;tiédir;;attente;3600;3600;;;
+ricardo-07-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10923-tarte-flapper;Tarte Flapper;patisserie;9;réfrigérer;refrigerateur;attente;14400;14400;;;

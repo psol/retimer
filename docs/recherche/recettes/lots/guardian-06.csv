@@ -1,0 +1,58 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+guardian-06-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/08/foodanddrink.shopping2;Artichokes and porcini polenta;legumes;17;tremper;;attente;900;900;;;
+guardian-06-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/08/foodanddrink.shopping2;Artichokes and porcini polenta;legumes;18;faire revenir;poele;cuisson;240;240;;;
+guardian-06-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/08/foodanddrink.shopping2;Artichokes and porcini polenta;legumes;18;cuire;poele;cuisson;180;180;;;
+guardian-06-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/08/foodanddrink.shopping2;Artichokes and porcini polenta;legumes;18;mijoter;poele;cuisson;600;600;;;
+guardian-06-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/08/foodanddrink.shopping2;Artichokes and porcini polenta;legumes;19;cuire;casserole;cuisson;300;300;;;
+guardian-06-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/08/foodanddrink.shopping2;Artichokes and porcini polenta;legumes;20;cuire;poele;cuisson;;;;;quelques minutes
+guardian-06-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/aug/14/tomato-galette-recipe-vegetarian-ottolenghi;Tomato galette;autre;14;réfrigérer;refrigerateur;attente;1800;1800;;;
+guardian-06-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/aug/14/tomato-galette-recipe-vegetarian-ottolenghi;Tomato galette;autre;17;cuire;four;cuisson;900;900;;;
+guardian-06-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jul/26/food.vegetarianrecipes;Soba noodles with wakame;feculents;22;dégorger;;attente;1800;1800;;;au moins
+guardian-06-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jul/26/food.vegetarianrecipes;Soba noodles with wakame;feculents;23;cuire;casserole;cuisson;240;300;;;
+guardian-06-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jul/26/food.vegetarianrecipes;Soba noodles with wakame;feculents;24;tremper;;attente;600;600;;;environ
+guardian-06-04a;guardian;en;https://www.theguardian.com/theguardian/2007/oct/27/weekend7.weekend5;Halloween soufflés;oeufs;18;rôtir;four;cuisson;2700;2700;;;
+guardian-06-04a;guardian;en;https://www.theguardian.com/theguardian/2007/oct/27/weekend7.weekend5;Halloween soufflés;oeufs;20;cuire;casserole;cuisson;60;60;;;
+guardian-06-04a;guardian;en;https://www.theguardian.com/theguardian/2007/oct/27/weekend7.weekend5;Halloween soufflés;oeufs;22;cuire;four;cuisson;540;600;;;
+guardian-06-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/feb/09/foodanddrink.recipe;Bittersweet salad;legumes;15;réduire;casserole;cuisson;1200;1500;;;
+guardian-06-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink4;Seared beef with cucumber and seaweed;viande;19;saisir;poele;cuisson;180;180;x2 par cote;;
+guardian-06-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink4;Seared beef with cucumber and seaweed;viande;19;rôtir;four;cuisson;900;900;;;
+guardian-06-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink4;Seared beef with cucumber and seaweed;viande;20;dégorger;;attente;1800;1800;;;
+guardian-06-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink4;Seared beef with cucumber and seaweed;viande;21;tremper;;attente;600;600;;;
+guardian-06-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/26/recipe.foodanddrink;Garlic soup and harissa;soupe;29;griller;gril;cuisson;900;1200;;;
+guardian-06-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/26/recipe.foodanddrink;Garlic soup and harissa;soupe;29;torréfier;poele;cuisson;120;120;;;
+guardian-06-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/26/recipe.foodanddrink;Garlic soup and harissa;soupe;29;faire revenir;poele;cuisson;360;480;;;
+guardian-06-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/26/recipe.foodanddrink;Garlic soup and harissa;soupe;30;faire revenir;casserole;cuisson;600;600;;;environ
+guardian-06-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/26/recipe.foodanddrink;Garlic soup and harissa;soupe;30;cuire;casserole;cuisson;300;300;;;
+guardian-06-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/26/recipe.foodanddrink;Garlic soup and harissa;soupe;30;laisser bouillonner;casserole;cuisson;;;;;quelques minutes
+guardian-06-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/26/recipe.foodanddrink;Garlic soup and harissa;soupe;30;mijoter;casserole;cuisson;600;600;;;
+guardian-06-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/fruit-salad-cardamom-lime-syrup-recipe;Fruit salad with cardamom and lime syrup;dessert;12;chauffer;casserole;sans_duree;;;;;aucune duree
+guardian-06-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/22/foodanddrink.shopping2;Green pancakes with lime butter;autre;25;cuire;poele;sans_duree;;;;;
+guardian-06-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/22/foodanddrink.shopping2;Green pancakes with lime butter;autre;26;cuire;poele;cuisson;60;60;x2 par cote;;
+guardian-06-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/feb/05/mushroom-shallot-ricotta-stew-recipe;Mushroom and shallot stew with lemon ricotta;legumes;21;faire revenir;casserole;cuisson;300;300;;;environ
+guardian-06-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/feb/05/mushroom-shallot-ricotta-stew-recipe;Mushroom and shallot stew with lemon ricotta;legumes;21;cuire;casserole;cuisson;120;120;;;environ
+guardian-06-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/feb/05/mushroom-shallot-ricotta-stew-recipe;Mushroom and shallot stew with lemon ricotta;legumes;21;cuire;casserole;cuisson;60;60;;;
+guardian-06-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/feb/05/mushroom-shallot-ricotta-stew-recipe;Mushroom and shallot stew with lemon ricotta;legumes;22;mijoter;casserole;cuisson;480;600;;;
+guardian-06-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/feb/05/mushroom-shallot-ricotta-stew-recipe;Mushroom and shallot stew with lemon ricotta;legumes;22;cuire;casserole;cuisson;60;120;;;
+guardian-06-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink18;Lemon and maple vinaigrette;sauce;;;;sans_duree;;;;;aucune duree
+guardian-06-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/09/foodanddrink.recipes;Artichoke gratin;legumes;16;cuire;casserole;cuisson;480;480;;;
+guardian-06-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/09/foodanddrink.recipes;Artichoke gratin;legumes;17;faire revenir;poele;sans_duree;;;;;
+guardian-06-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/09/foodanddrink.recipes;Artichoke gratin;legumes;17;cuire;four;cuisson;2100;2100;;;
+guardian-06-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/09/foodanddrink.recipes;Artichoke gratin;legumes;17;cuire;four;cuisson;900;900;;;
+guardian-06-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jun/07/recipe.foodanddrink;Bánh xèo;autre;34;cuire;poele;sans_duree;;;;;aucune duree
+guardian-06-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink10;Kohlrabi, apple and beetroot;legumes;;;;sans_duree;;;;;aucune duree
+guardian-06-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/25/vegetarian-recipes-black-pepper-tofu;Black pepper tofu;autre;16;frire;poele;sans_duree;;;;;
+guardian-06-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/25/vegetarian-recipes-black-pepper-tofu;Black pepper tofu;autre;17;faire revenir;poele;cuisson;900;900;;;environ
+guardian-06-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/25/vegetarian-recipes-black-pepper-tofu;Black pepper tofu;autre;18;réchauffer;poele;cuisson;60;60;;;environ
+guardian-06-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/may/24/recipe.foodanddrink;Quesadilla;autre;28;mariner;;attente;;;;;quelques minutes
+guardian-06-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/may/24/recipe.foodanddrink;Quesadilla;autre;29;griller;barbecue;cuisson;120;180;x2 par cote;;
+guardian-06-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/feb/03/foodanddrink.recipes;Salsify and sprouting broccoli with caper butter;legumes;12;cuire;casserole;cuisson;600;600;;;
+guardian-06-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/feb/03/foodanddrink.recipes;Salsify and sprouting broccoli with caper butter;legumes;12;cuire;casserole;cuisson;240;240;;;
+guardian-06-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/feb/03/foodanddrink.recipes;Salsify and sprouting broccoli with caper butter;legumes;13;faire revenir;poele;sans_duree;;;;;
+guardian-06-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/feb/03/foodanddrink.recipes;Salsify and sprouting broccoli with caper butter;legumes;14;cuire;poele;sans_duree;;;;;
+guardian-06-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/08/asparagus-tomato-salsa-cheese-ottolenghi;Asparagus with tomato salsa and crumbled cheese;legumes;15;cuire;casserole;cuisson;120;120;;;
+guardian-06-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/08/asparagus-tomato-salsa-cheese-ottolenghi;Asparagus with tomato salsa and crumbled cheese;legumes;16;griller;poele;cuisson;120;120;x2 par cote;;
+guardian-06-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/sep/04/fig-salad-recipe-ottolenghi;Fig salad with roasted onion and hazelnuts;legumes;12;rôtir;four;cuisson;1800;1800;;;environ
+guardian-06-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/sep/04/fig-salad-recipe-ottolenghi;Fig salad with roasted onion and hazelnuts;legumes;13;torréfier;four;cuisson;1200;1200;;;
+guardian-06-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/may/31/foodanddrink.recipe;Artichokes with broad beans;legumes;14;blanchir;casserole;cuisson;180;180;;;
+guardian-06-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/may/31/foodanddrink.recipe;Artichokes with broad beans;legumes;17;cuire;casserole;cuisson;420;600;;;
+guardian-06-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/may/31/foodanddrink.recipe;Artichokes with broad beans;legumes;18;frire;poele;cuisson;240;240;;;environ

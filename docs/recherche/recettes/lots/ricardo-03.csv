@@ -1,0 +1,88 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+ricardo-03-01;ricardo;fr;https://www.ricardocuisine.com/recettes/10963-caramel-au-bourbon;Caramel au bourbon;dessert;1;porter;casserole;sans_duree;;;;;
+ricardo-03-01;ricardo;fr;https://www.ricardocuisine.com/recettes/10963-caramel-au-bourbon;Caramel au bourbon;dessert;1;cuire;casserole;sans_duree;;;;;
+ricardo-03-01;ricardo;fr;https://www.ricardocuisine.com/recettes/10963-caramel-au-bourbon;Caramel au bourbon;dessert;2;porter;casserole;sans_duree;;;;;
+ricardo-03-01;ricardo;fr;https://www.ricardocuisine.com/recettes/10963-caramel-au-bourbon;Caramel au bourbon;dessert;2;cuire;casserole;sans_duree;;;;;
+ricardo-03-01;ricardo;fr;https://www.ricardocuisine.com/recettes/10963-caramel-au-bourbon;Caramel au bourbon;dessert;3;refroidir;;attente;3600;3600;;;environ
+ricardo-03-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11105-pain-aux-bananes-marbre-moka;Pain aux bananes marbré moka;patisserie;6;cuire;four;cuisson;3600;3600;;;
+ricardo-03-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10194-cassoulet-classique;Cassoulet classique;viande;1;tremper;;attente;43200;43200;;;12 h ou une nuit
+ricardo-03-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10194-cassoulet-classique;Cassoulet classique;viande;2;réfrigérer;refrigerateur;attente;43200;43200;;;12 h ou une nuit
+ricardo-03-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10194-cassoulet-classique;Cassoulet classique;viande;3;porter;casserole;sans_duree;;;;;
+ricardo-03-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10194-cassoulet-classique;Cassoulet classique;viande;3;reposer;;attente;900;900;;;
+ricardo-03-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10194-cassoulet-classique;Cassoulet classique;viande;4;porter;casserole;sans_duree;;;;;
+ricardo-03-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10194-cassoulet-classique;Cassoulet classique;viande;4;mijoter;casserole;cuisson;1200;1200;;;
+ricardo-03-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10194-cassoulet-classique;Cassoulet classique;viande;8;dorer;poele;sans_duree;;;;;
+ricardo-03-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10194-cassoulet-classique;Cassoulet classique;viande;9;dorer;poele;sans_duree;;;;;
+ricardo-03-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10194-cassoulet-classique;Cassoulet classique;viande;10;dorer;poele;sans_duree;;;;;
+ricardo-03-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10194-cassoulet-classique;Cassoulet classique;viande;10;cuire;poele;cuisson;180;180;;;
+ricardo-03-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10194-cassoulet-classique;Cassoulet classique;viande;10;mijoter;poele;cuisson;120;120;;;
+ricardo-03-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10194-cassoulet-classique;Cassoulet classique;viande;12;cuire;four;cuisson;9000;9000;;;
+ricardo-03-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10194-cassoulet-classique;Cassoulet classique;viande;12;cuire;four;cuisson;1800;1800;;;
+ricardo-03-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10194-cassoulet-classique;Cassoulet classique;viande;12;dorer;gril;sans_duree;;;;;si désiré
+ricardo-03-04;ricardo;fr;https://www.ricardocuisine.com/recettes/9667-brownies-aux-noisettes-aux-cerises-et-a-l-amaretto;Brownies noisettes cerises amaretto;dessert;2;porter;casserole;sans_duree;;;;;
+ricardo-03-04;ricardo;fr;https://www.ricardocuisine.com/recettes/9667-brownies-aux-noisettes-aux-cerises-et-a-l-amaretto;Brownies noisettes cerises amaretto;dessert;2;reposer;;attente;60;60;;;
+ricardo-03-04;ricardo;fr;https://www.ricardocuisine.com/recettes/9667-brownies-aux-noisettes-aux-cerises-et-a-l-amaretto;Brownies noisettes cerises amaretto;dessert;2;réfrigérer;refrigerateur;attente;21600;21600;;;
+ricardo-03-04;ricardo;fr;https://www.ricardocuisine.com/recettes/9667-brownies-aux-noisettes-aux-cerises-et-a-l-amaretto;Brownies noisettes cerises amaretto;dessert;5;fouetter;;preparation;120;120;;;environ
+ricardo-03-04;ricardo;fr;https://www.ricardocuisine.com/recettes/9667-brownies-aux-noisettes-aux-cerises-et-a-l-amaretto;Brownies noisettes cerises amaretto;dessert;6;cuire;four;cuisson;2100;2400;;;
+ricardo-03-04;ricardo;fr;https://www.ricardocuisine.com/recettes/9667-brownies-aux-noisettes-aux-cerises-et-a-l-amaretto;Brownies noisettes cerises amaretto;dessert;6;tiédir;;attente;1800;1800;;;
+ricardo-03-04;ricardo;fr;https://www.ricardocuisine.com/recettes/9667-brownies-aux-noisettes-aux-cerises-et-a-l-amaretto;Brownies noisettes cerises amaretto;dessert;9;cuire;four;cuisson;360;360;;180;mi-cuisson
+ricardo-03-04;ricardo;fr;https://www.ricardocuisine.com/recettes/9667-brownies-aux-noisettes-aux-cerises-et-a-l-amaretto;Brownies noisettes cerises amaretto;dessert;9;refroidir;;attente;1800;1800;;;environ
+ricardo-03-04;ricardo;fr;https://www.ricardocuisine.com/recettes/9667-brownies-aux-noisettes-aux-cerises-et-a-l-amaretto;Brownies noisettes cerises amaretto;dessert;10;figer;;attente;10800;10800;;;environ
+ricardo-03-04;ricardo;fr;https://www.ricardocuisine.com/recettes/9667-brownies-aux-noisettes-aux-cerises-et-a-l-amaretto;Brownies noisettes cerises amaretto;dessert;12;gonfler;;attente;300;300;;;
+ricardo-03-04;ricardo;fr;https://www.ricardocuisine.com/recettes/9667-brownies-aux-noisettes-aux-cerises-et-a-l-amaretto;Brownies noisettes cerises amaretto;dessert;13;cuire;casserole;sans_duree;;;;;
+ricardo-03-04;ricardo;fr;https://www.ricardocuisine.com/recettes/9667-brownies-aux-noisettes-aux-cerises-et-a-l-amaretto;Brownies noisettes cerises amaretto;dessert;13;réfrigérer;refrigerateur;attente;7200;7200;;;
+ricardo-03-04;ricardo;fr;https://www.ricardocuisine.com/recettes/9667-brownies-aux-noisettes-aux-cerises-et-a-l-amaretto;Brownies noisettes cerises amaretto;dessert;15;cuire;casserole;sans_duree;;;;;
+ricardo-03-04;ricardo;fr;https://www.ricardocuisine.com/recettes/9667-brownies-aux-noisettes-aux-cerises-et-a-l-amaretto;Brownies noisettes cerises amaretto;dessert;15;tiédir;;attente;1800;1800;;;
+ricardo-03-04;ricardo;fr;https://www.ricardocuisine.com/recettes/9667-brownies-aux-noisettes-aux-cerises-et-a-l-amaretto;Brownies noisettes cerises amaretto;dessert;15;réfrigérer;refrigerateur;attente;7200;7200;;;environ
+ricardo-03-05;ricardo;fr;https://www.ricardocuisine.com/recettes/9100-pouding-chomeur-a-l-erable-moins-sucre;Pouding chômeur à l’érable moins sucré;dessert;2;porter;casserole;sans_duree;;;;;
+ricardo-03-05;ricardo;fr;https://www.ricardocuisine.com/recettes/9100-pouding-chomeur-a-l-erable-moins-sucre;Pouding chômeur à l’érable moins sucré;dessert;6;cuire;four;cuisson;2400;2400;;;
+ricardo-03-05;ricardo;fr;https://www.ricardocuisine.com/recettes/9100-pouding-chomeur-a-l-erable-moins-sucre;Pouding chômeur à l’érable moins sucré;dessert;6;refroidir;;attente;900;900;;;
+ricardo-03-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10934-crevettes-croustillantes-a-la-friteuse-a-air-chaud-air-fryer-sauce-cari-coco;Crevettes croustillantes, friteuse à air chaud;poisson;1;cuire;micro-ondes;cuisson;120;120;;;
+ricardo-03-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10934-crevettes-croustillantes-a-la-friteuse-a-air-chaud-air-fryer-sauce-cari-coco;Crevettes croustillantes, friteuse à air chaud;poisson;4;cuire;friteuse;cuisson;360;360;;180;mi-cuisson
+ricardo-03-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6786-perdrix-au-vin-rouge;Perdrix au vin rouge;viande;2;dorer;poele;sans_duree;;;;;
+ricardo-03-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6786-perdrix-au-vin-rouge;Perdrix au vin rouge;viande;2;cuire;poele;cuisson;120;120;;;environ
+ricardo-03-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6786-perdrix-au-vin-rouge;Perdrix au vin rouge;viande;2;mijoter;poele;cuisson;300;300;;;
+ricardo-03-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6786-perdrix-au-vin-rouge;Perdrix au vin rouge;viande;3;porter;poele;sans_duree;;;;;
+ricardo-03-07;ricardo;fr;https://www.ricardocuisine.com/recettes/6786-perdrix-au-vin-rouge;Perdrix au vin rouge;viande;4;cuire;four;cuisson;7200;7200;;;
+ricardo-03-08;ricardo;fr;https://www.ricardocuisine.com/recettes/8577-risotto-aux-carottes-au-safran-et-aux-crevettes;Risotto aux carottes, safran et crevettes;feculents;1;porter;casserole;sans_duree;;;;;
+ricardo-03-08;ricardo;fr;https://www.ricardocuisine.com/recettes/8577-risotto-aux-carottes-au-safran-et-aux-crevettes;Risotto aux carottes, safran et crevettes;feculents;3;attendrir;casserole;sans_duree;;;;;
+ricardo-03-08;ricardo;fr;https://www.ricardocuisine.com/recettes/8577-risotto-aux-carottes-au-safran-et-aux-crevettes;Risotto aux carottes, safran et crevettes;feculents;3;cuire;casserole;cuisson;60;60;;;
+ricardo-03-08;ricardo;fr;https://www.ricardocuisine.com/recettes/8577-risotto-aux-carottes-au-safran-et-aux-crevettes;Risotto aux carottes, safran et crevettes;feculents;3;réduire;casserole;sans_duree;;;;;
+ricardo-03-08;ricardo;fr;https://www.ricardocuisine.com/recettes/8577-risotto-aux-carottes-au-safran-et-aux-crevettes;Risotto aux carottes, safran et crevettes;feculents;4;cuire;casserole;cuisson;1080;1320;;;
+ricardo-03-08;ricardo;fr;https://www.ricardocuisine.com/recettes/8577-risotto-aux-carottes-au-safran-et-aux-crevettes;Risotto aux carottes, safran et crevettes;feculents;6;attendrir;poele;sans_duree;;;;;
+ricardo-03-08;ricardo;fr;https://www.ricardocuisine.com/recettes/8577-risotto-aux-carottes-au-safran-et-aux-crevettes;Risotto aux carottes, safran et crevettes;feculents;7;cuire;poele;sans_duree;;;;;
+ricardo-03-09;ricardo;fr;https://www.ricardocuisine.com/recettes/9453-boulettes-de-dindon-aux-epinards;Boulettes de dindon aux épinards;volaille;2;attendrir;poele;cuisson;60;60;;;
+ricardo-03-09;ricardo;fr;https://www.ricardocuisine.com/recettes/9453-boulettes-de-dindon-aux-epinards;Boulettes de dindon aux épinards;volaille;2;tiédir;;attente;900;900;;;
+ricardo-03-09;ricardo;fr;https://www.ricardocuisine.com/recettes/9453-boulettes-de-dindon-aux-epinards;Boulettes de dindon aux épinards;volaille;5;cuire;four;cuisson;1200;1200;;;
+ricardo-03-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10723-limonade-petillante-a-l-hibiscus;Limonade pétillante à l’hibiscus;boisson;1;porter;casserole;sans_duree;;;;;
+ricardo-03-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10723-limonade-petillante-a-l-hibiscus;Limonade pétillante à l’hibiscus;boisson;1;infuser;;attente;300;300;;;
+ricardo-03-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10723-limonade-petillante-a-l-hibiscus;Limonade pétillante à l’hibiscus;boisson;2;réfrigérer;refrigerateur;attente;3600;3600;;;
+ricardo-03-11;ricardo;fr;https://www.ricardocuisine.com/recettes/6576-brownies-red-velvet;Brownies Red Velvet;dessert;2;fondre;micro-ondes;sans_duree;;;;;ou bain-marie
+ricardo-03-11;ricardo;fr;https://www.ricardocuisine.com/recettes/6576-brownies-red-velvet;Brownies Red Velvet;dessert;4;cuire;four;cuisson;1500;1500;;;environ
+ricardo-03-11;ricardo;fr;https://www.ricardocuisine.com/recettes/6576-brownies-red-velvet;Brownies Red Velvet;dessert;5;réfrigérer;refrigerateur;attente;3600;3600;;;
+ricardo-03-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11087-tarte-rustique-aux-poires-et-au-caramel;Tarte rustique aux poires et au caramel;patisserie;3;réfrigérer;refrigerateur;attente;3600;3600;;;
+ricardo-03-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11087-tarte-rustique-aux-poires-et-au-caramel;Tarte rustique aux poires et au caramel;patisserie;4;porter;casserole;sans_duree;;;;;
+ricardo-03-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11087-tarte-rustique-aux-poires-et-au-caramel;Tarte rustique aux poires et au caramel;patisserie;4;cuire;casserole;sans_duree;;;;;
+ricardo-03-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11087-tarte-rustique-aux-poires-et-au-caramel;Tarte rustique aux poires et au caramel;patisserie;5;porter;casserole;sans_duree;;;;;
+ricardo-03-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11087-tarte-rustique-aux-poires-et-au-caramel;Tarte rustique aux poires et au caramel;patisserie;5;cuire;casserole;sans_duree;;;;;
+ricardo-03-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11087-tarte-rustique-aux-poires-et-au-caramel;Tarte rustique aux poires et au caramel;patisserie;6;réfrigérer;refrigerateur;attente;3600;3600;;;
+ricardo-03-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11087-tarte-rustique-aux-poires-et-au-caramel;Tarte rustique aux poires et au caramel;patisserie;11;cuire;four;cuisson;3000;3300;;;
+ricardo-03-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11087-tarte-rustique-aux-poires-et-au-caramel;Tarte rustique aux poires et au caramel;patisserie;11;tiédir;;attente;300;300;;;
+ricardo-03-13;ricardo;fr;https://www.ricardocuisine.com/recettes/10291-vinaigre-aux-fleurs-de-ciboulette;Vinaigre aux fleurs de ciboulette;sauce;2;macérer;refrigerateur;attente;604800;604800;;;
+ricardo-03-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11165-potage-de-carottes-au-gingembre;Potage de carottes au gingembre;soupe;1;attendrir;casserole;sans_duree;;;;;
+ricardo-03-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11165-potage-de-carottes-au-gingembre;Potage de carottes au gingembre;soupe;1;cuire;casserole;cuisson;120;120;;;
+ricardo-03-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11165-potage-de-carottes-au-gingembre;Potage de carottes au gingembre;soupe;2;porter;casserole;sans_duree;;;;;
+ricardo-03-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11165-potage-de-carottes-au-gingembre;Potage de carottes au gingembre;soupe;2;mijoter;casserole;cuisson;1200;1200;;;
+ricardo-03-15;ricardo;fr;https://www.ricardocuisine.com/recettes/8087-muffins-aux-courgettes-et-a-la-lime;Muffins aux courgettes et à la lime;patisserie;2;cuire;micro-ondes;cuisson;180;180;;;
+ricardo-03-15;ricardo;fr;https://www.ricardocuisine.com/recettes/8087-muffins-aux-courgettes-et-a-la-lime;Muffins aux courgettes et à la lime;patisserie;4;cuire;four;cuisson;1500;1500;;;
+ricardo-03-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11254-oeufs-farcis-au-fromage-et-a-la-ciboulette;Oeufs farcis au fromage et à la ciboulette;oeufs;1;cuire;casserole;cuisson;600;600;;;
+ricardo-03-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11254-oeufs-farcis-au-fromage-et-a-la-ciboulette;Oeufs farcis au fromage et à la ciboulette;oeufs;1;refroidir;;attente;900;900;;;
+ricardo-03-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9692-quiche-au-poireau-et-au-jambon-la-meilleure;Quiche au poireau et au jambon;autre;1;réfrigérer;refrigerateur;attente;2400;2400;;;
+ricardo-03-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9692-quiche-au-poireau-et-au-jambon-la-meilleure;Quiche au poireau et au jambon;autre;2;réfrigérer;refrigerateur;attente;1200;1200;;;
+ricardo-03-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9692-quiche-au-poireau-et-au-jambon-la-meilleure;Quiche au poireau et au jambon;autre;4;cuire;four;cuisson;1200;1200;;;
+ricardo-03-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9692-quiche-au-poireau-et-au-jambon-la-meilleure;Quiche au poireau et au jambon;autre;5;cuire;poele;cuisson;300;300;;;
+ricardo-03-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9692-quiche-au-poireau-et-au-jambon-la-meilleure;Quiche au poireau et au jambon;autre;7;cuire;four;cuisson;4500;4500;;;
+ricardo-03-17;ricardo;fr;https://www.ricardocuisine.com/recettes/9692-quiche-au-poireau-et-au-jambon-la-meilleure;Quiche au poireau et au jambon;autre;7;reposer;;attente;2700;2700;;;
+ricardo-03-18;ricardo;fr;https://www.ricardocuisine.com/recettes/6466-mousse-de-yogourt;Mousse de yogourt;dessert;2;réfrigérer;refrigerateur;attente;3600;3600;;;au moins
+ricardo-03-19;ricardo;fr;https://www.ricardocuisine.com/recettes/10903-pesto-a-la-coriandre-et-aux-noix-de-cajou;Pesto à la coriandre et aux noix de cajou;sauce;;;;sans_duree;;;;;aucune duree
+ricardo-03-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10799-salsa-au-mais-et-au-fromage-en-grains;Salsa au maïs et au fromage en grains;sauce;;;;sans_duree;;;;;aucune duree

@@ -1,0 +1,61 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-06-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/307065-salade-croquante-aux-noix;Salade croquante aux noix;legumes;;;;sans_duree;;;;;aucune duree
+jdf-06-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/310209-pommes-de-terre-fourrees-a-la-creme;Pommes de terre fourrées à la crème;feculents;1;cuire;four;cuisson;3600;3600;;;
+jdf-06-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/347679-brioche-au-beurre;Brioche légère au beurre;patisserie;1;lever;;attente;1800;1800;;;
+jdf-06-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/347679-brioche-au-beurre;Brioche légère au beurre;patisserie;2;pétrir;;preparation;600;600;;;
+jdf-06-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/347679-brioche-au-beurre;Brioche légère au beurre;patisserie;2;lever;;attente;7200;7200;;;
+jdf-06-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/347679-brioche-au-beurre;Brioche légère au beurre;patisserie;3;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit
+jdf-06-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/347679-brioche-au-beurre;Brioche légère au beurre;patisserie;4;lever;;attente;7200;7200;;;
+jdf-06-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/347679-brioche-au-beurre;Brioche légère au beurre;patisserie;5;cuire;four;cuisson;1800;1800;;;
+jdf-06-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3140798-bagel-avocat-mozzarella-sesame-et-wasabi;Bagel avocat mozzarella sésame et wasabi;pain;2;griller;autre;cuisson;180;180;;;
+jdf-06-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3123582-tarte-originale-aux-corn-flakes-pommes-chantilly;Tarte aux Corn Flakes, pommes, chantilly;patisserie;1;réfrigérer;refrigerateur;attente;1800;1800;;;
+jdf-06-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330173-tajine-d-agneau-aux-pruneaux;Tajine d'agneau aux pruneaux;viande;1;frire;casserole;cuisson;300;300;;;
+jdf-06-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330173-tajine-d-agneau-aux-pruneaux;Tajine d'agneau aux pruneaux;viande;1;cuire;casserole;sans_duree;;;;;
+jdf-06-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330173-tajine-d-agneau-aux-pruneaux;Tajine d'agneau aux pruneaux;viande;1;cuire;casserole;cuisson;;;;;un moment
+jdf-06-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330173-tajine-d-agneau-aux-pruneaux;Tajine d'agneau aux pruneaux;viande;1;cuire;casserole;sans_duree;;;;;
+jdf-06-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330173-tajine-d-agneau-aux-pruneaux;Tajine d'agneau aux pruneaux;viande;2;bouillir;casserole;sans_duree;;;;;
+jdf-06-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330173-tajine-d-agneau-aux-pruneaux;Tajine d'agneau aux pruneaux;viande;2;mijoter;casserole;cuisson;;;;;quelques minutes
+jdf-06-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330173-tajine-d-agneau-aux-pruneaux;Tajine d'agneau aux pruneaux;viande;3;frire;poele;sans_duree;;;;;
+jdf-06-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330173-tajine-d-agneau-aux-pruneaux;Tajine d'agneau aux pruneaux;viande;3;griller;poele;sans_duree;;;;;
+jdf-06-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/346408-pain-de-mie-dukan;Pain de mie Dukan;pain;1;cuire;micro-ondes;cuisson;240;240;;;environ
+jdf-06-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111731-cookies-au-cacao-et-tahini-puree-de-sesame;Cookies au cacao et tahini;patisserie;5;cuire;four;cuisson;600;660;;;environ, 11 min chez l'auteur
+jdf-06-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3234898-taboule-de-quinoa-ig-bas;Taboulé de quinoa;feculents;1;cuire;;sans_duree;;;;;
+jdf-06-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3234898-taboule-de-quinoa-ig-bas;Taboulé de quinoa;feculents;3;réfrigérer;refrigerateur;attente;;;;;quelques heures
+jdf-06-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/309211-terrine-de-champignons;Terrine de champignons;legumes;1;pocher;casserole;cuisson;300;300;;;
+jdf-06-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/309211-terrine-de-champignons;Terrine de champignons;legumes;2;faire revenir;poele;sans_duree;;;;;
+jdf-06-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/309211-terrine-de-champignons;Terrine de champignons;legumes;2;cuire;poele;cuisson;300;300;;;
+jdf-06-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/309211-terrine-de-champignons;Terrine de champignons;legumes;6;cuire;four;cuisson;2700;2700;;;terrine
+jdf-06-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/309211-terrine-de-champignons;Terrine de champignons;legumes;6;cuire;four;cuisson;1800;1800;;;ramequins, environ
+jdf-06-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306440-tchaktchouka;Tchaktchouka;oeufs;1;griller;;sans_duree;;;;;
+jdf-06-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306440-tchaktchouka;Tchaktchouka;oeufs;1;reposer;;attente;600;600;;;
+jdf-06-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306440-tchaktchouka;Tchaktchouka;oeufs;2;fondre;;sans_duree;;;;;
+jdf-06-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306440-tchaktchouka;Tchaktchouka;oeufs;2;blanchir;;cuisson;30;30;;;
+jdf-06-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306440-tchaktchouka;Tchaktchouka;oeufs;4;cuire;;sans_duree;;;;;
+jdf-06-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306440-tchaktchouka;Tchaktchouka;oeufs;6;cuire;;sans_duree;;;;;
+jdf-06-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306440-tchaktchouka;Tchaktchouka;oeufs;6;cuire;four;sans_duree;;;;;
+jdf-06-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3107951-veloute-de-potiron-et-de-carotte;velouté de potiron et de carotte;soupe;4;cuire;cocotte;cuisson;600;600;;;
+jdf-06-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/357057-ravioles-de-lapin-aux-champignons-creme-d-amandes;Ravioles de lapin aux champignons, crème d'amandes;feculents;1;faire revenir;;cuisson;120;120;;;
+jdf-06-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/357057-ravioles-de-lapin-aux-champignons-creme-d-amandes;Ravioles de lapin aux champignons, crème d'amandes;feculents;3;réduire;;cuisson;300;300;;;environ
+jdf-06-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/357057-ravioles-de-lapin-aux-champignons-creme-d-amandes;Ravioles de lapin aux champignons, crème d'amandes;feculents;4;cuire;;cuisson;120;120;;;
+jdf-06-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3199704-vacherin-minute;Vacherin minute;dessert;1;refroidir;congelateur;attente;900;900;;;
+jdf-06-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3199704-vacherin-minute;Vacherin minute;dessert;2;cuire;;cuisson;600;600;;;
+jdf-06-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3199704-vacherin-minute;Vacherin minute;dessert;2;fouetter;;preparation;360;360;;;
+jdf-06-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3199704-vacherin-minute;Vacherin minute;dessert;2;battre;;preparation;60;60;;;
+jdf-06-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3199704-vacherin-minute;Vacherin minute;dessert;2;cuire;four;cuisson;7200;7200;;;
+jdf-06-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3130662-salade-de-fruits-et-tuiles-de-quatre-quarts;Salade de fruits et tuiles de quatre-quarts;dessert;2;cuire;four;cuisson;300;300;;;
+jdf-06-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3130662-salade-de-fruits-et-tuiles-de-quatre-quarts;Salade de fruits et tuiles de quatre-quarts;dessert;6;faire bouillir;;sans_duree;;;;;
+jdf-06-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356673-canneles;Cannelés;patisserie;1;porter à ébullition;;sans_duree;;;;;
+jdf-06-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356673-canneles;Cannelés;patisserie;2;fouetter;;preparation;120;120;;;
+jdf-06-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356673-canneles;Cannelés;patisserie;2;réfrigérer;refrigerateur;attente;43200;172800;;;
+jdf-06-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356673-canneles;Cannelés;patisserie;3;réfrigérer;refrigerateur;attente;1800;1800;;;
+jdf-06-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356673-canneles;Cannelés;patisserie;3;cuire;four;cuisson;3000;3000;;;
+jdf-06-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/342987-potage-au-concombre;Potage au concombre;soupe;1;blanchir;;cuisson;120;120;;;
+jdf-06-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/342987-potage-au-concombre;Potage au concombre;soupe;3;cuire;casserole;cuisson;600;600;;;
+jdf-06-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3118136-salade-d-oranges-aux-dattes-cannelle-fleur-d-oranger-et-menthe;Salade d'oranges aux dattes;dessert;2;reposer;refrigerateur;attente;3600;3600;;;une petite heure
+jdf-06-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114205-galette-de-pommes-de-terre-a-l-effiloche-de-dinde;Galette de pommes de terre à l'effiloché de dinde;feculents;1;cuire;vapeur;cuisson;1800;1800;;;
+jdf-06-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114205-galette-de-pommes-de-terre-a-l-effiloche-de-dinde;Galette de pommes de terre à l'effiloché de dinde;feculents;2;caraméliser;poele;sans_duree;;;;;
+jdf-06-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114205-galette-de-pommes-de-terre-a-l-effiloche-de-dinde;Galette de pommes de terre à l'effiloché de dinde;feculents;2;revenir;poele;sans_duree;;;;;
+jdf-06-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114205-galette-de-pommes-de-terre-a-l-effiloche-de-dinde;Galette de pommes de terre à l'effiloché de dinde;feculents;6;cuire;poele;sans_duree;;;;;
+jdf-06-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114205-galette-de-pommes-de-terre-a-l-effiloche-de-dinde;Galette de pommes de terre à l'effiloché de dinde;feculents;6;cuire;four;cuisson;300;300;;;
+jdf-06-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3095277-pain-d-epices-moelleux-sans-oeufs;Pain d'épices moelleux sans oeufs;patisserie;2;cuire;four;cuisson;3600;3600;;;
+jdf-06-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3095277-pain-d-epices-moelleux-sans-oeufs;Pain d'épices moelleux sans oeufs;patisserie;2;reposer;;attente;300;300;;;

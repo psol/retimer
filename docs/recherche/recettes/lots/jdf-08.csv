@@ -1,0 +1,44 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-08-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330218-lapin-a-l-orientale-et-aux-raisins;Lapin à l'orientale et aux raisins;viande;1;dorer;poele;sans_duree;;;;;
+jdf-08-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330218-lapin-a-l-orientale-et-aux-raisins;Lapin à l'orientale et aux raisins;viande;1;mijoter;poele;cuisson;2400;2400;;;
+jdf-08-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330218-lapin-a-l-orientale-et-aux-raisins;Lapin à l'orientale et aux raisins;viande;1;mijoter;poele;cuisson;600;600;;;
+jdf-08-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330218-lapin-a-l-orientale-et-aux-raisins;Lapin à l'orientale et aux raisins;viande;1;mijoter;poele;cuisson;180;180;;;3 min avant la fin de cuisson
+jdf-08-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/359766-muffins-aux-baies-de-goji;Muffins aux baies de Goji;patisserie;1;cuire;four;cuisson;900;900;;;
+jdf-08-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/349917-flan-aux-raisins;Flan aux raisins;dessert;1;bouillir;;sans_duree;;;;;
+jdf-08-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/349917-flan-aux-raisins;Flan aux raisins;dessert;4;cuire;four;cuisson;2700;2700;;;
+jdf-08-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/350724-galette-lunaire-aux-pralines-roses;Galette lunaire aux pralines roses;patisserie;4;cuire;four;cuisson;1500;1500;;;environ
+jdf-08-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108071-cari-d-espadon;Cari d'espadon;poisson;3;cuire;poele;cuisson;120;120;;;
+jdf-08-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108071-cari-d-espadon;Cari d'espadon;poisson;4;cuire;poele;cuisson;60;60;;;
+jdf-08-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108071-cari-d-espadon;Cari d'espadon;poisson;5;cuire;poele;cuisson;300;300;;;
+jdf-08-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108071-cari-d-espadon;Cari d'espadon;poisson;7;cuire;four;cuisson;900;900;;;
+jdf-08-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/313650-soupe-au-potiron;Soupe au potiron et à la Vache qui rit;soupe;1;revenir;;sans_duree;;;;;
+jdf-08-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/313650-soupe-au-potiron;Soupe au potiron et à la Vache qui rit;soupe;2;cuire;;cuisson;3600;3600;;;environ
+jdf-08-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/354561-medaillon-de-homard-roti-et-supreme-de-pamplemousse;Médaillon de homard rôti et suprême de pamplemousse;poisson;1;cuire;;cuisson;360;360;;;
+jdf-08-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/354561-medaillon-de-homard-roti-et-supreme-de-pamplemousse;Médaillon de homard rôti et suprême de pamplemousse;poisson;6;poêler;poele;sans_duree;;;;;
+jdf-08-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3113531-veloute-de-topinambours-au-brocciu;Velouté de topinambours au Brocciu;soupe;1;cuire;casserole;cuisson;1200;1200;;;
+jdf-08-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/347298-charlotte-aux-deux-fruits;Charlotte aux deux fruits;dessert;1;égoutter;;attente;3600;3600;;;
+jdf-08-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/347298-charlotte-aux-deux-fruits;Charlotte aux deux fruits;dessert;4;réfrigérer;refrigerateur;attente;43200;43200;;;au moins
+jdf-08-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3132866-tartinade-hyperproteinee-chocolat-praline;Tartinade hyperprotéinée chocolat praliné;autre;2;reposer;;attente;3600;3600;;;
+jdf-08-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/316170-creme-patissiere-a-la-noix-de-coco;Crème pâtissière à la noix de coco;patisserie;1;bouillir;;sans_duree;;;;;aucune duree
+jdf-08-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/316170-creme-patissiere-a-la-noix-de-coco;Crème pâtissière à la noix de coco;patisserie;4;cuire;casserole;sans_duree;;;;;aucune duree
+jdf-08-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306343-courgettes-legeres-au-micro-ondes;Courgettes légères au micro-ondes;legumes;3;cuire;micro-ondes;cuisson;300;300;;;
+jdf-08-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306343-courgettes-legeres-au-micro-ondes;Courgettes légères au micro-ondes;legumes;3;cuire;micro-ondes;cuisson;300;300;;;
+jdf-08-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114375-tenders-de-lapin-et-sauce-ranch;Tenders de lapin et sauce ranch;viande;4;cuire;four;cuisson;1200;1200;;;
+jdf-08-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3103325-crumble-aux-fruits-exotiques;Crumble aux fruits exotiques;dessert;1;fondre;autre;cuisson;180;180;;;
+jdf-08-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3103325-crumble-aux-fruits-exotiques;Crumble aux fruits exotiques;dessert;4;cuire;autre;cuisson;1800;1800;;;
+jdf-08-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128378-quiche-au-saumon-et-epinards;Quiche au saumon et épinards;autre;1;réfrigérer;refrigerateur;attente;7200;7200;;;au moins
+jdf-08-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128378-quiche-au-saumon-et-epinards;Quiche au saumon et épinards;autre;3;cuire;;cuisson;600;600;;;environ
+jdf-08-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128378-quiche-au-saumon-et-epinards;Quiche au saumon et épinards;autre;4;cuire;poele;sans_duree;;;;;
+jdf-08-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128378-quiche-au-saumon-et-epinards;Quiche au saumon et épinards;autre;6;cuire;four;cuisson;2400;2700;;;
+jdf-08-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/354380-chou-farci-aux-chataignes;Chou farci aux châtaignes;legumes;1;blanchir;casserole;cuisson;1800;1800;;;
+jdf-08-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/354380-chou-farci-aux-chataignes;Chou farci aux châtaignes;legumes;1;cuire;casserole;sans_duree;;;;;
+jdf-08-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/354380-chou-farci-aux-chataignes;Chou farci aux châtaignes;legumes;2;torréfier;poele;sans_duree;;;;;
+jdf-08-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/354380-chou-farci-aux-chataignes;Chou farci aux châtaignes;legumes;5;cuire;four;cuisson;3600;3600;;;au moins
+jdf-08-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114045-one-pot-pasta-a-la-bolognaise-pour-4-personnes;One pot pasta à la bolognaise pour 4 personnes;feculents;1;fondre;poele;sans_duree;;;;;
+jdf-08-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114045-one-pot-pasta-a-la-bolognaise-pour-4-personnes;One pot pasta à la bolognaise pour 4 personnes;feculents;4;cuire;poele;cuisson;1500;1500;;;
+jdf-08-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114045-one-pot-pasta-a-la-bolognaise-pour-4-personnes;One pot pasta à la bolognaise pour 4 personnes;feculents;4;cuire;poele;cuisson;660;660;;;temps indiqué sur le paquet
+jdf-08-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330121-tartelettes-de-la-treille;Tartelettes de la treille;patisserie;3;cuire;four;cuisson;1200;1800;;;
+jdf-08-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/342219-brioche-a-ma-facon;Brioche à ma façon;patisserie;2;lever;;attente;7200;7200;;;au moins
+jdf-08-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/342219-brioche-a-ma-facon;Brioche à ma façon;patisserie;2;lever;;attente;28800;43200;;;une nuit
+jdf-08-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/342219-brioche-a-ma-facon;Brioche à ma façon;patisserie;4;cuire;four;cuisson;1440;1440;;;
+jdf-08-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3127496-rillettes-de-thon-a-la-ciboulette;Rillettes de thon à la ciboulette;poisson;2;griller;autre;sans_duree;;;;;aucune duree

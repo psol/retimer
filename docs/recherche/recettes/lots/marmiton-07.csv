@@ -1,0 +1,58 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-07-01;marmiton;fr;https://www.marmiton.org/recettes/recette_bugnes-ou-beignets-a-la-map-machine-a-pain_55902.aspx;Bugnes à la map;dessert;3;pétrir;autre;preparation;300;300;;;
+marmiton-07-01;marmiton;fr;https://www.marmiton.org/recettes/recette_bugnes-ou-beignets-a-la-map-machine-a-pain_55902.aspx;Bugnes à la map;dessert;5;reposer;autre;attente;5400;5400;;;
+marmiton-07-01;marmiton;fr;https://www.marmiton.org/recettes/recette_bugnes-ou-beignets-a-la-map-machine-a-pain_55902.aspx;Bugnes à la map;dessert;8;frire;autre;cuisson;60;60;x2 par cote;;environ
+marmiton-07-02;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-detox-aux-legumes-verts_537869.aspx;Soupe détox aux légumes verts;soupe;2;faire suer;casserole;cuisson;180;180;;;environ
+marmiton-07-02;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-detox-aux-legumes-verts_537869.aspx;Soupe détox aux légumes verts;soupe;3;cuire;casserole;cuisson;300;300;;;environ
+marmiton-07-02;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-detox-aux-legumes-verts_537869.aspx;Soupe détox aux légumes verts;soupe;3;cuire;casserole;cuisson;240;240;;;
+marmiton-07-02;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-detox-aux-legumes-verts_537869.aspx;Soupe détox aux légumes verts;soupe;4;mijoter;casserole;cuisson;900;900;;;
+marmiton-07-02;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-detox-aux-legumes-verts_537869.aspx;Soupe détox aux légumes verts;soupe;4;cuire;casserole;cuisson;120;120;;;
+marmiton-07-03;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-bourguignon-a-la-tomate_53465.aspx;Boeuf bourguignon à la tomate;viande;2;dorer;;cuisson;60;120;;;
+marmiton-07-03;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-bourguignon-a-la-tomate_53465.aspx;Boeuf bourguignon à la tomate;viande;5;cuire;cocotte;cuisson;3600;3600;;;variante cocotte minute
+marmiton-07-03;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-bourguignon-a-la-tomate_53465.aspx;Boeuf bourguignon à la tomate;viande;5;cuire;cocotte;cuisson;7200;10800;;;variante cocotte
+marmiton-07-03;marmiton;fr;https://www.marmiton.org/recettes/recette_boeuf-bourguignon-a-la-tomate_53465.aspx;Boeuf bourguignon à la tomate;viande;6;cuire;cocotte;cuisson;600;600;;;10 min avant la fin
+marmiton-07-04;marmiton;fr;https://www.marmiton.org/recettes/recette_penne-a-l-arrabbiata-sauce-tomate-pimentee_535261.aspx;Penne arrabbiata;feculents;1;chauffer;poele;cuisson;;;;;quelques secondes
+marmiton-07-04;marmiton;fr;https://www.marmiton.org/recettes/recette_penne-a-l-arrabbiata-sauce-tomate-pimentee_535261.aspx;Penne arrabbiata;feculents;1;mijoter;poele;cuisson;600;600;;;
+marmiton-07-04;marmiton;fr;https://www.marmiton.org/recettes/recette_penne-a-l-arrabbiata-sauce-tomate-pimentee_535261.aspx;Penne arrabbiata;feculents;2;cuire;casserole;sans_duree;;;;;
+marmiton-07-05;marmiton;fr;https://www.marmiton.org/recettes/recette_spaghetti-bolognaise-simples_535258.aspx;Spaghetti bolognaise simples;feculents;3;faire revenir;casserole;cuisson;300;300;;;
+marmiton-07-05;marmiton;fr;https://www.marmiton.org/recettes/recette_spaghetti-bolognaise-simples_535258.aspx;Spaghetti bolognaise simples;feculents;3;mijoter;casserole;cuisson;1800;1800;;;
+marmiton-07-05;marmiton;fr;https://www.marmiton.org/recettes/recette_spaghetti-bolognaise-simples_535258.aspx;Spaghetti bolognaise simples;feculents;4;cuire;casserole;sans_duree;;;;;
+marmiton-07-06;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-brocoli-avec-sauce-bechamel_531520.aspx;Gratin de brocoli à la béchamel;legumes;2;cuire;casserole;cuisson;600;600;;;
+marmiton-07-06;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-brocoli-avec-sauce-bechamel_531520.aspx;Gratin de brocoli à la béchamel;legumes;6;cuire;casserole;cuisson;600;600;;;environ
+marmiton-07-06;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-brocoli-avec-sauce-bechamel_531520.aspx;Gratin de brocoli à la béchamel;legumes;10;cuire;four;cuisson;1200;1800;;;
+marmiton-07-07;marmiton;fr;https://www.marmiton.org/recettes/recette_carottes-et-courgettes-rapees-en-salade_60437.aspx;Carottes et courgettes râpées;legumes;;;;sans_duree;;;;;aucune duree
+marmiton-07-08;marmiton;fr;https://www.marmiton.org/recettes/recette_courge-spaghetti-facon-bolognaise_51126.aspx;Courge spaghetti bolognaise;legumes;1;cuire;casserole;cuisson;2700;2700;;;
+marmiton-07-08;marmiton;fr;https://www.marmiton.org/recettes/recette_courge-spaghetti-facon-bolognaise_51126.aspx;Courge spaghetti bolognaise;legumes;2;cuire;poele;cuisson;600;600;;;
+marmiton-07-08;marmiton;fr;https://www.marmiton.org/recettes/recette_courge-spaghetti-facon-bolognaise_51126.aspx;Courge spaghetti bolognaise;legumes;5;mijoter;poele;cuisson;900;900;;;environ
+marmiton-07-08;marmiton;fr;https://www.marmiton.org/recettes/recette_courge-spaghetti-facon-bolognaise_51126.aspx;Courge spaghetti bolognaise;legumes;12;cuire;four;cuisson;1200;1200;;;environ
+marmiton-07-09;marmiton;fr;https://www.marmiton.org/recettes/recette_oeufs-d-oie-en-salade_29008.aspx;Oeufs d'oie en salade;oeufs;1;cuire;casserole;cuisson;720;900;;;
+marmiton-07-10;marmiton;fr;https://www.marmiton.org/recettes/recette_croquetas-d-asperges-blanches_538519.aspx;Croquetas d'asperges blanches;legumes;2;cuire;casserole;cuisson;480;600;;;
+marmiton-07-10;marmiton;fr;https://www.marmiton.org/recettes/recette_croquetas-d-asperges-blanches_538519.aspx;Croquetas d'asperges blanches;legumes;8;frire;autre;cuisson;;;;;quelques minutes
+marmiton-07-11;marmiton;fr;https://www.marmiton.org/recettes/recette_raclette-forestiere_540184.aspx;Raclette forestière;autre;2;faire revenir;autre;sans_duree;;;;;
+marmiton-07-11;marmiton;fr;https://www.marmiton.org/recettes/recette_raclette-forestiere_540184.aspx;Raclette forestière;autre;5;faire fondre;autre;sans_duree;;;;;
+marmiton-07-12;marmiton;fr;https://www.marmiton.org/recettes/recette_salade-de-carottes-a-l-orange-maroc_28722.aspx;Salade de carottes à l'orange;legumes;;;;sans_duree;;;;;aucune duree
+marmiton-07-13;marmiton;fr;https://www.marmiton.org/recettes/recette_boulettes-de-viande-norvegiennes-kj-ttkaker_532991.aspx;Boulettes de viande norvégiennes;viande;3;reposer;refrigerateur;attente;1800;1800;;;
+marmiton-07-13;marmiton;fr;https://www.marmiton.org/recettes/recette_boulettes-de-viande-norvegiennes-kj-ttkaker_532991.aspx;Boulettes de viande norvégiennes;viande;4;cuire;poele;sans_duree;;;;;
+marmiton-07-14;marmiton;fr;https://www.marmiton.org/recettes/recette_salade-d-epinards-simplissime_39057.aspx;Salade d'épinards simplissime;legumes;;;;sans_duree;;;;;aucune duree
+marmiton-07-15;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-pho-moderne-au-porc_530313.aspx;Soupe pho moderne au porc;soupe;2;torréfier;poele;sans_duree;;;;;
+marmiton-07-15;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-pho-moderne-au-porc_530313.aspx;Soupe pho moderne au porc;soupe;5;mijoter;cocotte;cuisson;3600;3600;;;
+marmiton-07-15;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-pho-moderne-au-porc_530313.aspx;Soupe pho moderne au porc;soupe;6;cuire;cocotte;cuisson;1800;1800;;;
+marmiton-07-15;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-pho-moderne-au-porc_530313.aspx;Soupe pho moderne au porc;soupe;7;cuire;cocotte;cuisson;1800;1800;;;30 dernières minutes
+marmiton-07-15;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-pho-moderne-au-porc_530313.aspx;Soupe pho moderne au porc;soupe;8;blanchir;;cuisson;60;120;;;
+marmiton-07-15;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-pho-moderne-au-porc_530313.aspx;Soupe pho moderne au porc;soupe;9;blanchir;;cuisson;30;30;;;
+marmiton-07-15;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-pho-moderne-au-porc_530313.aspx;Soupe pho moderne au porc;soupe;10;cuire;casserole;sans_duree;;;;;
+marmiton-07-16;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-epaisse-vegetarienne-de-clarisse_534083.aspx;Quiche épaisse végétarienne;autre;1;reposer;refrigerateur;attente;1800;1800;;;
+marmiton-07-16;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-epaisse-vegetarienne-de-clarisse_534083.aspx;Quiche épaisse végétarienne;autre;2;congeler;congelateur;attente;1800;1800;;;
+marmiton-07-16;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-epaisse-vegetarienne-de-clarisse_534083.aspx;Quiche épaisse végétarienne;autre;3;cuire;four;cuisson;900;900;;;
+marmiton-07-16;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-epaisse-vegetarienne-de-clarisse_534083.aspx;Quiche épaisse végétarienne;autre;5;cuire;;cuisson;60;60;;;1 minute de plus
+marmiton-07-16;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-epaisse-vegetarienne-de-clarisse_534083.aspx;Quiche épaisse végétarienne;autre;9;cuire;four;cuisson;2700;2700;;;
+marmiton-07-16;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-epaisse-vegetarienne-de-clarisse_534083.aspx;Quiche épaisse végétarienne;autre;9;cuire;four;cuisson;600;900;;;
+marmiton-07-17;marmiton;fr;https://www.marmiton.org/recettes/recette_clafoutis-aux-brugnons_30495.aspx;Clafoutis aux brugnons;dessert;5;cuire;four;cuisson;2100;2100;;;
+marmiton-07-18;marmiton;fr;https://www.marmiton.org/recettes/recette_curry-a-la-tomate-en-conserve-et-aux-legumes_533437.aspx;Curry pulpe de tomate et légumes;legumes;1;faire revenir;poele;sans_duree;;;;;
+marmiton-07-18;marmiton;fr;https://www.marmiton.org/recettes/recette_curry-a-la-tomate-en-conserve-et-aux-legumes_533437.aspx;Curry pulpe de tomate et légumes;legumes;4;réduire;poele;sans_duree;;;;;
+marmiton-07-18;marmiton;fr;https://www.marmiton.org/recettes/recette_curry-a-la-tomate-en-conserve-et-aux-legumes_533437.aspx;Curry pulpe de tomate et légumes;legumes;5;cuire;casserole;sans_duree;;;;;
+marmiton-07-19;marmiton;fr;https://www.marmiton.org/recettes/recette_gaspacho-vert_531599.aspx;Gaspacho vert;soupe;1;faire revenir;cocotte;sans_duree;;;;;
+marmiton-07-19;marmiton;fr;https://www.marmiton.org/recettes/recette_gaspacho-vert_531599.aspx;Gaspacho vert;soupe;1;cuire;cocotte;sans_duree;;;;;
+marmiton-07-20;marmiton;fr;https://www.marmiton.org/recettes/recette_lapin-facile-a-la-moutarde_62404.aspx;Lapin facile à la moutarde;viande;2;faire revenir;poele;sans_duree;;;;;
+marmiton-07-20;marmiton;fr;https://www.marmiton.org/recettes/recette_lapin-facile-a-la-moutarde_62404.aspx;Lapin facile à la moutarde;viande;4;cuire;poele;cuisson;;;;;quelques minutes
+marmiton-07-20;marmiton;fr;https://www.marmiton.org/recettes/recette_lapin-facile-a-la-moutarde_62404.aspx;Lapin facile à la moutarde;viande;5;mijoter;poele;cuisson;2400;3600;;;

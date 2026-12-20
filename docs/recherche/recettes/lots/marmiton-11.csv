@@ -1,0 +1,51 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-11-01;marmiton;fr;https://www.marmiton.org/recettes/recette_ratatouille-confite_32057.aspx;Ratatouille confite;legumes;2;revenir;poele;sans_duree;;;;;
+marmiton-11-01;marmiton;fr;https://www.marmiton.org/recettes/recette_ratatouille-confite_32057.aspx;Ratatouille confite;legumes;4;confire;four;cuisson;3600;3600;;;au moins
+marmiton-11-02;marmiton;fr;https://www.marmiton.org/recettes/recette_haricots-blancs-a-la-tomate-italie_32356.aspx;Haricots blancs à la tomate;legumes;2;frire;poele;sans_duree;;;;;
+marmiton-11-02;marmiton;fr;https://www.marmiton.org/recettes/recette_haricots-blancs-a-la-tomate-italie_32356.aspx;Haricots blancs à la tomate;legumes;3;cuire;poele;cuisson;600;900;;;
+marmiton-11-02;marmiton;fr;https://www.marmiton.org/recettes/recette_haricots-blancs-a-la-tomate-italie_32356.aspx;Haricots blancs à la tomate;legumes;4;réduire;poele;cuisson;600;600;;;
+marmiton-11-03;marmiton;fr;https://www.marmiton.org/recettes/recette_coquilles-saint-jacques-au-foie-gras_33592.aspx;Coquilles saint jacques au foie gras;poisson;2;revenir;poele;cuisson;30;30;x2 par cote;;
+marmiton-11-03;marmiton;fr;https://www.marmiton.org/recettes/recette_coquilles-saint-jacques-au-foie-gras_33592.aspx;Coquilles saint jacques au foie gras;poisson;3;fondre;poele;sans_duree;;;;;
+marmiton-11-04;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-aux-nouilles-chinoises-toute-simple_37735.aspx;Soupe aux nouilles chinoises;soupe;1;bouillir;casserole;sans_duree;;;;;
+marmiton-11-04;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-aux-nouilles-chinoises-toute-simple_37735.aspx;Soupe aux nouilles chinoises;soupe;3;cuire;casserole;cuisson;180;300;;;
+marmiton-11-04;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-aux-nouilles-chinoises-toute-simple_37735.aspx;Soupe aux nouilles chinoises;soupe;4;cuire;casserole;cuisson;60;60;;;coriandre, 1 min avant la fin des pâtes
+marmiton-11-05;marmiton;fr;https://www.marmiton.org/recettes/recette_pate-brisee-vegane_537095.aspx;Pâte brisée végane;patisserie;3;reposer;refrigerateur;attente;1800;1800;;;au moins
+marmiton-11-05;marmiton;fr;https://www.marmiton.org/recettes/recette_pate-brisee-vegane_537095.aspx;Pâte brisée végane;patisserie;4;cuire à blanc;four;cuisson;600;600;;;
+marmiton-11-06;marmiton;fr;https://www.marmiton.org/recettes/recette_quatre-quarts-aux-pepites-de-chocolat-et-a-la-cannelle_10540.aspx;Quatre-quarts chocolat cannelle;patisserie;3;cuire;four;cuisson;1800;2400;;;environ
+marmiton-11-07;marmiton;fr;https://www.marmiton.org/recettes/recette_petit-plat-de-legumes-frais_62206.aspx;Petit plat de légumes frais;legumes;;;;sans_duree;;;;;aucune duree
+marmiton-11-08;marmiton;fr;https://www.marmiton.org/recettes/recette_liang-pi_539306.aspx;Liang pi;feculents;1;chauffer;casserole;sans_duree;;;;;
+marmiton-11-08;marmiton;fr;https://www.marmiton.org/recettes/recette_liang-pi_539306.aspx;Liang pi;feculents;2;infuser;casserole;attente;300;600;;;environ
+marmiton-11-08;marmiton;fr;https://www.marmiton.org/recettes/recette_liang-pi_539306.aspx;Liang pi;feculents;3;blanchir;casserole;cuisson;10;10;;;environ
+marmiton-11-08;marmiton;fr;https://www.marmiton.org/recettes/recette_liang-pi_539306.aspx;Liang pi;feculents;4;cuire;casserole;sans_duree;;;;;
+marmiton-11-09;marmiton;fr;https://www.marmiton.org/recettes/recette_creme-au-chocolat-express_42033.aspx;Crème au chocolat express;dessert;2;fondre;casserole;sans_duree;;;;;
+marmiton-11-09;marmiton;fr;https://www.marmiton.org/recettes/recette_creme-au-chocolat-express_42033.aspx;Crème au chocolat express;dessert;4;cuire;casserole;sans_duree;;;;;
+marmiton-11-10;marmiton;fr;https://www.marmiton.org/recettes/recette_hrira-maroc_11744.aspx;Hrira (Maroc);soupe;5;cuire;casserole;cuisson;600;600;;;au bout de 10 min de cuisson
+marmiton-11-10;marmiton;fr;https://www.marmiton.org/recettes/recette_hrira-maroc_11744.aspx;Hrira (Maroc);soupe;6;cuire;casserole;cuisson;1800;1800;;;temps total de cuisson
+marmiton-11-11;marmiton;fr;https://www.marmiton.org/recettes/recette_cordon-bleu-de-la-mer_63545.aspx;Cordon bleu de la mer;poisson;5;cuire;four;cuisson;300;600;;;
+marmiton-11-12;marmiton;fr;https://www.marmiton.org/recettes/recette_taboule-de-fin-d-ete_528706.aspx;Taboulé de fin d'été;feculents;1;bouillir;casserole;sans_duree;;;;;
+marmiton-11-12;marmiton;fr;https://www.marmiton.org/recettes/recette_taboule-de-fin-d-ete_528706.aspx;Taboulé de fin d'été;feculents;2;gonfler;;attente;;;;;quelques minutes
+marmiton-11-13;marmiton;fr;https://www.marmiton.org/recettes/recette_macarons-foie-gras-figues_66084.aspx;Macarons foie gras figues;autre;3;fouetter;;preparation;30;30;;;
+marmiton-11-13;marmiton;fr;https://www.marmiton.org/recettes/recette_macarons-foie-gras-figues_66084.aspx;Macarons foie gras figues;autre;7;cuire;four;cuisson;600;900;;;vérifier après 10 min
+marmiton-11-13;marmiton;fr;https://www.marmiton.org/recettes/recette_macarons-foie-gras-figues_66084.aspx;Macarons foie gras figues;autre;8;bouillir;casserole;sans_duree;;;;;
+marmiton-11-13;marmiton;fr;https://www.marmiton.org/recettes/recette_macarons-foie-gras-figues_66084.aspx;Macarons foie gras figues;autre;9;cuire;casserole;sans_duree;;;;;
+marmiton-11-14;marmiton;fr;https://www.marmiton.org/recettes/recette_brioche-merveilleuse_56181.aspx;Brioche merveilleuse;pain;2;cuire;autre;cuisson;10800;10800;;;
+marmiton-11-15;marmiton;fr;https://www.marmiton.org/recettes/recette_filet-mignon-aux-olives-et-au-romarin_31520.aspx;Filet mignon aux olives et au romarin;viande;2;chauffer;cocotte;sans_duree;;;;;
+marmiton-11-15;marmiton;fr;https://www.marmiton.org/recettes/recette_filet-mignon-aux-olives-et-au-romarin_31520.aspx;Filet mignon aux olives et au romarin;viande;3;revenir;cocotte;sans_duree;;;;;
+marmiton-11-15;marmiton;fr;https://www.marmiton.org/recettes/recette_filet-mignon-aux-olives-et-au-romarin_31520.aspx;Filet mignon aux olives et au romarin;viande;4;cuire;cocotte;sans_duree;;;;;
+marmiton-11-16;marmiton;fr;https://www.marmiton.org/recettes/recette_bajadera-gateau-croate-sans-cuisson-au-chocolat_60821.aspx;Bajadera;dessert;1;bouillir;casserole;sans_duree;;;;;
+marmiton-11-16;marmiton;fr;https://www.marmiton.org/recettes/recette_bajadera-gateau-croate-sans-cuisson-au-chocolat_60821.aspx;Bajadera;dessert;2;épaissir;casserole;sans_duree;;;;;
+marmiton-11-16;marmiton;fr;https://www.marmiton.org/recettes/recette_bajadera-gateau-croate-sans-cuisson-au-chocolat_60821.aspx;Bajadera;dessert;5;chauffer;casserole;sans_duree;;;;;
+marmiton-11-16;marmiton;fr;https://www.marmiton.org/recettes/recette_bajadera-gateau-croate-sans-cuisson-au-chocolat_60821.aspx;Bajadera;dessert;6;réfrigérer;refrigerateur;attente;7200;7200;;;au moins
+marmiton-11-17;marmiton;fr;https://www.marmiton.org/recettes/recette_tiramisu-aux-epices-de-noel_532092.aspx;Tiramisu aux épices de Noël;dessert;1;bouillir;casserole;sans_duree;;;;;
+marmiton-11-17;marmiton;fr;https://www.marmiton.org/recettes/recette_tiramisu-aux-epices-de-noel_532092.aspx;Tiramisu aux épices de Noël;dessert;1;infuser;;attente;;;;;quelques minutes
+marmiton-11-17;marmiton;fr;https://www.marmiton.org/recettes/recette_tiramisu-aux-epices-de-noel_532092.aspx;Tiramisu aux épices de Noël;dessert;7;réfrigérer;refrigerateur;attente;14400;14400;;;au moins
+marmiton-11-18;marmiton;fr;https://www.marmiton.org/recettes/recette_saumon-frais-marinade-a-base-de-soja-sesame_533910.aspx;Saumon frais marinade soja sésame;poisson;3;mariner;;attente;1800;1800;;;au moins
+marmiton-11-18;marmiton;fr;https://www.marmiton.org/recettes/recette_saumon-frais-marinade-a-base-de-soja-sesame_533910.aspx;Saumon frais marinade soja sésame;poisson;4;cuire;autre;sans_duree;;;;;
+marmiton-11-18;marmiton;fr;https://www.marmiton.org/recettes/recette_saumon-frais-marinade-a-base-de-soja-sesame_533910.aspx;Saumon frais marinade soja sésame;poisson;6;cuire;four;cuisson;600;600;;;
+marmiton-11-19;marmiton;fr;https://www.marmiton.org/recettes/recette_poulet-au-caramel_27690.aspx;Poulet au caramel;volaille;2;caraméliser;cocotte;sans_duree;;;;;
+marmiton-11-19;marmiton;fr;https://www.marmiton.org/recettes/recette_poulet-au-caramel_27690.aspx;Poulet au caramel;volaille;5;cuire;cocotte;cuisson;1500;1500;;;environ
+marmiton-11-20;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-alphabet-aux-petits-legumes_537884.aspx;Soupe alphabet aux petits légumes;soupe;2;chauffer;casserole;sans_duree;;;;;
+marmiton-11-20;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-alphabet-aux-petits-legumes_537884.aspx;Soupe alphabet aux petits légumes;soupe;2;fondre;casserole;sans_duree;;;;;
+marmiton-11-20;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-alphabet-aux-petits-legumes_537884.aspx;Soupe alphabet aux petits légumes;soupe;2;cuire;casserole;cuisson;180;180;;;
+marmiton-11-20;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-alphabet-aux-petits-legumes_537884.aspx;Soupe alphabet aux petits légumes;soupe;3;bouillir;casserole;sans_duree;;;;;
+marmiton-11-20;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-alphabet-aux-petits-legumes_537884.aspx;Soupe alphabet aux petits légumes;soupe;3;cuire;casserole;cuisson;300;300;;;environ

@@ -1,0 +1,67 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+ricardo-15-01;ricardo;fr;https://www.ricardocuisine.com/recettes/10846-riz-au-saumon-au-cuiseur-a-riz;Riz au saumon au cuiseur à riz;poisson;1;cuire;autre;sans_duree;;;;;
+ricardo-15-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11112-burgers-de-crevettes-a-la-friteuse-a-air-chaud-air-fryer-et-remoulade-de-celeri-rave;Burgers de crevettes à la friteuse à air chaud;poisson;2;réfrigérer;refrigerateur;attente;1800;1800;;;
+ricardo-15-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11112-burgers-de-crevettes-a-la-friteuse-a-air-chaud-air-fryer-et-remoulade-de-celeri-rave;Burgers de crevettes à la friteuse à air chaud;poisson;4;cuire;friteuse;cuisson;480;480;;;
+ricardo-15-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11112-burgers-de-crevettes-a-la-friteuse-a-air-chaud-air-fryer-et-remoulade-de-celeri-rave;Burgers de crevettes à la friteuse à air chaud;poisson;4;cuire;friteuse;cuisson;360;360;;;
+ricardo-15-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10779-tarte-pouding-au-chocolat;Tarte pouding au chocolat;patisserie;2;cuire;four;cuisson;900;900;;;
+ricardo-15-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10779-tarte-pouding-au-chocolat;Tarte pouding au chocolat;patisserie;3;cuire;casserole;sans_duree;;;;;
+ricardo-15-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10779-tarte-pouding-au-chocolat;Tarte pouding au chocolat;patisserie;4;fondre;;attente;120;120;;;
+ricardo-15-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10779-tarte-pouding-au-chocolat;Tarte pouding au chocolat;patisserie;4;réfrigérer;refrigerateur;attente;10800;10800;;;
+ricardo-15-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11428-salade-de-pois-sucres-et-d-halloumi-vinaigrette-au-basilic-et-au-citron;Salade de pois sucrés et d’halloumi;legumes;2;dorer;poele;sans_duree;;;;;
+ricardo-15-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11428-salade-de-pois-sucres-et-d-halloumi-vinaigrette-au-basilic-et-au-citron;Salade de pois sucrés et d’halloumi;legumes;3;dorer;poele;sans_duree;;;;;
+ricardo-15-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10050-tarte-glacee-au-chocolat-eton-mess-aux-mures;Tarte glacée au chocolat, Eton mess aux mûres;dessert;1;congeler;congelateur;attente;1800;1800;;;
+ricardo-15-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10050-tarte-glacee-au-chocolat-eton-mess-aux-mures;Tarte glacée au chocolat, Eton mess aux mûres;dessert;2;tempérer;refrigerateur;attente;1800;1800;;;
+ricardo-15-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10050-tarte-glacee-au-chocolat-eton-mess-aux-mures;Tarte glacée au chocolat, Eton mess aux mûres;dessert;3;congeler;congelateur;attente;3600;3600;;;
+ricardo-15-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10050-tarte-glacee-au-chocolat-eton-mess-aux-mures;Tarte glacée au chocolat, Eton mess aux mûres;dessert;4;mijoter;casserole;sans_duree;;;;;
+ricardo-15-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10050-tarte-glacee-au-chocolat-eton-mess-aux-mures;Tarte glacée au chocolat, Eton mess aux mûres;dessert;4;réfrigérer;refrigerateur;attente;1800;1800;;;
+ricardo-15-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10114-cupcakes-choco-noisettes;Cupcakes choco-noisettes;patisserie;2;cuire;casserole;sans_duree;;;;;
+ricardo-15-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10114-cupcakes-choco-noisettes;Cupcakes choco-noisettes;patisserie;2;reposer;;attente;120;120;;;
+ricardo-15-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10114-cupcakes-choco-noisettes;Cupcakes choco-noisettes;patisserie;2;réfrigérer;refrigerateur;attente;28800;28800;;;
+ricardo-15-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10114-cupcakes-choco-noisettes;Cupcakes choco-noisettes;patisserie;6;cuire;four;cuisson;1200;1200;;;
+ricardo-15-07;ricardo;fr;https://www.ricardocuisine.com/recettes/8831-salsa-de-courgettes-et-de-tomate;Salsa de courgettes et de tomate;sauce;1;macérer;;attente;900;900;;;
+ricardo-15-07;ricardo;fr;https://www.ricardocuisine.com/recettes/8831-salsa-de-courgettes-et-de-tomate;Salsa de courgettes et de tomate;sauce;2;macérer;;attente;3600;3600;;;
+ricardo-15-08;ricardo;fr;https://www.ricardocuisine.com/recettes/6198-pizza-aux-fruits-de-mer-et-aux-herbes-fraiches;Pizza aux fruits de mer et aux herbes fraîches;feculents;3;cuire;barbecue;cuisson;480;600;;;
+ricardo-15-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10733-saumon-a-l-oseille-salade-de-fenouil-aux-herbes-et-au-citron-de-francis-blais;Saumon à l’oseille, salade de fenouil;poisson;3;saisir;poele;cuisson;60;60;x2 par cote;;
+ricardo-15-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10733-saumon-a-l-oseille-salade-de-fenouil-aux-herbes-et-au-citron-de-francis-blais;Saumon à l’oseille, salade de fenouil;poisson;4;cuire;casserole;sans_duree;;;;;
+ricardo-15-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10733-saumon-a-l-oseille-salade-de-fenouil-aux-herbes-et-au-citron-de-francis-blais;Saumon à l’oseille, salade de fenouil;poisson;4;réduire;casserole;sans_duree;;;;;
+ricardo-15-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10733-saumon-a-l-oseille-salade-de-fenouil-aux-herbes-et-au-citron-de-francis-blais;Saumon à l’oseille, salade de fenouil;poisson;5;cuire;casserole;sans_duree;;;;;
+ricardo-15-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10733-saumon-a-l-oseille-salade-de-fenouil-aux-herbes-et-au-citron-de-francis-blais;Saumon à l’oseille, salade de fenouil;poisson;5;cuire;casserole;cuisson;60;60;;;
+ricardo-15-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11459-tartines-aux-oeufs-et-au-bacon;Tartines aux oeufs et au bacon;oeufs;1;cuire;casserole;cuisson;420;420;;;
+ricardo-15-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11459-tartines-aux-oeufs-et-au-bacon;Tartines aux oeufs et au bacon;oeufs;1;cuire;casserole;cuisson;180;180;;;
+ricardo-15-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11459-tartines-aux-oeufs-et-au-bacon;Tartines aux oeufs et au bacon;oeufs;1;refroidir;;attente;900;900;;;
+ricardo-15-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11459-tartines-aux-oeufs-et-au-bacon;Tartines aux oeufs et au bacon;oeufs;2;dorer;poele;cuisson;480;480;;;
+ricardo-15-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11459-tartines-aux-oeufs-et-au-bacon;Tartines aux oeufs et au bacon;oeufs;7;dorer;poele;sans_duree;;;;;
+ricardo-15-11;ricardo;fr;https://www.ricardocuisine.com/recettes/9984-plateau-de-fruits-de-mer;Plateau de fruits de mer;poisson;;;;sans_duree;;;;;aucune duree
+ricardo-15-12;ricardo;fr;https://www.ricardocuisine.com/recettes/9121-soupe-au-boeuf-et-a-l-orge-a-l-autocuiseur;Soupe au boeuf et à l’orge à l’autocuiseur;soupe;1;préchauffer;autre;cuisson;120;120;;;
+ricardo-15-12;ricardo;fr;https://www.ricardocuisine.com/recettes/9121-soupe-au-boeuf-et-a-l-orge-a-l-autocuiseur;Soupe au boeuf et à l’orge à l’autocuiseur;soupe;1;dorer;autre;sans_duree;;;;;
+ricardo-15-12;ricardo;fr;https://www.ricardocuisine.com/recettes/9121-soupe-au-boeuf-et-a-l-orge-a-l-autocuiseur;Soupe au boeuf et à l’orge à l’autocuiseur;soupe;2;attendrir;autre;sans_duree;;;;;
+ricardo-15-12;ricardo;fr;https://www.ricardocuisine.com/recettes/9121-soupe-au-boeuf-et-a-l-orge-a-l-autocuiseur;Soupe au boeuf et à l’orge à l’autocuiseur;soupe;3;cuire;autre;cuisson;1500;1500;;;
+ricardo-15-12;ricardo;fr;https://www.ricardocuisine.com/recettes/9121-soupe-au-boeuf-et-a-l-orge-a-l-autocuiseur;Soupe au boeuf et à l’orge à l’autocuiseur;soupe;4;dépressuriser;autre;attente;900;900;;;environ
+ricardo-15-13;ricardo;fr;https://www.ricardocuisine.com/recettes/3616-confit-de-perdrix;Confit de perdrix;volaille;2;réfrigérer;refrigerateur;attente;14400;43200;;;
+ricardo-15-13;ricardo;fr;https://www.ricardocuisine.com/recettes/3616-confit-de-perdrix;Confit de perdrix;volaille;4;cuire;four;cuisson;7200;7200;;;environ
+ricardo-15-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11162-plaque-de-tofu-croustillant-et-de-nouilles-au-cari-rouge;Plaque de tofu croustillant et nouilles au cari rouge;feculents;2;tremper;;attente;1200;1200;;;au moins
+ricardo-15-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11162-plaque-de-tofu-croustillant-et-de-nouilles-au-cari-rouge;Plaque de tofu croustillant et nouilles au cari rouge;feculents;3;cuire;four;cuisson;900;900;;;
+ricardo-15-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11162-plaque-de-tofu-croustillant-et-de-nouilles-au-cari-rouge;Plaque de tofu croustillant et nouilles au cari rouge;feculents;4;cuire;micro-ondes;cuisson;60;60;;30;mi-cuisson
+ricardo-15-14;ricardo;fr;https://www.ricardocuisine.com/recettes/11162-plaque-de-tofu-croustillant-et-de-nouilles-au-cari-rouge;Plaque de tofu croustillant et nouilles au cari rouge;feculents;6;cuire;four;cuisson;300;300;;;
+ricardo-15-15;ricardo;fr;https://www.ricardocuisine.com/recettes/11437-sandwichs-geants-aux-escalopes-de-poulet-panees-et-tzatziki;Sandwichs géants aux escalopes de poulet panées;volaille;1;reposer;;attente;600;600;;;
+ricardo-15-15;ricardo;fr;https://www.ricardocuisine.com/recettes/11437-sandwichs-geants-aux-escalopes-de-poulet-panees-et-tzatziki;Sandwichs géants aux escalopes de poulet panées;volaille;6;cuire;poele;cuisson;240;240;x2 par cote;;
+ricardo-15-15;ricardo;fr;https://www.ricardocuisine.com/recettes/11437-sandwichs-geants-aux-escalopes-de-poulet-panees-et-tzatziki;Sandwichs géants aux escalopes de poulet panées;volaille;7;cuire;micro-ondes;cuisson;30;30;;;
+ricardo-15-15;ricardo;fr;https://www.ricardocuisine.com/recettes/11437-sandwichs-geants-aux-escalopes-de-poulet-panees-et-tzatziki;Sandwichs géants aux escalopes de poulet panées;volaille;7;cuire;micro-ondes;cuisson;30;30;;;
+ricardo-15-16;ricardo;fr;https://www.ricardocuisine.com/recettes/6785-cuisses-de-canard-confites;Cuisses de canard confites;volaille;1;réfrigérer;refrigerateur;attente;7200;86400;;;
+ricardo-15-16;ricardo;fr;https://www.ricardocuisine.com/recettes/6785-cuisses-de-canard-confites;Cuisses de canard confites;volaille;3;cuire;four;cuisson;10800;10800;;;
+ricardo-15-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10422-soupe-au-poulet-au-poireau-et-au-cheddar;Soupe au poulet, au poireau et au cheddar;soupe;1;attendrir;casserole;sans_duree;;;;;
+ricardo-15-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10422-soupe-au-poulet-au-poireau-et-au-cheddar;Soupe au poulet, au poireau et au cheddar;soupe;1;cuire;casserole;cuisson;60;60;;;
+ricardo-15-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10422-soupe-au-poulet-au-poireau-et-au-cheddar;Soupe au poulet, au poireau et au cheddar;soupe;2;cuire;casserole;sans_duree;;;;;
+ricardo-15-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10422-soupe-au-poulet-au-poireau-et-au-cheddar;Soupe au poulet, au poireau et au cheddar;soupe;2;mijoter;casserole;cuisson;900;900;;;
+ricardo-15-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10422-soupe-au-poulet-au-poireau-et-au-cheddar;Soupe au poulet, au poireau et au cheddar;soupe;2;cuire;casserole;sans_duree;;;;;
+ricardo-15-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10422-soupe-au-poulet-au-poireau-et-au-cheddar;Soupe au poulet, au poireau et au cheddar;soupe;4;cuire;casserole;sans_duree;;;;;
+ricardo-15-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10422-soupe-au-poulet-au-poireau-et-au-cheddar;Soupe au poulet, au poireau et au cheddar;soupe;4;mijoter;casserole;cuisson;60;60;;;
+ricardo-15-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10617-tartare-de-saumon-a-la-mangue-sauce-au-cari;Tartare de saumon à la mangue, sauce au cari;poisson;2;macérer;;attente;300;300;;;
+ricardo-15-19;ricardo;fr;https://www.ricardocuisine.com/recettes/5516-risotto-au-homard-aux-petits-pois-et-au-mascarpone;Risotto au homard, aux petits pois et au mascarpone;feculents;1;attendrir;casserole;sans_duree;;;;;
+ricardo-15-19;ricardo;fr;https://www.ricardocuisine.com/recettes/5516-risotto-au-homard-aux-petits-pois-et-au-mascarpone;Risotto au homard, aux petits pois et au mascarpone;feculents;1;cuire;casserole;cuisson;60;60;;;
+ricardo-15-19;ricardo;fr;https://www.ricardocuisine.com/recettes/5516-risotto-au-homard-aux-petits-pois-et-au-mascarpone;Risotto au homard, aux petits pois et au mascarpone;feculents;1;réduire;casserole;sans_duree;;;;;
+ricardo-15-19;ricardo;fr;https://www.ricardocuisine.com/recettes/5516-risotto-au-homard-aux-petits-pois-et-au-mascarpone;Risotto au homard, aux petits pois et au mascarpone;feculents;2;cuire;casserole;cuisson;1200;1500;;;
+ricardo-15-19;ricardo;fr;https://www.ricardocuisine.com/recettes/5516-risotto-au-homard-aux-petits-pois-et-au-mascarpone;Risotto au homard, aux petits pois et au mascarpone;feculents;3;cuire;casserole;cuisson;60;60;;;environ
+ricardo-15-19;ricardo;fr;https://www.ricardocuisine.com/recettes/5516-risotto-au-homard-aux-petits-pois-et-au-mascarpone;Risotto au homard, aux petits pois et au mascarpone;feculents;3;réchauffer;casserole;sans_duree;;;;;
+ricardo-15-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11107-crevettes-grillees-epicees-mayonnaise-au-citron;Crevettes grillées épicées, mayonnaise au citron;poisson;2;macérer;refrigerateur;attente;900;900;;;
+ricardo-15-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11107-crevettes-grillees-epicees-mayonnaise-au-citron;Crevettes grillées épicées, mayonnaise au citron;poisson;4;cuire;barbecue;cuisson;480;480;;240;mi-cuisson

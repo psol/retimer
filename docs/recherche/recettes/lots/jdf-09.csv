@@ -1,0 +1,54 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-09-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/327727-petits-pots-carambar-chocolat;Petits pots Carambar-chocolat;dessert;1;faire bouillir;casserole;sans_duree;;;;;
+jdf-09-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/327727-petits-pots-carambar-chocolat;Petits pots Carambar-chocolat;dessert;1;fondre;casserole;sans_duree;;;;;
+jdf-09-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128264-clementine-curd;Clémentine curd;dessert;2;chauffer;casserole;cuisson;;;;;quelques minutes
+jdf-09-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3095995-artichauts-a-l-aneth-facon-constantinople;Artichauts à l'aneth façon Constantinople;legumes;1;cuire;casserole;cuisson;18000;18000;;;
+jdf-09-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3095995-artichauts-a-l-aneth-facon-constantinople;Artichauts à l'aneth façon Constantinople;legumes;2;suer;casserole;cuisson;120;120;;;
+jdf-09-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3095995-artichauts-a-l-aneth-facon-constantinople;Artichauts à l'aneth façon Constantinople;legumes;2;réduire;casserole;sans_duree;;;;;
+jdf-09-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3095995-artichauts-a-l-aneth-facon-constantinople;Artichauts à l'aneth façon Constantinople;legumes;2;cuire;casserole;cuisson;1800;1800;;;
+jdf-09-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3095995-artichauts-a-l-aneth-facon-constantinople;Artichauts à l'aneth façon Constantinople;legumes;3;blanchir;casserole;cuisson;10;10;;;
+jdf-09-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3095995-artichauts-a-l-aneth-facon-constantinople;Artichauts à l'aneth façon Constantinople;legumes;4;cuire;casserole;sans_duree;;;;;
+jdf-09-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3095995-artichauts-a-l-aneth-facon-constantinople;Artichauts à l'aneth façon Constantinople;legumes;4;blanchir;casserole;sans_duree;;;;;
+jdf-09-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/351047-lasagnes-ti-amo-coppa-chevre-tomates-poivron-basilic;Lasagnes Ti Amo;feculents;1;dorer;poele;cuisson;;;;;quelques minutes
+jdf-09-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/351047-lasagnes-ti-amo-coppa-chevre-tomates-poivron-basilic;Lasagnes Ti Amo;feculents;2;fondre;casserole;sans_duree;;;;;
+jdf-09-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/351047-lasagnes-ti-amo-coppa-chevre-tomates-poivron-basilic;Lasagnes Ti Amo;feculents;3;mijoter;casserole;cuisson;300;300;;;
+jdf-09-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/351047-lasagnes-ti-amo-coppa-chevre-tomates-poivron-basilic;Lasagnes Ti Amo;feculents;4;cuire;four;cuisson;600;600;;;environ
+jdf-09-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/351047-lasagnes-ti-amo-coppa-chevre-tomates-poivron-basilic;Lasagnes Ti Amo;feculents;4;cuire;four;cuisson;600;600;;;
+jdf-09-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3137648-orecchiette-a-la-pulitura;Orecchiette à la pulitura;feculents;2;rissoler;;sans_duree;;;;;
+jdf-09-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3137648-orecchiette-a-la-pulitura;Orecchiette à la pulitura;feculents;3;rissoler;;cuisson;180;240;;;
+jdf-09-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3137648-orecchiette-a-la-pulitura;Orecchiette à la pulitura;feculents;4;cuire;autre;sans_duree;;;;;
+jdf-09-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3137648-orecchiette-a-la-pulitura;Orecchiette à la pulitura;feculents;4;cuire;;cuisson;60;60;;;
+jdf-09-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/359681-gateau-de-nancy;Gâteau de Nancy;patisserie;1;fondre;casserole;sans_duree;;;;;aucune duree
+jdf-09-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343664-cassolette-de-crevettes-aux-aromates;Cassolette de crevettes aux aromates;poisson;3;revenir;poele;cuisson;300;300;;;
+jdf-09-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343664-cassolette-de-crevettes-aux-aromates;Cassolette de crevettes aux aromates;poisson;3;remuer;poele;preparation;60;60;;;
+jdf-09-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343664-cassolette-de-crevettes-aux-aromates;Cassolette de crevettes aux aromates;poisson;3;cuire;poele;cuisson;600;600;;;
+jdf-09-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343664-cassolette-de-crevettes-aux-aromates;Cassolette de crevettes aux aromates;poisson;4;porter à ébullition;poele;sans_duree;;;;;
+jdf-09-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343664-cassolette-de-crevettes-aux-aromates;Cassolette de crevettes aux aromates;poisson;5;cuire;four;cuisson;1500;1500;;;
+jdf-09-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/344367-flan-de-courgettes-au-comte;Flan de courgettes au comté;legumes;2;faire sauter;poele;sans_duree;;;;;
+jdf-09-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/344367-flan-de-courgettes-au-comte;Flan de courgettes au comté;legumes;5;cuire;four;cuisson;1200;1200;;;environ
+jdf-09-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/358256-confiture-de-groseilles;Confiture de groseilles;dessert;1;faire chauffer;casserole;sans_duree;;;;;
+jdf-09-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/358256-confiture-de-groseilles;Confiture de groseilles;dessert;3;cuire;casserole;sans_duree;;;;;
+jdf-09-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/315604-soupe-de-poulet-a-l-anglaise;Soupe de poulet à l'Anglaise;soupe;1;bouillir;casserole;cuisson;600;600;;;environ
+jdf-09-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/315604-soupe-de-poulet-a-l-anglaise;Soupe de poulet à l'Anglaise;soupe;3;cuire;autre;cuisson;1200;1200;;;
+jdf-09-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/315604-soupe-de-poulet-a-l-anglaise;Soupe de poulet à l'Anglaise;soupe;3;cuire;casserole;sans_duree;;;;;
+jdf-09-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/315604-soupe-de-poulet-a-l-anglaise;Soupe de poulet à l'Anglaise;soupe;4;épaissir;casserole;cuisson;180;180;;;environ
+jdf-09-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3115010-tarama-maison;Tarama maison;poisson;5;réfrigérer;refrigerateur;attente;14400;14400;;;
+jdf-09-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/338465-soupe-glacee-de-melon-et-brochettes-de-fruits;Soupe glacée de melon et brochettes de fruits;soupe;3;mixer;autre;preparation;60;60;;;
+jdf-09-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/338465-soupe-glacee-de-melon-et-brochettes-de-fruits;Soupe glacée de melon et brochettes de fruits;soupe;3;réfrigérer;refrigerateur;attente;1800;1800;;;
+jdf-09-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3120438-cigarettes-russes;Cigarettes russes;patisserie;4;cuire;four;cuisson;480;600;;;
+jdf-09-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3090485-granola-maison-facon-david-maroleau;Granola maison;autre;3;chauffer;casserole;sans_duree;;;;;
+jdf-09-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3090485-granola-maison-facon-david-maroleau;Granola maison;autre;7;cuire;four;cuisson;1200;1200;;600;mi-cuisson
+jdf-09-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3090485-granola-maison-facon-david-maroleau;Granola maison;autre;8;cuire;four;sans_duree;;;;;
+jdf-09-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3101789-tarte-alsacienne-au-fromage-blanc-et-griottes-kasekuchen;Tarte alsacienne au fromage blanc et griottes;patisserie;8;cuire;four;cuisson;4200;4200;;;environ
+jdf-09-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3101789-tarte-alsacienne-au-fromage-blanc-et-griottes-kasekuchen;Tarte alsacienne au fromage blanc et griottes;patisserie;9;réfrigérer;refrigerateur;attente;14400;14400;;;au moins
+jdf-09-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/349044-atomic-hawai-cocktail-sans-alcool;Atomic Hawaï sans alcool;boisson;;;;sans_duree;;;;;aucune duree
+jdf-09-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3093299-accra-de-morue-croustillants;Accra de morue croustillants;poisson;1;dessaler;;attente;14400;14400;;;au moins
+jdf-09-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3093299-accra-de-morue-croustillants;Accra de morue croustillants;poisson;2;cuire;casserole;cuisson;1200;1200;;;environ
+jdf-09-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3093299-accra-de-morue-croustillants;Accra de morue croustillants;poisson;4;lever;;attente;3600;3600;;;
+jdf-09-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3093299-accra-de-morue-croustillants;Accra de morue croustillants;poisson;5;frire;autre;sans_duree;;;;;
+jdf-09-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353936-crevettes-au-lait-de-coco;Crevettes au lait de coco;poisson;1;revenir;;sans_duree;;;;;
+jdf-09-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353936-crevettes-au-lait-de-coco;Crevettes au lait de coco;poisson;2;revenir;;sans_duree;;;;;
+jdf-09-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/335735-gateau-au-vin-blanc;Gâteau au vin blanc;patisserie;2;cuire;four;cuisson;3600;3600;;;environ
+jdf-09-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/317235-brioche-a-l-orange;Brioche à l'orange;pain;2;lever;;attente;7200;7200;;;
+jdf-09-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/317235-brioche-a-l-orange;Brioche à l'orange;pain;3;lever;;attente;3600;3600;;;
+jdf-09-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/317235-brioche-a-l-orange;Brioche à l'orange;pain;5;cuire;four;cuisson;1800;1800;;;environ

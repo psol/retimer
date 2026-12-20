@@ -1,0 +1,65 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+guardian-10-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/bircher-muesli-recipe;Bircher muesli;autre;14;laisser reposer;;attente;600;600;;;
+guardian-10-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/bircher-muesli-recipe;Bircher muesli;autre;14;tremper;refrigerateur;attente;28800;43200;;;une nuit
+guardian-10-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/30/features.weekend4;Stuffed romano peppers;legumes;13;rôtir;four;cuisson;600;720;;;
+guardian-10-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/30/features.weekend4;Stuffed romano peppers;legumes;13;torréfier;poele;cuisson;180;240;;;
+guardian-10-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/30/features.weekend4;Stuffed romano peppers;legumes;13;sauter;poele;cuisson;480;480;;;
+guardian-10-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/30/features.weekend4;Stuffed romano peppers;legumes;14;cuire;four;cuisson;600;600;;;
+guardian-10-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/dec/18/hot-sour-mushroom-soup-recipe;Hot and sour mushroom soup;soupe;26;cuire;casserole;cuisson;300;300;;;
+guardian-10-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/dec/18/hot-sour-mushroom-soup-recipe;Hot and sour mushroom soup;soupe;26;mijoter;casserole;cuisson;2700;2700;;;au moins
+guardian-10-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/dec/18/hot-sour-mushroom-soup-recipe;Hot and sour mushroom soup;soupe;26;cuire;casserole;cuisson;60;60;;;
+guardian-10-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/dec/18/hot-sour-mushroom-soup-recipe;Hot and sour mushroom soup;soupe;26;chauffer;casserole;cuisson;60;60;;;
+guardian-10-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/aug/04/foodanddrink.recipes1;Goat's cheese tart with gooseberry relish;autre;14;mijoter;casserole;cuisson;600;600;;;
+guardian-10-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/aug/04/foodanddrink.recipes1;Goat's cheese tart with gooseberry relish;autre;15;cuire à blanc;four;cuisson;1200;1200;;;
+guardian-10-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/aug/04/foodanddrink.recipes1;Goat's cheese tart with gooseberry relish;autre;16;sauter;poele;cuisson;600;600;;;
+guardian-10-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/aug/04/foodanddrink.recipes1;Goat's cheese tart with gooseberry relish;autre;17;cuire;four;cuisson;1800;1800;;;
+guardian-10-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/08/sprout-salad-recipe-yotam-ottolenghi;Sprout salad;legumes;17;torréfier;poele;cuisson;60;120;;;
+guardian-10-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/oct/30/lentils-manuka-radicchio-recipe-ottolenghi;Lentils radicchio and walnuts with manuka honey;legumes;15;mijoter;casserole;cuisson;900;900;;;
+guardian-10-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/oct/30/lentils-manuka-radicchio-recipe-ottolenghi;Lentils radicchio and walnuts with manuka honey;legumes;18;rôtir;four;cuisson;900;1200;;600;1 fois
+guardian-10-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/oct/30/lentils-manuka-radicchio-recipe-ottolenghi;Lentils radicchio and walnuts with manuka honey;legumes;19;saisir;poele;cuisson;60;60;x2 par cote;;
+guardian-10-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/16/foodanddrink.shopping5;Asparagus vichyssoise;soupe;13;sauter;casserole;cuisson;240;240;;;
+guardian-10-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/16/foodanddrink.shopping5;Asparagus vichyssoise;soupe;13;mijoter;casserole;cuisson;2400;2400;;;
+guardian-10-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/16/foodanddrink.shopping5;Asparagus vichyssoise;soupe;13;cuire;casserole;cuisson;600;600;;;
+guardian-10-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/16/foodanddrink.shopping5;Asparagus vichyssoise;soupe;13;blanchir;casserole;cuisson;30;30;;;
+guardian-10-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/sep/01/foodanddrink.recipes1;Broad bean burgers;legumes;19;cuire;casserole;cuisson;300;300;;;
+guardian-10-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/sep/01/foodanddrink.recipes1;Broad bean burgers;legumes;19;mijoter;casserole;cuisson;480;480;;;
+guardian-10-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/sep/01/foodanddrink.recipes1;Broad bean burgers;legumes;19;réfrigérer;refrigerateur;attente;1800;1800;;;
+guardian-10-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/sep/01/foodanddrink.recipes1;Broad bean burgers;legumes;20;frire;poele;cuisson;300;300;x2 par cote;;
+guardian-10-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/mar/03/foodanddrink.recipes;Caramelised endive with taleggio;legumes;10;saisir;poele;cuisson;180;300;;;
+guardian-10-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/mar/03/foodanddrink.recipes;Caramelised endive with taleggio;legumes;11;cuire;four;cuisson;480;720;;;
+guardian-10-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/mar/03/foodanddrink.recipes;Caramelised endive with taleggio;legumes;11;gratiner;four;cuisson;300;420;;;
+guardian-10-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/03/vegan-quinoa-salad-recipe;Quinoa salad with dried Iranian lime;feculents;15;rôtir;four;cuisson;1200;1500;;;
+guardian-10-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/03/vegan-quinoa-salad-recipe;Quinoa salad with dried Iranian lime;feculents;16;mijoter;casserole;cuisson;600;600;;;
+guardian-10-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/03/vegan-quinoa-salad-recipe;Quinoa salad with dried Iranian lime;feculents;17;frire;poele;cuisson;30;30;;;
+guardian-10-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/03/vegan-quinoa-salad-recipe;Quinoa salad with dried Iranian lime;feculents;17;frire;poele;cuisson;60;60;;;environ
+guardian-10-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/foodanddrink.shopping;Tahini parsley sauce;sauce;;;;sans_duree;;;;;aucune duree
+guardian-10-11b;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/foodanddrink.shopping;Herb mayonnaise;sauce;24;fouetter;;preparation;;;;;quelques secondes
+guardian-10-11c;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/foodanddrink.shopping;Smoky sour cream;sauce;37;rôtir;four;cuisson;1200;1200;;;
+guardian-10-11d;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/foodanddrink.shopping;Lemon and maple vinaigrette;sauce;;;;sans_duree;;;;;aucune duree
+guardian-10-11e;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/foodanddrink.shopping;Rocket and walnut pesto;sauce;;;;sans_duree;;;;;aucune duree
+guardian-10-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/28/foodanddrink.recipes;Sweet summer salad;legumes;15;cuire;four;cuisson;7200;7200;;;
+guardian-10-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/28/foodanddrink.recipes;Sweet summer salad;legumes;16;mixer;;preparation;;;;;quelques secondes
+guardian-10-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/28/foodanddrink.recipes;Sweet summer salad;legumes;17;sauter;poele;cuisson;180;240;;;
+guardian-10-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/sep/15/recipes.foodanddrink;Wheat and beat;feculents;12;tremper;;attente;86400;86400;;;
+guardian-10-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/sep/15/recipes.foodanddrink;Wheat and beat;feculents;12;mijoter;casserole;cuisson;3600;3600;;;
+guardian-10-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/sep/15/recipes.foodanddrink;Wheat and beat;feculents;13;rôtir;four;cuisson;1800;1800;;;
+guardian-10-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/apr/25/aubergine-miso-cabbage-yotam-ottolenghi;Aubergines with miso and cabbage;legumes;16;cuire;gril;cuisson;1800;1800;;;
+guardian-10-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/apr/25/aubergine-miso-cabbage-yotam-ottolenghi;Aubergines with miso and cabbage;legumes;18;griller;gril;cuisson;300;300;;;
+guardian-10-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/apr/25/aubergine-miso-cabbage-yotam-ottolenghi;Aubergines with miso and cabbage;legumes;19;sauter;poele;cuisson;30;30;;;
+guardian-10-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/22/yotam-ottolenghi-vegetarian-recipe;Jerusalem artichokes with manouri and basil oil;legumes;14;rôtir;four;cuisson;2400;2700;;;
+guardian-10-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/22/yotam-ottolenghi-vegetarian-recipe;Jerusalem artichokes with manouri and basil oil;legumes;16;saisir;poele;cuisson;180;240;;;
+guardian-10-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/22/yotam-ottolenghi-vegetarian-recipe;Jerusalem artichokes with manouri and basil oil;legumes;17;frire;poele;cuisson;120;120;x2 par cote;;
+guardian-10-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/nov/27/apple-and-celeriac-salad-recipe;Tart apple and celeriac salad with quinoa;legumes;14;mijoter;casserole;cuisson;600;600;;;
+guardian-10-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink3;Quinoa and grilled sourdough salad;feculents;18;griller;poele;cuisson;60;60;x2 par cote;;
+guardian-10-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink3;Quinoa and grilled sourdough salad;feculents;18;toaster;four;cuisson;600;600;;;
+guardian-10-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink3;Quinoa and grilled sourdough salad;feculents;19;mijoter;casserole;cuisson;600;720;;;
+guardian-10-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink3;Quinoa and grilled sourdough salad;feculents;19;égoutter;;attente;;;;;quelques minutes
+guardian-10-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/aug/11/foodanddrink.recipes;Chard and saffron omelettes;oeufs;14;cuire;casserole;cuisson;240;240;;;
+guardian-10-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/aug/11/foodanddrink.recipes;Chard and saffron omelettes;oeufs;14;cuire;casserole;cuisson;900;900;;;
+guardian-10-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/aug/11/foodanddrink.recipes;Chard and saffron omelettes;oeufs;16;cuire;four;cuisson;300;480;;;
+guardian-10-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/dec/22/foodanddrink.recipes;Pear and goat's cheese crostini;pain;12;cuire;four;cuisson;600;600;;;
+guardian-10-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/dec/22/foodanddrink.recipes;Pear and goat's cheese crostini;pain;14;griller;poele;cuisson;60;60;x2 par cote;;environ
+guardian-10-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/dec/22/foodanddrink.recipes;Pear and goat's cheese crostini;pain;15;réchauffer;four;cuisson;180;240;;;
+guardian-10-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/nov/06/jerusalem-artichoke-goat-cheese-souffle;Jerusalem artichoke and goat's cheese souffle;oeufs;14;mijoter;casserole;cuisson;2400;2400;;;
+guardian-10-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/nov/06/jerusalem-artichoke-goat-cheese-souffle;Jerusalem artichoke and goat's cheese souffle;oeufs;16;cuire;casserole;cuisson;60;60;;;
+guardian-10-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/nov/06/jerusalem-artichoke-goat-cheese-souffle;Jerusalem artichoke and goat's cheese souffle;oeufs;19;cuire;four;cuisson;720;1080;;;

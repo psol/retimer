@@ -1,0 +1,60 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+750g-04-01;750g;fr;https://www.750g.com/bo-bun-r87816.htm;Bo Bun bœuf;feculents;1;congeler;congelateur;attente;1800;1800;;;
+750g-04-01;750g;fr;https://www.750g.com/bo-bun-r87816.htm;Bo Bun bœuf;feculents;3;cuire;casserole;sans_duree;;;;;
+750g-04-01;750g;fr;https://www.750g.com/bo-bun-r87816.htm;Bo Bun bœuf;feculents;6;sauter;poele;sans_duree;;;;;
+750g-04-01;750g;fr;https://www.750g.com/bo-bun-r87816.htm;Bo Bun bœuf;feculents;6;réchauffer;friteuse;sans_duree;;;;;
+750g-04-02;750g;fr;https://www.750g.com/croquettes-de-chou-fleur-r5254.htm;Croquettes de chou-fleur;legumes;1;cuire;vapeur;sans_duree;;;;;aucune duree
+750g-04-02;750g;fr;https://www.750g.com/croquettes-de-chou-fleur-r5254.htm;Croquettes de chou-fleur;legumes;3;revenir;poele;sans_duree;;;;;aucune duree
+750g-04-03;750g;fr;https://www.750g.com/risotto-royal-aux-saint-jacques-r72861.htm;Risotto royal aux Saint-Jacques;feculents;1;revenir;poele;sans_duree;;;;;
+750g-04-03;750g;fr;https://www.750g.com/risotto-royal-aux-saint-jacques-r72861.htm;Risotto royal aux Saint-Jacques;feculents;3;cuire;casserole;sans_duree;;;;;
+750g-04-03;750g;fr;https://www.750g.com/risotto-royal-aux-saint-jacques-r72861.htm;Risotto royal aux Saint-Jacques;feculents;4;cuire;poele;cuisson;120;120;x2 par face;;
+750g-04-04;750g;fr;https://www.750g.com/makis-en-fleur-r98679.htm;Makis en fleur;autre;;;;sans_duree;;;;;aucune duree
+750g-04-05;750g;fr;https://www.750g.com/aubergine-en-millefeuille-a-la-mozzarella-aux-tomates-et-a-lorigan-r27954.htm;Aubergine en millefeuille;legumes;1;cuire;gril;cuisson;180;180;;;environ
+750g-04-05;750g;fr;https://www.750g.com/aubergine-en-millefeuille-a-la-mozzarella-aux-tomates-et-a-lorigan-r27954.htm;Aubergine en millefeuille;legumes;2;cuire;four;cuisson;900;900;;;
+750g-04-06;750g;fr;https://www.750g.com/tartelettes-a-la-fraise-facon-sable-breton-r200217.htm;Tartelettes à la fraise;patisserie;5;réfrigérer;refrigerateur;attente;3600;3600;;;au moins
+750g-04-06;750g;fr;https://www.750g.com/tartelettes-a-la-fraise-facon-sable-breton-r200217.htm;Tartelettes à la fraise;patisserie;8;cuire;four;cuisson;600;600;;;environ
+750g-04-06;750g;fr;https://www.750g.com/tartelettes-a-la-fraise-facon-sable-breton-r200217.htm;Tartelettes à la fraise;patisserie;11;refroidir;;attente;300;300;;;
+750g-04-06;750g;fr;https://www.750g.com/tartelettes-a-la-fraise-facon-sable-breton-r200217.htm;Tartelettes à la fraise;patisserie;12;refroidir;;attente;300;300;;;
+750g-04-06;750g;fr;https://www.750g.com/tartelettes-a-la-fraise-facon-sable-breton-r200217.htm;Tartelettes à la fraise;patisserie;16;tempérer;;attente;900;900;;;
+750g-04-07;750g;fr;https://www.750g.com/petits-pois-carottes-r48299.htm;Petits pois-carottes;legumes;2;suer;poele;cuisson;;;;;quelques minutes
+750g-04-07;750g;fr;https://www.750g.com/petits-pois-carottes-r48299.htm;Petits pois-carottes;legumes;3;revenir;poele;cuisson;;;;;quelques minutes
+750g-04-07;750g;fr;https://www.750g.com/petits-pois-carottes-r48299.htm;Petits pois-carottes;legumes;5;cuire;casserole;cuisson;1500;1500;;;environ
+750g-04-08;750g;fr;https://www.750g.com/gnocchis-a-la-parisienne-r38211.htm;Gnocchis à la parisienne;feculents;1;pocher;casserole;sans_duree;;;;;
+750g-04-08;750g;fr;https://www.750g.com/gnocchis-a-la-parisienne-r38211.htm;Gnocchis à la parisienne;feculents;2;bouillir;casserole;sans_duree;;;;;
+750g-04-08;750g;fr;https://www.750g.com/gnocchis-a-la-parisienne-r38211.htm;Gnocchis à la parisienne;feculents;2;chauffer;casserole;cuisson;;;;;quelques instants
+750g-04-09;750g;fr;https://www.750g.com/nouilles-sautees-aux-crevettes-caramelisees-r201860.htm;Nouilles sautées aux crevettes caramélisées;feculents;1;caraméliser;poele;cuisson;300;300;;;
+750g-04-09;750g;fr;https://www.750g.com/nouilles-sautees-aux-crevettes-caramelisees-r201860.htm;Nouilles sautées aux crevettes caramélisées;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-04-09;750g;fr;https://www.750g.com/nouilles-sautees-aux-crevettes-caramelisees-r201860.htm;Nouilles sautées aux crevettes caramélisées;feculents;2;sauter;poele;cuisson;60;60;;;
+750g-04-09;750g;fr;https://www.750g.com/nouilles-sautees-aux-crevettes-caramelisees-r201860.htm;Nouilles sautées aux crevettes caramélisées;feculents;2;réchauffer;poele;sans_duree;;;;;
+750g-04-10;750g;fr;https://www.750g.com/tomates-farcies-r69695.htm;Tomates farcies au veau et quinoa;viande;2;cuire;casserole;cuisson;720;720;;;
+750g-04-10;750g;fr;https://www.750g.com/tomates-farcies-r69695.htm;Tomates farcies au veau et quinoa;viande;3;dorer;poele;cuisson;120;120;;;
+750g-04-10;750g;fr;https://www.750g.com/tomates-farcies-r69695.htm;Tomates farcies au veau et quinoa;viande;3;revenir;poele;cuisson;300;300;;;
+750g-04-10;750g;fr;https://www.750g.com/tomates-farcies-r69695.htm;Tomates farcies au veau et quinoa;viande;4;cuire;four;cuisson;1200;1200;;;
+750g-04-11;750g;fr;https://www.750g.com/risotto-aux-asperges-vertes-r51908.htm;Risotto aux asperges vertes;feculents;1;suer;casserole;sans_duree;;;;;
+750g-04-11;750g;fr;https://www.750g.com/risotto-aux-asperges-vertes-r51908.htm;Risotto aux asperges vertes;feculents;1;cuire;casserole;cuisson;300;300;;;
+750g-04-11;750g;fr;https://www.750g.com/risotto-aux-asperges-vertes-r51908.htm;Risotto aux asperges vertes;feculents;1;cuire;vapeur;sans_duree;;;;;
+750g-04-11;750g;fr;https://www.750g.com/risotto-aux-asperges-vertes-r51908.htm;Risotto aux asperges vertes;feculents;2;cuire;casserole;sans_duree;;;;;
+750g-04-12;750g;fr;https://www.750g.com/sables-fourres-au-chocolat-r99504.htm;Sablés fourrés au chocolat;patisserie;2;reposer;refrigerateur;attente;1800;1800;;;
+750g-04-12;750g;fr;https://www.750g.com/sables-fourres-au-chocolat-r99504.htm;Sablés fourrés au chocolat;patisserie;4;cuire;four;cuisson;600;600;;;
+750g-04-13;750g;fr;https://www.750g.com/tarte-aux-pommes-r47205.htm;Tarte aux pommes;patisserie;2;cuire;four;cuisson;2700;2700;;;
+750g-04-14;750g;fr;https://www.750g.com/spaghettis-aux-boulettes-de-viande-r60043.htm;Spaghettis aux boulettes de viande;viande;2;revenir;poele;cuisson;300;300;;;
+750g-04-14;750g;fr;https://www.750g.com/spaghettis-aux-boulettes-de-viande-r60043.htm;Spaghettis aux boulettes de viande;viande;4;dorer;poele;sans_duree;;;;;
+750g-04-14;750g;fr;https://www.750g.com/spaghettis-aux-boulettes-de-viande-r60043.htm;Spaghettis aux boulettes de viande;viande;5;bouillir;poele;cuisson;300;300;;;
+750g-04-14;750g;fr;https://www.750g.com/spaghettis-aux-boulettes-de-viande-r60043.htm;Spaghettis aux boulettes de viande;viande;5;cuire;four;cuisson;3600;3600;;;
+750g-04-15;750g;fr;https://www.750g.com/gnocchis-gratines-a-la-raclette-r31046.htm;Gnocchis gratinés à la raclette;feculents;1;cuire;casserole;cuisson;120;180;;;environ
+750g-04-15;750g;fr;https://www.750g.com/gnocchis-gratines-a-la-raclette-r31046.htm;Gnocchis gratinés à la raclette;feculents;4;cuire;four;cuisson;1200;1200;;;
+750g-04-16;750g;fr;https://www.750g.com/byriani-aux-legumes-r203039.htm;Byriani aux légumes;feculents;1;cuire;casserole;cuisson;1200;1200;;;environ
+750g-04-16;750g;fr;https://www.750g.com/byriani-aux-legumes-r203039.htm;Byriani aux légumes;feculents;1;revenir;poele;sans_duree;;;;;
+750g-04-16;750g;fr;https://www.750g.com/byriani-aux-legumes-r203039.htm;Byriani aux légumes;feculents;2;cuire;casserole;cuisson;900;900;;;environ
+750g-04-16;750g;fr;https://www.750g.com/byriani-aux-legumes-r203039.htm;Byriani aux légumes;feculents;3;chauffer;casserole;cuisson;;;;;quelques minutes
+750g-04-17;750g;fr;https://www.750g.com/biscuits-a-la-noix-de-coco-r87728.htm;Biscuits moelleux à la noix de coco;patisserie;3;cuire;four;cuisson;600;900;;;environ
+750g-04-18;750g;fr;https://www.750g.com/souris-dagneau-caramelisees-au-miel-r45302.htm;Souris d'agneau à la cocotte;viande;1;revenir;cocotte;sans_duree;;;;;aucune duree
+750g-04-18;750g;fr;https://www.750g.com/souris-dagneau-caramelisees-au-miel-r45302.htm;Souris d'agneau à la cocotte;viande;3;blondir;cocotte;sans_duree;;;;;aucune duree
+750g-04-18;750g;fr;https://www.750g.com/souris-dagneau-caramelisees-au-miel-r45302.htm;Souris d'agneau à la cocotte;viande;5;caraméliser;cocotte;sans_duree;;;;;aucune duree
+750g-04-18;750g;fr;https://www.750g.com/souris-dagneau-caramelisees-au-miel-r45302.htm;Souris d'agneau à la cocotte;viande;9;réduire;cocotte;sans_duree;;;;;aucune duree
+750g-04-19;750g;fr;https://www.750g.com/cannelloni-r98405.htm;Cannelloni au boeuf;feculents;5;revenir;poele;cuisson;60;120;;;
+750g-04-19;750g;fr;https://www.750g.com/cannelloni-r98405.htm;Cannelloni au boeuf;feculents;7;cuire;poele;cuisson;300;300;;;
+750g-04-19;750g;fr;https://www.750g.com/cannelloni-r98405.htm;Cannelloni au boeuf;feculents;17;cuire;four;cuisson;3000;3000;;;
+750g-04-20;750g;fr;https://www.750g.com/foret-noire-chocolat-r96537.htm;Forêt noire chocolat;patisserie;4;cuire;four;cuisson;1800;1800;;;environ
+750g-04-20;750g;fr;https://www.750g.com/foret-noire-chocolat-r96537.htm;Forêt noire chocolat;patisserie;7;réfrigérer;refrigerateur;attente;;;;;quelques instants
+750g-04-20;750g;fr;https://www.750g.com/foret-noire-chocolat-r96537.htm;Forêt noire chocolat;patisserie;8;réfrigérer;refrigerateur;attente;7200;7200;;;au moins

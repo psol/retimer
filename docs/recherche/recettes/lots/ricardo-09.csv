@@ -1,0 +1,85 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+ricardo-09-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11079-steak-et-oignons-cipollinis-a-l-erable;Steak et oignons cipollinis;viande;1;reposer;;attente;1800;1800;;;
+ricardo-09-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11079-steak-et-oignons-cipollinis-a-l-erable;Steak et oignons cipollinis;viande;2;cuire;poele;cuisson;180;180;x2 par cote;;
+ricardo-09-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11079-steak-et-oignons-cipollinis-a-l-erable;Steak et oignons cipollinis;viande;2;arroser;poele;cuisson;60;60;;;
+ricardo-09-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11079-steak-et-oignons-cipollinis-a-l-erable;Steak et oignons cipollinis;viande;2;reposer;;attente;900;900;;;
+ricardo-09-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11079-steak-et-oignons-cipollinis-a-l-erable;Steak et oignons cipollinis;viande;3;cuire;poele;cuisson;180;240;;;
+ricardo-09-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11079-steak-et-oignons-cipollinis-a-l-erable;Steak et oignons cipollinis;viande;3;réduire;poele;cuisson;180;240;;;
+ricardo-09-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11079-steak-et-oignons-cipollinis-a-l-erable;Steak et oignons cipollinis;viande;3;cuire;poele;sans_duree;;;;;
+ricardo-09-02;ricardo;fr;https://www.ricardocuisine.com/recettes/10693-pain-marbre-a-la-pistache;Pain marbré à la pistache;patisserie;3;reposer;;attente;300;300;;;
+ricardo-09-02;ricardo;fr;https://www.ricardocuisine.com/recettes/10693-pain-marbre-a-la-pistache;Pain marbré à la pistache;patisserie;9;cuire;four;cuisson;4200;4200;;;
+ricardo-09-02;ricardo;fr;https://www.ricardocuisine.com/recettes/10693-pain-marbre-a-la-pistache;Pain marbré à la pistache;patisserie;9;tiédir;;attente;600;600;;;
+ricardo-09-02;ricardo;fr;https://www.ricardocuisine.com/recettes/10693-pain-marbre-a-la-pistache;Pain marbré à la pistache;patisserie;9;refroidir;;attente;10800;10800;;;environ
+ricardo-09-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10873-pains-plats-sans-petrissage-au-fromage-en-grains;Pains plats au fromage en grains;pain;3;lever;;attente;7200;7200;;;
+ricardo-09-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10873-pains-plats-sans-petrissage-au-fromage-en-grains;Pains plats au fromage en grains;pain;6;lever;;attente;3600;3600;;;
+ricardo-09-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10873-pains-plats-sans-petrissage-au-fromage-en-grains;Pains plats au fromage en grains;pain;8;cuire;poele;cuisson;60;120;;;
+ricardo-09-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10873-pains-plats-sans-petrissage-au-fromage-en-grains;Pains plats au fromage en grains;pain;8;cuire;poele;cuisson;60;120;;;
+ricardo-09-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10454-tarte-salee-aux-champignons;Tarte salée aux champignons;patisserie;1;réfrigérer;;attente;3600;3600;;;
+ricardo-09-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10454-tarte-salee-aux-champignons;Tarte salée aux champignons;patisserie;2;réfrigérer;;attente;1800;1800;;;
+ricardo-09-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10454-tarte-salee-aux-champignons;Tarte salée aux champignons;patisserie;4;cuire;four;cuisson;1080;1080;;;
+ricardo-09-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10454-tarte-salee-aux-champignons;Tarte salée aux champignons;patisserie;5;cuire;poele;cuisson;480;600;;;
+ricardo-09-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10454-tarte-salee-aux-champignons;Tarte salée aux champignons;patisserie;5;cuire;poele;cuisson;120;120;;;
+ricardo-09-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10454-tarte-salee-aux-champignons;Tarte salée aux champignons;patisserie;7;cuire;four;cuisson;900;900;;;
+ricardo-09-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10454-tarte-salee-aux-champignons;Tarte salée aux champignons;patisserie;8;macérer;;attente;900;900;;;
+ricardo-09-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11471-biscuits-au-popcorn-et-au-caramel;Biscuits au popcorn et au caramel;patisserie;2;crémer;;preparation;120;120;;;
+ricardo-09-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11471-biscuits-au-popcorn-et-au-caramel;Biscuits au popcorn et au caramel;patisserie;2;mélanger;;preparation;60;60;;;
+ricardo-09-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11471-biscuits-au-popcorn-et-au-caramel;Biscuits au popcorn et au caramel;patisserie;3;réfrigérer;;attente;7200;7200;;;
+ricardo-09-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11471-biscuits-au-popcorn-et-au-caramel;Biscuits au popcorn et au caramel;patisserie;4;cuire;casserole;sans_duree;;;;;
+ricardo-09-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11471-biscuits-au-popcorn-et-au-caramel;Biscuits au popcorn et au caramel;patisserie;4;cuire;casserole;sans_duree;;;;;
+ricardo-09-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11471-biscuits-au-popcorn-et-au-caramel;Biscuits au popcorn et au caramel;patisserie;6;cuire;four;cuisson;720;720;;360;mi-cuisson
+ricardo-09-06;ricardo;fr;https://www.ricardocuisine.com/recettes/7620-cretons-les-meilleurs;Cretons;viande;2;mijoter;casserole;cuisson;2700;2700;;;
+ricardo-09-06;ricardo;fr;https://www.ricardocuisine.com/recettes/7620-cretons-les-meilleurs;Cretons;viande;2;cuire;casserole;cuisson;900;900;;;environ
+ricardo-09-06;ricardo;fr;https://www.ricardocuisine.com/recettes/7620-cretons-les-meilleurs;Cretons;viande;3;réfrigérer;;attente;14400;14400;;;
+ricardo-09-07;ricardo;fr;https://www.ricardocuisine.com/recettes/10505-piments-jalapenos-marines;Piments jalapeños marinés;legumes;2;mijoter;casserole;cuisson;60;60;;;
+ricardo-09-07;ricardo;fr;https://www.ricardocuisine.com/recettes/10505-piments-jalapenos-marines;Piments jalapeños marinés;legumes;2;macérer;;attente;86400;86400;;;au moins
+ricardo-09-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11482-pain-a-l-ail-et-au-parmesan-a-partager-pull-appart-bread;Pain à l’ail et au parmesan à partager;pain;5;cuire;four;cuisson;2700;3000;;;
+ricardo-09-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11482-pain-a-l-ail-et-au-parmesan-a-partager-pull-appart-bread;Pain à l’ail et au parmesan à partager;pain;5;tiédir;;attente;300;300;;;
+ricardo-09-09;ricardo;fr;https://www.ricardocuisine.com/recettes/9671-boules-de-sesame-jian-dui;Boules de sésame (jian dui);patisserie;2;mijoter;casserole;cuisson;600;600;;;environ
+ricardo-09-09;ricardo;fr;https://www.ricardocuisine.com/recettes/9671-boules-de-sesame-jian-dui;Boules de sésame (jian dui);patisserie;4;cuire;casserole;sans_duree;;;;;
+ricardo-09-09;ricardo;fr;https://www.ricardocuisine.com/recettes/9671-boules-de-sesame-jian-dui;Boules de sésame (jian dui);patisserie;6;reposer;;attente;1800;1800;;;
+ricardo-09-09;ricardo;fr;https://www.ricardocuisine.com/recettes/9671-boules-de-sesame-jian-dui;Boules de sésame (jian dui);patisserie;13;frire;friteuse;cuisson;900;900;;;
+ricardo-09-09;ricardo;fr;https://www.ricardocuisine.com/recettes/9671-boules-de-sesame-jian-dui;Boules de sésame (jian dui);patisserie;13;reposer;;attente;300;300;;;
+ricardo-09-09;ricardo;fr;https://www.ricardocuisine.com/recettes/9671-boules-de-sesame-jian-dui;Boules de sésame (jian dui);patisserie;13;réchauffer;four;cuisson;600;600;;;
+ricardo-09-09;ricardo;fr;https://www.ricardocuisine.com/recettes/9671-boules-de-sesame-jian-dui;Boules de sésame (jian dui);patisserie;13;reposer;;attente;300;300;;;
+ricardo-09-10;ricardo;fr;https://www.ricardocuisine.com/recettes/8023-pois-chiches-croquants-cannelle-erable;Pois chiches croquants cannelle-érable;autre;3;cuire;four;cuisson;2400;2400;;900;
+ricardo-09-10;ricardo;fr;https://www.ricardocuisine.com/recettes/8023-pois-chiches-croquants-cannelle-erable;Pois chiches croquants cannelle-érable;autre;4;sécher;four;attente;300;300;;;
+ricardo-09-11;ricardo;fr;https://www.ricardocuisine.com/recettes/7789-bol-d-orge-aux-dattes-et-aux-legumes-rotis;Bol d’orge aux dattes et aux légumes rôtis;feculents;2;cuire;four;cuisson;2700;2700;;;
+ricardo-09-11;ricardo;fr;https://www.ricardocuisine.com/recettes/7789-bol-d-orge-aux-dattes-et-aux-legumes-rotis;Bol d’orge aux dattes et aux légumes rôtis;feculents;3;cuire;casserole;cuisson;2100;2100;;;
+ricardo-09-11;ricardo;fr;https://www.ricardocuisine.com/recettes/7789-bol-d-orge-aux-dattes-et-aux-legumes-rotis;Bol d’orge aux dattes et aux légumes rôtis;feculents;4;sauter;poele;cuisson;120;120;;;
+ricardo-09-11;ricardo;fr;https://www.ricardocuisine.com/recettes/7789-bol-d-orge-aux-dattes-et-aux-legumes-rotis;Bol d’orge aux dattes et aux légumes rôtis;feculents;4;cuire;poele;cuisson;120;120;;;
+ricardo-09-12;ricardo;fr;https://www.ricardocuisine.com/recettes/10297-muffins-a-l-avoine-et-aux-fraises;Muffins à l’avoine et aux fraises;patisserie;4;cuire;four;cuisson;1500;1500;;;
+ricardo-09-13;ricardo;fr;https://www.ricardocuisine.com/recettes/10320-peches-caramelisees-chantilly-a-l-erable-et-pacanes-sablees;Pêches caramélisées, chantilly à l’érable;dessert;1;cuire;casserole;sans_duree;;;;;
+ricardo-09-13;ricardo;fr;https://www.ricardocuisine.com/recettes/10320-peches-caramelisees-chantilly-a-l-erable-et-pacanes-sablees;Pêches caramélisées, chantilly à l’érable;dessert;2;cuire;casserole;sans_duree;;;;;
+ricardo-09-13;ricardo;fr;https://www.ricardocuisine.com/recettes/10320-peches-caramelisees-chantilly-a-l-erable-et-pacanes-sablees;Pêches caramélisées, chantilly à l’érable;dessert;2;réfrigérer;;attente;21600;43200;;;6 h ou une nuit
+ricardo-09-13;ricardo;fr;https://www.ricardocuisine.com/recettes/10320-peches-caramelisees-chantilly-a-l-erable-et-pacanes-sablees;Pêches caramélisées, chantilly à l’érable;dessert;3;cuire;casserole;sans_duree;;;;;
+ricardo-09-13;ricardo;fr;https://www.ricardocuisine.com/recettes/10320-peches-caramelisees-chantilly-a-l-erable-et-pacanes-sablees;Pêches caramélisées, chantilly à l’érable;dessert;4;cuire;poele;cuisson;300;360;;;
+ricardo-09-13;ricardo;fr;https://www.ricardocuisine.com/recettes/10320-peches-caramelisees-chantilly-a-l-erable-et-pacanes-sablees;Pêches caramélisées, chantilly à l’érable;dessert;4;cuire;poele;sans_duree;;;;;
+ricardo-09-14;ricardo;fr;https://www.ricardocuisine.com/recettes/130-pintade-rotie-aux-herbes;Pintade rôtie aux herbes;volaille;7;cuire;four;cuisson;900;900;;;
+ricardo-09-14;ricardo;fr;https://www.ricardocuisine.com/recettes/130-pintade-rotie-aux-herbes;Pintade rôtie aux herbes;volaille;7;cuire;four;cuisson;4500;4500;;;environ
+ricardo-09-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10173-pailles-au-fromage-en-soleil;Pailles au fromage en soleil;autre;7;cuire;four;cuisson;1500;1800;;;
+ricardo-09-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11512-paris-brest-praline-aux-graines-de-citrouille-de-charlotte-maurin;Paris-brest praliné aux graines de citrouille;patisserie;1;cuire;casserole;sans_duree;;;;;
+ricardo-09-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11512-paris-brest-praline-aux-graines-de-citrouille-de-charlotte-maurin;Paris-brest praliné aux graines de citrouille;patisserie;2;réfrigérer;;attente;10800;10800;;;
+ricardo-09-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11512-paris-brest-praline-aux-graines-de-citrouille-de-charlotte-maurin;Paris-brest praliné aux graines de citrouille;patisserie;4;cuire;casserole;sans_duree;;;;;
+ricardo-09-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11512-paris-brest-praline-aux-graines-de-citrouille-de-charlotte-maurin;Paris-brest praliné aux graines de citrouille;patisserie;4;refroidir;;attente;1200;1200;;;environ
+ricardo-09-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11512-paris-brest-praline-aux-graines-de-citrouille-de-charlotte-maurin;Paris-brest praliné aux graines de citrouille;patisserie;7;mélanger;;preparation;120;120;;;environ
+ricardo-09-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11512-paris-brest-praline-aux-graines-de-citrouille-de-charlotte-maurin;Paris-brest praliné aux graines de citrouille;patisserie;8;cuire;casserole;cuisson;120;180;;;
+ricardo-09-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11512-paris-brest-praline-aux-graines-de-citrouille-de-charlotte-maurin;Paris-brest praliné aux graines de citrouille;patisserie;9;mélanger;;preparation;300;300;;;
+ricardo-09-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11512-paris-brest-praline-aux-graines-de-citrouille-de-charlotte-maurin;Paris-brest praliné aux graines de citrouille;patisserie;13;cuire;four;cuisson;900;900;;;
+ricardo-09-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11512-paris-brest-praline-aux-graines-de-citrouille-de-charlotte-maurin;Paris-brest praliné aux graines de citrouille;patisserie;13;cuire;four;cuisson;1800;1800;;;
+ricardo-09-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11512-paris-brest-praline-aux-graines-de-citrouille-de-charlotte-maurin;Paris-brest praliné aux graines de citrouille;patisserie;13;sécher;four;attente;1800;1800;;;
+ricardo-09-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11512-paris-brest-praline-aux-graines-de-citrouille-de-charlotte-maurin;Paris-brest praliné aux graines de citrouille;patisserie;13;refroidir;;attente;3600;3600;;;environ
+ricardo-09-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10436-potage-aux-carottes-et-craquelins-de-tortillas-au-fromage;Potage aux carottes et craquelins de tortillas;soupe;1;mijoter;casserole;cuisson;1500;1500;;;
+ricardo-09-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10436-potage-aux-carottes-et-craquelins-de-tortillas-au-fromage;Potage aux carottes et craquelins de tortillas;soupe;5;cuire;four;cuisson;480;480;;;
+ricardo-09-18;ricardo;fr;https://www.ricardocuisine.com/recettes/9263-canapes-au-canard-laque-a-l-erable;Canapés au canard laqué à l’érable;viande;3;dorer;poele;cuisson;600;600;;;
+ricardo-09-18;ricardo;fr;https://www.ricardocuisine.com/recettes/9263-canapes-au-canard-laque-a-l-erable;Canapés au canard laqué à l’érable;viande;4;cuire;poele;cuisson;240;240;;;
+ricardo-09-18;ricardo;fr;https://www.ricardocuisine.com/recettes/9263-canapes-au-canard-laque-a-l-erable;Canapés au canard laqué à l’érable;viande;4;reposer;;attente;600;600;;;
+ricardo-09-18;ricardo;fr;https://www.ricardocuisine.com/recettes/9263-canapes-au-canard-laque-a-l-erable;Canapés au canard laqué à l’érable;viande;5;mijoter;poele;cuisson;180;240;;;
+ricardo-09-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7760-chips-de-wontons-au-canard-confit;Chips de wontons au canard confit;autre;2;macérer;;attente;900;900;;;
+ricardo-09-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7760-chips-de-wontons-au-canard-confit;Chips de wontons au canard confit;autre;3;tremper;;attente;900;900;;;
+ricardo-09-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7760-chips-de-wontons-au-canard-confit;Chips de wontons au canard confit;autre;5;frire;poele;cuisson;;;;;quelques secondes
+ricardo-09-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7760-chips-de-wontons-au-canard-confit;Chips de wontons au canard confit;autre;6;réchauffer;four;cuisson;300;300;;;
+ricardo-09-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10797-houmous-garni-d-aubergine-au-miel;Houmous garni d’aubergine au miel;autre;2;mijoter;casserole;cuisson;300;300;;;
+ricardo-09-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10797-houmous-garni-d-aubergine-au-miel;Houmous garni d’aubergine au miel;autre;3;réfrigérer;;attente;7200;7200;;;
+ricardo-09-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10797-houmous-garni-d-aubergine-au-miel;Houmous garni d’aubergine au miel;autre;4;dorer;poele;cuisson;300;480;;;
+ricardo-09-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10797-houmous-garni-d-aubergine-au-miel;Houmous garni d’aubergine au miel;autre;4;cuire;poele;cuisson;30;30;;;
+ricardo-09-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10797-houmous-garni-d-aubergine-au-miel;Houmous garni d’aubergine au miel;autre;6;cuire;four;cuisson;480;600;;;

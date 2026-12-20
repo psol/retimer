@@ -1,0 +1,48 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-08-01;marmiton;fr;https://www.marmiton.org/recettes/recette_cake-facile_530538.aspx;Cake facile;patisserie;3;cuire;four;cuisson;1800;1800;;;environ
+marmiton-08-02;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-veloutee-de-potimarron-et-pommes-de-terre_41161.aspx;Soupe veloutée potimarron;soupe;3;revenir;;sans_duree;;;;;
+marmiton-08-02;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-veloutee-de-potimarron-et-pommes-de-terre_41161.aspx;Soupe veloutée potimarron;soupe;4;revenir;;cuisson;300;300;;;
+marmiton-08-02;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-veloutee-de-potimarron-et-pommes-de-terre_41161.aspx;Soupe veloutée potimarron;soupe;5;mijoter;;cuisson;1800;1800;;;environ
+marmiton-08-02;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-veloutee-de-potimarron-et-pommes-de-terre_41161.aspx;Soupe veloutée potimarron;soupe;7;mijoter;;cuisson;120;180;;;
+marmiton-08-03;marmiton;fr;https://www.marmiton.org/recettes/recette_tajine-de-boeuf-aux-legumes_58269.aspx;Tajine de boeuf aux légumes;viande;3;revenir;cocotte;sans_duree;;;;;
+marmiton-08-03;marmiton;fr;https://www.marmiton.org/recettes/recette_tajine-de-boeuf-aux-legumes_58269.aspx;Tajine de boeuf aux légumes;viande;5;colorer;;sans_duree;;;;;
+marmiton-08-03;marmiton;fr;https://www.marmiton.org/recettes/recette_tajine-de-boeuf-aux-legumes_58269.aspx;Tajine de boeuf aux légumes;viande;8;mijoter;;cuisson;3600;3600;;;
+marmiton-08-03;marmiton;fr;https://www.marmiton.org/recettes/recette_tajine-de-boeuf-aux-legumes_58269.aspx;Tajine de boeuf aux légumes;viande;12;cuire;four;cuisson;3600;3600;;;
+marmiton-08-04;marmiton;fr;https://www.marmiton.org/recettes/recette_champignons-farcis-et-gratines-sauce-3-fromages_530218.aspx;Champignons farcis gratinés;legumes;3;cuire;poele;cuisson;300;300;;;
+marmiton-08-04;marmiton;fr;https://www.marmiton.org/recettes/recette_champignons-farcis-et-gratines-sauce-3-fromages_530218.aspx;Champignons farcis gratinés;legumes;8;cuire;four;cuisson;1200;1200;;;
+marmiton-08-05;marmiton;fr;https://www.marmiton.org/recettes/recette_koulitch-facon-fedo-brioche-de-paques-russie_57713.aspx;Koulitch façon Fedo;patisserie;6;lever;;attente;1800;1800;;;environ
+marmiton-08-05;marmiton;fr;https://www.marmiton.org/recettes/recette_koulitch-facon-fedo-brioche-de-paques-russie_57713.aspx;Koulitch façon Fedo;patisserie;12;pétrir;;preparation;3600;3600;;;environ
+marmiton-08-05;marmiton;fr;https://www.marmiton.org/recettes/recette_koulitch-facon-fedo-brioche-de-paques-russie_57713.aspx;Koulitch façon Fedo;patisserie;13;lever;;attente;5400;5400;;;environ
+marmiton-08-05;marmiton;fr;https://www.marmiton.org/recettes/recette_koulitch-facon-fedo-brioche-de-paques-russie_57713.aspx;Koulitch façon Fedo;patisserie;20;lever;;attente;1800;1800;;;
+marmiton-08-05;marmiton;fr;https://www.marmiton.org/recettes/recette_koulitch-facon-fedo-brioche-de-paques-russie_57713.aspx;Koulitch façon Fedo;patisserie;21;cuire;four;cuisson;900;900;;;
+marmiton-08-05;marmiton;fr;https://www.marmiton.org/recettes/recette_koulitch-facon-fedo-brioche-de-paques-russie_57713.aspx;Koulitch façon Fedo;patisserie;22;cuire;four;cuisson;2100;2100;;;
+marmiton-08-05;marmiton;fr;https://www.marmiton.org/recettes/recette_koulitch-facon-fedo-brioche-de-paques-russie_57713.aspx;Koulitch façon Fedo;patisserie;25;délayer;;sans_duree;;;;;
+marmiton-08-06;marmiton;fr;https://www.marmiton.org/recettes/recette_granite-a-la-pasteque-sans-sucre_531304.aspx;Granité pastèque sans sucre;dessert;3;congeler;congelateur;attente;10800;10800;;;au moins
+marmiton-08-07;marmiton;fr;https://www.marmiton.org/recettes/recette_extra-tartiflette_57058.aspx;Extra tartiflette familiale;feculents;1;cuire;vapeur;sans_duree;;;;;
+marmiton-08-07;marmiton;fr;https://www.marmiton.org/recettes/recette_extra-tartiflette_57058.aspx;Extra tartiflette familiale;feculents;2;cuire;poele;sans_duree;;;;;
+marmiton-08-07;marmiton;fr;https://www.marmiton.org/recettes/recette_extra-tartiflette_57058.aspx;Extra tartiflette familiale;feculents;7;cuire;four;cuisson;1800;1800;;;
+marmiton-08-08;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-dauphinois-tres-facile_58956.aspx;Gratin dauphinois très facile;feculents;5;cuire;four;cuisson;3000;3000;;;
+marmiton-08-09;marmiton;fr;https://www.marmiton.org/recettes/recette_banane-au-roquefort_60762.aspx;Banane au roquefort;autre;4;cuire;four;cuisson;600;600;;;
+marmiton-08-10;marmiton;fr;https://www.marmiton.org/recettes/recette_ratatouille-au-aifryer_536995.aspx;Ratatouille Airfryer;legumes;3;cuire;autre;cuisson;480;480;;;airfryer
+marmiton-08-10;marmiton;fr;https://www.marmiton.org/recettes/recette_ratatouille-au-aifryer_536995.aspx;Ratatouille Airfryer;legumes;3;cuire;autre;cuisson;420;420;;;airfryer
+marmiton-08-11;marmiton;fr;https://www.marmiton.org/recettes/recette_riz-au-fonds-de-placards_26872.aspx;Riz au fonds de placards;feculents;1;cuire;;sans_duree;;;;;
+marmiton-08-11;marmiton;fr;https://www.marmiton.org/recettes/recette_riz-au-fonds-de-placards_26872.aspx;Riz au fonds de placards;feculents;4;revenir;poele;cuisson;300;300;;;environ
+marmiton-08-12;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-aux-noisettes_30794.aspx;Tarte aux noisettes;patisserie;3;cuire;four;cuisson;1800;1800;;;
+marmiton-08-13;marmiton;fr;https://www.marmiton.org/recettes/recette_chutney-oignon-rouge_539995.aspx;Chutney oignon rouge;sauce;1;suer;casserole;cuisson;600;600;;;environ
+marmiton-08-13;marmiton;fr;https://www.marmiton.org/recettes/recette_chutney-oignon-rouge_539995.aspx;Chutney oignon rouge;sauce;2;caraméliser;;cuisson;300;300;;;environ
+marmiton-08-13;marmiton;fr;https://www.marmiton.org/recettes/recette_chutney-oignon-rouge_539995.aspx;Chutney oignon rouge;sauce;3;réduire;;cuisson;1200;1800;;;
+marmiton-08-13;marmiton;fr;https://www.marmiton.org/recettes/recette_chutney-oignon-rouge_539995.aspx;Chutney oignon rouge;sauce;3;cuire;;cuisson;120;120;;;2 dernières minutes
+marmiton-08-14;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-de-poivrons-rouges-simple_28489.aspx;Soupe poivrons rouges simple;soupe;3;revenir;casserole;sans_duree;;;;;
+marmiton-08-14;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-de-poivrons-rouges-simple_28489.aspx;Soupe poivrons rouges simple;soupe;5;cuire;;cuisson;600;600;;;environ
+marmiton-08-14;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-de-poivrons-rouges-simple_28489.aspx;Soupe poivrons rouges simple;soupe;6;cuire;;cuisson;300;300;;;
+marmiton-08-15;marmiton;fr;https://www.marmiton.org/recettes/recette_poelee-d-ananas-au-beurre-de-miel_56631.aspx;Poêlée d'ananas beurre de miel;dessert;2;caraméliser;poele;sans_duree;;;;;
+marmiton-08-15;marmiton;fr;https://www.marmiton.org/recettes/recette_poelee-d-ananas-au-beurre-de-miel_56631.aspx;Poêlée d'ananas beurre de miel;dessert;3;cuire;poele;cuisson;120;120;x2 par face;;
+marmiton-08-16;marmiton;fr;https://www.marmiton.org/recettes/recette_cailles-aux-cerises_66324.aspx;Cailles aux cerises;volaille;2;dorer;;sans_duree;;;;;
+marmiton-08-16;marmiton;fr;https://www.marmiton.org/recettes/recette_cailles-aux-cerises_66324.aspx;Cailles aux cerises;volaille;5;cuire;cocotte;cuisson;2700;2700;;;environ
+marmiton-08-16;marmiton;fr;https://www.marmiton.org/recettes/recette_cailles-aux-cerises_66324.aspx;Cailles aux cerises;volaille;6;cuire;cocotte;sans_duree;;;;;
+marmiton-08-17;marmiton;fr;https://www.marmiton.org/recettes/recette_riz-a-la-tomate-et-au-basilic_536722.aspx;Riz tomate basilic;feculents;7;cuire;autre;sans_duree;;;;;aucune duree
+marmiton-08-18;marmiton;fr;https://www.marmiton.org/recettes/recette_pesto-express-aux-epinards-et-amandes_538178.aspx;Pesto express épinards amandes;sauce;1;griller;poele;cuisson;120;180;;;
+marmiton-08-19;marmiton;fr;https://www.marmiton.org/recettes/recette_gaufres-fromage-et-thon_540233.aspx;Gaufres fromage et thon;autre;12;cuire;autre;cuisson;240;300;;;environ
+marmiton-08-20;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-de-thon-facile-aux-pommes-de-terre_41612.aspx;Pain de thon aux pommes de terre;poisson;1;cuire;;cuisson;600;1200;;;
+marmiton-08-20;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-de-thon-facile-aux-pommes-de-terre_41612.aspx;Pain de thon aux pommes de terre;poisson;2;cuire;;sans_duree;;;;;
+marmiton-08-20;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-de-thon-facile-aux-pommes-de-terre_41612.aspx;Pain de thon aux pommes de terre;poisson;9;refroidir;refrigerateur;attente;1800;1800;;;

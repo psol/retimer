@@ -1,0 +1,58 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+750g-03-01;750g;fr;https://www.750g.com/gateau-au-semoule-aux-noisettes-r98211.htm;Gâteau de semoule aux noisettes;patisserie;11;cuire;four;cuisson;1500;1800;;;
+750g-03-02;750g;fr;https://www.750g.com/pates-aux-scampis-r1799.htm;Pâtes aux scampis;poisson;1;cuire;poele;sans_duree;;;;;
+750g-03-02;750g;fr;https://www.750g.com/pates-aux-scampis-r1799.htm;Pâtes aux scampis;poisson;2;cuire;;sans_duree;;;;;
+750g-03-02;750g;fr;https://www.750g.com/pates-aux-scampis-r1799.htm;Pâtes aux scampis;poisson;2;cuire;;sans_duree;;;;;temps sur le paquet
+750g-03-03;750g;fr;https://www.750g.com/risotto-aux-asperges-vertes-et-parmesan-r207486.htm;Risotto aux asperges vertes;feculents;7;revenir;poele;cuisson;480;480;;;
+750g-03-03;750g;fr;https://www.750g.com/risotto-aux-asperges-vertes-et-parmesan-r207486.htm;Risotto aux asperges vertes;feculents;8;cuire;poele;cuisson;;;;;quelques minutes
+750g-03-03;750g;fr;https://www.750g.com/risotto-aux-asperges-vertes-et-parmesan-r207486.htm;Risotto aux asperges vertes;feculents;9;cuire;poele;sans_duree;;;;;
+750g-03-03;750g;fr;https://www.750g.com/risotto-aux-asperges-vertes-et-parmesan-r207486.htm;Risotto aux asperges vertes;feculents;13;cuire;poele;sans_duree;;;;;
+750g-03-03;750g;fr;https://www.750g.com/risotto-aux-asperges-vertes-et-parmesan-r207486.htm;Risotto aux asperges vertes;feculents;15;sauter;poele;sans_duree;;;;;
+750g-03-03;750g;fr;https://www.750g.com/risotto-aux-asperges-vertes-et-parmesan-r207486.htm;Risotto aux asperges vertes;feculents;18;reposer;;attente;120;120;;;
+750g-03-04;750g;fr;https://www.750g.com/gateau-au-potiron-r43980.htm;Gâteau au potiron;patisserie;5;cuire;casserole;cuisson;900;900;;;
+750g-03-04;750g;fr;https://www.750g.com/gateau-au-potiron-r43980.htm;Gâteau au potiron;patisserie;13;cuire;four;cuisson;2400;2400;;;environ
+750g-03-05;750g;fr;https://www.750g.com/sables-etoiles-a-la-confiture-de-fraises-r97107.htm;Sablés étoiles à la confiture de fraises;patisserie;2;reposer;refrigerateur;attente;3600;3600;;;
+750g-03-05;750g;fr;https://www.750g.com/sables-etoiles-a-la-confiture-de-fraises-r97107.htm;Sablés étoiles à la confiture de fraises;patisserie;5;cuire;four;cuisson;600;600;;;
+750g-03-06;750g;fr;https://www.750g.com/poke-bowl-thai-r202059.htm;Poke bowl Thaï;poisson;1;cuire;;sans_duree;;;;;
+750g-03-06;750g;fr;https://www.750g.com/poke-bowl-thai-r202059.htm;Poke bowl Thaï;poisson;2;mariner;;attente;7200;7200;;;au moins
+750g-03-07;750g;fr;https://www.750g.com/risotto-dinde-curry-r14057.htm;Risotto dinde curry;volaille;1;dorer;;cuisson;300;300;;;
+750g-03-07;750g;fr;https://www.750g.com/risotto-dinde-curry-r14057.htm;Risotto dinde curry;volaille;3;cuire;;cuisson;1200;1200;;;environ
+750g-03-08;750g;fr;https://www.750g.com/aubergines-melanie-r41178.htm;Aubergines Mélanie;autre;1;dégorger;;attente;1800;1800;;;
+750g-03-08;750g;fr;https://www.750g.com/aubergines-melanie-r41178.htm;Aubergines Mélanie;autre;1;griller;gril;cuisson;300;300;;;
+750g-03-08;750g;fr;https://www.750g.com/aubergines-melanie-r41178.htm;Aubergines Mélanie;autre;1;griller;gril;cuisson;300;300;;;
+750g-03-08;750g;fr;https://www.750g.com/aubergines-melanie-r41178.htm;Aubergines Mélanie;autre;2;rissoler;;sans_duree;;;;;
+750g-03-08;750g;fr;https://www.750g.com/aubergines-melanie-r41178.htm;Aubergines Mélanie;autre;2;dorer;;sans_duree;;;;;
+750g-03-08;750g;fr;https://www.750g.com/aubergines-melanie-r41178.htm;Aubergines Mélanie;autre;2;cuire;;cuisson;1200;1200;;;
+750g-03-08;750g;fr;https://www.750g.com/aubergines-melanie-r41178.htm;Aubergines Mélanie;autre;3;cuire;four;cuisson;1800;1800;;;
+750g-03-09;750g;fr;https://www.750g.com/rosbif-au-four-r40482.htm;Rôti de boeuf (rosbeef) au four;viande;10;cuire;four;cuisson;1800;1800;;;environ
+750g-03-09;750g;fr;https://www.750g.com/rosbif-au-four-r40482.htm;Rôti de boeuf (rosbeef) au four;viande;13;reposer;;attente;300;300;;;
+750g-03-10;750g;fr;https://www.750g.com/pates-fraiches-maison-r39689.htm;Pâtes fraîches maison;feculents;1;pétrir;;preparation;600;600;;;environ
+750g-03-10;750g;fr;https://www.750g.com/pates-fraiches-maison-r39689.htm;Pâtes fraîches maison;feculents;1;reposer;;attente;1800;1800;;;
+750g-03-10;750g;fr;https://www.750g.com/pates-fraiches-maison-r39689.htm;Pâtes fraîches maison;feculents;4;sécher;;attente;1800;1800;;;
+750g-03-10;750g;fr;https://www.750g.com/pates-fraiches-maison-r39689.htm;Pâtes fraîches maison;feculents;5;cuire;;cuisson;180;300;;;
+750g-03-11;750g;fr;https://www.750g.com/porc-au-caramel-r2040.htm;Porc au caramel;viande;2;revenir;cocotte;sans_duree;;;;;
+750g-03-11;750g;fr;https://www.750g.com/porc-au-caramel-r2040.htm;Porc au caramel;viande;5;caraméliser;;sans_duree;;;;;
+750g-03-11;750g;fr;https://www.750g.com/porc-au-caramel-r2040.htm;Porc au caramel;viande;12;caraméliser;;sans_duree;;;;;
+750g-03-11;750g;fr;https://www.750g.com/porc-au-caramel-r2040.htm;Porc au caramel;viande;13;mijoter;;cuisson;2400;2400;;;environ
+750g-03-12;750g;fr;https://www.750g.com/cannelloni-r39401.htm;Cannelloni;feculents;1;revenir;casserole;sans_duree;;;;;
+750g-03-12;750g;fr;https://www.750g.com/cannelloni-r39401.htm;Cannelloni;feculents;3;cuire;four;cuisson;1200;1200;;;
+750g-03-12;750g;fr;https://www.750g.com/cannelloni-r39401.htm;Cannelloni;feculents;3;cuire;four;cuisson;300;300;;;
+750g-03-13;750g;fr;https://www.750g.com/petite-courgette-farcie-r54820.htm;Petite courgette farcie;legumes;1;cuire;;cuisson;900;900;;;
+750g-03-13;750g;fr;https://www.750g.com/petite-courgette-farcie-r54820.htm;Petite courgette farcie;legumes;10;cuire;;sans_duree;;;;;
+750g-03-14;750g;fr;https://www.750g.com/pommes-de-terre-vapeur-r39932.htm;Pommes de terre vapeur maison;feculents;1;cuire;cocotte;cuisson;900;1500;;;
+750g-03-15;750g;fr;https://www.750g.com/tagliatelles-au-saumon-fume-a-l-italienne-r205395.htm;Tagliatelles au saumon fumé;poisson;1;revenir;poele;cuisson;300;300;;;
+750g-03-15;750g;fr;https://www.750g.com/tagliatelles-au-saumon-fume-a-l-italienne-r205395.htm;Tagliatelles au saumon fumé;poisson;1;réduire;poele;cuisson;60;120;;;
+750g-03-15;750g;fr;https://www.750g.com/tagliatelles-au-saumon-fume-a-l-italienne-r205395.htm;Tagliatelles au saumon fumé;poisson;2;cuire;casserole;cuisson;300;360;;;
+750g-03-16;750g;fr;https://www.750g.com/poulet-en-sauce-r8256.htm;Poulet en sauce;volaille;1;revenir;cocotte;sans_duree;;;;;
+750g-03-16;750g;fr;https://www.750g.com/poulet-en-sauce-r8256.htm;Poulet en sauce;volaille;3;cuire;;cuisson;2700;2700;;;
+750g-03-17;750g;fr;https://www.750g.com/cochon-de-lait-a-la-broche-grill-r1870.htm;Cochon de lait à la broche (grill);viande;1;griller;gril;sans_duree;;;;;
+750g-03-18;750g;fr;https://www.750g.com/curry-de-tofu-epinard-noisette-aux-legumes-et-lait-de-coco-r205329.htm;Curry de tofu épinard noisette;legumes;4;revenir;poele;cuisson;120;120;;;
+750g-03-18;750g;fr;https://www.750g.com/curry-de-tofu-epinard-noisette-aux-legumes-et-lait-de-coco-r205329.htm;Curry de tofu épinard noisette;legumes;4;revenir;poele;cuisson;360;360;;;
+750g-03-18;750g;fr;https://www.750g.com/curry-de-tofu-epinard-noisette-aux-legumes-et-lait-de-coco-r205329.htm;Curry de tofu épinard noisette;legumes;8;mijoter;;cuisson;600;600;;;
+750g-03-19;750g;fr;https://www.750g.com/pintade-aux-pommes-r2215.htm;Pintade aux pommes;volaille;1;dorer;poele;sans_duree;;;;;
+750g-03-19;750g;fr;https://www.750g.com/pintade-aux-pommes-r2215.htm;Pintade aux pommes;volaille;1;cuire;poele;cuisson;120;120;;;
+750g-03-19;750g;fr;https://www.750g.com/pintade-aux-pommes-r2215.htm;Pintade aux pommes;volaille;2;cuire;poele;sans_duree;;;;300;
+750g-03-19;750g;fr;https://www.750g.com/pintade-aux-pommes-r2215.htm;Pintade aux pommes;volaille;2;cuire;;sans_duree;;;;;
+750g-03-20;750g;fr;https://www.750g.com/tarte-au-chocolat-ganache-au-chocolat-r203907.htm;Tarte au chocolat;patisserie;1;reposer;refrigerateur;attente;2700;2700;;;
+750g-03-20;750g;fr;https://www.750g.com/tarte-au-chocolat-ganache-au-chocolat-r203907.htm;Tarte au chocolat;patisserie;2;cuire;four;cuisson;1200;1200;;;
+750g-03-20;750g;fr;https://www.750g.com/tarte-au-chocolat-ganache-au-chocolat-r203907.htm;Tarte au chocolat;patisserie;2;cuire;four;cuisson;300;300;;;si besoin

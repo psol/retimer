@@ -1,0 +1,59 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-12-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3247118-noix-de-saint-jacques-poelees-aux-cepes-et-creme-d-isigny;Noix de Saint-Jacques aux cèpes;poisson;1;sauter;poele;cuisson;300;420;;;
+jdf-12-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3247118-noix-de-saint-jacques-poelees-aux-cepes-et-creme-d-isigny;Noix de Saint-Jacques aux cèpes;poisson;1;revenir;poele;cuisson;60;60;;;
+jdf-12-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3247118-noix-de-saint-jacques-poelees-aux-cepes-et-creme-d-isigny;Noix de Saint-Jacques aux cèpes;poisson;2;mijoter;poele;cuisson;180;240;;;
+jdf-12-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3247118-noix-de-saint-jacques-poelees-aux-cepes-et-creme-d-isigny;Noix de Saint-Jacques aux cèpes;poisson;3;dorer;poele;cuisson;90;90;x2 par face;;
+jdf-12-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/360519-potage-au-poireau;Potage au poireau;soupe;2;suer;casserole;sans_duree;;;;;
+jdf-12-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/360519-potage-au-poireau;Potage au poireau;soupe;2;cuire;casserole;cuisson;1200;1500;;;
+jdf-12-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/360519-potage-au-poireau;Potage au poireau;soupe;3;refroidir;;attente;;;;;quelques minutes
+jdf-12-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/347060-galettes-de-risotto-sauce-au-basilic-et-pancetta;Galettes de risotto au basilic;feculents;1;cuire;cocotte;cuisson;120;120;;;environ
+jdf-12-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/347060-galettes-de-risotto-sauce-au-basilic-et-pancetta;Galettes de risotto au basilic;feculents;1;cuire;cocotte;sans_duree;;;;;
+jdf-12-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/347060-galettes-de-risotto-sauce-au-basilic-et-pancetta;Galettes de risotto au basilic;feculents;2;mijoter;cocotte;cuisson;900;900;;;
+jdf-12-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/347060-galettes-de-risotto-sauce-au-basilic-et-pancetta;Galettes de risotto au basilic;feculents;4;griller;four;cuisson;300;300;;;facultatif
+jdf-12-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/347060-galettes-de-risotto-sauce-au-basilic-et-pancetta;Galettes de risotto au basilic;feculents;5;cuire;four;cuisson;600;600;;;environ
+jdf-12-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128092-oranais-sales-aux-tomates-cocktails-et-ricotta;Oranais salés aux tomates et ricotta;autre;3;cuire;four;cuisson;1200;1200;;;
+jdf-12-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3141940-blanc-de-poulet-et-sa-puree-de-courge-a-la-cannelle-brisure-de-poitrine-fumee-au-sirop-d-erable-et-chataignes;Blanc de poulet, purée de courge;volaille;1;cuire;autre;cuisson;1800;1800;;;
+jdf-12-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3141940-blanc-de-poulet-et-sa-puree-de-courge-a-la-cannelle-brisure-de-poitrine-fumee-au-sirop-d-erable-et-chataignes;Blanc de poulet, purée de courge;volaille;2;mixer;autre;preparation;300;300;;;
+jdf-12-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3141940-blanc-de-poulet-et-sa-puree-de-courge-a-la-cannelle-brisure-de-poitrine-fumee-au-sirop-d-erable-et-chataignes;Blanc de poulet, purée de courge;volaille;2;mixer;autre;preparation;180;180;;;
+jdf-12-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3141940-blanc-de-poulet-et-sa-puree-de-courge-a-la-cannelle-brisure-de-poitrine-fumee-au-sirop-d-erable-et-chataignes;Blanc de poulet, purée de courge;volaille;4;cuire;four;cuisson;600;600;;;
+jdf-12-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3141940-blanc-de-poulet-et-sa-puree-de-courge-a-la-cannelle-brisure-de-poitrine-fumee-au-sirop-d-erable-et-chataignes;Blanc de poulet, purée de courge;volaille;5;saisir;poele;cuisson;180;180;;;
+jdf-12-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3141940-blanc-de-poulet-et-sa-puree-de-courge-a-la-cannelle-brisure-de-poitrine-fumee-au-sirop-d-erable-et-chataignes;Blanc de poulet, purée de courge;volaille;5;cuire;poele;cuisson;180;180;;;
+jdf-12-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353257-bento-de-coeur-de-boeuf-saute;Bento de bœuf sauté;viande;1;cuire;vapeur;cuisson;300;300;;;
+jdf-12-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353257-bento-de-coeur-de-boeuf-saute;Bento de bœuf sauté;viande;1;réchauffer;micro-ondes;cuisson;120;120;;;
+jdf-12-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353257-bento-de-coeur-de-boeuf-saute;Bento de bœuf sauté;viande;2;mariner;;attente;7200;7200;;;au moins
+jdf-12-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353257-bento-de-coeur-de-boeuf-saute;Bento de bœuf sauté;viande;3;cuire;casserole;cuisson;360;360;;;
+jdf-12-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353257-bento-de-coeur-de-boeuf-saute;Bento de bœuf sauté;viande;3;attendre;;attente;120;120;;;
+jdf-12-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/353257-bento-de-coeur-de-boeuf-saute;Bento de bœuf sauté;viande;4;sauter;poele;cuisson;300;300;;;
+jdf-12-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128580-clafoutis-aux-abricots-et-fleur-d-oranger;Clafoutis aux abricots;dessert;4;cuire;four;cuisson;2700;2700;;;environ
+jdf-12-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330454-mousse-black-nwhite;Mousse black'n white;dessert;3;réfrigérer;refrigerateur;attente;5400;5400;;;au moins
+jdf-12-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322096-creme-brulee-a-la-feve-tonka;Crème brûlée à la fève tonka;dessert;1;infuser;;attente;900;900;;;
+jdf-12-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322096-creme-brulee-a-la-feve-tonka;Crème brûlée à la fève tonka;dessert;2;porter;casserole;sans_duree;;;;;
+jdf-12-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322096-creme-brulee-a-la-feve-tonka;Crème brûlée à la fève tonka;dessert;3;cuire;casserole;sans_duree;;;;;
+jdf-12-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322096-creme-brulee-a-la-feve-tonka;Crème brûlée à la fève tonka;dessert;3;réfrigérer;refrigerateur;attente;7200;7200;;;au moins
+jdf-12-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322096-creme-brulee-a-la-feve-tonka;Crème brûlée à la fève tonka;dessert;4;griller;four;sans_duree;;;;;
+jdf-12-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3132464-wrap-au-poulet-grille-et-guacamole-a-la-mangue;Wrap au poulet et guacamole à la mangue;volaille;1;ramollir;micro-ondes;cuisson;20;20;;;
+jdf-12-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3132464-wrap-au-poulet-grille-et-guacamole-a-la-mangue;Wrap au poulet et guacamole à la mangue;volaille;1;griller;poele;cuisson;;;;;quelques minutes
+jdf-12-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3210786-boules-de-coco-fondantes-a-la-confiture;Boules de coco à la confiture;patisserie;3;cuire;four;cuisson;600;720;;;
+jdf-12-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3210786-boules-de-coco-fondantes-a-la-confiture;Boules de coco à la confiture;patisserie;4;chauffer;casserole;sans_duree;;;;;
+jdf-12-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3127452-carbonnade-flamande-boeuf;Carbonnade flamande au bœuf;viande;2;dorer;cocotte;sans_duree;;;;;
+jdf-12-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3127452-carbonnade-flamande-boeuf;Carbonnade flamande au bœuf;viande;2;roussir;cocotte;sans_duree;;;;;
+jdf-12-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3127452-carbonnade-flamande-boeuf;Carbonnade flamande au bœuf;viande;2;caraméliser;cocotte;sans_duree;;;;;
+jdf-12-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3127452-carbonnade-flamande-boeuf;Carbonnade flamande au bœuf;viande;4;cuire;four;cuisson;10800;10800;;;
+jdf-12-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114405-crepes-au-levain;Crêpes au levain;patisserie;1;reposer;;attente;;;;;quelques heures
+jdf-12-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114405-crepes-au-levain;Crêpes au levain;patisserie;2;cuire;poele;sans_duree;;;;;
+jdf-12-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/305209-veloute-de-courgettes-au-basilic-et-a-la-creme;Velouté de courgettes au basilic;soupe;1;bouillir;casserole;sans_duree;;;;;
+jdf-12-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/305209-veloute-de-courgettes-au-basilic-et-a-la-creme;Velouté de courgettes au basilic;soupe;3;cuire;casserole;cuisson;600;900;;;
+jdf-12-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/349633-pain-brioche-aux-graines-de-nigelle;Pain brioché aux graines de nigelle;pain;2;lever;;attente;1800;1800;;;environ
+jdf-12-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/349633-pain-brioche-aux-graines-de-nigelle;Pain brioché aux graines de nigelle;pain;2;cuire;four;cuisson;1200;1200;;;environ
+jdf-12-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110549-souffle-glace-au-chocolat;Soufflé glacé au chocolat;dessert;2;cuire;casserole;sans_duree;;;;;
+jdf-12-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110549-souffle-glace-au-chocolat;Soufflé glacé au chocolat;dessert;5;congeler;congelateur;attente;28800;43200;;;une nuit
+jdf-12-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110549-souffle-glace-au-chocolat;Soufflé glacé au chocolat;dessert;5;sortir;;attente;600;600;;;
+jdf-12-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/308381-emince-de-poulet;Émincé de poulet aux petits pois;volaille;1;revenir;poele;sans_duree;;;;;
+jdf-12-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/308381-emince-de-poulet;Émincé de poulet aux petits pois;volaille;2;cuire;poele;cuisson;240;240;;;
+jdf-12-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/308381-emince-de-poulet;Émincé de poulet aux petits pois;volaille;3;mijoter;poele;cuisson;300;300;;;
+jdf-12-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3134564-tagliatelle-aux-asperges-et-a-la-feta-pesto-de-roquette-et-noix;Tagliatelle aux asperges et feta;feculents;1;cuire;casserole;cuisson;300;360;;;
+jdf-12-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3134564-tagliatelle-aux-asperges-et-a-la-feta-pesto-de-roquette-et-noix;Tagliatelle aux asperges et feta;feculents;3;cuire;casserole;sans_duree;;;;;
+jdf-12-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3097403-boulettes-de-boeuf-aux-topinambours-bouillon-brulant;Boulettes de bœuf aux topinambours;viande;3;dorer;cocotte;sans_duree;;;;;
+jdf-12-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3097403-boulettes-de-boeuf-aux-topinambours-bouillon-brulant;Boulettes de bœuf aux topinambours;viande;4;mijoter;cocotte;cuisson;1500;1500;;;
+jdf-12-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3097403-boulettes-de-boeuf-aux-topinambours-bouillon-brulant;Boulettes de bœuf aux topinambours;viande;5;cuire;cocotte;cuisson;900;900;;;
+jdf-12-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/341350-les-brioches-du-pauvre;Brioches du pauvre;autre;2;cuire;four;cuisson;1500;1500;;;environ

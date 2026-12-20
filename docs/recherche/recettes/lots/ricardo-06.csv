@@ -1,0 +1,70 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+ricardo-06-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11002-salade-de-boulgour-et-de-legumes-tofu-saumure;Salade de boulgour et légumes;feculents;2;saumurer;refrigerateur;attente;28800;28800;;;
+ricardo-06-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11002-salade-de-boulgour-et-de-legumes-tofu-saumure;Salade de boulgour et légumes;feculents;3;gonfler;casserole;attente;900;900;;;
+ricardo-06-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11259-pain-triple-chocolat-compote-de-camerises-et-creme-fouettee-a-la-creme-sure;Pain triple chocolat;patisserie;4;cuire;four;cuisson;3000;3000;;;
+ricardo-06-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11259-pain-triple-chocolat-compote-de-camerises-et-creme-fouettee-a-la-creme-sure;Pain triple chocolat;patisserie;4;refroidir;;attente;7200;7200;;;environ
+ricardo-06-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11259-pain-triple-chocolat-compote-de-camerises-et-creme-fouettee-a-la-creme-sure;Pain triple chocolat;patisserie;6;reposer;;attente;60;60;;;
+ricardo-06-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11259-pain-triple-chocolat-compote-de-camerises-et-creme-fouettee-a-la-creme-sure;Pain triple chocolat;patisserie;8;mijoter;casserole;cuisson;480;480;;;
+ricardo-06-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10408-tournedos-de-saumon-au-sumac-et-fenouil-grille;Tournedos de saumon au sumac;poisson;7;griller;barbecue;cuisson;480;600;;;
+ricardo-06-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10408-tournedos-de-saumon-au-sumac-et-fenouil-grille;Tournedos de saumon au sumac;poisson;7;griller;barbecue;sans_duree;;;;;
+ricardo-06-04;ricardo;fr;https://www.ricardocuisine.com/recettes/6828-brochettes-de-lapin-au-cari-et-concombres-a-la-lime;Brochettes de lapin au cari;viande;1;dorer;casserole;sans_duree;;;;;
+ricardo-06-04;ricardo;fr;https://www.ricardocuisine.com/recettes/6828-brochettes-de-lapin-au-cari-et-concombres-a-la-lime;Brochettes de lapin au cari;viande;1;cuire;casserole;cuisson;60;60;;;
+ricardo-06-04;ricardo;fr;https://www.ricardocuisine.com/recettes/6828-brochettes-de-lapin-au-cari-et-concombres-a-la-lime;Brochettes de lapin au cari;viande;2;réfrigérer;refrigerateur;attente;43200;43200;;;12 heures ou une nuit
+ricardo-06-04;ricardo;fr;https://www.ricardocuisine.com/recettes/6828-brochettes-de-lapin-au-cari-et-concombres-a-la-lime;Brochettes de lapin au cari;viande;4;griller;barbecue;cuisson;300;300;x2 par cote;;environ
+ricardo-06-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10558-focaccia-tarte-aux-pacanes;Focaccia tarte aux pacanes;patisserie;1;reposer;;attente;43200;54000;;;
+ricardo-06-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10558-focaccia-tarte-aux-pacanes;Focaccia tarte aux pacanes;patisserie;3;mijoter;casserole;cuisson;60;60;;;
+ricardo-06-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10558-focaccia-tarte-aux-pacanes;Focaccia tarte aux pacanes;patisserie;3;réfrigérer;refrigerateur;attente;10800;10800;;;
+ricardo-06-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10558-focaccia-tarte-aux-pacanes;Focaccia tarte aux pacanes;patisserie;4;reposer;;attente;1800;1800;;;
+ricardo-06-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10558-focaccia-tarte-aux-pacanes;Focaccia tarte aux pacanes;patisserie;6;reposer;;attente;9000;9000;;;
+ricardo-06-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10558-focaccia-tarte-aux-pacanes;Focaccia tarte aux pacanes;patisserie;10;cuire;four;cuisson;1500;1500;;;
+ricardo-06-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10558-focaccia-tarte-aux-pacanes;Focaccia tarte aux pacanes;patisserie;12;cuire;four;cuisson;600;600;;;
+ricardo-06-05;ricardo;fr;https://www.ricardocuisine.com/recettes/10558-focaccia-tarte-aux-pacanes;Focaccia tarte aux pacanes;patisserie;12;tiédir;;attente;3600;3600;;;environ
+ricardo-06-06;ricardo;fr;https://www.ricardocuisine.com/recettes/9664-tartinade-de-haricots-noirs-chocolatee;Tartinade de haricots noirs;dessert;1;mixer;autre;preparation;360;480;;;
+ricardo-06-07;ricardo;fr;https://www.ricardocuisine.com/recettes/10718-tarte-a-la-noix-de-coco-aux-bananes-et-aux-arachides;Tarte à la noix de coco;patisserie;1;mélanger;autre;preparation;;;;;quelques secondes
+ricardo-06-07;ricardo;fr;https://www.ricardocuisine.com/recettes/10718-tarte-a-la-noix-de-coco-aux-bananes-et-aux-arachides;Tarte à la noix de coco;patisserie;1;pétrir;;preparation;30;30;;;
+ricardo-06-07;ricardo;fr;https://www.ricardocuisine.com/recettes/10718-tarte-a-la-noix-de-coco-aux-bananes-et-aux-arachides;Tarte à la noix de coco;patisserie;2;congeler;congelateur;attente;900;900;;;
+ricardo-06-07;ricardo;fr;https://www.ricardocuisine.com/recettes/10718-tarte-a-la-noix-de-coco-aux-bananes-et-aux-arachides;Tarte à la noix de coco;patisserie;5;cuire;four;cuisson;900;900;;;
+ricardo-06-07;ricardo;fr;https://www.ricardocuisine.com/recettes/10718-tarte-a-la-noix-de-coco-aux-bananes-et-aux-arachides;Tarte à la noix de coco;patisserie;5;cuire;four;cuisson;900;900;;;
+ricardo-06-07;ricardo;fr;https://www.ricardocuisine.com/recettes/10718-tarte-a-la-noix-de-coco-aux-bananes-et-aux-arachides;Tarte à la noix de coco;patisserie;6;infuser;casserole;attente;300;300;;;
+ricardo-06-07;ricardo;fr;https://www.ricardocuisine.com/recettes/10718-tarte-a-la-noix-de-coco-aux-bananes-et-aux-arachides;Tarte à la noix de coco;patisserie;8;cuire;casserole;sans_duree;;;;;
+ricardo-06-07;ricardo;fr;https://www.ricardocuisine.com/recettes/10718-tarte-a-la-noix-de-coco-aux-bananes-et-aux-arachides;Tarte à la noix de coco;patisserie;8;mijoter;casserole;cuisson;30;30;;;
+ricardo-06-08;ricardo;fr;https://www.ricardocuisine.com/recettes/10825-smoothie-aux-bleuets;Smoothie aux bleuets;boisson;;;;sans_duree;;;;;aucune duree
+ricardo-06-09;ricardo;fr;https://www.ricardocuisine.com/recettes/9622-dulce-de-leche-a-la-mijoteuse;Dulce de leche à la mijoteuse;dessert;3;cuire;autre;cuisson;28800;28800;;;
+ricardo-06-09;ricardo;fr;https://www.ricardocuisine.com/recettes/9622-dulce-de-leche-a-la-mijoteuse;Dulce de leche à la mijoteuse;dessert;3;maintenir au chaud;autre;cuisson;28800;28800;;;facultatif, maximum 8 heures
+ricardo-06-10;ricardo;fr;https://www.ricardocuisine.com/recettes/7543-risotto-d-orge-aux-champignons-et-au-cheddar;Risotto d’orge aux champignons;feculents;1;reposer;;attente;900;900;;;
+ricardo-06-10;ricardo;fr;https://www.ricardocuisine.com/recettes/7543-risotto-d-orge-aux-champignons-et-au-cheddar;Risotto d’orge aux champignons;feculents;2;cuire;casserole;cuisson;300;300;;;environ
+ricardo-06-10;ricardo;fr;https://www.ricardocuisine.com/recettes/7543-risotto-d-orge-aux-champignons-et-au-cheddar;Risotto d’orge aux champignons;feculents;2;cuire;casserole;cuisson;30;30;;;
+ricardo-06-10;ricardo;fr;https://www.ricardocuisine.com/recettes/7543-risotto-d-orge-aux-champignons-et-au-cheddar;Risotto d’orge aux champignons;feculents;3;mijoter;casserole;cuisson;1800;1800;;;
+ricardo-06-10;ricardo;fr;https://www.ricardocuisine.com/recettes/7543-risotto-d-orge-aux-champignons-et-au-cheddar;Risotto d’orge aux champignons;feculents;3;cuire;casserole;sans_duree;;;;;
+ricardo-06-10;ricardo;fr;https://www.ricardocuisine.com/recettes/7543-risotto-d-orge-aux-champignons-et-au-cheddar;Risotto d’orge aux champignons;feculents;4;reposer;;attente;900;900;;;
+ricardo-06-11;ricardo;fr;https://www.ricardocuisine.com/recettes/9392-fondue-au-chocolat-a-la-nougatine-d-amandes;Fondue au chocolat;dessert;2;cuire;casserole;sans_duree;;;;;
+ricardo-06-11;ricardo;fr;https://www.ricardocuisine.com/recettes/9392-fondue-au-chocolat-a-la-nougatine-d-amandes;Fondue au chocolat;dessert;2;refroidir;;attente;1800;1800;;;environ
+ricardo-06-11;ricardo;fr;https://www.ricardocuisine.com/recettes/9392-fondue-au-chocolat-a-la-nougatine-d-amandes;Fondue au chocolat;dessert;4;fondre;;attente;120;120;;;
+ricardo-06-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11053-salade-verte-vinaigrette-cremeuse-a-l-estragon;Salade verte vinaigrette à l’estragon;legumes;;;;sans_duree;;;;;aucune duree
+ricardo-06-13;ricardo;fr;https://www.ricardocuisine.com/recettes/9748-risotto-aux-crevettes-nordiques-et-aux-petits-pois;Risotto aux crevettes nordiques;feculents;2;sauter;casserole;cuisson;120;120;;;
+ricardo-06-13;ricardo;fr;https://www.ricardocuisine.com/recettes/9748-risotto-aux-crevettes-nordiques-et-aux-petits-pois;Risotto aux crevettes nordiques;feculents;3;attendrir;casserole;sans_duree;;;;;
+ricardo-06-13;ricardo;fr;https://www.ricardocuisine.com/recettes/9748-risotto-aux-crevettes-nordiques-et-aux-petits-pois;Risotto aux crevettes nordiques;feculents;3;cuire;casserole;cuisson;60;60;;;
+ricardo-06-13;ricardo;fr;https://www.ricardocuisine.com/recettes/9748-risotto-aux-crevettes-nordiques-et-aux-petits-pois;Risotto aux crevettes nordiques;feculents;3;réduire;casserole;sans_duree;;;;;
+ricardo-06-13;ricardo;fr;https://www.ricardocuisine.com/recettes/9748-risotto-aux-crevettes-nordiques-et-aux-petits-pois;Risotto aux crevettes nordiques;feculents;4;cuire;casserole;cuisson;1080;1320;;;
+ricardo-06-14;ricardo;fr;https://www.ricardocuisine.com/recettes/10960-biscuits-viennois;Biscuits viennois;patisserie;3;crémer;autre;preparation;600;600;;;
+ricardo-06-14;ricardo;fr;https://www.ricardocuisine.com/recettes/10960-biscuits-viennois;Biscuits viennois;patisserie;5;cuire;four;cuisson;720;840;;;
+ricardo-06-14;ricardo;fr;https://www.ricardocuisine.com/recettes/10960-biscuits-viennois;Biscuits viennois;patisserie;5;refroidir;;attente;1800;1800;;;environ
+ricardo-06-14;ricardo;fr;https://www.ricardocuisine.com/recettes/10960-biscuits-viennois;Biscuits viennois;patisserie;7;figer;;attente;5400;5400;;;environ
+ricardo-06-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10576-riz-frit-le-meilleur;Riz frit;feculents;3;cuire;poele;sans_duree;;;;;
+ricardo-06-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10576-riz-frit-le-meilleur;Riz frit;feculents;4;attendrir;poele;sans_duree;;;;;
+ricardo-06-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10576-riz-frit-le-meilleur;Riz frit;feculents;4;cuire;poele;sans_duree;;;;;
+ricardo-06-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10576-riz-frit-le-meilleur;Riz frit;feculents;4;cuire;poele;cuisson;60;60;;;
+ricardo-06-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10576-riz-frit-le-meilleur;Riz frit;feculents;5;cuire;poele;cuisson;480;600;;;
+ricardo-06-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10576-riz-frit-le-meilleur;Riz frit;feculents;5;cuire;poele;cuisson;120;120;;;
+ricardo-06-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10576-riz-frit-le-meilleur;Riz frit;feculents;6;cuire;poele;cuisson;60;60;;;
+ricardo-06-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11104-sandwichs-dejeuner-a-l-omelette-au-four;Sandwichs-déjeuner à l’omelette;oeufs;4;cuire;four;cuisson;2100;2400;;;
+ricardo-06-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10876-creme-de-courge-et-de-tomates-roties;Crème de courge et tomates rôties;soupe;4;cuire;four;cuisson;3600;3600;;;
+ricardo-06-18;ricardo;fr;https://www.ricardocuisine.com/recettes/11451-salade-de-crevettes-de-fenouil-d-avocats-et-de-pomelo;Salade de crevettes et pomelo;poisson;2;macérer;;attente;300;300;;;
+ricardo-06-18;ricardo;fr;https://www.ricardocuisine.com/recettes/11451-salade-de-crevettes-de-fenouil-d-avocats-et-de-pomelo;Salade de crevettes et pomelo;poisson;4;masser;;preparation;120;120;;;environ
+ricardo-06-18;ricardo;fr;https://www.ricardocuisine.com/recettes/11451-salade-de-crevettes-de-fenouil-d-avocats-et-de-pomelo;Salade de crevettes et pomelo;poisson;5;cuire;poele;cuisson;120;120;x2 par cote;;
+ricardo-06-19;ricardo;fr;https://www.ricardocuisine.com/recettes/10585-biscuits-brownies-a-l-avocat;Biscuits brownies à l’avocat;patisserie;5;cuire;four;cuisson;840;900;;;
+ricardo-06-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11022-soupe-repas-au-tofu-au-cari-rouge-et-au-lait-de-coco;Soupe-repas au tofu et cari rouge;soupe;1;cuire;casserole;cuisson;420;480;;;
+ricardo-06-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11022-soupe-repas-au-tofu-au-cari-rouge-et-au-lait-de-coco;Soupe-repas au tofu et cari rouge;soupe;1;cuire;casserole;cuisson;60;120;;;
+ricardo-06-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11022-soupe-repas-au-tofu-au-cari-rouge-et-au-lait-de-coco;Soupe-repas au tofu et cari rouge;soupe;2;mijoter;casserole;cuisson;600;600;;;
+ricardo-06-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11022-soupe-repas-au-tofu-au-cari-rouge-et-au-lait-de-coco;Soupe-repas au tofu et cari rouge;soupe;3;cuire;casserole;cuisson;300;300;;;
+ricardo-06-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11022-soupe-repas-au-tofu-au-cari-rouge-et-au-lait-de-coco;Soupe-repas au tofu et cari rouge;soupe;4;cuire;casserole;cuisson;300;300;;;

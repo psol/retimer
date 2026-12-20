@@ -1,0 +1,53 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-13-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3169952-galette-farcie-a-la-viande-hachee-la-recette-algerienne;Galette farcie;autre;1;reposer;;attente;1200;1200;;;
+jdf-13-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3169952-galette-farcie-a-la-viande-hachee-la-recette-algerienne;Galette farcie;autre;2;pétrir;;preparation;;;;;quelques minutes
+jdf-13-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3169952-galette-farcie-a-la-viande-hachee-la-recette-algerienne;Galette farcie;autre;2;reposer;;attente;1200;1200;;;
+jdf-13-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3169952-galette-farcie-a-la-viande-hachee-la-recette-algerienne;Galette farcie;autre;5;cuire;poele;cuisson;;;x2 par cote;;quelques minutes
+jdf-13-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/358110-cake-aux-vermicelles-chocolat;Cake aux vermicelles chocolat;patisserie;1;cuire;four;cuisson;2400;2400;;;environ
+jdf-13-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3119682-brouillade-d-oeufs-aux-feves;Brouillade d'oeufs aux fèves;oeufs;5;cuire;poele;sans_duree;;;;;
+jdf-13-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109385-salade-cesar-a-l-aop-ossau-iraty;Salade césar à l'AOP Ossau-Iraty;legumes;6;griller;gril;sans_duree;;;;;
+jdf-13-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109385-salade-cesar-a-l-aop-ossau-iraty;Salade césar à l'AOP Ossau-Iraty;legumes;7;cuire;four;cuisson;600;720;;;
+jdf-13-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/320799-magrets-aux-poires-epicees;Magrets aux poires épicées;volaille;2;cuire;poele;cuisson;120;120;;;environ
+jdf-13-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330539-chou-farci;Chou farci authentique;legumes;1;cuire;casserole;cuisson;900;900;;;
+jdf-13-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330539-chou-farci;Chou farci authentique;legumes;2;faire revenir;poele;cuisson;;;;;quelques minutes
+jdf-13-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/330539-chou-farci;Chou farci authentique;legumes;4;cuire;cocotte;cuisson;10800;10800;;;
+jdf-13-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/265198-gratin-de-fruits-de-mer;Gratin de poisson, fruits de mer et champignons;poisson;1;cuire;casserole;cuisson;600;600;;;
+jdf-13-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/265198-gratin-de-fruits-de-mer;Gratin de poisson, fruits de mer et champignons;poisson;3;gratiner;four;cuisson;600;600;;;environ
+jdf-13-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128044-supremes-de-chapon-chutney-de-mangue-petits-legumes-glaces;Suprêmes de chapon, chutney de mangue;volaille;1;dorer;poele;cuisson;;;;;quelques minutes
+jdf-13-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128044-supremes-de-chapon-chutney-de-mangue-petits-legumes-glaces;Suprêmes de chapon, chutney de mangue;volaille;1;cuire;poele;cuisson;600;900;;;
+jdf-13-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128044-supremes-de-chapon-chutney-de-mangue-petits-legumes-glaces;Suprêmes de chapon, chutney de mangue;volaille;2;réchauffer;poele;cuisson;;;;;quelques instants
+jdf-13-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128044-supremes-de-chapon-chutney-de-mangue-petits-legumes-glaces;Suprêmes de chapon, chutney de mangue;volaille;3;cuire;casserole;cuisson;1800;1800;;;
+jdf-13-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128044-supremes-de-chapon-chutney-de-mangue-petits-legumes-glaces;Suprêmes de chapon, chutney de mangue;volaille;6;cuire;casserole;cuisson;600;600;;;environ
+jdf-13-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128044-supremes-de-chapon-chutney-de-mangue-petits-legumes-glaces;Suprêmes de chapon, chutney de mangue;volaille;7;évaporer;casserole;sans_duree;;;;;
+jdf-13-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355970-entremets-framboise-pistache-meringue;Entremets framboise pistache meringué;patisserie;1;cuire;four;cuisson;1500;1500;;;
+jdf-13-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355970-entremets-framboise-pistache-meringue;Entremets framboise pistache meringué;patisserie;2;réfrigérer;refrigerateur;attente;7200;7200;;;au moins
+jdf-13-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/327962-salade-de-pois-chiches;Salade de pois chiches;legumes;;;;sans_duree;;;;;aucune duree
+jdf-13-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111335-ravioles-vegetales-au-st-moret-r-ligne-et-plaisir-infusion-de-navet-au-soja;Ravioles végétales St Môret;legumes;2;infuser;;attente;1800;1800;;;
+jdf-13-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111335-ravioles-vegetales-au-st-moret-r-ligne-et-plaisir-infusion-de-navet-au-soja;Ravioles végétales St Môret;legumes;3;cuire;casserole;cuisson;60;60;;;
+jdf-13-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111335-ravioles-vegetales-au-st-moret-r-ligne-et-plaisir-infusion-de-navet-au-soja;Ravioles végétales St Môret;legumes;3;cuire;casserole;cuisson;15;15;;;
+jdf-13-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/360499-cocotte-de-poulet-a-la-biere;Cocotte de poulet à la bière;volaille;1;dorer;cocotte;cuisson;300;300;x2 par cote;;
+jdf-13-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/360499-cocotte-de-poulet-a-la-biere;Cocotte de poulet à la bière;volaille;1;cuire;cocotte;cuisson;480;480;;;environ
+jdf-13-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/360499-cocotte-de-poulet-a-la-biere;Cocotte de poulet à la bière;volaille;2;cuire;cocotte;cuisson;180;240;;;
+jdf-13-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/360499-cocotte-de-poulet-a-la-biere;Cocotte de poulet à la bière;volaille;2;mijoter;cocotte;cuisson;1500;1500;;;
+jdf-13-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/360499-cocotte-de-poulet-a-la-biere;Cocotte de poulet à la bière;volaille;3;cuire;cocotte;cuisson;600;600;;;variante pommes de terre
+jdf-13-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3102487-coquilles-saint-jacques-au-butternut-roti-et-au-crumble-de-noisettes;Coquilles Saint-Jacques au butternut rôti;poisson;1;cuire;four;cuisson;1200;1200;;;
+jdf-13-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3102487-coquilles-saint-jacques-au-butternut-roti-et-au-crumble-de-noisettes;Coquilles Saint-Jacques au butternut rôti;poisson;2;rôtir;four;cuisson;3600;3600;;;
+jdf-13-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3102487-coquilles-saint-jacques-au-butternut-roti-et-au-crumble-de-noisettes;Coquilles Saint-Jacques au butternut rôti;poisson;3;saisir;poele;cuisson;180;180;;;
+jdf-13-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3107913-soupe-thai-au-poulet-et-lait-de-coco;Soupe thaï au poulet et lait de coco;soupe;3;cuire;casserole;cuisson;240;300;;;
+jdf-13-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3107913-soupe-thai-au-poulet-et-lait-de-coco;Soupe thaï au poulet et lait de coco;soupe;4;cuire;casserole;cuisson;300;300;;;environ
+jdf-13-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110205-gambas-a-la-creme-de-chorizo;Gambas à la crème de chorizo;poisson;1;saisir;poele;sans_duree;;;;;
+jdf-13-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110205-gambas-a-la-creme-de-chorizo;Gambas à la crème de chorizo;poisson;2;dorer;poele;sans_duree;;;;;
+jdf-13-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110205-gambas-a-la-creme-de-chorizo;Gambas à la crème de chorizo;poisson;2;mijoter;poele;cuisson;;;;;quelques minutes
+jdf-13-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110205-gambas-a-la-creme-de-chorizo;Gambas à la crème de chorizo;poisson;3;chauffer;poele;cuisson;600;600;;;environ
+jdf-13-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/340353-raviolis-epinards-cumin-et-ricotta;Raviolis épinards, cumin et ricotta;feculents;1;reposer;;attente;1800;1800;;;au moins
+jdf-13-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/340353-raviolis-epinards-cumin-et-ricotta;Raviolis épinards, cumin et ricotta;feculents;2;faire revenir;poele;sans_duree;;;;;
+jdf-13-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/340353-raviolis-epinards-cumin-et-ricotta;Raviolis épinards, cumin et ricotta;feculents;4;cuire;casserole;cuisson;480;480;;;
+jdf-13-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306232-tajine-de-poulet-fruits-secs-et-orange;Tajine de poulet, fruits secs et orange;volaille;1;faire revenir;cocotte;sans_duree;;;;;
+jdf-13-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306232-tajine-de-poulet-fruits-secs-et-orange;Tajine de poulet, fruits secs et orange;volaille;4;cuire;cocotte;cuisson;2400;2400;;;
+jdf-13-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3133382-pickles-d-oignon-rouge;Pickles d'oignon rouge;legumes;2;blanchir;casserole;sans_duree;;;;;
+jdf-13-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3133382-pickles-d-oignon-rouge;Pickles d'oignon rouge;legumes;4;mariner;;attente;43200;43200;;;au moins
+jdf-13-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3130972-spaghetti-aux-epinards-feves-et-tomates-sechees;Spaghetti aux épinards, fèves et tomates séchées;feculents;1;cuire;casserole;cuisson;600;600;;;
+jdf-13-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3130972-spaghetti-aux-epinards-feves-et-tomates-sechees;Spaghetti aux épinards, fèves et tomates séchées;feculents;2;cuire;micro-ondes;cuisson;60;60;;;
+jdf-13-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3130972-spaghetti-aux-epinards-feves-et-tomates-sechees;Spaghetti aux épinards, fèves et tomates séchées;feculents;3;cuire;casserole;sans_duree;;;;;
+jdf-13-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3130972-spaghetti-aux-epinards-feves-et-tomates-sechees;Spaghetti aux épinards, fèves et tomates séchées;feculents;4;réchauffer;casserole;cuisson;300;300;;;
+jdf-13-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3127962-tarte-pizza-bananes-nutella;Tarte pizza bananes Nutella;dessert;2;cuire;four;cuisson;1200;1200;;;

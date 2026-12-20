@@ -1,0 +1,88 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+ricardo-02-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11036-casserole-de-haricots-blancs-a-la-pancetta-et-aux-courgettes;Casserole haricots blancs;legumes;1;macérer;;attente;300;300;;;
+ricardo-02-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11036-casserole-de-haricots-blancs-a-la-pancetta-et-aux-courgettes;Casserole haricots blancs;legumes;2;dorer;poele;sans_duree;;;;;
+ricardo-02-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11036-casserole-de-haricots-blancs-a-la-pancetta-et-aux-courgettes;Casserole haricots blancs;legumes;3;attendrir;poele;sans_duree;;;;;
+ricardo-02-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11036-casserole-de-haricots-blancs-a-la-pancetta-et-aux-courgettes;Casserole haricots blancs;legumes;3;cuire;poele;cuisson;480;480;;;
+ricardo-02-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11036-casserole-de-haricots-blancs-a-la-pancetta-et-aux-courgettes;Casserole haricots blancs;legumes;4;cuire;poele;sans_duree;;;;;
+ricardo-02-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11036-casserole-de-haricots-blancs-a-la-pancetta-et-aux-courgettes;Casserole haricots blancs;legumes;4;mijoter;poele;cuisson;120;180;;;
+ricardo-02-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11260-salade-de-petits-fruits-au-basilic-chantilly-au-yogourt-et-a-la-lime;Salade petits fruits basilic chantilly;dessert;;;;sans_duree;;;;;aucune duree
+ricardo-02-03;ricardo;fr;https://www.ricardocuisine.com/recettes/10621-pain-grille-au-beurre-maitre-d-hotel;Pain grillé beurre maître d’hôtel;pain;4;cuire;four;cuisson;720;720;;;
+ricardo-02-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11543-gratin-savoyard-au-chou-fleur-de-lesley-chesterman;Gratin savoyard chou-fleur;feculents;4;porter;casserole;sans_duree;;;;;
+ricardo-02-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11543-gratin-savoyard-au-chou-fleur-de-lesley-chesterman;Gratin savoyard chou-fleur;feculents;4;frémir;casserole;cuisson;300;300;;;
+ricardo-02-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11543-gratin-savoyard-au-chou-fleur-de-lesley-chesterman;Gratin savoyard chou-fleur;feculents;5;cuire;four;cuisson;1800;1800;;;
+ricardo-02-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11543-gratin-savoyard-au-chou-fleur-de-lesley-chesterman;Gratin savoyard chou-fleur;feculents;5;cuire;gril;sans_duree;;;;;
+ricardo-02-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11543-gratin-savoyard-au-chou-fleur-de-lesley-chesterman;Gratin savoyard chou-fleur;feculents;5;reposer;;attente;300;300;;;
+ricardo-02-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11453-boulettes-de-porc-au-cari-rouge;Boulettes porc cari rouge;viande;2;imbiber;;attente;300;300;;;
+ricardo-02-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11453-boulettes-de-porc-au-cari-rouge;Boulettes porc cari rouge;viande;2;reposer;refrigerateur;attente;1800;3600;;;
+ricardo-02-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11453-boulettes-de-porc-au-cari-rouge;Boulettes porc cari rouge;viande;4;cuire;four;cuisson;1080;1080;;540;mi-cuisson
+ricardo-02-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11524-petits-gateaux-a-la-vanille-au-caramel-et-au-chocolat;Petits gâteaux vanille caramel chocolat;patisserie;2;reposer;;attente;300;300;;;
+ricardo-02-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11524-petits-gateaux-a-la-vanille-au-caramel-et-au-chocolat;Petits gâteaux vanille caramel chocolat;patisserie;4;fouetter;;preparation;300;300;;;
+ricardo-02-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11524-petits-gateaux-a-la-vanille-au-caramel-et-au-chocolat;Petits gâteaux vanille caramel chocolat;patisserie;6;cuire;four;cuisson;1200;1320;;;
+ricardo-02-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11524-petits-gateaux-a-la-vanille-au-caramel-et-au-chocolat;Petits gâteaux vanille caramel chocolat;patisserie;6;refroidir;;attente;3600;3600;;;environ
+ricardo-02-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11524-petits-gateaux-a-la-vanille-au-caramel-et-au-chocolat;Petits gâteaux vanille caramel chocolat;patisserie;7;porter;casserole;sans_duree;;;;;
+ricardo-02-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11524-petits-gateaux-a-la-vanille-au-caramel-et-au-chocolat;Petits gâteaux vanille caramel chocolat;patisserie;7;cuire;casserole;sans_duree;;;;;
+ricardo-02-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11524-petits-gateaux-a-la-vanille-au-caramel-et-au-chocolat;Petits gâteaux vanille caramel chocolat;patisserie;8;porter;casserole;sans_duree;;;;;
+ricardo-02-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11524-petits-gateaux-a-la-vanille-au-caramel-et-au-chocolat;Petits gâteaux vanille caramel chocolat;patisserie;8;cuire;casserole;sans_duree;;;;;
+ricardo-02-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11524-petits-gateaux-a-la-vanille-au-caramel-et-au-chocolat;Petits gâteaux vanille caramel chocolat;patisserie;9;refroidir;;attente;3600;3600;;;environ
+ricardo-02-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11524-petits-gateaux-a-la-vanille-au-caramel-et-au-chocolat;Petits gâteaux vanille caramel chocolat;patisserie;10;chauffer;autre;sans_duree;;;;;
+ricardo-02-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11524-petits-gateaux-a-la-vanille-au-caramel-et-au-chocolat;Petits gâteaux vanille caramel chocolat;patisserie;11;fouetter;;preparation;300;300;;;
+ricardo-02-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11524-petits-gateaux-a-la-vanille-au-caramel-et-au-chocolat;Petits gâteaux vanille caramel chocolat;patisserie;14;congeler;congelateur;attente;1800;1800;;;
+ricardo-02-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11524-petits-gateaux-a-la-vanille-au-caramel-et-au-chocolat;Petits gâteaux vanille caramel chocolat;patisserie;15;fondre;micro-ondes;sans_duree;;;;;
+ricardo-02-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11524-petits-gateaux-a-la-vanille-au-caramel-et-au-chocolat;Petits gâteaux vanille caramel chocolat;patisserie;16;reposer;;attente;1800;1800;;;
+ricardo-02-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11261-asperges-et-crevettes-poelees-mayonnaise-au-citron-confit-express;Asperges crevettes poêlées;poisson;2;porter;casserole;sans_duree;;;;;
+ricardo-02-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11261-asperges-et-crevettes-poelees-mayonnaise-au-citron-confit-express;Asperges crevettes poêlées;poisson;2;cuire;casserole;cuisson;900;900;;;environ
+ricardo-02-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11261-asperges-et-crevettes-poelees-mayonnaise-au-citron-confit-express;Asperges crevettes poêlées;poisson;4;porter;poele;sans_duree;;;;;
+ricardo-02-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11261-asperges-et-crevettes-poelees-mayonnaise-au-citron-confit-express;Asperges crevettes poêlées;poisson;4;cuire;poele;sans_duree;;;;;
+ricardo-02-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11261-asperges-et-crevettes-poelees-mayonnaise-au-citron-confit-express;Asperges crevettes poêlées;poisson;5;cuire;poele;cuisson;240;240;;;
+ricardo-02-07;ricardo;fr;https://www.ricardocuisine.com/recettes/11261-asperges-et-crevettes-poelees-mayonnaise-au-citron-confit-express;Asperges crevettes poêlées;poisson;5;cuire;poele;sans_duree;;;;;
+ricardo-02-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11185-frites-a-la-friteuse-a-air-chaud-air-fryer;Frites air fryer;feculents;2;cuire;friteuse;cuisson;1800;1800;;900;mi-cuisson
+ricardo-02-09;ricardo;fr;https://www.ricardocuisine.com/recettes/8044-mayonnaise-au-sriracha;Mayonnaise sriracha;sauce;;;;sans_duree;;;;;aucune duree
+ricardo-02-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10442-mousse-au-fromage-marbree-aux-canneberges;Mousse fromage canneberges;dessert;2;porter;casserole;sans_duree;;;;;
+ricardo-02-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10442-mousse-au-fromage-marbree-aux-canneberges;Mousse fromage canneberges;dessert;2;mijoter;casserole;cuisson;240;240;;;
+ricardo-02-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10442-mousse-au-fromage-marbree-aux-canneberges;Mousse fromage canneberges;dessert;3;mijoter;casserole;cuisson;60;60;;;
+ricardo-02-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10442-mousse-au-fromage-marbree-aux-canneberges;Mousse fromage canneberges;dessert;4;réfrigérer;refrigerateur;attente;7200;7200;;;
+ricardo-02-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10442-mousse-au-fromage-marbree-aux-canneberges;Mousse fromage canneberges;dessert;5;fouetter;casserole;cuisson;360;480;;;
+ricardo-02-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10442-mousse-au-fromage-marbree-aux-canneberges;Mousse fromage canneberges;dessert;6;reposer;;attente;60;60;;;
+ricardo-02-10;ricardo;fr;https://www.ricardocuisine.com/recettes/10442-mousse-au-fromage-marbree-aux-canneberges;Mousse fromage canneberges;dessert;8;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit
+ricardo-02-11;ricardo;fr;https://www.ricardocuisine.com/recettes/10964-choux-au-lait-de-poule-et-au-caramel-au-bourbon;Choux lait de poule caramel bourbon;patisserie;1;infuser;;attente;300;300;;;
+ricardo-02-11;ricardo;fr;https://www.ricardocuisine.com/recettes/10964-choux-au-lait-de-poule-et-au-caramel-au-bourbon;Choux lait de poule caramel bourbon;patisserie;1;porter;casserole;sans_duree;;;;;
+ricardo-02-11;ricardo;fr;https://www.ricardocuisine.com/recettes/10964-choux-au-lait-de-poule-et-au-caramel-au-bourbon;Choux lait de poule caramel bourbon;patisserie;2;porter;casserole;sans_duree;;;;;
+ricardo-02-11;ricardo;fr;https://www.ricardocuisine.com/recettes/10964-choux-au-lait-de-poule-et-au-caramel-au-bourbon;Choux lait de poule caramel bourbon;patisserie;3;réfrigérer;refrigerateur;attente;10800;10800;;;
+ricardo-02-11;ricardo;fr;https://www.ricardocuisine.com/recettes/10964-choux-au-lait-de-poule-et-au-caramel-au-bourbon;Choux lait de poule caramel bourbon;patisserie;4;congeler;congelateur;attente;1800;1800;;;
+ricardo-02-11;ricardo;fr;https://www.ricardocuisine.com/recettes/10964-choux-au-lait-de-poule-et-au-caramel-au-bourbon;Choux lait de poule caramel bourbon;patisserie;7;porter;casserole;sans_duree;;;;;
+ricardo-02-11;ricardo;fr;https://www.ricardocuisine.com/recettes/10964-choux-au-lait-de-poule-et-au-caramel-au-bourbon;Choux lait de poule caramel bourbon;patisserie;8;cuire;casserole;cuisson;180;180;;;
+ricardo-02-11;ricardo;fr;https://www.ricardocuisine.com/recettes/10964-choux-au-lait-de-poule-et-au-caramel-au-bourbon;Choux lait de poule caramel bourbon;patisserie;9;mélanger;;preparation;180;180;;;
+ricardo-02-11;ricardo;fr;https://www.ricardocuisine.com/recettes/10964-choux-au-lait-de-poule-et-au-caramel-au-bourbon;Choux lait de poule caramel bourbon;patisserie;12;cuire;four;cuisson;1500;1500;;;
+ricardo-02-11;ricardo;fr;https://www.ricardocuisine.com/recettes/10964-choux-au-lait-de-poule-et-au-caramel-au-bourbon;Choux lait de poule caramel bourbon;patisserie;12;cuire;four;cuisson;1500;1500;;;
+ricardo-02-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11454-soupe-aux-boulettes-de-porc-au-cari-rouge-a-la-citronnelle-et-au-lait-de-coco;Soupe boulettes porc cari citronnelle;soupe;1;tremper;;attente;1800;1800;;;
+ricardo-02-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11454-soupe-aux-boulettes-de-porc-au-cari-rouge-a-la-citronnelle-et-au-lait-de-coco;Soupe boulettes porc cari citronnelle;soupe;2;dorer;casserole;sans_duree;;;;;
+ricardo-02-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11454-soupe-aux-boulettes-de-porc-au-cari-rouge-a-la-citronnelle-et-au-lait-de-coco;Soupe boulettes porc cari citronnelle;soupe;3;dorer;casserole;sans_duree;;;;;
+ricardo-02-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11454-soupe-aux-boulettes-de-porc-au-cari-rouge-a-la-citronnelle-et-au-lait-de-coco;Soupe boulettes porc cari citronnelle;soupe;3;porter;casserole;sans_duree;;;;;
+ricardo-02-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11454-soupe-aux-boulettes-de-porc-au-cari-rouge-a-la-citronnelle-et-au-lait-de-coco;Soupe boulettes porc cari citronnelle;soupe;3;mijoter;casserole;cuisson;600;600;;;
+ricardo-02-12;ricardo;fr;https://www.ricardocuisine.com/recettes/11454-soupe-aux-boulettes-de-porc-au-cari-rouge-a-la-citronnelle-et-au-lait-de-coco;Soupe boulettes porc cari citronnelle;soupe;4;porter;casserole;sans_duree;;;;;
+ricardo-02-13;ricardo;fr;https://www.ricardocuisine.com/recettes/5517-homard-grille-aux-herbes;Homard grillé herbes;poisson;5;cuire;barbecue;cuisson;480;600;;;
+ricardo-02-13;ricardo;fr;https://www.ricardocuisine.com/recettes/5517-homard-grille-aux-herbes;Homard grillé herbes;poisson;5;griller;barbecue;sans_duree;;;;;
+ricardo-02-14;ricardo;fr;https://www.ricardocuisine.com/recettes/10931-scones-au-fromage-chutney-de-canneberges;Scones fromage chutney canneberges;pain;1;attendrir;casserole;sans_duree;;;;;
+ricardo-02-14;ricardo;fr;https://www.ricardocuisine.com/recettes/10931-scones-au-fromage-chutney-de-canneberges;Scones fromage chutney canneberges;pain;1;porter;casserole;sans_duree;;;;;
+ricardo-02-14;ricardo;fr;https://www.ricardocuisine.com/recettes/10931-scones-au-fromage-chutney-de-canneberges;Scones fromage chutney canneberges;pain;1;mijoter;casserole;cuisson;900;900;;;
+ricardo-02-14;ricardo;fr;https://www.ricardocuisine.com/recettes/10931-scones-au-fromage-chutney-de-canneberges;Scones fromage chutney canneberges;pain;6;cuire;four;cuisson;1380;1500;;;
+ricardo-02-15;ricardo;fr;https://www.ricardocuisine.com/recettes/10168-salade-tiede-au-chou-fleur-et-au-quinoa-croustillant;Salade tiède chou-fleur quinoa;legumes;3;cuire;four;cuisson;1500;1500;;750;mi-cuisson
+ricardo-02-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10806-nouilles-froides-au-sesame-et-au-tofu-fume;Nouilles froides sésame tofu fumé;feculents;1;cuire;casserole;cuisson;300;300;;;environ
+ricardo-02-16;ricardo;fr;https://www.ricardocuisine.com/recettes/10806-nouilles-froides-au-sesame-et-au-tofu-fume;Nouilles froides sésame tofu fumé;feculents;2;attendrir;casserole;cuisson;300;300;;;
+ricardo-02-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10632-cari-de-tofu-et-de-legumes;Cari tofu légumes;legumes;3;cuire;four;cuisson;900;900;;;
+ricardo-02-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10632-cari-de-tofu-et-de-legumes;Cari tofu légumes;legumes;4;cuire;four;cuisson;300;300;;;
+ricardo-02-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10632-cari-de-tofu-et-de-legumes;Cari tofu légumes;legumes;5;attendrir;poele;sans_duree;;;;;
+ricardo-02-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10632-cari-de-tofu-et-de-legumes;Cari tofu légumes;legumes;5;cuire;poele;cuisson;30;30;;;
+ricardo-02-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10632-cari-de-tofu-et-de-legumes;Cari tofu légumes;legumes;5;cuire;poele;cuisson;60;60;;;
+ricardo-02-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10632-cari-de-tofu-et-de-legumes;Cari tofu légumes;legumes;6;porter;poele;sans_duree;;;;;
+ricardo-02-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10632-cari-de-tofu-et-de-legumes;Cari tofu légumes;legumes;6;mijoter;poele;cuisson;300;300;;;
+ricardo-02-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10301-chaudree-gratinee-au-saumon-et-au-mais;Chaudrée gratinée saumon maïs;soupe;1;attendrir;casserole;cuisson;300;300;;;environ
+ricardo-02-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10301-chaudree-gratinee-au-saumon-et-au-mais;Chaudrée gratinée saumon maïs;soupe;1;cuire;casserole;cuisson;60;60;;;
+ricardo-02-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10301-chaudree-gratinee-au-saumon-et-au-mais;Chaudrée gratinée saumon maïs;soupe;1;porter;casserole;sans_duree;;;;;
+ricardo-02-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10301-chaudree-gratinee-au-saumon-et-au-mais;Chaudrée gratinée saumon maïs;soupe;2;mijoter;casserole;cuisson;600;600;;;
+ricardo-02-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10301-chaudree-gratinee-au-saumon-et-au-mais;Chaudrée gratinée saumon maïs;soupe;2;cuire;casserole;cuisson;240;240;;;
+ricardo-02-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10301-chaudree-gratinee-au-saumon-et-au-mais;Chaudrée gratinée saumon maïs;soupe;3;dorer;poele;sans_duree;;;;;
+ricardo-02-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10301-chaudree-gratinee-au-saumon-et-au-mais;Chaudrée gratinée saumon maïs;soupe;5;cuire;gril;cuisson;120;120;;;
+ricardo-02-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7802-cipaille-de-roch-voisine;Cipaille;viande;7;cuire;four;cuisson;3600;3600;;;
+ricardo-02-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7802-cipaille-de-roch-voisine;Cipaille;viande;7;cuire;four;cuisson;10800;11700;;;
+ricardo-02-20;ricardo;fr;https://www.ricardocuisine.com/recettes/10219-fool-a-la-mousse-au-chocolat-blanc-et-aux-abricots;Fool mousse chocolat blanc abricots;dessert;5;réfrigérer;refrigerateur;attente;10800;43200;;;une nuit

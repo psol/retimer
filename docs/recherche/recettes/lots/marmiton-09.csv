@@ -1,0 +1,44 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+marmiton-09-01;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-aux-framboises-facile_55783.aspx;Tarte aux framboises;dessert;5;cuire;four;cuisson;900;1200;;;
+marmiton-09-01;marmiton;fr;https://www.marmiton.org/recettes/recette_tarte-aux-framboises-facile_55783.aspx;Tarte aux framboises;dessert;8;reposer;;attente;1800;1800;;;
+marmiton-09-02;marmiton;fr;https://www.marmiton.org/recettes/recette_mille-feuilles-de-miettes-de-crabe-a-la-tomate-et-a-l-oeuf_39870.aspx;Mille-feuilles de crabe;autre;1;cuire;;cuisson;600;600;;;
+marmiton-09-03;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-de-mie-brioche_40378.aspx;Pain de mie brioché;pain;6;battre;;preparation;300;300;;;environ
+marmiton-09-03;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-de-mie-brioche_40378.aspx;Pain de mie brioché;pain;8;lever;;attente;900;1200;;;
+marmiton-09-03;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-de-mie-brioche_40378.aspx;Pain de mie brioché;pain;11;cuire;four;cuisson;2100;2400;;;
+marmiton-09-03;marmiton;fr;https://www.marmiton.org/recettes/recette_pain-de-mie-brioche_40378.aspx;Pain de mie brioché;pain;11;reposer;;attente;240;300;;;
+marmiton-09-04;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-courgettes-light_27646.aspx;Gratin de courgettes light;legumes;2;revenir;poele;sans_duree;;;;;
+marmiton-09-04;marmiton;fr;https://www.marmiton.org/recettes/recette_gratin-de-courgettes-light_27646.aspx;Gratin de courgettes light;legumes;5;cuire;four;cuisson;1200;1200;;;
+marmiton-09-05;marmiton;fr;https://www.marmiton.org/recettes/recette_fenouils-braises_35390.aspx;Fenouils braisés;legumes;2;revenir;;cuisson;600;600;;;environ
+marmiton-09-05;marmiton;fr;https://www.marmiton.org/recettes/recette_fenouils-braises_35390.aspx;Fenouils braisés;legumes;5;cuire;;cuisson;1800;1800;;;environ
+marmiton-09-06;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-lardons-champignons_37396.aspx;Quiche lardons champignons;autre;1;précuire;four;cuisson;300;300;;;environ
+marmiton-09-06;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-lardons-champignons_37396.aspx;Quiche lardons champignons;autre;4;précuire;poele;sans_duree;;;;;
+marmiton-09-06;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-lardons-champignons_37396.aspx;Quiche lardons champignons;autre;8;cuire;four;cuisson;1500;1800;;;
+marmiton-09-07;marmiton;fr;https://www.marmiton.org/recettes/recette_bouchons-reunionnais_12836.aspx;Bouchons réunionnais;autre;2;cuire;vapeur;cuisson;600;600;;;
+marmiton-09-08;marmiton;fr;https://www.marmiton.org/recettes/recette_bouchees-aux-langoustines_34782.aspx;Bouchées aux langoustines;poisson;2;cuire;;cuisson;180;300;;;
+marmiton-09-08;marmiton;fr;https://www.marmiton.org/recettes/recette_bouchees-aux-langoustines_34782.aspx;Bouchées aux langoustines;poisson;5;bouillir;casserole;cuisson;180;240;;;
+marmiton-09-08;marmiton;fr;https://www.marmiton.org/recettes/recette_bouchees-aux-langoustines_34782.aspx;Bouchées aux langoustines;poisson;7;cuire;four;cuisson;240;300;;;
+marmiton-09-09;marmiton;fr;https://www.marmiton.org/recettes/recette_gateau-au-chocolat-nestle_531522.aspx;Gâteau au chocolat Nestlé;dessert;4;cuire;four;cuisson;1800;1800;;;
+marmiton-09-10;marmiton;fr;https://www.marmiton.org/recettes/recette_panini-au-poulet_537106.aspx;Panini au poulet;volaille;1;cuire;poele;cuisson;480;480;x2 par cote;;
+marmiton-09-10;marmiton;fr;https://www.marmiton.org/recettes/recette_panini-au-poulet_537106.aspx;Panini au poulet;volaille;3;cuire;four;cuisson;600;600;;;
+marmiton-09-10;marmiton;fr;https://www.marmiton.org/recettes/recette_panini-au-poulet_537106.aspx;Panini au poulet;volaille;6;cuire;gril;cuisson;240;240;;;
+marmiton-09-10;marmiton;fr;https://www.marmiton.org/recettes/recette_panini-au-poulet_537106.aspx;Panini au poulet;volaille;6;cuire;four;cuisson;300;300;x2 par face;;
+marmiton-09-11;marmiton;fr;https://www.marmiton.org/recettes/recette_lasagnes-au-saumon-courgettes-et-mascarpone_65584.aspx;Lasagnes saumon courgettes;autre;3;revenir;poele;sans_duree;;;;;
+marmiton-09-11;marmiton;fr;https://www.marmiton.org/recettes/recette_lasagnes-au-saumon-courgettes-et-mascarpone_65584.aspx;Lasagnes saumon courgettes;autre;9;cuire;four;cuisson;1200;1500;;;
+marmiton-09-12;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-a-la-courgette_534147.aspx;Quiche à la courgette;autre;4;cuire;poele;cuisson;600;600;;;environ
+marmiton-09-12;marmiton;fr;https://www.marmiton.org/recettes/recette_quiche-a-la-courgette_534147.aspx;Quiche à la courgette;autre;8;cuire;four;cuisson;3600;3600;;;
+marmiton-09-13;marmiton;fr;https://www.marmiton.org/recettes/recette_la-veritable-gaufre-de-foire_42121.aspx;Gaufre de foire;dessert;5;cuire;autre;sans_duree;;;;;aucune duree
+marmiton-09-14;marmiton;fr;https://www.marmiton.org/recettes/recette_civet-de-chevreuil_11866.aspx;Civet de chevreuil;viande;2;mariner;;attente;43200;345600;;;le plus longtemps possible
+marmiton-09-14;marmiton;fr;https://www.marmiton.org/recettes/recette_civet-de-chevreuil_11866.aspx;Civet de chevreuil;viande;3;cuire;;cuisson;18000;18000;;;au moins
+marmiton-09-14;marmiton;fr;https://www.marmiton.org/recettes/recette_civet-de-chevreuil_11866.aspx;Civet de chevreuil;viande;3;cuire;;cuisson;36000;36000;;;idéal
+marmiton-09-15;marmiton;fr;https://www.marmiton.org/recettes/recette_drozocvhili_531027.aspx;Drozocvhili;legumes;7;cuire;four;cuisson;2700;2700;;;
+marmiton-09-16;marmiton;fr;https://www.marmiton.org/recettes/recette_caviar-d-aubergine-au-cumin_62315.aspx;Caviar d'aubergine au cumin;legumes;1;cuire;vapeur;cuisson;600;600;;;environ
+marmiton-09-17;marmiton;fr;https://www.marmiton.org/recettes/recette_gateau-de-semoule-au-miel_57389.aspx;Gâteau de semoule au miel;dessert;3;cuire;four;cuisson;2400;2400;;;
+marmiton-09-18;marmiton;fr;https://www.marmiton.org/recettes/recette_cebettes-et-lard-grilles-par-laurent-mariotte_531482.aspx;Cébettes et lard grillés;autre;2;griller;barbecue;cuisson;180;180;;;
+marmiton-09-18;marmiton;fr;https://www.marmiton.org/recettes/recette_cebettes-et-lard-grilles-par-laurent-mariotte_531482.aspx;Cébettes et lard grillés;autre;2;griller;barbecue;cuisson;180;180;;;
+marmiton-09-18;marmiton;fr;https://www.marmiton.org/recettes/recette_cebettes-et-lard-grilles-par-laurent-mariotte_531482.aspx;Cébettes et lard grillés;autre;5;griller;poele;cuisson;180;180;;;
+marmiton-09-18;marmiton;fr;https://www.marmiton.org/recettes/recette_cebettes-et-lard-grilles-par-laurent-mariotte_531482.aspx;Cébettes et lard grillés;autre;5;griller;poele;cuisson;180;180;;;
+marmiton-09-18;marmiton;fr;https://www.marmiton.org/recettes/recette_cebettes-et-lard-grilles-par-laurent-mariotte_531482.aspx;Cébettes et lard grillés;autre;6;griller;;cuisson;180;180;x2 par cote;;
+marmiton-09-19;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-campagnarde-aux-lentilles_42406.aspx;Soupe campagnarde aux lentilles;soupe;3;cuire;;cuisson;1800;1800;;;
+marmiton-09-19;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-campagnarde-aux-lentilles_42406.aspx;Soupe campagnarde aux lentilles;soupe;4;sauter;poele;sans_duree;;;;;
+marmiton-09-19;marmiton;fr;https://www.marmiton.org/recettes/recette_soupe-campagnarde-aux-lentilles_42406.aspx;Soupe campagnarde aux lentilles;soupe;5;cuire;;cuisson;900;900;;;
+marmiton-09-20;marmiton;fr;https://www.marmiton.org/recettes/recette_salade-de-pates-au-saumon-fume-tout-simplement_38794.aspx;Salade de pâtes au saumon fumé;autre;1;cuire;;sans_duree;;;;;aucune duree

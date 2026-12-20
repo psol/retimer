@@ -1,0 +1,53 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+ricardo-01-01;ricardo;fr;https://www.ricardocuisine.com/recettes/11205-ceviche-de-poisson-blanc-au-concombre-au-citron-a-la-pomme-verte-et-au-basilic;Ceviche de poisson blanc;poisson;2;réfrigérer;refrigerateur;attente;600;600;;;
+ricardo-01-02;ricardo;fr;https://www.ricardocuisine.com/recettes/10702-pouding-au-chocolat-et-aux-framboises;Pouding au chocolat et aux framboises;dessert;2;mijoter;casserole;cuisson;300;300;;;
+ricardo-01-02;ricardo;fr;https://www.ricardocuisine.com/recettes/10702-pouding-au-chocolat-et-aux-framboises;Pouding au chocolat et aux framboises;dessert;6;cuire;four;cuisson;2100;2100;;;
+ricardo-01-03;ricardo;fr;https://www.ricardocuisine.com/recettes/11285-dumplings-cheeseburger;Dumplings cheeseburger;viande;1;imbiber;;attente;120;120;;;
+ricardo-01-03;ricardo;fr;https://www.ricardocuisine.com/recettes/11285-dumplings-cheeseburger;Dumplings cheeseburger;viande;3;cuire;poele;cuisson;480;480;x3 lots;;
+ricardo-01-03;ricardo;fr;https://www.ricardocuisine.com/recettes/11285-dumplings-cheeseburger;Dumplings cheeseburger;viande;3;cuire;poele;cuisson;180;180;x3 lots;;
+ricardo-01-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11090-salade-de-poulet-de-riz-croustillant-et-de-poires-vinaigrette-aux-arachides;Salade de poulet, riz croustillant et poires;volaille;4;dorer;poele;cuisson;120;120;x3 fois;;
+ricardo-01-04;ricardo;fr;https://www.ricardocuisine.com/recettes/11090-salade-de-poulet-de-riz-croustillant-et-de-poires-vinaigrette-aux-arachides;Salade de poulet, riz croustillant et poires;volaille;4;dorer;poele;cuisson;120;120;x3 fois;;
+ricardo-01-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11106-rondelles-d-oignons-frites-croustillantes-sans-gluten;Rondelles d’oignons frites croustillantes;legumes;4;macérer;;attente;600;600;;;
+ricardo-01-05;ricardo;fr;https://www.ricardocuisine.com/recettes/11106-rondelles-d-oignons-frites-croustillantes-sans-gluten;Rondelles d’oignons frites croustillantes;legumes;8;frire;friteuse;cuisson;240;360;x3 lots;180;mi-cuisson
+ricardo-01-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10905-saumon-au-pesto-a-la-coriandre-et-aux-noix-de-cajou-a-la-plaque-legumes-marines;Saumon au pesto à la coriandre;poisson;2;réfrigérer;refrigerateur;attente;1800;1800;;;
+ricardo-01-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10905-saumon-au-pesto-a-la-coriandre-et-aux-noix-de-cajou-a-la-plaque-legumes-marines;Saumon au pesto à la coriandre;poisson;5;cuire;four;cuisson;900;900;;;
+ricardo-01-06;ricardo;fr;https://www.ricardocuisine.com/recettes/10905-saumon-au-pesto-a-la-coriandre-et-aux-noix-de-cajou-a-la-plaque-legumes-marines;Saumon au pesto à la coriandre;poisson;6;macérer;;attente;900;900;;;
+ricardo-01-07;ricardo;fr;https://www.ricardocuisine.com/recettes/10772-tartines-a-l-avocat-et-au-tartare-de-saumon-au-sesame;Tartines avocat et tartare de saumon;poisson;;;;sans_duree;;;;;aucune duree
+ricardo-01-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11370-soupe-poulet-et-nouilles-au-fenouil;Soupe poulet et nouilles au fenouil;soupe;2;dorer;casserole;cuisson;240;240;x2 lots;;
+ricardo-01-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11370-soupe-poulet-et-nouilles-au-fenouil;Soupe poulet et nouilles au fenouil;soupe;2;cuire;casserole;cuisson;120;120;x2 lots;;
+ricardo-01-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11370-soupe-poulet-et-nouilles-au-fenouil;Soupe poulet et nouilles au fenouil;soupe;3;cuire;casserole;cuisson;60;60;;;
+ricardo-01-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11370-soupe-poulet-et-nouilles-au-fenouil;Soupe poulet et nouilles au fenouil;soupe;4;mijoter;casserole;cuisson;3000;3000;;;
+ricardo-01-08;ricardo;fr;https://www.ricardocuisine.com/recettes/11370-soupe-poulet-et-nouilles-au-fenouil;Soupe poulet et nouilles au fenouil;soupe;6;cuire;casserole;sans_duree;;;;;
+ricardo-01-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10784-guedilles-au-crabe-des-neiges-et-aux-legumes-croquants;Guédilles au crabe des neiges;poisson;4;griller;poele;sans_duree;;;;;
+ricardo-01-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11336-wraps-a-la-salade-de-poulet-au-cari;Wraps salade de poulet au cari;volaille;;;;sans_duree;;;;;aucune duree
+ricardo-01-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11061-condiment-de-lentilles-sambar;Condiment de lentilles (sambar);legumes;1;torréfier;poele;sans_duree;;;;;
+ricardo-01-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11061-condiment-de-lentilles-sambar;Condiment de lentilles (sambar);legumes;1;tiédir;;attente;300;300;;;
+ricardo-01-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11061-condiment-de-lentilles-sambar;Condiment de lentilles (sambar);legumes;3;attendrir;casserole;cuisson;180;180;;;
+ricardo-01-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11061-condiment-de-lentilles-sambar;Condiment de lentilles (sambar);legumes;3;mijoter;casserole;cuisson;600;600;;;
+ricardo-01-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11061-condiment-de-lentilles-sambar;Condiment de lentilles (sambar);legumes;4;cuire;casserole;cuisson;180;180;;;
+ricardo-01-12;ricardo;fr;https://www.ricardocuisine.com/recettes/9866-vacherin-mangue-et-coco;Vacherin mangue et coco;dessert;;;;sans_duree;;;;;aucune duree
+ricardo-01-13;ricardo;fr;https://www.ricardocuisine.com/recettes/5280-assaisonnement-a-steak;Assaisonnement à steak;autre;;;;sans_duree;;;;;aucune duree
+ricardo-01-14;ricardo;fr;https://www.ricardocuisine.com/recettes/7092-croustillant-aux-bleuets-a-l-ananas-et-a-la-noix-de-coco;Croustillant bleuets, ananas et coco;dessert;4;cuire;four;cuisson;2700;2700;;;environ
+ricardo-01-14;ricardo;fr;https://www.ricardocuisine.com/recettes/7092-croustillant-aux-bleuets-a-l-ananas-et-a-la-noix-de-coco;Croustillant bleuets, ananas et coco;dessert;4;cuire;four;cuisson;3600;3600;;;variante bleuets surgelés
+ricardo-01-15;ricardo;fr;https://www.ricardocuisine.com/recettes/9061-chutney-de-rhubarbe-epice;Chutney de rhubarbe épicé;sauce;1;mijoter;casserole;cuisson;1200;1200;;;
+ricardo-01-16;ricardo;fr;https://www.ricardocuisine.com/recettes/9825-veau-grille-salade-de-betteraves-et-d-avocats;Veau grillé, salade de betteraves;viande;5;cuire;barbecue;cuisson;480;600;;;
+ricardo-01-16;ricardo;fr;https://www.ricardocuisine.com/recettes/9825-veau-grille-salade-de-betteraves-et-d-avocats;Veau grillé, salade de betteraves;viande;5;griller;barbecue;cuisson;240;240;x2 par cote;;
+ricardo-01-16;ricardo;fr;https://www.ricardocuisine.com/recettes/9825-veau-grille-salade-de-betteraves-et-d-avocats;Veau grillé, salade de betteraves;viande;5;reposer;;attente;300;300;;;
+ricardo-01-17;ricardo;fr;https://www.ricardocuisine.com/recettes/11111-sandwichs-au-saumon-cajun-a-la-friteuse-a-air-chaud-air-fryer-et-a-la-salade-de-chou;Sandwichs au saumon cajun, air fryer;poisson;2;cuire;friteuse;cuisson;420;420;;;ou plus
+ricardo-01-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10781-salsa-verde-aux-tomatilles;Salsa verde aux tomatilles;sauce;2;cuire;four;cuisson;1500;1500;;;
+ricardo-01-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10781-salsa-verde-aux-tomatilles;Salsa verde aux tomatilles;sauce;2;cuire;four;cuisson;900;900;;;
+ricardo-01-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10781-salsa-verde-aux-tomatilles;Salsa verde aux tomatilles;sauce;2;tiédir;;attente;300;300;;;
+ricardo-01-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7554-petits-pains-de-viande-tofu-veau-a-la-sauce-barbecue;Petits pains de viande tofu-veau;viande;3;attendrir;poele;sans_duree;;;;;
+ricardo-01-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7554-petits-pains-de-viande-tofu-veau-a-la-sauce-barbecue;Petits pains de viande tofu-veau;viande;5;cuire;four;cuisson;2100;2100;;700;2 fois
+ricardo-01-19;ricardo;fr;https://www.ricardocuisine.com/recettes/7554-petits-pains-de-viande-tofu-veau-a-la-sauce-barbecue;Petits pains de viande tofu-veau;viande;5;reposer;;attente;300;300;;;
+ricardo-01-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11031-tarte-a-la-mousse-a-la-creme-sure-et-au-pamplemousse;Tarte mousse crème sure et pamplemousse;patisserie;1;réfrigérer;refrigerateur;attente;3600;3600;;;
+ricardo-01-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11031-tarte-a-la-mousse-a-la-creme-sure-et-au-pamplemousse;Tarte mousse crème sure et pamplemousse;patisserie;3;cuire;four;cuisson;1080;1080;;;
+ricardo-01-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11031-tarte-a-la-mousse-a-la-creme-sure-et-au-pamplemousse;Tarte mousse crème sure et pamplemousse;patisserie;3;cuire;four;cuisson;240;240;;;
+ricardo-01-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11031-tarte-a-la-mousse-a-la-creme-sure-et-au-pamplemousse;Tarte mousse crème sure et pamplemousse;patisserie;3;refroidir;;attente;1800;1800;;;environ
+ricardo-01-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11031-tarte-a-la-mousse-a-la-creme-sure-et-au-pamplemousse;Tarte mousse crème sure et pamplemousse;patisserie;4;reposer;;attente;300;300;;;
+ricardo-01-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11031-tarte-a-la-mousse-a-la-creme-sure-et-au-pamplemousse;Tarte mousse crème sure et pamplemousse;patisserie;5;porter à ébullition;casserole;sans_duree;;;;;
+ricardo-01-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11031-tarte-a-la-mousse-a-la-creme-sure-et-au-pamplemousse;Tarte mousse crème sure et pamplemousse;patisserie;7;réfrigérer;refrigerateur;attente;7200;7200;;;
+ricardo-01-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11031-tarte-a-la-mousse-a-la-creme-sure-et-au-pamplemousse;Tarte mousse crème sure et pamplemousse;patisserie;8;reposer;;attente;300;300;;;
+ricardo-01-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11031-tarte-a-la-mousse-a-la-creme-sure-et-au-pamplemousse;Tarte mousse crème sure et pamplemousse;patisserie;9;porter à ébullition;casserole;sans_duree;;;;;
+ricardo-01-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11031-tarte-a-la-mousse-a-la-creme-sure-et-au-pamplemousse;Tarte mousse crème sure et pamplemousse;patisserie;10;tiédir;;attente;900;900;;;
+ricardo-01-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11031-tarte-a-la-mousse-a-la-creme-sure-et-au-pamplemousse;Tarte mousse crème sure et pamplemousse;patisserie;11;réfrigérer;refrigerateur;attente;7200;7200;;;

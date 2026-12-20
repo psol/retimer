@@ -1,0 +1,78 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+guardian-07-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/15/warm-new-potato-salad-samphire;Warm potato salad with sorrel and samphire;feculents;11;cuire;four;cuisson;5400;5400;;;
+guardian-07-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/15/warm-new-potato-salad-samphire;Warm potato salad with sorrel and samphire;feculents;12;blanchir;casserole;cuisson;60;60;;;conditionnel
+guardian-07-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/15/warm-new-potato-salad-samphire;Warm potato salad with sorrel and samphire;feculents;14;cuire;casserole;cuisson;1200;1500;;;
+guardian-07-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/15/warm-new-potato-salad-samphire;Warm potato salad with sorrel and samphire;feculents;15;frire;poele;cuisson;600;600;;;environ
+guardian-07-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jun/22/duck-curry-recipe-lemon-rice;Duck and mango curry;volaille;21;réfrigérer;refrigerateur;attente;7200;7200;;;au moins
+guardian-07-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jun/22/duck-curry-recipe-lemon-rice;Duck and mango curry;volaille;22;saisir;poele;cuisson;120;180;x2 par cote;;
+guardian-07-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jun/22/duck-curry-recipe-lemon-rice;Duck and mango curry;volaille;22;cuire;poele;cuisson;600;900;;;
+guardian-07-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jun/22/duck-curry-recipe-lemon-rice;Duck and mango curry;volaille;23;mijoter;poele;cuisson;360;360;;;
+guardian-07-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jun/22/duck-curry-recipe-lemon-rice;Duck and mango curry;volaille;23;mijoter;poele;cuisson;180;180;;;
+guardian-07-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jun/22/duck-curry-recipe-lemon-rice;Duck and mango curry;volaille;23;cuire;poele;cuisson;120;180;;;
+guardian-07-02b;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jun/22/duck-curry-recipe-lemon-rice;Lemon and curry leaf rice;feculents;31;tremper;;attente;900;900;;;
+guardian-07-02b;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jun/22/duck-curry-recipe-lemon-rice;Lemon and curry leaf rice;feculents;34;bouillir;casserole;sans_duree;;;;;
+guardian-07-02b;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jun/22/duck-curry-recipe-lemon-rice;Lemon and curry leaf rice;feculents;35;cuire;four;cuisson;1500;1500;;;
+guardian-07-02b;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jun/22/duck-curry-recipe-lemon-rice;Lemon and curry leaf rice;feculents;35;reposer;;attente;480;600;;;
+guardian-07-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/09/mushroom-stuffed-japanese-dumplings-ottolenghi;Stuffed dumplings with sheep's yogurt;autre;24;réfrigérer;refrigerateur;attente;1800;1800;;;
+guardian-07-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/09/mushroom-stuffed-japanese-dumplings-ottolenghi;Stuffed dumplings with sheep's yogurt;autre;25;sauter;poele;cuisson;420;420;;;
+guardian-07-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/09/mushroom-stuffed-japanese-dumplings-ottolenghi;Stuffed dumplings with sheep's yogurt;autre;25;cuire;casserole;cuisson;180;180;;;
+guardian-07-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/09/mushroom-stuffed-japanese-dumplings-ottolenghi;Stuffed dumplings with sheep's yogurt;autre;27;frire;poele;cuisson;60;60;x2 lots;;
+guardian-07-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/09/mushroom-stuffed-japanese-dumplings-ottolenghi;Stuffed dumplings with sheep's yogurt;autre;27;cuire;poele;cuisson;120;120;x2 lots;;
+guardian-07-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/09/mushroom-stuffed-japanese-dumplings-ottolenghi;Stuffed dumplings with sheep's yogurt;autre;28;cuire;poele;sans_duree;;;;;
+guardian-07-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/20/foodanddrink.recipes;Puy lentil galette;legumes;17;cuire;casserole;cuisson;1200;1200;;;
+guardian-07-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/20/foodanddrink.recipes;Puy lentil galette;legumes;17;griller;poele;cuisson;120;120;;;
+guardian-07-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/20/foodanddrink.recipes;Puy lentil galette;legumes;18;frire;poele;cuisson;300;300;;;
+guardian-07-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/20/foodanddrink.recipes;Puy lentil galette;legumes;18;cuire;poele;cuisson;120;120;;;
+guardian-07-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/20/foodanddrink.recipes;Puy lentil galette;legumes;19;réfrigérer;refrigerateur;attente;1800;1800;;;
+guardian-07-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/20/foodanddrink.recipes;Puy lentil galette;legumes;19;cuire;four;cuisson;600;900;;;
+guardian-07-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/oct/09/mejadra-recipe-yotam-ottolenghi;Mejadra;feculents;15;frire;poele;cuisson;300;420;x3 lots;;
+guardian-07-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/oct/09/mejadra-recipe-yotam-ottolenghi;Mejadra;feculents;16;cuire;casserole;cuisson;720;900;;;
+guardian-07-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/oct/09/mejadra-recipe-yotam-ottolenghi;Mejadra;feculents;17;griller;poele;cuisson;60;120;;;
+guardian-07-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/oct/09/mejadra-recipe-yotam-ottolenghi;Mejadra;feculents;17;mijoter;casserole;cuisson;900;900;;;
+guardian-07-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/oct/09/mejadra-recipe-yotam-ottolenghi;Mejadra;feculents;18;reposer;;attente;600;600;;;
+guardian-07-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/18/hummus-with-ful;Hummus with ful;legumes;20;tremper;;attente;28800;43200;;;une nuit
+guardian-07-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/18/hummus-with-ful;Hummus with ful;legumes;21;mijoter;casserole;cuisson;7200;10800;;;
+guardian-07-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/18/hummus-with-ful;Hummus with ful;legumes;22;mijoter;casserole;cuisson;10800;10800;;;environ
+guardian-07-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/31/comte-polenta-tart-recipe-ottolenghi;Comté and polenta tart;patisserie;17;refroidir;congelateur;attente;600;600;;;
+guardian-07-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/31/comte-polenta-tart-recipe-ottolenghi;Comté and polenta tart;patisserie;18;cuire;four;cuisson;1200;1200;;;
+guardian-07-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/31/comte-polenta-tart-recipe-ottolenghi;Comté and polenta tart;patisserie;18;cuire;four;cuisson;600;600;;;
+guardian-07-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/31/comte-polenta-tart-recipe-ottolenghi;Comté and polenta tart;patisserie;19;cuire;four;cuisson;1800;1800;;;
+guardian-07-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/31/comte-polenta-tart-recipe-ottolenghi;Comté and polenta tart;patisserie;19;refroidir;;attente;600;600;;;
+guardian-07-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/nov/04/foodanddrink.recipes;Sweet figs;autre;15;réduire;casserole;sans_duree;;;;;
+guardian-07-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/nov/04/foodanddrink.recipes;Sweet figs;autre;16;cuire;four;cuisson;180;240;;;
+guardian-07-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/12/foodanddrink.recipe;Multi vegetable paella;feculents;23;frire;poele;cuisson;300;300;;;
+guardian-07-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/12/foodanddrink.recipe;Multi vegetable paella;feculents;23;frire;poele;cuisson;480;480;;;environ
+guardian-07-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/12/foodanddrink.recipe;Multi vegetable paella;feculents;23;cuire;poele;cuisson;60;60;;;
+guardian-07-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/12/foodanddrink.recipe;Multi vegetable paella;feculents;23;cuire;poele;cuisson;120;120;;;
+guardian-07-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/12/foodanddrink.recipe;Multi vegetable paella;feculents;23;réduire;poele;cuisson;60;60;;;
+guardian-07-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/12/foodanddrink.recipe;Multi vegetable paella;feculents;23;mijoter;poele;cuisson;1200;1200;;;
+guardian-07-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/12/foodanddrink.recipe;Multi vegetable paella;feculents;24;reposer;poele;attente;600;600;;;
+guardian-07-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/nov/11/foodanddrink.recipes1;Normal beetroot and Cox salad;legumes;15;mijoter;casserole;cuisson;7200;9000;;;
+guardian-07-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/22/beetroot-fritters-yoghurt-recipe-ottolenghi;Beetroot fritters with lemon and saffron yoghurt;legumes;20;tremper;;attente;300;300;;;
+guardian-07-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/22/beetroot-fritters-yoghurt-recipe-ottolenghi;Beetroot fritters with lemon and saffron yoghurt;legumes;22;frire;poele;cuisson;120;180;x2 par cote;;
+guardian-07-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/dec/11/fritter-roulette-recipe-vegetarian-ottolenghi;Fritter roulette;autre;21;chauffer;poele;cuisson;;;;;quelques minutes
+guardian-07-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/dec/11/fritter-roulette-recipe-vegetarian-ottolenghi;Fritter roulette;autre;21;cuire;poele;cuisson;120;120;;;environ
+guardian-07-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/dec/11/fritter-roulette-recipe-vegetarian-ottolenghi;Fritter roulette;autre;21;frire;poele;cuisson;60;60;;;
+guardian-07-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/dec/11/fritter-roulette-recipe-vegetarian-ottolenghi;Fritter roulette;autre;21;frire;poele;cuisson;180;180;;;
+guardian-07-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/dec/23/foodanddrink.recipes3;Festive aubergine;legumes;17;reposer;;attente;3600;3600;;;
+guardian-07-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/dec/23/foodanddrink.recipes3;Festive aubergine;legumes;17;suer;poele;cuisson;300;300;;;
+guardian-07-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/dec/23/foodanddrink.recipes3;Festive aubergine;legumes;18;frire;poele;cuisson;300;300;x2 par cote;;
+guardian-07-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/dec/23/foodanddrink.recipes3;Festive aubergine;legumes;19;cuire;four;cuisson;480;600;;;
+guardian-07-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink17;Smoky sour cream;sauce;12;rôtir;four;cuisson;1200;1200;;;
+guardian-07-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/15/dinner-for-fiver-yoram-ottolenghi;Roast vegetable tart;patisserie;19;rôtir;four;cuisson;720;720;;;
+guardian-07-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/15/dinner-for-fiver-yoram-ottolenghi;Roast vegetable tart;patisserie;19;rôtir;four;cuisson;720;720;;;
+guardian-07-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/15/dinner-for-fiver-yoram-ottolenghi;Roast vegetable tart;patisserie;19;rôtir;four;cuisson;600;720;;;
+guardian-07-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/15/dinner-for-fiver-yoram-ottolenghi;Roast vegetable tart;patisserie;20;cuire;poele;cuisson;1500;1500;;;
+guardian-07-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/15/dinner-for-fiver-yoram-ottolenghi;Roast vegetable tart;patisserie;23;cuire;four;cuisson;2400;2400;;;
+guardian-07-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/15/dinner-for-fiver-yoram-ottolenghi;Roast vegetable tart;patisserie;23;cuire;four;cuisson;600;600;;;
+guardian-07-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/15/dinner-for-fiver-yoram-ottolenghi;Roast vegetable tart;patisserie;25;cuire;four;cuisson;1800;2400;;;
+guardian-07-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/15/dinner-for-fiver-yoram-ottolenghi;Roast vegetable tart;patisserie;25;reposer;;attente;600;600;;;au moins
+guardian-07-15b;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/15/dinner-for-fiver-yoram-ottolenghi;Orange with pomegranate and mint;dessert;;;;sans_duree;;;;;aucune duree
+guardian-07-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink9;Fried aubergine with radish cream;legumes;21;dégorger;;attente;1200;1200;;;
+guardian-07-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink9;Fried aubergine with radish cream;legumes;21;frire;poele;cuisson;120;180;x2 par cote;;
+guardian-07-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/10/conchiglie-saffron-capers-raisins-recipe;Conchiglie with saffron, capers and raisins;feculents;16;frire;poele;cuisson;60;120;;;
+guardian-07-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/10/conchiglie-saffron-capers-raisins-recipe;Conchiglie with saffron, capers and raisins;feculents;17;cuire;casserole;sans_duree;;;;;
+guardian-07-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/apr/28/foodanddrink.recipes;Aubergine tricolore;legumes;11;rôtir;four;cuisson;1500;1500;;;
+guardian-07-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/05/recipe.foodanddrink;Poached baby vegetables with caper mayonnaise;legumes;28;cuire;casserole;cuisson;120;180;;;
+guardian-07-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/05/recipe.foodanddrink;Poached baby vegetables with caper mayonnaise;legumes;28;cuire;casserole;cuisson;180;180;;;
+guardian-07-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/apr/05/recipe.foodanddrink;Poached baby vegetables with caper mayonnaise;legumes;28;cuire;casserole;cuisson;180;180;;;

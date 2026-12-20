@@ -1,0 +1,52 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-08-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-epicee-a-la-patate-douce-vegetarien-sans-noix-63261.aspx;Soupe épicée patate douce;soupe;2;cuire;casserole;cuisson;240;300;;;
+cuisineaz-08-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-epicee-a-la-patate-douce-vegetarien-sans-noix-63261.aspx;Soupe épicée patate douce;soupe;2;mijoter;casserole;cuisson;900;900;;;
+cuisineaz-08-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-epicee-a-la-patate-douce-vegetarien-sans-noix-63261.aspx;Soupe épicée patate douce;soupe;3;réchauffer;casserole;cuisson;;;;;quelques minutes
+cuisineaz-08-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/courgettes-farcies-au-couscous-56777.aspx;Courgettes farcies au couscous;legumes;;;;sans_duree;;;;;aucune duree
+cuisineaz-08-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/biscuits-au-sarrasin-graines-de-lin-et-orange-86955.aspx;Biscuits sarrasin lin orange;patisserie;3;réfrigérer;;attente;1800;1800;;;environ
+cuisineaz-08-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/biscuits-au-sarrasin-graines-de-lin-et-orange-86955.aspx;Biscuits sarrasin lin orange;patisserie;5;cuire;four;cuisson;720;720;;;environ
+cuisineaz-08-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/cocas-de-soubressade-92216.aspx;Cocas de soubressade;pain;1;reposer;;attente;3600;3600;;;
+cuisineaz-08-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/cocas-de-soubressade-92216.aspx;Cocas de soubressade;pain;5;frire;friteuse;cuisson;120;120;;;environ
+cuisineaz-08-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/legumes-faciles-au-four-117454.aspx;Légumes faciles au four;legumes;4;cuire;four;cuisson;2400;2400;;800;environ, 2 fois
+cuisineaz-08-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-melon-et-fruits-frais-a-la-mozzarella-de-cyril-lignac-123923.aspx;Salade melon mozzarella Lignac;autre;;;;sans_duree;;;;;aucune duree
+cuisineaz-08-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/steak-hache-aux-anchois-38189.aspx;Steak haché aux anchois;viande;1;rissoler;poele;sans_duree;;;;;
+cuisineaz-08-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/steak-hache-aux-anchois-38189.aspx;Steak haché aux anchois;viande;3;cuire;poele;cuisson;240;240;x2 par cote;;
+cuisineaz-08-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/steak-hache-aux-anchois-38189.aspx;Steak haché aux anchois;viande;4;griller;gril;sans_duree;;;;;
+cuisineaz-08-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/steak-hache-aux-anchois-38189.aspx;Steak haché aux anchois;viande;5;blondir;poele;sans_duree;;;;;
+cuisineaz-08-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-exotique-simple-47282.aspx;Salade exotique simple;autre;;;;sans_duree;;;;;aucune duree
+cuisineaz-08-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/agneau-a-la-diable-et-tomates-provencales-51109.aspx;Agneau à la diable;viande;2;poêler;poele;cuisson;180;180;x2 par cote;;
+cuisineaz-08-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/agneau-a-la-diable-et-tomates-provencales-51109.aspx;Agneau à la diable;viande;5;griller;four;cuisson;300;360;;;
+cuisineaz-08-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-de-pain-traditionnelle-115016.aspx;Soupe de pain traditionnelle;soupe;2;revenir;poele;sans_duree;;;;;
+cuisineaz-08-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-de-pain-traditionnelle-115016.aspx;Soupe de pain traditionnelle;soupe;7;cuire;casserole;cuisson;3300;3300;;;
+cuisineaz-08-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/poire-pochee-farcie-avec-une-compotee-de-pommes-caramel-et-crumble-pique-94106.aspx;Poire pochée farcie crumble caramel;dessert;4;compoter;autre;sans_duree;;;;;
+cuisineaz-08-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/poire-pochee-farcie-avec-une-compotee-de-pommes-caramel-et-crumble-pique-94106.aspx;Poire pochée farcie crumble caramel;dessert;5;pocher;casserole;sans_duree;;;;;
+cuisineaz-08-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/poire-pochee-farcie-avec-une-compotee-de-pommes-caramel-et-crumble-pique-94106.aspx;Poire pochée farcie crumble caramel;dessert;7;caraméliser;casserole;sans_duree;;;;;
+cuisineaz-08-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/poire-pochee-farcie-avec-une-compotee-de-pommes-caramel-et-crumble-pique-94106.aspx;Poire pochée farcie crumble caramel;dessert;10;cuire;four;cuisson;600;600;;;
+cuisineaz-08-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/omelette-curyroc-35421.aspx;Omelette curyroc;oeufs;2;cuire;poele;sans_duree;;;;;
+cuisineaz-08-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-perdu-au-gout-de-caramel-35584.aspx;Pain perdu au goût de caramel;autre;5;cuire;poele;cuisson;60;120;;;
+cuisineaz-08-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/champignons-farcis-au-fromage-recette-apero-125474.aspx;Champignons farcis au fromage;autre;6;cuire;four;sans_duree;;;;;
+cuisineaz-08-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/champignons-farcis-au-fromage-recette-apero-125474.aspx;Champignons farcis au fromage;autre;6;cuire;four;cuisson;;;;;quelques minutes
+cuisineaz-08-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/champignons-farcis-au-fromage-recette-apero-125474.aspx;Champignons farcis au fromage;autre;7;reposer;;attente;120;180;;;
+cuisineaz-08-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-ravioles-au-fromage-81782.aspx;Gratin de ravioles au fromage;feculents;2;cuire;poele;cuisson;900;900;;;
+cuisineaz-08-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-ravioles-au-fromage-81782.aspx;Gratin de ravioles au fromage;feculents;3;cuire;casserole;sans_duree;;;;;
+cuisineaz-08-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-ravioles-au-fromage-81782.aspx;Gratin de ravioles au fromage;feculents;4;gratiner;four;cuisson;300;300;;;
+cuisineaz-08-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/filet-mignon-de-porc-au-miel-vinaigre-et-soja-121850.aspx;Filet mignon porc miel soja;viande;1;dorer;cocotte;sans_duree;;;;;
+cuisineaz-08-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/filet-mignon-de-porc-au-miel-vinaigre-et-soja-121850.aspx;Filet mignon porc miel soja;viande;2;dorer;cocotte;sans_duree;;;;;
+cuisineaz-08-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/filet-mignon-de-porc-au-miel-vinaigre-et-soja-121850.aspx;Filet mignon porc miel soja;viande;4;caraméliser;cocotte;cuisson;300;300;;;
+cuisineaz-08-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/filet-mignon-de-porc-au-miel-vinaigre-et-soja-121850.aspx;Filet mignon porc miel soja;viande;7;mijoter;cocotte;cuisson;1800;1800;;;
+cuisineaz-08-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/gateaux-aux-amandes-33324.aspx;Gâteaux aux amandes;patisserie;5;cuire;four;cuisson;1800;1800;;;
+cuisineaz-08-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/c-est-bon-pour-le-moral-gateau-sportif-avoine-framboise-et-cacahuete-vu-dans-le-meilleur-patissier-126690.aspx;Gâteau sportif avoine framboise cacahuète;patisserie;1;caraméliser;casserole;sans_duree;;;;;
+cuisineaz-08-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/c-est-bon-pour-le-moral-gateau-sportif-avoine-framboise-et-cacahuete-vu-dans-le-meilleur-patissier-126690.aspx;Gâteau sportif avoine framboise cacahuète;patisserie;4;cuire;four;cuisson;840;840;;;
+cuisineaz-08-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/c-est-bon-pour-le-moral-gateau-sportif-avoine-framboise-et-cacahuete-vu-dans-le-meilleur-patissier-126690.aspx;Gâteau sportif avoine framboise cacahuète;patisserie;5;caraméliser;casserole;sans_duree;;;;;
+cuisineaz-08-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/c-est-bon-pour-le-moral-gateau-sportif-avoine-framboise-et-cacahuete-vu-dans-le-meilleur-patissier-126690.aspx;Gâteau sportif avoine framboise cacahuète;patisserie;6;torréfier;four;cuisson;600;600;;;
+cuisineaz-08-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/c-est-bon-pour-le-moral-gateau-sportif-avoine-framboise-et-cacahuete-vu-dans-le-meilleur-patissier-126690.aspx;Gâteau sportif avoine framboise cacahuète;patisserie;7;cuire;casserole;sans_duree;;;;;
+cuisineaz-08-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/roti-de-sole-au-jambon-et-ses-legumes-crus-et-cuits-94625.aspx;Rôti de sole au jambon;poisson;3;saisir;poele;cuisson;60;60;;;
+cuisineaz-08-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/roti-de-sole-au-jambon-et-ses-legumes-crus-et-cuits-94625.aspx;Rôti de sole au jambon;poisson;3;arroser;poele;cuisson;240;240;;;
+cuisineaz-08-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/roti-de-sole-au-jambon-et-ses-legumes-crus-et-cuits-94625.aspx;Rôti de sole au jambon;poisson;5;cuire;casserole;sans_duree;;;;;
+cuisineaz-08-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/roti-de-sole-au-jambon-et-ses-legumes-crus-et-cuits-94625.aspx;Rôti de sole au jambon;poisson;7;cuire;casserole;cuisson;600;600;;;
+cuisineaz-08-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/roti-de-sole-au-jambon-et-ses-legumes-crus-et-cuits-94625.aspx;Rôti de sole au jambon;poisson;8;colorer;autre;sans_duree;;;;;
+cuisineaz-08-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/roti-de-sole-au-jambon-et-ses-legumes-crus-et-cuits-94625.aspx;Rôti de sole au jambon;poisson;10;cuire;casserole;cuisson;1200;1200;;;
+cuisineaz-08-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/boeuf-aux-carottes-120697.aspx;Boeuf aux carottes;viande;1;revenir;cocotte;sans_duree;;;;;
+cuisineaz-08-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/boeuf-aux-carottes-120697.aspx;Boeuf aux carottes;viande;1;mijoter;cocotte;cuisson;3600;3600;;;
+cuisineaz-08-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/boeuf-aux-carottes-120697.aspx;Boeuf aux carottes;viande;2;cuire;cocotte;cuisson;3600;3600;;;
+cuisineaz-08-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/boeuf-aux-carottes-120697.aspx;Boeuf aux carottes;viande;3;cuire;casserole;cuisson;1500;1500;;;

@@ -1,0 +1,67 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+ricardo-11-01;ricardo;fr;https://www.ricardocuisine.com/recettes/5817-brownies-espresso;Brownies espresso;patisserie;3;fondre;casserole;sans_duree;;;;;
+ricardo-11-01;ricardo;fr;https://www.ricardocuisine.com/recettes/5817-brownies-espresso;Brownies espresso;patisserie;3;fouetter;;preparation;120;120;;;
+ricardo-11-01;ricardo;fr;https://www.ricardocuisine.com/recettes/5817-brownies-espresso;Brownies espresso;patisserie;3;cuire;four;cuisson;1500;1800;;;
+ricardo-11-01;ricardo;fr;https://www.ricardocuisine.com/recettes/5817-brownies-espresso;Brownies espresso;patisserie;4;refroidir;;attente;14400;14400;;;environ
+ricardo-11-02;ricardo;fr;https://www.ricardocuisine.com/recettes/10938-sandwichs-aux-oeufs-japonais-tamago-sando;Sandwichs aux oeufs japonais;oeufs;1;cuire;casserole;cuisson;480;480;;;
+ricardo-11-02;ricardo;fr;https://www.ricardocuisine.com/recettes/10938-sandwichs-aux-oeufs-japonais-tamago-sando;Sandwichs aux oeufs japonais;oeufs;1;cuire;casserole;cuisson;120;120;;;
+ricardo-11-02;ricardo;fr;https://www.ricardocuisine.com/recettes/10938-sandwichs-aux-oeufs-japonais-tamago-sando;Sandwichs aux oeufs japonais;oeufs;1;refroidir;;attente;900;900;;;
+ricardo-11-02;ricardo;fr;https://www.ricardocuisine.com/recettes/10938-sandwichs-aux-oeufs-japonais-tamago-sando;Sandwichs aux oeufs japonais;oeufs;7;réfrigérer;refrigerateur;attente;3600;3600;;;
+ricardo-11-03;ricardo;fr;https://www.ricardocuisine.com/recettes/11439-gateau-aux-framboises;Gâteau aux framboises;patisserie;1;gonfler;;attente;300;300;;;
+ricardo-11-03;ricardo;fr;https://www.ricardocuisine.com/recettes/11439-gateau-aux-framboises;Gâteau aux framboises;patisserie;2;bouillir;casserole;sans_duree;;;;;
+ricardo-11-03;ricardo;fr;https://www.ricardocuisine.com/recettes/11439-gateau-aux-framboises;Gâteau aux framboises;patisserie;3;réfrigérer;refrigerateur;attente;10800;10800;;;
+ricardo-11-03;ricardo;fr;https://www.ricardocuisine.com/recettes/11439-gateau-aux-framboises;Gâteau aux framboises;patisserie;6;fouetter;;preparation;420;420;;;environ
+ricardo-11-03;ricardo;fr;https://www.ricardocuisine.com/recettes/11439-gateau-aux-framboises;Gâteau aux framboises;patisserie;8;cuire;four;cuisson;1800;2100;;;
+ricardo-11-03;ricardo;fr;https://www.ricardocuisine.com/recettes/11439-gateau-aux-framboises;Gâteau aux framboises;patisserie;8;refroidir;;attente;7200;7200;;;environ
+ricardo-11-03;ricardo;fr;https://www.ricardocuisine.com/recettes/11439-gateau-aux-framboises;Gâteau aux framboises;patisserie;9;bouillir;casserole;sans_duree;;;;;
+ricardo-11-03;ricardo;fr;https://www.ricardocuisine.com/recettes/11439-gateau-aux-framboises;Gâteau aux framboises;patisserie;14;tempérer;;attente;1800;1800;;;
+ricardo-11-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10239-tarte-a-l-ananas;Tarte à l'ananas;patisserie;1;mélanger;;preparation;;;;;quelques secondes
+ricardo-11-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10239-tarte-a-l-ananas;Tarte à l'ananas;patisserie;1;pétrir;;preparation;30;30;;;
+ricardo-11-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10239-tarte-a-l-ananas;Tarte à l'ananas;patisserie;2;réfrigérer;refrigerateur;attente;1800;1800;;;
+ricardo-11-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10239-tarte-a-l-ananas;Tarte à l'ananas;patisserie;5;cuire;four;cuisson;1080;1080;;;
+ricardo-11-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10239-tarte-a-l-ananas;Tarte à l'ananas;patisserie;5;cuire;four;cuisson;240;300;;;
+ricardo-11-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10239-tarte-a-l-ananas;Tarte à l'ananas;patisserie;6;épaissir;casserole;sans_duree;;;;;
+ricardo-11-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10239-tarte-a-l-ananas;Tarte à l'ananas;patisserie;6;mijoter;casserole;cuisson;60;60;;;
+ricardo-11-04;ricardo;fr;https://www.ricardocuisine.com/recettes/10239-tarte-a-l-ananas;Tarte à l'ananas;patisserie;7;réfrigérer;refrigerateur;attente;10800;10800;;;
+ricardo-11-05;ricardo;fr;https://www.ricardocuisine.com/recettes/9466-mini-cupcakes-a-la-lime-et-a-la-creme-de-coco;Mini-cupcakes à la lime;patisserie;1;réfrigérer;refrigerateur;attente;28800;28800;;;au moins
+ricardo-11-05;ricardo;fr;https://www.ricardocuisine.com/recettes/9466-mini-cupcakes-a-la-lime-et-a-la-creme-de-coco;Mini-cupcakes à la lime;patisserie;3;chauffer;casserole;sans_duree;;;;;
+ricardo-11-05;ricardo;fr;https://www.ricardocuisine.com/recettes/9466-mini-cupcakes-a-la-lime-et-a-la-creme-de-coco;Mini-cupcakes à la lime;patisserie;5;fouetter;;preparation;300;300;;;environ
+ricardo-11-05;ricardo;fr;https://www.ricardocuisine.com/recettes/9466-mini-cupcakes-a-la-lime-et-a-la-creme-de-coco;Mini-cupcakes à la lime;patisserie;6;cuire;four;cuisson;720;720;;;
+ricardo-11-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11456-tartelette-geante-aux-petits-fruits;Tartelette géante aux petits fruits;patisserie;1;mijoter;casserole;cuisson;480;480;;;
+ricardo-11-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11456-tartelette-geante-aux-petits-fruits;Tartelette géante aux petits fruits;patisserie;1;réfrigérer;refrigerateur;attente;7200;7200;;;
+ricardo-11-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11456-tartelette-geante-aux-petits-fruits;Tartelette géante aux petits fruits;patisserie;3;réfrigérer;refrigerateur;attente;2700;2700;;;
+ricardo-11-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11456-tartelette-geante-aux-petits-fruits;Tartelette géante aux petits fruits;patisserie;10;cuire;four;cuisson;2400;2400;;;
+ricardo-11-06;ricardo;fr;https://www.ricardocuisine.com/recettes/11456-tartelette-geante-aux-petits-fruits;Tartelette géante aux petits fruits;patisserie;10;tiédir;;attente;3600;3600;;;
+ricardo-11-07;ricardo;fr;https://www.ricardocuisine.com/recettes/10944-salade-verte-vinaigrette-a-la-moutarde-et-au-cheddar;Salade verte, vinaigrette au cheddar;legumes;1;cuire;poele;sans_duree;;;;;
+ricardo-11-07;ricardo;fr;https://www.ricardocuisine.com/recettes/10944-salade-verte-vinaigrette-a-la-moutarde-et-au-cheddar;Salade verte, vinaigrette au cheddar;legumes;1;cuire;poele;cuisson;120;120;;;environ
+ricardo-11-08;ricardo;fr;https://www.ricardocuisine.com/recettes/8528-epices-a-steak-sans-sel;Épices à steak sans sel;autre;3;cuire;four;cuisson;1500;1500;;;
+ricardo-11-09;ricardo;fr;https://www.ricardocuisine.com/recettes/3702-marinade-lime-et-miel;Marinade lime et miel;autre;1;mariner;refrigerateur;attente;28800;43200;;;une nuit
+ricardo-11-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11100-minimadeleines-au-chocolat-et-au-cafe;Minimadeleines au chocolat et au café;patisserie;3;fouetter;;preparation;300;300;;;environ
+ricardo-11-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11100-minimadeleines-au-chocolat-et-au-cafe;Minimadeleines au chocolat et au café;patisserie;3;réfrigérer;refrigerateur;attente;7200;7200;;;
+ricardo-11-10;ricardo;fr;https://www.ricardocuisine.com/recettes/11100-minimadeleines-au-chocolat-et-au-cafe;Minimadeleines au chocolat et au café;patisserie;5;cuire;four;cuisson;480;480;;;
+ricardo-11-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11320-crevettes-et-poireaux-au-cari-jaune;Crevettes et poireaux au cari jaune;poisson;1;cuire;poele;cuisson;600;600;;;environ
+ricardo-11-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11320-crevettes-et-poireaux-au-cari-jaune;Crevettes et poireaux au cari jaune;poisson;1;cuire;poele;cuisson;240;240;;;
+ricardo-11-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11320-crevettes-et-poireaux-au-cari-jaune;Crevettes et poireaux au cari jaune;poisson;2;cuire;poele;cuisson;60;60;;;
+ricardo-11-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11320-crevettes-et-poireaux-au-cari-jaune;Crevettes et poireaux au cari jaune;poisson;2;mijoter;poele;cuisson;300;300;;;
+ricardo-11-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11320-crevettes-et-poireaux-au-cari-jaune;Crevettes et poireaux au cari jaune;poisson;2;flétrir;poele;sans_duree;;;;;
+ricardo-11-11;ricardo;fr;https://www.ricardocuisine.com/recettes/11320-crevettes-et-poireaux-au-cari-jaune;Crevettes et poireaux au cari jaune;poisson;3;cuire;poele;cuisson;300;300;;;
+ricardo-11-12;ricardo;fr;https://www.ricardocuisine.com/recettes/8123-carottes-marinees-express;Carottes marinées express;legumes;1;mijoter;casserole;cuisson;180;180;;;
+ricardo-11-12;ricardo;fr;https://www.ricardocuisine.com/recettes/8123-carottes-marinees-express;Carottes marinées express;legumes;2;mariner;refrigerateur;attente;86400;86400;;;
+ricardo-11-13;ricardo;fr;https://www.ricardocuisine.com/recettes/11404-cuisses-de-poulet-aux-herbes-et-pommes-de-terre;Cuisses de poulet aux herbes et pommes de terre;volaille;4;cuire;four;cuisson;3600;3600;;;
+ricardo-11-14;ricardo;fr;https://www.ricardocuisine.com/recettes/5679-fondue-vietnamienne-de-kim-thuy;Fondue vietnamienne de Kim Thuy;soupe;1;bouillir;autre;sans_duree;;;;;
+ricardo-11-14;ricardo;fr;https://www.ricardocuisine.com/recettes/5679-fondue-vietnamienne-de-kim-thuy;Fondue vietnamienne de Kim Thuy;soupe;2;cuire;autre;sans_duree;;;;;
+ricardo-11-15;ricardo;fr;https://www.ricardocuisine.com/recettes/11303-salsa-verde-aux-tomatilles-pour-enchiladas-de-rosina;Salsa verde aux tomatilles;sauce;1;cuire;casserole;cuisson;300;300;;;
+ricardo-11-15;ricardo;fr;https://www.ricardocuisine.com/recettes/11303-salsa-verde-aux-tomatilles-pour-enchiladas-de-rosina;Salsa verde aux tomatilles;sauce;1;mijoter;casserole;cuisson;600;600;;;
+ricardo-11-15;ricardo;fr;https://www.ricardocuisine.com/recettes/11303-salsa-verde-aux-tomatilles-pour-enchiladas-de-rosina;Salsa verde aux tomatilles;sauce;3;mijoter;casserole;cuisson;600;600;;;
+ricardo-11-16;ricardo;fr;https://www.ricardocuisine.com/recettes/11288-petits-sandwichs-au-thon-et-a-la-tartinade-de-poivrons;Petits sandwichs au thon;poisson;;;;sans_duree;;;;;aucune duree
+ricardo-11-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10967-tartinade-de-caramel-aux-arachides;Tartinade de caramel aux arachides;dessert;1;cuire;casserole;sans_duree;;;;;
+ricardo-11-17;ricardo;fr;https://www.ricardocuisine.com/recettes/10967-tartinade-de-caramel-aux-arachides;Tartinade de caramel aux arachides;dessert;2;cuire;casserole;sans_duree;;;;;
+ricardo-11-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10761-orecchiettes-aux-pois-chiches-et-au-brocoli;Orecchiettes aux pois chiches et au brocoli;feculents;1;dorer;poele;sans_duree;;;;;
+ricardo-11-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10761-orecchiettes-aux-pois-chiches-et-au-brocoli;Orecchiettes aux pois chiches et au brocoli;feculents;1;cuire;poele;cuisson;420;420;;;
+ricardo-11-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10761-orecchiettes-aux-pois-chiches-et-au-brocoli;Orecchiettes aux pois chiches et au brocoli;feculents;1;cuire;poele;cuisson;60;60;;;
+ricardo-11-18;ricardo;fr;https://www.ricardocuisine.com/recettes/10761-orecchiettes-aux-pois-chiches-et-au-brocoli;Orecchiettes aux pois chiches et au brocoli;feculents;2;cuire;casserole;sans_duree;;;;;
+ricardo-11-19;ricardo;fr;https://www.ricardocuisine.com/recettes/11470-truffes-petits-monstres-au-chocolat-au-lait;Truffes petits monstres au chocolat au lait;dessert;2;bouillir;casserole;sans_duree;;;;;
+ricardo-11-19;ricardo;fr;https://www.ricardocuisine.com/recettes/11470-truffes-petits-monstres-au-chocolat-au-lait;Truffes petits monstres au chocolat au lait;dessert;2;reposer;;attente;120;120;;;
+ricardo-11-19;ricardo;fr;https://www.ricardocuisine.com/recettes/11470-truffes-petits-monstres-au-chocolat-au-lait;Truffes petits monstres au chocolat au lait;dessert;3;réfrigérer;refrigerateur;attente;5400;5400;;;
+ricardo-11-19;ricardo;fr;https://www.ricardocuisine.com/recettes/11470-truffes-petits-monstres-au-chocolat-au-lait;Truffes petits monstres au chocolat au lait;dessert;3;reposer;;attente;10800;10800;;;
+ricardo-11-20;ricardo;fr;https://www.ricardocuisine.com/recettes/11508-plaque-de-morue-de-courgettes-et-de-radis-rotis-vinaigrette-cesar-a-l-aneth;Plaque de morue et légumes rôtis;poisson;4;cuire;four;cuisson;600;720;;;

@@ -1,0 +1,72 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-04-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3093153-farz-buen;Farz buen;dessert;1;fondre;poele;sans_duree;;;;;
+jdf-04-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3093153-farz-buen;Farz buen;dessert;2;cuire;poele;sans_duree;;;;;
+jdf-04-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356742-boulgour-comme-au-kebab;Boulgour comme au Kebab;feculents;1;porter;casserole;sans_duree;;;;;
+jdf-04-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356742-boulgour-comme-au-kebab;Boulgour comme au Kebab;feculents;2;revenir;casserole;sans_duree;;;;;
+jdf-04-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356742-boulgour-comme-au-kebab;Boulgour comme au Kebab;feculents;3;fondre;casserole;sans_duree;;;;;
+jdf-04-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356742-boulgour-comme-au-kebab;Boulgour comme au Kebab;feculents;4;cuire;casserole;sans_duree;;;;;
+jdf-04-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356742-boulgour-comme-au-kebab;Boulgour comme au Kebab;feculents;5;reposer;;attente;;;;;quelques minutes
+jdf-04-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3124472-chinois-a-la-creme-patissiere-et-pepites-de-chocolat-brioche;Chinois au chocolat (brioche);patisserie;1;porter;casserole;sans_duree;;;;;
+jdf-04-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3124472-chinois-a-la-creme-patissiere-et-pepites-de-chocolat-brioche;Chinois au chocolat (brioche);patisserie;1;épaissir;casserole;sans_duree;;;;;
+jdf-04-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3124472-chinois-a-la-creme-patissiere-et-pepites-de-chocolat-brioche;Chinois au chocolat (brioche);patisserie;1;mixer;autre;preparation;5;5;;;version thermomix
+jdf-04-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3124472-chinois-a-la-creme-patissiere-et-pepites-de-chocolat-brioche;Chinois au chocolat (brioche);patisserie;1;cuire;vapeur;cuisson;600;600;;;version thermomix
+jdf-04-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3124472-chinois-a-la-creme-patissiere-et-pepites-de-chocolat-brioche;Chinois au chocolat (brioche);patisserie;2;pétrir;autre;preparation;600;600;;;machine à pain
+jdf-04-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3124472-chinois-a-la-creme-patissiere-et-pepites-de-chocolat-brioche;Chinois au chocolat (brioche);patisserie;2;chauffer;autre;preparation;180;180;;;version thermomix
+jdf-04-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3124472-chinois-a-la-creme-patissiere-et-pepites-de-chocolat-brioche;Chinois au chocolat (brioche);patisserie;2;pétrir;autre;preparation;600;600;;;version thermomix
+jdf-04-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3124472-chinois-a-la-creme-patissiere-et-pepites-de-chocolat-brioche;Chinois au chocolat (brioche);patisserie;3;reposer;;attente;3600;3600;;;au moins
+jdf-04-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3124472-chinois-a-la-creme-patissiere-et-pepites-de-chocolat-brioche;Chinois au chocolat (brioche);patisserie;3;cuire;four;cuisson;600;600;;;
+jdf-04-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3124472-chinois-a-la-creme-patissiere-et-pepites-de-chocolat-brioche;Chinois au chocolat (brioche);patisserie;3;cuire;four;cuisson;900;900;;;
+jdf-04-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3104547-crostinis-a-la-tartinade-aux-champignons-et-aux-noix;Crostinis à la tartinade aux champignons et aux noix;pain;1;torréfier;poele;cuisson;;;;;quelques minutes
+jdf-04-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3104547-crostinis-a-la-tartinade-aux-champignons-et-aux-noix;Crostinis à la tartinade aux champignons et aux noix;pain;2;cuire;poele;cuisson;300;300;;;environ
+jdf-04-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3104547-crostinis-a-la-tartinade-aux-champignons-et-aux-noix;Crostinis à la tartinade aux champignons et aux noix;pain;3;cuire;poele;cuisson;300;300;;;
+jdf-04-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3104547-crostinis-a-la-tartinade-aux-champignons-et-aux-noix;Crostinis à la tartinade aux champignons et aux noix;pain;4;cuire;poele;cuisson;60;60;;;
+jdf-04-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3104547-crostinis-a-la-tartinade-aux-champignons-et-aux-noix;Crostinis à la tartinade aux champignons et aux noix;pain;9;cuire;four;cuisson;900;900;;450;environ, mi-cuisson
+jdf-04-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3119488-fish-and-chips-de-truite-et-frites-de-patates-douces-aux-epices;Fish and chips de truite;poisson;1;chauffer;friteuse;sans_duree;;;;;
+jdf-04-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3119488-fish-and-chips-de-truite-et-frites-de-patates-douces-aux-epices;Fish and chips de truite;poisson;3;frire;friteuse;cuisson;180;240;;;environ
+jdf-04-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3119488-fish-and-chips-de-truite-et-frites-de-patates-douces-aux-epices;Fish and chips de truite;poisson;5;frire;friteuse;cuisson;300;300;;;environ
+jdf-04-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/328426-moelleux-au-chocolat-au-lait-et-aux-peches;Moelleux au chocolat au lait et aux pêches;patisserie;1;fondre;casserole;sans_duree;;;;;
+jdf-04-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/328426-moelleux-au-chocolat-au-lait-et-aux-peches;Moelleux au chocolat au lait et aux pêches;patisserie;3;cuire;four;cuisson;3000;3000;;;
+jdf-04-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/340011-petits-pains-francais;Petits pains français;pain;3;reposer;;attente;2400;2400;;;
+jdf-04-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/340011-petits-pains-francais;Petits pains français;pain;3;pétrir;;preparation;60;60;;;
+jdf-04-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/340011-petits-pains-francais;Petits pains français;pain;3;reposer;;attente;600;600;;;
+jdf-04-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/340011-petits-pains-francais;Petits pains français;pain;4;reposer;;attente;2400;2400;;;
+jdf-04-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/340011-petits-pains-francais;Petits pains français;pain;5;cuire;four;cuisson;900;900;;;
+jdf-04-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3122202-pates-linguine-aux-gambas-et-tarama;Pâtes linguine aux gambas et tarama;feculents;1;bouillir;casserole;cuisson;300;300;;;
+jdf-04-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3122202-pates-linguine-aux-gambas-et-tarama;Pâtes linguine aux gambas et tarama;feculents;2;fondre;poele;cuisson;300;300;;;
+jdf-04-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3122202-pates-linguine-aux-gambas-et-tarama;Pâtes linguine aux gambas et tarama;feculents;2;porter;poele;sans_duree;;;;;
+jdf-04-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3122202-pates-linguine-aux-gambas-et-tarama;Pâtes linguine aux gambas et tarama;feculents;3;cuire;casserole;cuisson;480;480;;;environ
+jdf-04-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3122202-pates-linguine-aux-gambas-et-tarama;Pâtes linguine aux gambas et tarama;feculents;3;chauffer;poele;cuisson;60;60;;;mélange sur feu moyen
+jdf-04-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/345979-mousse-creme-de-marrons-facon-cheesecake;Mousse crème de marrons façon cheesecake;dessert;1;fondre;;sans_duree;;;;;
+jdf-04-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/345979-mousse-creme-de-marrons-facon-cheesecake;Mousse crème de marrons façon cheesecake;dessert;4;cuire;four;cuisson;3000;3000;;;
+jdf-04-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/345979-mousse-creme-de-marrons-facon-cheesecake;Mousse crème de marrons façon cheesecake;dessert;5;fondre;micro-ondes;sans_duree;;;;;
+jdf-04-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3137698-tapas-d-aiguillettes-de-canard-de-barbarie-marinees-facon-cajun;Tapas d'aiguillettes de canard marinées façon cajun;viande;2;mariner;refrigerateur;attente;3600;3600;;;au moins
+jdf-04-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3137698-tapas-d-aiguillettes-de-canard-de-barbarie-marinees-facon-cajun;Tapas d'aiguillettes de canard marinées façon cajun;viande;4;griller;four;cuisson;180;240;;;
+jdf-04-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356515-orechiettes-au-ragout-de-saucisse-fenouil-et-rave;Orechiettes au ragoût de saucisse, fenouil et rave;feculents;1;chauffer;casserole;sans_duree;;;;;
+jdf-04-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356515-orechiettes-au-ragout-de-saucisse-fenouil-et-rave;Orechiettes au ragoût de saucisse, fenouil et rave;feculents;1;monder;casserole;cuisson;10;10;;;compter jusqu'à 10
+jdf-04-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356515-orechiettes-au-ragout-de-saucisse-fenouil-et-rave;Orechiettes au ragoût de saucisse, fenouil et rave;feculents;1;blanchir;casserole;cuisson;;;;;quelques secondes
+jdf-04-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356515-orechiettes-au-ragout-de-saucisse-fenouil-et-rave;Orechiettes au ragoût de saucisse, fenouil et rave;feculents;2;fondre;;sans_duree;;;;;
+jdf-04-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356515-orechiettes-au-ragout-de-saucisse-fenouil-et-rave;Orechiettes au ragoût de saucisse, fenouil et rave;feculents;3;mijoter;;cuisson;1800;1800;;;au moins
+jdf-04-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356515-orechiettes-au-ragout-de-saucisse-fenouil-et-rave;Orechiettes au ragoût de saucisse, fenouil et rave;feculents;4;revenir;;sans_duree;;;;;
+jdf-04-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356515-orechiettes-au-ragout-de-saucisse-fenouil-et-rave;Orechiettes au ragoût de saucisse, fenouil et rave;feculents;4;mijoter;;cuisson;1800;1800;;;
+jdf-04-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356515-orechiettes-au-ragout-de-saucisse-fenouil-et-rave;Orechiettes au ragoût de saucisse, fenouil et rave;feculents;5;cuire;casserole;sans_duree;;;;;
+jdf-04-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355532-flan-de-thon-au-coulis-de-poireaux;Flan de thon au coulis de poireaux;poisson;2;cuire;four;cuisson;2100;2100;;;au bain-marie
+jdf-04-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355532-flan-de-thon-au-coulis-de-poireaux;Flan de thon au coulis de poireaux;poisson;3;étuver;;cuisson;1200;1200;;;
+jdf-04-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355532-flan-de-thon-au-coulis-de-poireaux;Flan de thon au coulis de poireaux;poisson;4;réchauffer;;sans_duree;;;;;
+jdf-04-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108631-quesadillas-de-boeuf-de-pave-d-affinois-original;Quesadillas de boeuf de Pavé d'Affinois;viande;2;suer;poele;sans_duree;;;;;
+jdf-04-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108631-quesadillas-de-boeuf-de-pave-d-affinois-original;Quesadillas de boeuf de Pavé d'Affinois;viande;2;colorer;poele;cuisson;300;600;;;
+jdf-04-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108631-quesadillas-de-boeuf-de-pave-d-affinois-original;Quesadillas de boeuf de Pavé d'Affinois;viande;5;cuire;four;cuisson;120;180;;;
+jdf-04-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3107145-rillettes-au-poulet-et-olives-vertes;Rillettes au poulet et olives vertes;viande;3;réfrigérer;refrigerateur;attente;7200;7200;;;au moins
+jdf-04-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/335520-soupe-aux-poivrons;Soupe aux poivrons;soupe;2;revenir;cocotte;cuisson;300;300;;;
+jdf-04-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/335520-soupe-aux-poivrons;Soupe aux poivrons;soupe;2;mijoter;cocotte;cuisson;1200;1200;;;
+jdf-04-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/351706-chevre-a-croquer;Chèvre à croquer;autre;1;congeler;congelateur;attente;1800;1800;;;
+jdf-04-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/316011-baba-au-grand-marnier;Baba au grand Marnier;patisserie;2;fondre;;sans_duree;;;;;
+jdf-04-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/316011-baba-au-grand-marnier;Baba au grand Marnier;patisserie;2;mixer;;preparation;;;;;quelques secondes
+jdf-04-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/316011-baba-au-grand-marnier;Baba au grand Marnier;patisserie;2;cuire;four;cuisson;1800;1800;;;
+jdf-04-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/316011-baba-au-grand-marnier;Baba au grand Marnier;patisserie;3;porter;casserole;sans_duree;;;;;
+jdf-04-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/316011-baba-au-grand-marnier;Baba au grand Marnier;patisserie;3;frémir;casserole;cuisson;300;600;;;
+jdf-04-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3125684-raita-de-carottes-specialite-indienne;Raita de carottes, spécialité indienne;sauce;;;;sans_duree;;;;;aucune duree
+jdf-04-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356382-cupcakes-de-paques;Cupcakes de Pâques;patisserie;1;cuire;four;cuisson;1500;1500;;;environ
+jdf-04-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356382-cupcakes-de-paques;Cupcakes de Pâques;patisserie;1;fouetter;;preparation;;;;;quelques minutes
+jdf-04-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356382-cupcakes-de-paques;Cupcakes de Pâques;patisserie;1;réfrigérer;refrigerateur;attente;900;900;;;environ
+jdf-04-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3104115-verrine-de-perles-du-japon-au-lait-de-coco-et-framboises;Verrine de perles du Japon au lait de coco et framboises;dessert;1;bouillir;casserole;sans_duree;;;;;
+jdf-04-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3104115-verrine-de-perles-du-japon-au-lait-de-coco-et-framboises;Verrine de perles du Japon au lait de coco et framboises;dessert;1;cuire;casserole;cuisson;900;900;;;

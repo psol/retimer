@@ -1,0 +1,48 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-05-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/new-york-style-crumb-cake-86116.aspx;New York style crumb cake;patisserie;5;cuire;four;cuisson;2700;2700;;;environ
+cuisineaz-05-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/quiche-aux-poireaux-86575.aspx;Quiche aux poireaux;autre;1;suer;poele;sans_duree;;;;;
+cuisineaz-05-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/quiche-aux-poireaux-86575.aspx;Quiche aux poireaux;autre;7;cuire;four;cuisson;1800;2400;;;
+cuisineaz-05-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/paupiette-de-dinde-aux-epinards-86505.aspx;Paupiette de dinde aux épinards;volaille;1;blanchir;casserole;cuisson;180;180;;;
+cuisineaz-05-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/paupiette-de-dinde-aux-epinards-86505.aspx;Paupiette de dinde aux épinards;volaille;11;dorer;poele;cuisson;180;180;x2 par cote;;
+cuisineaz-05-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/paupiette-de-dinde-aux-epinards-86505.aspx;Paupiette de dinde aux épinards;volaille;12;cuire;poele;cuisson;600;600;;;
+cuisineaz-05-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-champignons-et-chataignes-mousse-de-lait-et-croutons-de-pain-d-epices-facon-cappuccino-115655.aspx;Velouté de champignons et châtaignes, mousse de lait;soupe;1;sécher;four;cuisson;600;900;;;
+cuisineaz-05-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-champignons-et-chataignes-mousse-de-lait-et-croutons-de-pain-d-epices-facon-cappuccino-115655.aspx;Velouté de champignons et châtaignes, mousse de lait;soupe;1;infuser;;attente;7200;10800;;;
+cuisineaz-05-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-champignons-et-chataignes-mousse-de-lait-et-croutons-de-pain-d-epices-facon-cappuccino-115655.aspx;Velouté de champignons et châtaignes, mousse de lait;soupe;1;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit
+cuisineaz-05-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-champignons-et-chataignes-mousse-de-lait-et-croutons-de-pain-d-epices-facon-cappuccino-115655.aspx;Velouté de champignons et châtaignes, mousse de lait;soupe;3;dorer;poele;cuisson;;;;;quelques minutes
+cuisineaz-05-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-champignons-et-chataignes-mousse-de-lait-et-croutons-de-pain-d-epices-facon-cappuccino-115655.aspx;Velouté de champignons et châtaignes, mousse de lait;soupe;4;suer;casserole;sans_duree;;;;;
+cuisineaz-05-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-champignons-et-chataignes-mousse-de-lait-et-croutons-de-pain-d-epices-facon-cappuccino-115655.aspx;Velouté de champignons et châtaignes, mousse de lait;soupe;4;cuire;casserole;cuisson;120;180;;;
+cuisineaz-05-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-champignons-et-chataignes-mousse-de-lait-et-croutons-de-pain-d-epices-facon-cappuccino-115655.aspx;Velouté de champignons et châtaignes, mousse de lait;soupe;4;mijoter;casserole;cuisson;1500;1500;;;
+cuisineaz-05-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-champignons-et-chataignes-mousse-de-lait-et-croutons-de-pain-d-epices-facon-cappuccino-115655.aspx;Velouté de champignons et châtaignes, mousse de lait;soupe;5;dorer;four;cuisson;300;600;;;
+cuisineaz-05-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartare-de-concombre-au-saumon-fume-tomates-et-chevre-69420.aspx;Tartare de concombre au saumon fumé, tomates et chèvre;legumes;3;dégorger;;attente;7200;7200;;;environ
+cuisineaz-05-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/cafe-canadien-48511.aspx;Café canadien;boisson;;;;sans_duree;;;;;aucune duree
+cuisineaz-05-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepes-a-l-eau-de-rose-et-creme-fraiche-66759.aspx;Crêpes à l'eau de rose et crème fraîche;patisserie;9;reposer;;attente;3600;3600;;;une bonne heure
+cuisineaz-05-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepes-a-l-eau-de-rose-et-creme-fraiche-66759.aspx;Crêpes à l'eau de rose et crème fraîche;patisserie;12;cuire;poele;cuisson;60;60;;;environ
+cuisineaz-05-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepes-a-l-eau-de-rose-et-creme-fraiche-66759.aspx;Crêpes à l'eau de rose et crème fraîche;patisserie;12;cuire;poele;cuisson;30;30;;;
+cuisineaz-05-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/noix-de-saint-jacques-juste-poelees-minceur-117037.aspx;Noix de Saint-Jacques juste poêlées;poisson;3;cuire;poele;cuisson;60;120;x2 par cote;;
+cuisineaz-05-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/smoothie-de-tomates-aux-zestes-d-orange-50605.aspx;Smoothie de tomates aux zestes d'orange;boisson;;;;sans_duree;;;;;aucune duree
+cuisineaz-05-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-aux-figues-a-la-creme-d-amandes-83433.aspx;Tarte aux figues à la crème d'amandes;patisserie;2;cuire;four;cuisson;900;900;;;
+cuisineaz-05-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-aux-figues-a-la-creme-d-amandes-83433.aspx;Tarte aux figues à la crème d'amandes;patisserie;8;cuire;four;cuisson;1800;1800;;;environ
+cuisineaz-05-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/gateau-au-chocolat-de-marie-therese-33723.aspx;Gâteau au chocolat de Marie-Thérèse;patisserie;4;cuire;four;cuisson;1800;1800;;;
+cuisineaz-05-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/escargots-de-viande-48372.aspx;Escargots de viande;viande;2;reposer;;attente;3600;3600;;;
+cuisineaz-05-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/escargots-de-viande-48372.aspx;Escargots de viande;viande;6;dorer;poele;sans_duree;;;;;
+cuisineaz-05-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/escargots-de-viande-48372.aspx;Escargots de viande;viande;6;mijoter;;cuisson;1200;1200;;;
+cuisineaz-05-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/escargots-de-viande-48372.aspx;Escargots de viande;viande;8;dorer;poele;cuisson;;;;;quelques minutes
+cuisineaz-05-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/escargots-de-viande-48372.aspx;Escargots de viande;viande;10;griller;;cuisson;;;;;quelques minutes
+cuisineaz-05-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/escargots-de-viande-48372.aspx;Escargots de viande;viande;10;reposer;;attente;1800;1800;;;
+cuisineaz-05-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/macaronis-truffes-calamars-au-chorizo-94169.aspx;Macaronis truffés, calamars au chorizo;poisson;2;cuire;casserole;sans_duree;;;;;
+cuisineaz-05-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/macaronis-truffes-calamars-au-chorizo-94169.aspx;Macaronis truffés, calamars au chorizo;poisson;4;cuire;vapeur;cuisson;480;480;;;
+cuisineaz-05-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/macaronis-truffes-calamars-au-chorizo-94169.aspx;Macaronis truffés, calamars au chorizo;poisson;7;cuire;autre;cuisson;120;180;;;
+cuisineaz-05-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-de-poulet-aux-champignons-et-petits-pois-83536.aspx;Risotto de poulet aux champignons et petits pois;feculents;3;mijoter;poele;cuisson;300;300;;;environ
+cuisineaz-05-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-de-poulet-aux-champignons-et-petits-pois-83536.aspx;Risotto de poulet aux champignons et petits pois;feculents;8;mijoter;poele;cuisson;2100;2100;;;
+cuisineaz-05-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/moelleux-aux-mirabelles-sur-lit-de-confiture-de-lait-53581.aspx;Moelleux aux mirabelles sur lit de confiture de lait;patisserie;9;cuire;four;cuisson;2100;2400;;;
+cuisineaz-05-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/boulettes-d-epinards-et-chevre-u-sauce-tomate-maison-124892.aspx;Boulettes d'épinards et chèvre, sauce tomate maison;legumes;3;dorer;poele;cuisson;180;240;x2 par cote;;
+cuisineaz-05-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/boulettes-d-epinards-et-chevre-u-sauce-tomate-maison-124892.aspx;Boulettes d'épinards et chèvre, sauce tomate maison;legumes;4;mijoter;poele;cuisson;900;900;;;
+cuisineaz-05-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/boulettes-d-epinards-et-chevre-u-sauce-tomate-maison-124892.aspx;Boulettes d'épinards et chèvre, sauce tomate maison;legumes;5;cuire;poele;cuisson;600;600;;;
+cuisineaz-05-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/ragout-a-la-bolognaise-3554.aspx;Ragoût à la bolognaise;viande;1;dorer;poele;cuisson;600;600;;;
+cuisineaz-05-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/ragout-a-la-bolognaise-3554.aspx;Ragoût à la bolognaise;viande;2;revenir;poele;sans_duree;;;;;
+cuisineaz-05-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/ragout-a-la-bolognaise-3554.aspx;Ragoût à la bolognaise;viande;3;revenir;poele;cuisson;60;120;;;
+cuisineaz-05-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/ragout-a-la-bolognaise-3554.aspx;Ragoût à la bolognaise;viande;3;frémir;poele;sans_duree;;;;;
+cuisineaz-05-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/ragout-a-la-bolognaise-3554.aspx;Ragoût à la bolognaise;viande;4;mijoter;poele;cuisson;2700;3600;;;
+cuisineaz-05-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/tomates-farcies-vegetariennes-39077.aspx;Tomates farcies végétariennes;legumes;10;cuire;four;cuisson;1200;1200;;;
+cuisineaz-05-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/brochettes-de-poulet-au-coco-et-au-colombo-56054.aspx;Brochettes de poulet au coco et au colombo;volaille;4;reposer;refrigerateur;attente;7200;7200;;;
+cuisineaz-05-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/coeur-a-la-creme-et-aux-fruits-rouges-31098.aspx;Coeur à la crème et aux fruits rouges;dessert;3;réfrigérer;refrigerateur;attente;21600;21600;;;au moins

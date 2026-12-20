@@ -1,0 +1,38 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-03-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/346032-puree-ultra-rapide;Purée ultra rapide;feculents;1;cuire;micro-ondes;cuisson;300;300;;;
+jdf-03-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/328085-creme-coco-glace-et-smarties;Crème coco glace et Smarties;dessert;5;réfrigérer;refrigerateur;attente;5400;5400;;;
+jdf-03-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/328085-creme-coco-glace-et-smarties;Crème coco glace et Smarties;dessert;5;épaissir;casserole;sans_duree;;;;;
+jdf-03-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108503-gaspacho-au-poivron-rouge-balsamique-blanc-tomate-basilic-maison-bremond;Gaspacho poivron rouge;soupe;2;revenir;casserole;sans_duree;;;;;
+jdf-03-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108503-gaspacho-au-poivron-rouge-balsamique-blanc-tomate-basilic-maison-bremond;Gaspacho poivron rouge;soupe;3;mijoter;casserole;cuisson;600;600;;;
+jdf-03-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108503-gaspacho-au-poivron-rouge-balsamique-blanc-tomate-basilic-maison-bremond;Gaspacho poivron rouge;soupe;5;cuire;casserole;cuisson;600;900;;;
+jdf-03-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108503-gaspacho-au-poivron-rouge-balsamique-blanc-tomate-basilic-maison-bremond;Gaspacho poivron rouge;soupe;6;mixer;autre;preparation;120;180;;;
+jdf-03-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108503-gaspacho-au-poivron-rouge-balsamique-blanc-tomate-basilic-maison-bremond;Gaspacho poivron rouge;soupe;7;reposer;refrigerateur;attente;7200;7200;;;au moins
+jdf-03-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/357736-spaghetti-chinois-aux-crevettes;Spaghetti chinois aux crevettes;poisson;1;mijoter;poele;sans_duree;;;;;
+jdf-03-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/357736-spaghetti-chinois-aux-crevettes;Spaghetti chinois aux crevettes;poisson;3;mijoter;poele;cuisson;;;;;quelques minutes
+jdf-03-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/357736-spaghetti-chinois-aux-crevettes;Spaghetti chinois aux crevettes;poisson;4;cuire;casserole;sans_duree;;;;;
+jdf-03-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/319629-tourte-aux-pommes;Tourte aux pommes;patisserie;1;reposer;;attente;1800;1800;;;environ
+jdf-03-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/319629-tourte-aux-pommes;Tourte aux pommes;patisserie;6;cuire;four;cuisson;2700;2700;;;environ
+jdf-03-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343632-couscous-aux-legumes;Couscous agneau et légumes;viande;1;revenir;casserole;sans_duree;;;;;
+jdf-03-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343632-couscous-aux-legumes;Couscous agneau et légumes;viande;1;cuire;casserole;sans_duree;;;;;
+jdf-03-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343632-couscous-aux-legumes;Couscous agneau et légumes;viande;2;cuire;casserole;sans_duree;;;;;
+jdf-03-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3105077-cocktail-zeste-exotique;Cocktail zeste exotique;boisson;;;;sans_duree;;;;;aucune duree
+jdf-03-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3134188-soupe-tom-kha-kai;Soupe Tom Kha Kai;soupe;2;infuser;casserole;attente;300;300;;;
+jdf-03-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3134188-soupe-tom-kha-kai;Soupe Tom Kha Kai;soupe;2;cuire;casserole;cuisson;300;300;;;
+jdf-03-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3227604-sauce-au-yaourt-et-concombre-la-meilleure-recette;Sauce yaourt concombre;sauce;1;dégorger;autre;attente;600;600;;;
+jdf-03-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/318725-compote-de-bananes-a-la-cannelle;Compote bananes cannelle;dessert;1;cuire;casserole;cuisson;1800;1800;;;
+jdf-03-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3133510-oeufs-au-vin-rouge-oeufs-a-la-couille-d-ane;Œufs au vin rouge;oeufs;1;bouillir;casserole;cuisson;300;300;;;environ
+jdf-03-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3133510-oeufs-au-vin-rouge-oeufs-a-la-couille-d-ane;Œufs au vin rouge;oeufs;2;cuire;casserole;cuisson;300;300;;;environ
+jdf-03-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356874-salade-de-coeurs-de-palmier;Salade de la mer cœurs de palmier;poisson;;;;sans_duree;;;;;aucune duree
+jdf-03-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/324015-caviar-d-aubergine-brousse-jambon-cru-et-gressin;Caviar d'aubergine;autre;1;cuire;four;cuisson;1500;1500;;;environ
+jdf-03-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/324015-caviar-d-aubergine-brousse-jambon-cru-et-gressin;Caviar d'aubergine;autre;1;ajouter;four;cuisson;900;900;;;au bout de 15 min
+jdf-03-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/324015-caviar-d-aubergine-brousse-jambon-cru-et-gressin;Caviar d'aubergine;autre;2;refroidir;refrigerateur;attente;3600;3600;;;environ
+jdf-03-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128472-verrine-de-fraises-perles-du-japon;Verrine fraises perles du Japon;dessert;1;cuire;casserole;cuisson;900;900;;;
+jdf-03-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128472-verrine-de-fraises-perles-du-japon;Verrine fraises perles du Japon;dessert;4;fouetter;autre;preparation;600;600;;;environ
+jdf-03-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/329978-pommes-de-terrre-sautees-au-fromage-et-aux-lardons;Pommes de terre sautées lardons;feculents;1;cuire;casserole;cuisson;600;600;;;au moins
+jdf-03-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/329978-pommes-de-terrre-sautees-au-fromage-et-aux-lardons;Pommes de terre sautées lardons;feculents;1;remuer;casserole;cuisson;;;;120;toutes les 2 min
+jdf-03-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/307484-marbre-chocolat-nutella;Marbré chocolat Nutella;patisserie;4;cuire;four;cuisson;3000;3000;;;environ
+jdf-03-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/349089-salad-de-riz-a-la-japonaise;Salade de riz japonaise;feculents;1;cuire;casserole;sans_duree;;;;;
+jdf-03-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3137080-agrumes-confits;Agrumes confits;dessert;2;cuire;casserole;cuisson;7200;7200;;;environ
+jdf-03-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3137080-agrumes-confits;Agrumes confits;dessert;4;sécher;autre;attente;86400;86400;;;
+jdf-03-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3130518-croustillants-de-st-jacques-au-citron-vert;Croustillants St-Jacques citron vert;poisson;1;cuire;poele;cuisson;300;300;x2 par cote;;
+jdf-03-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3125912-souffle-au-chocolat-souffle-dessert;Soufflé chocolat;dessert;2;cuire;four;cuisson;900;900;;;

@@ -1,0 +1,90 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+guardian-09-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/04/vegetarian.freefrom;Socca pissaladiere;legumes;11;cuire;four;cuisson;1500;1500;;;
+guardian-09-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/04/vegetarian.freefrom;Socca pissaladiere;legumes;12;faire revenir;poele;cuisson;60;60;;;environ
+guardian-09-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/04/vegetarian.freefrom;Socca pissaladiere;legumes;12;cuire;poele;cuisson;1200;1200;;;
+guardian-09-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/04/vegetarian.freefrom;Socca pissaladiere;legumes;13;chauffer;poele;cuisson;120;120;;;
+guardian-09-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/04/vegetarian.freefrom;Socca pissaladiere;legumes;13;cuire;poele;cuisson;120;120;;;environ
+guardian-09-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/04/vegetarian.freefrom;Socca pissaladiere;legumes;13;cuire;poele;cuisson;120;120;;;
+guardian-09-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/04/vegetarian.freefrom;Socca pissaladiere;legumes;13;garder au chaud;four;cuisson;480;480;;;
+guardian-09-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/04/vegetarian.freefrom;Socca pissaladiere;legumes;14;réchauffer;four;cuisson;420;420;;;environ
+guardian-09-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/17/spicy-chickpea-watercress-soup-recipe;Watercress chickpea soup;soupe;16;rôtir;four;cuisson;900;900;;;
+guardian-09-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/17/spicy-chickpea-watercress-soup-recipe;Watercress chickpea soup;soupe;16;cuire;four;cuisson;600;600;;;
+guardian-09-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/17/spicy-chickpea-watercress-soup-recipe;Watercress chickpea soup;soupe;17;faire revenir;casserole;cuisson;600;600;;;environ
+guardian-09-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/17/spicy-chickpea-watercress-soup-recipe;Watercress chickpea soup;soupe;17;cuire;casserole;cuisson;60;120;;;
+guardian-09-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/02/kisir-recipe-vegetarian-yotam-ottolenghi;Kisir bulgur salad;feculents;18;faire revenir;casserole;cuisson;300;300;;;environ
+guardian-09-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/02/kisir-recipe-vegetarian-yotam-ottolenghi;Kisir bulgur salad;feculents;18;cuire;casserole;cuisson;120;120;;;
+guardian-09-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/02/kisir-recipe-vegetarian-yotam-ottolenghi;Kisir bulgur salad;feculents;18;mijoter;casserole;cuisson;240;240;;;
+guardian-09-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/eggs-tomato-spinach-yoghurt-recipe;Braised eggs spinach yoghurt;oeufs;14;faire revenir;poele;cuisson;300;300;;;
+guardian-09-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/eggs-tomato-spinach-yoghurt-recipe;Braised eggs spinach yoghurt;oeufs;15;cuire;poele;cuisson;1200;1200;;;environ
+guardian-09-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/eggs-tomato-spinach-yoghurt-recipe;Braised eggs spinach yoghurt;oeufs;16;rôtir;poele;cuisson;180;240;;;
+guardian-09-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/eggs-tomato-spinach-yoghurt-recipe;Braised eggs spinach yoghurt;oeufs;17;cuire;poele;cuisson;60;120;;;
+guardian-09-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/eggs-tomato-spinach-yoghurt-recipe;Braised eggs spinach yoghurt;oeufs;19;cuire;poele;cuisson;300;420;;;
+guardian-09-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/01/mee-goreng-yotam-ottolenghi;Mee goreng;feculents;17;cuire;poele;cuisson;60;60;;;
+guardian-09-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/01/mee-goreng-yotam-ottolenghi;Mee goreng;feculents;17;cuire;poele;cuisson;120;180;;;
+guardian-09-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/01/mee-goreng-yotam-ottolenghi;Mee goreng;feculents;18;cuire;poele;sans_duree;;;;;
+guardian-09-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/01/mee-goreng-yotam-ottolenghi;Mee goreng;feculents;18;cuire;poele;cuisson;120;120;;;environ
+guardian-09-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/01/mee-goreng-yotam-ottolenghi;Mee goreng;feculents;18;cuire;poele;cuisson;60;60;;;environ
+guardian-09-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink16;Herb mayonnaise;sauce;12;fouetter;;preparation;;;;;quelques secondes
+guardian-09-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jan/26/foodanddrink.recipe;Saffron pappardelle spiced butter;feculents;25;infuser;;attente;600;600;;;
+guardian-09-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jan/26/foodanddrink.recipe;Saffron pappardelle spiced butter;feculents;25;réfrigérer;refrigerateur;attente;1800;172800;;;jusqu'à deux jours
+guardian-09-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jan/26/foodanddrink.recipe;Saffron pappardelle spiced butter;feculents;26;sécher;;attente;600;600;;;
+guardian-09-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jan/26/foodanddrink.recipe;Saffron pappardelle spiced butter;feculents;27;griller;poele;sans_duree;;;;;
+guardian-09-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jan/26/foodanddrink.recipe;Saffron pappardelle spiced butter;feculents;27;faire revenir;poele;cuisson;600;600;;;environ
+guardian-09-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jan/26/foodanddrink.recipe;Saffron pappardelle spiced butter;feculents;28;cuire;casserole;cuisson;120;180;;;
+guardian-09-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink14;Champagne saffron jelly;dessert;20;reposer;refrigerateur;attente;1200;1200;;;au moins
+guardian-09-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink14;Champagne saffron jelly;dessert;20;cuire;four;cuisson;900;1200;;;environ
+guardian-09-09a;guardian;en;https://www.theguardian.com/theguardian/2007/sep/22/weekend7.weekend3;Stuffed courgettes;legumes;17;faire revenir;poele;sans_duree;;;;;
+guardian-09-09a;guardian;en;https://www.theguardian.com/theguardian/2007/sep/22/weekend7.weekend3;Stuffed courgettes;legumes;17;cuire;poele;cuisson;300;300;;;
+guardian-09-09a;guardian;en;https://www.theguardian.com/theguardian/2007/sep/22/weekend7.weekend3;Stuffed courgettes;legumes;18;mijoter;casserole;cuisson;1800;2400;;;
+guardian-09-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/may/03/foodanddrink.recipe1;Lemon goat cheese ravioli;feculents;22;réfrigérer;refrigerateur;attente;1800;172800;;;de 30 min à deux jours
+guardian-09-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/may/03/foodanddrink.recipe1;Lemon goat cheese ravioli;feculents;24;sécher;;attente;900;900;;;
+guardian-09-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/may/03/foodanddrink.recipe1;Lemon goat cheese ravioli;feculents;25;cuire;casserole;cuisson;120;180;;;
+guardian-09-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/dec/09/foodanddrink.recipes1;Artichoke and chard tart;legumes;18;réfrigérer;refrigerateur;attente;3600;3600;;;
+guardian-09-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/dec/09/foodanddrink.recipes1;Artichoke and chard tart;legumes;18;reposer;refrigerateur;attente;1800;1800;;;
+guardian-09-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/dec/09/foodanddrink.recipes1;Artichoke and chard tart;legumes;18;cuire;four;cuisson;900;1200;;;
+guardian-09-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/dec/09/foodanddrink.recipes1;Artichoke and chard tart;legumes;19;cuire;casserole;cuisson;900;900;;;
+guardian-09-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/dec/09/foodanddrink.recipes1;Artichoke and chard tart;legumes;19;cuire;poele;cuisson;60;60;;;
+guardian-09-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/dec/09/foodanddrink.recipes1;Artichoke and chard tart;legumes;19;faire revenir;poele;cuisson;300;300;;;environ
+guardian-09-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/dec/09/foodanddrink.recipes1;Artichoke and chard tart;legumes;20;cuire;four;cuisson;900;900;;;
+guardian-09-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/dec/09/foodanddrink.recipes1;Artichoke and chard tart;legumes;20;cuire;four;cuisson;2700;2700;;;
+guardian-09-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/01/celery-feta-egg-salad-recipe;Celery feta egg salad;legumes;17;reposer;;attente;1800;1800;;;
+guardian-09-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/01/celery-feta-egg-salad-recipe;Celery feta egg salad;legumes;19;cuire;casserole;cuisson;360;360;;;
+guardian-09-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/foodanddrink.recipes3;Sweet corn and chilli cakes;legumes;16;mixer;;preparation;120;120;;;
+guardian-09-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/foodanddrink.recipes3;Sweet corn and chilli cakes;legumes;17;cuire;four;cuisson;2700;3000;;;
+guardian-09-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/foodanddrink.recipes3;Sweet corn and chilli cakes;legumes;17;reposer;;attente;600;600;;;
+guardian-09-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jun/05/broad-bean-pea-lettuce-recipe;Broad bean and pea stew;legumes;19;mijoter;casserole;cuisson;900;900;;;
+guardian-09-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jun/05/broad-bean-pea-lettuce-recipe;Broad bean and pea stew;legumes;19;reposer;;attente;600;600;;;
+guardian-09-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jun/05/broad-bean-pea-lettuce-recipe;Broad bean and pea stew;legumes;20;faire revenir;poele;cuisson;240;240;;;
+guardian-09-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jun/05/broad-bean-pea-lettuce-recipe;Broad bean and pea stew;legumes;20;cuire;poele;cuisson;240;240;;;
+guardian-09-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jun/05/broad-bean-pea-lettuce-recipe;Broad bean and pea stew;legumes;20;cuire;poele;cuisson;300;300;;;
+guardian-09-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jun/05/broad-bean-pea-lettuce-recipe;Broad bean and pea stew;legumes;20;cuire;poele;cuisson;420;420;;;
+guardian-09-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/27/foodanddrink.recipes1;Savoy cabbage ricotta parcels;legumes;15;pocher;casserole;cuisson;300;300;;;
+guardian-09-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/27/foodanddrink.recipes1;Savoy cabbage ricotta parcels;legumes;16;cuire;four;cuisson;1500;1800;;;
+guardian-09-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/27/foodanddrink.recipes1;Savoy cabbage ricotta parcels;legumes;16;reposer;;attente;300;300;;;
+guardian-09-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink12;Mascarpone cherry grappa trifle;dessert;28;cuire;four;cuisson;1800;1800;;;environ
+guardian-09-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink12;Mascarpone cherry grappa trifle;dessert;29;caraméliser;casserole;cuisson;;;;;
+guardian-09-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink12;Mascarpone cherry grappa trifle;dessert;29;mijoter;casserole;cuisson;480;480;;;environ
+guardian-09-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/feb/24/foodanddrink.recipes1;Quinoa and Camargue red rice salad;feculents;15;cuire;casserole;cuisson;780;780;;;
+guardian-09-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/feb/24/foodanddrink.recipes1;Quinoa and Camargue red rice salad;feculents;15;cuire;casserole;cuisson;1320;1320;;;
+guardian-09-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/feb/24/foodanddrink.recipes1;Quinoa and Camargue red rice salad;feculents;16;faire revenir;poele;sans_duree;;;;;
+guardian-09-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/24/mushroom-lasagne-yotam-ottolenghi;Mushroom lasagne;feculents;21;faire tremper;;attente;300;300;;;
+guardian-09-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/24/mushroom-lasagne-yotam-ottolenghi;Mushroom lasagne;feculents;22;faire revenir;casserole;cuisson;240;240;;;
+guardian-09-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/24/mushroom-lasagne-yotam-ottolenghi;Mushroom lasagne;feculents;23;cuire;casserole;cuisson;60;60;;;
+guardian-09-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/24/mushroom-lasagne-yotam-ottolenghi;Mushroom lasagne;feculents;23;cuire;casserole;cuisson;120;120;;;
+guardian-09-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/24/mushroom-lasagne-yotam-ottolenghi;Mushroom lasagne;feculents;23;mijoter;casserole;cuisson;600;600;;;environ
+guardian-09-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/24/mushroom-lasagne-yotam-ottolenghi;Mushroom lasagne;feculents;24;faire tremper;;attente;120;120;;;
+guardian-09-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/24/mushroom-lasagne-yotam-ottolenghi;Mushroom lasagne;feculents;25;cuire;four;cuisson;2400;2400;;;
+guardian-09-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/24/mushroom-lasagne-yotam-ottolenghi;Mushroom lasagne;feculents;25;cuire;four;cuisson;600;600;;;
+guardian-09-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/24/mushroom-lasagne-yotam-ottolenghi;Mushroom lasagne;feculents;25;reposer;;attente;600;600;;;
+guardian-09-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/sep/08/foodanddrink.recipes;Chickpea broccoli salad;legumes;15;faire tremper;;attente;86400;86400;;;
+guardian-09-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/sep/08/foodanddrink.recipes;Chickpea broccoli salad;legumes;15;cuire;casserole;cuisson;3600;3600;;;au moins
+guardian-09-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/sep/08/foodanddrink.recipes;Chickpea broccoli salad;legumes;16;cuire;casserole;cuisson;60;60;;;
+guardian-09-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/sep/08/foodanddrink.recipes;Chickpea broccoli salad;legumes;16;chauffer;poele;cuisson;;;;;quelques minutes
+guardian-09-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/sep/08/foodanddrink.recipes;Chickpea broccoli salad;legumes;16;griller;poele;cuisson;180;240;;;
+guardian-09-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/06/foodanddrink.recipes2;Parsnip dumplings in broth;soupe;22;faire revenir;casserole;sans_duree;;;;;
+guardian-09-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/06/foodanddrink.recipes2;Parsnip dumplings in broth;soupe;22;mijoter;casserole;cuisson;7200;7200;;;
+guardian-09-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/06/foodanddrink.recipes2;Parsnip dumplings in broth;soupe;23;cuire;casserole;sans_duree;;;;;
+guardian-09-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/06/foodanddrink.recipes2;Parsnip dumplings in broth;soupe;23;faire revenir;poele;sans_duree;;;;;
+guardian-09-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/06/foodanddrink.recipes2;Parsnip dumplings in broth;soupe;23;cuire;casserole;cuisson;120;120;;;
+guardian-09-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/06/foodanddrink.recipes2;Parsnip dumplings in broth;soupe;24;cuire;casserole;sans_duree;;;;;
+guardian-09-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jan/06/foodanddrink.recipes2;Parsnip dumplings in broth;soupe;24;cuire;casserole;cuisson;30;30;;;

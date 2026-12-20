@@ -1,0 +1,63 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+750g-14-01;750g;fr;https://www.750g.com/sables-a-lhuile-dolive-et-au-citron-r73908.htm;Sablés citron olive;patisserie;2;battre;;preparation;;;;;quelques minutes
+750g-14-01;750g;fr;https://www.750g.com/sables-a-lhuile-dolive-et-au-citron-r73908.htm;Sablés citron olive;patisserie;7;cuire;four;cuisson;540;540;;;environ
+750g-14-02;750g;fr;https://www.750g.com/sushi-de-boeuf-r44774.htm;Sushi de bœuf;viande;1;cuire;casserole;cuisson;300;300;;;
+750g-14-02;750g;fr;https://www.750g.com/sushi-de-boeuf-r44774.htm;Sushi de bœuf;viande;1;reposer;casserole;attente;900;900;;;
+750g-14-02;750g;fr;https://www.750g.com/sushi-de-boeuf-r44774.htm;Sushi de bœuf;viande;3;mariner;;attente;900;900;;;
+750g-14-03;750g;fr;https://www.750g.com/cannellonis-au-boeuf-ricotta-et-epinards-r25740.htm;Cannelloni bœuf ricotta;feculents;1;cuire;poele;cuisson;300;300;;;
+750g-14-03;750g;fr;https://www.750g.com/cannellonis-au-boeuf-ricotta-et-epinards-r25740.htm;Cannelloni bœuf ricotta;feculents;1;cuire;poele;cuisson;600;600;;;environ
+750g-14-03;750g;fr;https://www.750g.com/cannellonis-au-boeuf-ricotta-et-epinards-r25740.htm;Cannelloni bœuf ricotta;feculents;2;dorer;casserole;sans_duree;;;;;
+750g-14-03;750g;fr;https://www.750g.com/cannellonis-au-boeuf-ricotta-et-epinards-r25740.htm;Cannelloni bœuf ricotta;feculents;2;mijoter;casserole;cuisson;1200;1200;;;environ
+750g-14-03;750g;fr;https://www.750g.com/cannellonis-au-boeuf-ricotta-et-epinards-r25740.htm;Cannelloni bœuf ricotta;feculents;3;cuire;casserole;cuisson;240;300;;;
+750g-14-03;750g;fr;https://www.750g.com/cannellonis-au-boeuf-ricotta-et-epinards-r25740.htm;Cannelloni bœuf ricotta;feculents;3;cuire;casserole;sans_duree;;;;;
+750g-14-03;750g;fr;https://www.750g.com/cannellonis-au-boeuf-ricotta-et-epinards-r25740.htm;Cannelloni bœuf ricotta;feculents;4;cuire;four;cuisson;1800;1800;;;
+750g-14-03;750g;fr;https://www.750g.com/cannellonis-au-boeuf-ricotta-et-epinards-r25740.htm;Cannelloni bœuf ricotta;feculents;4;cuire;four;cuisson;600;600;;;
+750g-14-04;750g;fr;https://www.750g.com/deluxe-potatoes-comme-chez-macdo-r200278.htm;Deluxe potatoes;feculents;9;cuire;four;cuisson;1800;2400;;1200;mi-cuisson
+750g-14-05;750g;fr;https://www.750g.com/amaretti-r75546.htm;Amaretti maison;patisserie;10;cuire;four;cuisson;900;1080;;;
+750g-14-06;750g;fr;https://www.750g.com/pommes-duchesse-r95261.htm;Pommes duchesse;feculents;1;cuire;casserole;cuisson;1200;1200;;;
+750g-14-06;750g;fr;https://www.750g.com/pommes-duchesse-r95261.htm;Pommes duchesse;feculents;10;cuire;four;cuisson;900;900;;;
+750g-14-07;750g;fr;https://www.750g.com/tagliatelles-de-courgettes-au-saumon-r87247.htm;Tagliatelles courgettes saumon;poisson;2;dorer;poele;sans_duree;;;;;
+750g-14-07;750g;fr;https://www.750g.com/tagliatelles-de-courgettes-au-saumon-r87247.htm;Tagliatelles courgettes saumon;poisson;2;cuire;poele;cuisson;300;300;;;
+750g-14-07;750g;fr;https://www.750g.com/tagliatelles-de-courgettes-au-saumon-r87247.htm;Tagliatelles courgettes saumon;poisson;3;cuire;poele;cuisson;300;300;;;
+750g-14-08;750g;fr;https://www.750g.com/boulettes-de-pommes-de-terre-farcies-a-la-viande-r83492.htm;Boulettes pdt farcies;viande;2;cuire;casserole;sans_duree;;;;;
+750g-14-08;750g;fr;https://www.750g.com/boulettes-de-pommes-de-terre-farcies-a-la-viande-r83492.htm;Boulettes pdt farcies;viande;5;cuire;four;cuisson;1200;1200;;;environ
+750g-14-09;750g;fr;https://www.750g.com/nouilles-sautees-aux-legumes-et-au-tofu-fume-r201809.htm;Nouilles tofu fumé;feculents;2;cuire;casserole;sans_duree;;;;;
+750g-14-09;750g;fr;https://www.750g.com/nouilles-sautees-aux-legumes-et-au-tofu-fume-r201809.htm;Nouilles tofu fumé;feculents;5;suer;poele;sans_duree;;;;;
+750g-14-09;750g;fr;https://www.750g.com/nouilles-sautees-aux-legumes-et-au-tofu-fume-r201809.htm;Nouilles tofu fumé;feculents;6;cuire;poele;sans_duree;;;;;
+750g-14-09;750g;fr;https://www.750g.com/nouilles-sautees-aux-legumes-et-au-tofu-fume-r201809.htm;Nouilles tofu fumé;feculents;11;chauffer;poele;cuisson;180;180;;;
+750g-14-10;750g;fr;https://www.750g.com/champignons-farcis-r12825.htm;Champignons farcis;viande;2;revenir;poele;cuisson;;;;;quelques minutes
+750g-14-10;750g;fr;https://www.750g.com/champignons-farcis-r12825.htm;Champignons farcis;viande;3;revenir;poele;cuisson;600;600;;;environ
+750g-14-10;750g;fr;https://www.750g.com/champignons-farcis-r12825.htm;Champignons farcis;viande;4;revenir;poele;sans_duree;;;;;
+750g-14-10;750g;fr;https://www.750g.com/champignons-farcis-r12825.htm;Champignons farcis;viande;7;cuire;four;cuisson;2400;2400;;;
+750g-14-11;750g;fr;https://www.750g.com/courgettes-farcies-au-quinoa-r13958.htm;Courgettes farcies quinoa;legumes;1;cuire;casserole;sans_duree;;;;;
+750g-14-11;750g;fr;https://www.750g.com/courgettes-farcies-au-quinoa-r13958.htm;Courgettes farcies quinoa;legumes;2;cuire;casserole;sans_duree;;;;;
+750g-14-11;750g;fr;https://www.750g.com/courgettes-farcies-au-quinoa-r13958.htm;Courgettes farcies quinoa;legumes;2;revenir;poele;sans_duree;;;;;
+750g-14-12;750g;fr;https://www.750g.com/courgettes-panees-r16802.htm;Courgettes panées;legumes;2;frire;poele;sans_duree;;;;;
+750g-14-13;750g;fr;https://www.750g.com/chapon-aux-marrons-r12080.htm;Chapon aux marrons;volaille;7;cuire;casserole;cuisson;900;900;;;
+750g-14-13;750g;fr;https://www.750g.com/chapon-aux-marrons-r12080.htm;Chapon aux marrons;volaille;14;cuire;four;cuisson;7200;7200;;;
+750g-14-13;750g;fr;https://www.750g.com/chapon-aux-marrons-r12080.htm;Chapon aux marrons;volaille;16;revenir;casserole;cuisson;900;900;;;environ
+750g-14-13;750g;fr;https://www.750g.com/chapon-aux-marrons-r12080.htm;Chapon aux marrons;volaille;17;revenir;poele;sans_duree;;;;;
+750g-14-14;750g;fr;https://www.750g.com/tagliatelles-au-citron-et-saumon-fume-r208606.htm;Tagliatelles citron saumon;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-14-14;750g;fr;https://www.750g.com/tagliatelles-au-citron-et-saumon-fume-r208606.htm;Tagliatelles citron saumon;feculents;2;revenir;poele;cuisson;;;;;quelques secondes
+750g-14-14;750g;fr;https://www.750g.com/tagliatelles-au-citron-et-saumon-fume-r208606.htm;Tagliatelles citron saumon;feculents;2;revenir;poele;cuisson;;;;;quelques secondes
+750g-14-15;750g;fr;https://www.750g.com/petit-bonhomme-en-pain-depice-r64652.htm;Petits bonshommes pain d'épices;patisserie;5;reposer;refrigerateur;attente;1800;1800;;;
+750g-14-15;750g;fr;https://www.750g.com/petit-bonhomme-en-pain-depice-r64652.htm;Petits bonshommes pain d'épices;patisserie;9;cuire;four;cuisson;600;600;;;
+750g-14-15;750g;fr;https://www.750g.com/petit-bonhomme-en-pain-depice-r64652.htm;Petits bonshommes pain d'épices;patisserie;17;refroidir;;attente;;;;;quelques heures
+750g-14-16;750g;fr;https://www.750g.com/amarettis-r68583.htm;Amarettis classiques;patisserie;2;cuire;four;cuisson;900;900;;;
+750g-14-17;750g;fr;https://www.750g.com/la-paella-aux-fruits-de-mer-r446.htm;Paella fruits de mer;autre;1;revenir;poele;cuisson;;;;;quelques minutes
+750g-14-17;750g;fr;https://www.750g.com/la-paella-aux-fruits-de-mer-r446.htm;Paella fruits de mer;autre;2;sauter;poele;sans_duree;;;;;
+750g-14-17;750g;fr;https://www.750g.com/la-paella-aux-fruits-de-mer-r446.htm;Paella fruits de mer;autre;2;revenir;poele;sans_duree;;;;;
+750g-14-17;750g;fr;https://www.750g.com/la-paella-aux-fruits-de-mer-r446.htm;Paella fruits de mer;autre;3;revenir;poele;sans_duree;;;;;
+750g-14-17;750g;fr;https://www.750g.com/la-paella-aux-fruits-de-mer-r446.htm;Paella fruits de mer;autre;3;cuire;poele;cuisson;1200;1200;;;environ
+750g-14-18;750g;fr;https://www.750g.com/gnocchis-de-pomme-de-terre-r85263.htm;Gnocchis pomme de terre;feculents;1;cuire;casserole;cuisson;1200;1200;;;
+750g-14-18;750g;fr;https://www.750g.com/gnocchis-de-pomme-de-terre-r85263.htm;Gnocchis pomme de terre;feculents;4;pocher;casserole;sans_duree;;;;;
+750g-14-18;750g;fr;https://www.750g.com/gnocchis-de-pomme-de-terre-r85263.htm;Gnocchis pomme de terre;feculents;5;gratiner;four;cuisson;900;900;;;
+750g-14-19;750g;fr;https://www.750g.com/chou-farci-r1569.htm;Chou farci;viande;1;cuire;casserole;cuisson;300;300;;;
+750g-14-19;750g;fr;https://www.750g.com/chou-farci-r1569.htm;Chou farci;viande;4;cuire;four;cuisson;2700;2700;;;
+750g-14-20;750g;fr;https://www.750g.com/lasagne-maison-saumon-et-courgette-r76237.htm;Lasagne saumon courgette;feculents;1;reposer;refrigerateur;attente;3600;3600;;;au moins
+750g-14-20;750g;fr;https://www.750g.com/lasagne-maison-saumon-et-courgette-r76237.htm;Lasagne saumon courgette;feculents;3;cuire;casserole;cuisson;120;120;;;
+750g-14-20;750g;fr;https://www.750g.com/lasagne-maison-saumon-et-courgette-r76237.htm;Lasagne saumon courgette;feculents;5;cuire;casserole;cuisson;600;600;;;
+750g-14-20;750g;fr;https://www.750g.com/lasagne-maison-saumon-et-courgette-r76237.htm;Lasagne saumon courgette;feculents;6;revenir;poele;sans_duree;;;;;
+750g-14-20;750g;fr;https://www.750g.com/lasagne-maison-saumon-et-courgette-r76237.htm;Lasagne saumon courgette;feculents;7;cuire;casserole;cuisson;;;;;quelques minutes
+750g-14-20;750g;fr;https://www.750g.com/lasagne-maison-saumon-et-courgette-r76237.htm;Lasagne saumon courgette;feculents;7;porter;casserole;cuisson;300;300;;;environ
+750g-14-20;750g;fr;https://www.750g.com/lasagne-maison-saumon-et-courgette-r76237.htm;Lasagne saumon courgette;feculents;9;cuire;four;cuisson;900;900;;;

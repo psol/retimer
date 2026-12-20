@@ -1,0 +1,77 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+guardian-02-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/24/alphonso-mango-chickpea-salad-recipe;Alphonso mango and curried chickpea salad;legumes;19;tremper;;attente;28800;43200;;;une nuit
+guardian-02-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/24/alphonso-mango-chickpea-salad-recipe;Alphonso mango and curried chickpea salad;legumes;19;mijoter;casserole;sans_duree;;;;;
+guardian-02-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/24/alphonso-mango-chickpea-salad-recipe;Alphonso mango and curried chickpea salad;legumes;20;rôtir;poele;sans_duree;;;;;
+guardian-02-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/24/alphonso-mango-chickpea-salad-recipe;Alphonso mango and curried chickpea salad;legumes;21;cuire;poele;cuisson;300;300;;;
+guardian-02-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/24/alphonso-mango-chickpea-salad-recipe;Alphonso mango and curried chickpea salad;legumes;21;cuire;poele;cuisson;300;300;;;
+guardian-02-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/24/alphonso-mango-chickpea-salad-recipe;Alphonso mango and curried chickpea salad;legumes;22;blanchir;casserole;cuisson;60;60;;;
+guardian-02-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/24/alphonso-mango-chickpea-salad-recipe;Alphonso mango and curried chickpea salad;legumes;22;frire;poele;cuisson;120;120;;;
+guardian-02-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/apr/07/foodanddrink.shopping5;Shakshuka;oeufs;17;rôtir;casserole;cuisson;120;120;;;
+guardian-02-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/apr/07/foodanddrink.shopping5;Shakshuka;oeufs;17;sauter;casserole;cuisson;120;120;;;
+guardian-02-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/apr/07/foodanddrink.shopping5;Shakshuka;oeufs;17;cuire;casserole;sans_duree;;;;;
+guardian-02-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/apr/07/foodanddrink.shopping5;Shakshuka;oeufs;17;mijoter;casserole;cuisson;900;900;;;
+guardian-02-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/apr/07/foodanddrink.shopping5;Shakshuka;oeufs;18;cuire;casserole;cuisson;600;720;;;
+guardian-02-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink2;Griddled asparagus and tomatoes;legumes;14;rôtir;four;cuisson;2100;2100;;;
+guardian-02-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink2;Griddled asparagus and tomatoes;legumes;14;blanchir;casserole;cuisson;240;240;;;
+guardian-02-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink2;Griddled asparagus and tomatoes;legumes;14;griller;gril;cuisson;60;60;;;avant de retourner
+guardian-02-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/30/yotam-ottolenghi-vegetarian-rice-salad;Mango and coconut rice salad;feculents;22;cuire;casserole;cuisson;900;1200;;;
+guardian-02-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/30/yotam-ottolenghi-vegetarian-rice-salad;Mango and coconut rice salad;feculents;23;cuire;casserole;cuisson;1200;1200;;;
+guardian-02-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/24/one-pot-recipe-yotam-ottolenghi;One-pan wonder with tahini and tomatoes;oeufs;16;cuire;poele;cuisson;1200;1200;;;
+guardian-02-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/24/one-pot-recipe-yotam-ottolenghi;One-pan wonder with tahini and tomatoes;oeufs;17;rôtir;poele;cuisson;180;240;;;
+guardian-02-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/24/one-pot-recipe-yotam-ottolenghi;One-pan wonder with tahini and tomatoes;oeufs;18;cuire;poele;cuisson;180;180;;;
+guardian-02-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/24/one-pot-recipe-yotam-ottolenghi;One-pan wonder with tahini and tomatoes;oeufs;18;cuire;poele;cuisson;120;120;;;
+guardian-02-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/15/mushroom-ragout-poached-duck-egg;Mushroom ragout with poached duck egg;legumes;17;tremper;;attente;1800;1800;;;
+guardian-02-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/15/mushroom-ragout-poached-duck-egg;Mushroom ragout with poached duck egg;legumes;18;rôtir;four;cuisson;1020;1020;;;
+guardian-02-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/15/mushroom-ragout-poached-duck-egg;Mushroom ragout with poached duck egg;legumes;19;saisir;casserole;cuisson;60;120;;;
+guardian-02-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/15/mushroom-ragout-poached-duck-egg;Mushroom ragout with poached duck egg;legumes;19;saisir;casserole;cuisson;60;60;;;
+guardian-02-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/15/mushroom-ragout-poached-duck-egg;Mushroom ragout with poached duck egg;legumes;19;sauter;casserole;cuisson;300;300;;;
+guardian-02-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/15/mushroom-ragout-poached-duck-egg;Mushroom ragout with poached duck egg;legumes;19;réduire;casserole;cuisson;60;60;;;
+guardian-02-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/15/mushroom-ragout-poached-duck-egg;Mushroom ragout with poached duck egg;legumes;20;mijoter;casserole;cuisson;1200;1200;;;
+guardian-02-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/chickpeas-toast-recipe;Chickpeas on toast;legumes;16;frire;poele;cuisson;60;60;;;
+guardian-02-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/chickpeas-toast-recipe;Chickpeas on toast;legumes;16;sauter;poele;cuisson;300;300;;;environ
+guardian-02-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/chickpeas-toast-recipe;Chickpeas on toast;legumes;16;cuire;poele;cuisson;120;120;;;
+guardian-02-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/chickpeas-toast-recipe;Chickpeas on toast;legumes;17;mijoter;casserole;cuisson;1200;1200;;;
+guardian-02-08a;guardian;en;https://www.theguardian.com/theguardian/2008/jan/19/weekend7.weekend4;Roasted parsnips with caper vinaigrette;legumes;16;rôtir;four;cuisson;2100;2100;;;
+guardian-02-08a;guardian;en;https://www.theguardian.com/theguardian/2008/jan/19/weekend7.weekend4;Roasted parsnips with caper vinaigrette;legumes;17;rôtir;four;cuisson;2100;2700;;;
+guardian-02-08a;guardian;en;https://www.theguardian.com/theguardian/2008/jan/19/weekend7.weekend4;Roasted parsnips with caper vinaigrette;legumes;18;rôtir;four;cuisson;600;600;;;
+guardian-02-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/14/japanese-vegetarian-recipes;Edamame and glass noodle salad;feculents;19;tremper;;attente;300;300;;;environ
+guardian-02-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/14/japanese-vegetarian-recipes;Edamame and glass noodle salad;feculents;21;cuire;poele;sans_duree;;;;;
+guardian-02-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/14/japanese-vegetarian-recipes;Edamame and glass noodle salad;feculents;21;chauffer;poele;cuisson;;;;;quelques secondes
+guardian-02-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/may/10/recipe.foodanddrink;Sweet and sour roasted vegetables;legumes;20;rôtir;four;cuisson;1500;1500;;;environ
+guardian-02-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/sep/25/quinoa-fennel-salad-recipe-ottolenghi;Quinoa and fennel salad;feculents;15;cuire;poele;cuisson;900;1200;;;
+guardian-02-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/sep/25/quinoa-fennel-salad-recipe-ottolenghi;Quinoa and fennel salad;feculents;15;cuire;poele;cuisson;120;120;;;
+guardian-02-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/sep/25/quinoa-fennel-salad-recipe-ottolenghi;Quinoa and fennel salad;feculents;16;cuire;casserole;cuisson;480;600;;;
+guardian-02-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/sep/25/quinoa-fennel-salad-recipe-ottolenghi;Quinoa and fennel salad;feculents;17;cuire;casserole;cuisson;60;60;;;
+guardian-02-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/17/fried-cauliflower-tahini-recipe-ottolenghi;Fried cauliflower with tahini;legumes;14;frire;casserole;cuisson;120;180;;;
+guardian-02-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jul/17/fried-cauliflower-tahini-recipe-ottolenghi;Fried cauliflower with tahini;legumes;14;frire;casserole;cuisson;60;60;;;
+guardian-02-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jun/19/globe-artichoke-mozzarella-salad-recipe;Globe artichoke and mozzarella with candied lemon;legumes;16;mijoter;casserole;cuisson;600;900;;;
+guardian-02-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jun/19/globe-artichoke-mozzarella-salad-recipe;Globe artichoke and mozzarella with candied lemon;legumes;17;réduire;casserole;cuisson;720;900;;;
+guardian-02-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/29/chickpea-tomato-bread-soup-vegetarian;Chickpea tomato and bread soup;soupe;21;sauter;casserole;cuisson;240;240;;;
+guardian-02-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/29/chickpea-tomato-bread-soup-vegetarian;Chickpea tomato and bread soup;soupe;21;cuire;casserole;cuisson;240;240;;;
+guardian-02-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/29/chickpea-tomato-bread-soup-vegetarian;Chickpea tomato and bread soup;soupe;21;cuire;casserole;cuisson;60;60;;;
+guardian-02-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/29/chickpea-tomato-bread-soup-vegetarian;Chickpea tomato and bread soup;soupe;21;réduire;casserole;cuisson;60;120;;;
+guardian-02-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/29/chickpea-tomato-bread-soup-vegetarian;Chickpea tomato and bread soup;soupe;21;mijoter;casserole;cuisson;1800;1800;;;
+guardian-02-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/29/chickpea-tomato-bread-soup-vegetarian;Chickpea tomato and bread soup;soupe;22;cuire;four;cuisson;600;600;;;
+guardian-02-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/29/chickpea-tomato-bread-soup-vegetarian;Chickpea tomato and bread soup;soupe;23;mijoter;casserole;cuisson;300;300;;;
+guardian-02-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/29/chickpea-tomato-bread-soup-vegetarian;Chickpea tomato and bread soup;soupe;23;cuire;casserole;cuisson;300;300;;;
+guardian-02-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/mar/17/features.weekend1;Saffron cauliflower with olives and sultanas;legumes;12;cuire;four;cuisson;2400;2700;;1350;mi-cuisson
+guardian-02-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jun/26/polenta-cheese-gooseberry-recipe-ottolenghi;Fried polenta and goat's cheese with gooseberry relish;feculents;15;mijoter;casserole;cuisson;1500;2100;;;
+guardian-02-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jun/26/polenta-cheese-gooseberry-recipe-ottolenghi;Fried polenta and goat's cheese with gooseberry relish;feculents;15;cuire;casserole;cuisson;600;900;;;
+guardian-02-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jun/26/polenta-cheese-gooseberry-recipe-ottolenghi;Fried polenta and goat's cheese with gooseberry relish;feculents;16;cuire;casserole;cuisson;180;300;;;
+guardian-02-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jun/26/polenta-cheese-gooseberry-recipe-ottolenghi;Fried polenta and goat's cheese with gooseberry relish;feculents;17;frire;poele;cuisson;120;120;x2 par cote;;
+guardian-02-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jun/26/polenta-cheese-gooseberry-recipe-ottolenghi;Fried polenta and goat's cheese with gooseberry relish;feculents;17;cuire;four;cuisson;120;180;;;
+guardian-02-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink;Seafood with fennel and lime;poisson;18;préchauffer;gril;cuisson;;;;;quelques minutes
+guardian-02-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink;Seafood with fennel and lime;poisson;18;griller;gril;cuisson;60;60;;;
+guardian-02-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink;Seafood with fennel and lime;poisson;18;griller;gril;cuisson;60;60;;;environ
+guardian-02-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink;Seafood with fennel and lime;poisson;18;griller;gril;cuisson;180;240;;;
+guardian-02-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/29/watercress-salad-ricotta-recipe-ottolenghi;Watercress salad with quail's egg and ricotta;oeufs;19;cuire;poele;cuisson;180;180;;;
+guardian-02-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/29/watercress-salad-ricotta-recipe-ottolenghi;Watercress salad with quail's egg and ricotta;oeufs;20;cuire;casserole;cuisson;30;30;;;au choix mollet
+guardian-02-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/may/29/watercress-salad-ricotta-recipe-ottolenghi;Watercress salad with quail's egg and ricotta;oeufs;20;cuire;casserole;cuisson;120;120;;;au choix dur
+guardian-02-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/11/seasonal-vegetable-tempura;Seasonal vegetable tempura;legumes;22;frire;casserole;cuisson;60;60;;;environ
+guardian-02-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/oct/11/seasonal-vegetable-tempura;Seasonal vegetable tempura;legumes;22;frire;casserole;cuisson;120;120;;;au moins
+guardian-02-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/21/vegetarian-recipe-cabbage;Stuffed cabbage with rice and vermicelli;feculents;17;frire;casserole;cuisson;60;120;;;
+guardian-02-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/21/vegetarian-recipe-cabbage;Stuffed cabbage with rice and vermicelli;feculents;17;cuire;casserole;cuisson;1200;1200;;;
+guardian-02-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/21/vegetarian-recipe-cabbage;Stuffed cabbage with rice and vermicelli;feculents;17;reposer;;attente;600;600;;;
+guardian-02-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/21/vegetarian-recipe-cabbage;Stuffed cabbage with rice and vermicelli;feculents;18;blanchir;casserole;cuisson;360;480;;;
+guardian-02-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/21/vegetarian-recipe-cabbage;Stuffed cabbage with rice and vermicelli;feculents;20;cuire;four;cuisson;3000;3600;;;
+guardian-02-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/21/vegetarian-recipe-cabbage;Stuffed cabbage with rice and vermicelli;feculents;20;reposer;;attente;300;300;;;

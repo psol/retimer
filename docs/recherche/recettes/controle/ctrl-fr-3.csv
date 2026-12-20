@@ -1,0 +1,54 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-08-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/courgettes-farcies-au-couscous-56777.aspx;Courgettes farcies au couscous;legumes;;;;sans_duree;;;;;aucune duree
+cuisineaz-02-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartare-de-saumon-fume-a-l-avocat-54503.aspx;Tartare de saumon fumé à l'avocat;poisson;;;;sans_duree;;;;;aucune duree
+cuisineaz-03-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-tomates-de-ma-grand-mere-sans-gluten-pauvre-en-sel-63540.aspx;Crème de tomates;soupe;1;cuire;casserole;cuisson;180;180;;;
+cuisineaz-03-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-tomates-de-ma-grand-mere-sans-gluten-pauvre-en-sel-63540.aspx;Crème de tomates;soupe;3;cuire;casserole;cuisson;240;300;;;
+cuisineaz-03-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-tomates-de-ma-grand-mere-sans-gluten-pauvre-en-sel-63540.aspx;Crème de tomates;soupe;3;cuire;casserole;cuisson;300;300;;;
+cuisineaz-15-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/gnocchis-a-la-courge-a-ma-facon-121997.aspx;Gnocchis à la courge;feculents;1;cuire;vapeur;cuisson;1200;1200;;;
+cuisineaz-15-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/gnocchis-a-la-courge-a-ma-facon-121997.aspx;Gnocchis à la courge;feculents;3;cuire;cocotte;sans_duree;;;;;
+cuisineaz-15-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/gnocchis-a-la-courge-a-ma-facon-121997.aspx;Gnocchis à la courge;feculents;4;dorer;poele;sans_duree;;;;;
+jdf-03-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108503-gaspacho-au-poivron-rouge-balsamique-blanc-tomate-basilic-maison-bremond;Gaspacho au poivron rouge;soupe;2;revenir;casserole;sans_duree;;;;;
+jdf-03-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108503-gaspacho-au-poivron-rouge-balsamique-blanc-tomate-basilic-maison-bremond;Gaspacho au poivron rouge;soupe;3;mijoter;casserole;cuisson;600;600;;;
+jdf-03-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108503-gaspacho-au-poivron-rouge-balsamique-blanc-tomate-basilic-maison-bremond;Gaspacho au poivron rouge;soupe;5;cuire;casserole;cuisson;600;900;;;
+jdf-03-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108503-gaspacho-au-poivron-rouge-balsamique-blanc-tomate-basilic-maison-bremond;Gaspacho au poivron rouge;soupe;6;mixer;;preparation;120;180;;;
+jdf-03-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3108503-gaspacho-au-poivron-rouge-balsamique-blanc-tomate-basilic-maison-bremond;Gaspacho au poivron rouge;soupe;7;réfrigérer;refrigerateur;attente;7200;7200;;;au moins
+cuisineaz-06-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-d-epices-aux-fruits-rouges-50424.aspx;Pain d'épices aux fruits rouges;dessert;1;sécher;four;cuisson;180;180;;;
+cuisineaz-06-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-d-epices-aux-fruits-rouges-50424.aspx;Pain d'épices aux fruits rouges;dessert;3;revenir;poele;cuisson;60;60;;;
+cuisineaz-06-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-d-epices-aux-fruits-rouges-50424.aspx;Pain d'épices aux fruits rouges;dessert;4;caraméliser;poele;sans_duree;;;;;
+cuisineaz-06-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-d-epices-aux-fruits-rouges-50424.aspx;Pain d'épices aux fruits rouges;dessert;5;cuire;poele;cuisson;120;120;;;
+marmiton-11-05;marmiton;fr;https://www.marmiton.org/recettes/recette_pate-brisee-vegane_537095.aspx;Pâte brisée végane;patisserie;3;reposer;refrigerateur;attente;1800;1800;;;au moins
+marmiton-11-05;marmiton;fr;https://www.marmiton.org/recettes/recette_pate-brisee-vegane_537095.aspx;Pâte brisée végane;patisserie;4;cuire;four;cuisson;600;600;;;
+ricardo-10-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10134-bagels-a-la-friteuse-a-air-chaud-air-fryer;Bagels à la friteuse à air chaud;pain;5;cuire;friteuse;cuisson;360;360;x2 fournees;;
+ricardo-10-09;ricardo;fr;https://www.ricardocuisine.com/recettes/10134-bagels-a-la-friteuse-a-air-chaud-air-fryer;Bagels à la friteuse à air chaud;pain;5;cuire;friteuse;cuisson;300;360;x2 fournees;;
+ricardo-05-02;ricardo;fr;https://www.ricardocuisine.com/recettes/11080-biscuits-granola;Biscuits granola;patisserie;5;cuire;four;cuisson;840;840;x2 plaques;;
+cuisineaz-06-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-poivrons-et-oignons-rotis-vegetarien-64433.aspx;Crème de poivrons et oignons rôtis;soupe;2;mijoter;casserole;cuisson;900;900;;;environ
+cuisineaz-06-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-poivrons-et-oignons-rotis-vegetarien-64433.aspx;Crème de poivrons et oignons rôtis;soupe;3;rôtir;four;cuisson;900;900;;450;environ, 1 fois
+cuisineaz-06-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-poivrons-et-oignons-rotis-vegetarien-64433.aspx;Crème de poivrons et oignons rôtis;soupe;3;griller;barbecue;sans_duree;;;;;
+cuisineaz-06-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-poivrons-et-oignons-rotis-vegetarien-64433.aspx;Crème de poivrons et oignons rôtis;soupe;4;tiédir;;attente;600;600;;;environ
+cuisineaz-06-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-poivrons-et-oignons-rotis-vegetarien-64433.aspx;Crème de poivrons et oignons rôtis;soupe;4;cuire;casserole;cuisson;120;180;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;1;cuire;cocotte;sans_duree;;;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;3;blanchir;casserole;sans_duree;;;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;4;revenir;cocotte;sans_duree;;;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;6;cuire;cocotte;cuisson;300;300;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;8;mijoter;cocotte;cuisson;1200;1200;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;11;cuire;vapeur;cuisson;1200;1800;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;12;cuire;cocotte;cuisson;300;300;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;12;cuire;cocotte;cuisson;600;600;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;13;cuire;cocotte;cuisson;240;240;;;
+jdf-10-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3096711-veloute-de-cresson-de-montbeliard;Velouté de cresson de Montbéliard;soupe;3;fondre;casserole;cuisson;;;;;quelques instants
+jdf-10-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3096711-veloute-de-cresson-de-montbeliard;Velouté de cresson de Montbéliard;soupe;4;cuire;casserole;cuisson;1200;1200;;;environ
+jdf-10-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3096711-veloute-de-cresson-de-montbeliard;Velouté de cresson de Montbéliard;soupe;5;chauffer;casserole;cuisson;600;600;;;
+jdf-01-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3139404-banoffee-mug;Banoffee Mug;dessert;2;cuire;micro-ondes;cuisson;40;40;;;
+750g-03-05;750g;fr;https://www.750g.com/sables-etoiles-a-la-confiture-de-fraises-r97107.htm;Sablés étoiles à la confiture;patisserie;2;reposer;refrigerateur;attente;3600;3600;;;
+750g-03-05;750g;fr;https://www.750g.com/sables-etoiles-a-la-confiture-de-fraises-r97107.htm;Sablés étoiles à la confiture;patisserie;5;cuire;four;cuisson;600;600;;;
+jdf-07-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/336674-cake-aux-poireaux-et-a-la-fourme-d-ambert;Cake aux poireaux et fourme d'Ambert;patisserie;1;cuire;vapeur;sans_duree;;;;;
+jdf-07-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/336674-cake-aux-poireaux-et-a-la-fourme-d-ambert;Cake aux poireaux et fourme d'Ambert;patisserie;4;cuire;four;cuisson;2400;2400;;;
+jdf-13-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/327962-salade-de-pois-chiches;Salade de pois chiches;legumes;;;;sans_duree;;;;;aucune duree
+750g-15-19;750g;fr;https://www.750g.com/pates-au-thon-sauce-lait-de-coco-tomate-r35658.htm;Pâtes au thon sauce coco tomate;feculents;1;revenir;poele;sans_duree;;;;;
+750g-15-19;750g;fr;https://www.750g.com/pates-au-thon-sauce-lait-de-coco-tomate-r35658.htm;Pâtes au thon sauce coco tomate;feculents;4;revenir;poele;sans_duree;;;;;
+750g-15-19;750g;fr;https://www.750g.com/pates-au-thon-sauce-lait-de-coco-tomate-r35658.htm;Pâtes au thon sauce coco tomate;feculents;5;mijoter;poele;cuisson;300;300;;;environ
+750g-15-19;750g;fr;https://www.750g.com/pates-au-thon-sauce-lait-de-coco-tomate-r35658.htm;Pâtes au thon sauce coco tomate;feculents;6;réchauffer;poele;sans_duree;;;;;
+cuisineaz-13-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-cremeux-aux-coquillettes-jambon-95780.aspx;Risotto de coquillettes au jambon;feculents;1;fondre;casserole;sans_duree;;;;;
+cuisineaz-13-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-cremeux-aux-coquillettes-jambon-95780.aspx;Risotto de coquillettes au jambon;feculents;2;cuire;casserole;cuisson;60;120;;;
+cuisineaz-13-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-cremeux-aux-coquillettes-jambon-95780.aspx;Risotto de coquillettes au jambon;feculents;3;réduire;casserole;sans_duree;;;;;
+750g-07-14;750g;fr;https://www.750g.com/champignons-farcis-r5087.htm;Champignons farcis au fromage frais;legumes;1;cuire;four;cuisson;900;900;;;

@@ -1,0 +1,61 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-04-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-choucroute-56898.aspx;Gratin de choucroute;legumes;2;revenir;casserole;sans_duree;;;;;
+cuisineaz-04-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-choucroute-56898.aspx;Gratin de choucroute;legumes;3;cuire;casserole;cuisson;1800;1800;;;environ
+cuisineaz-04-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-choucroute-56898.aspx;Gratin de choucroute;legumes;6;cuire;four;cuisson;3600;3600;;;environ
+cuisineaz-04-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/tacos-pimente-facile-82424.aspx;Tacos pimenté facile;viande;2;revenir;poele;cuisson;600;600;;;
+cuisineaz-04-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/quenelles-au-thon-faciles-et-rapides-120088.aspx;Quenelles au thon;autre;4;cuire;four;cuisson;1500;1500;;;environ
+cuisineaz-04-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/quenelles-au-thon-faciles-et-rapides-120088.aspx;Quenelles au thon;autre;4;tiédir;;attente;;;;;quelques minutes
+cuisineaz-04-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-courgettes-facile-et-rapide-39332.aspx;Velouté de courgettes;soupe;3;cuire;casserole;cuisson;1800;2400;;;voir 40 min
+cuisineaz-04-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/l-endive-118894.aspx;L'endive;dessert;1;cuire;four;cuisson;600;600;;;
+cuisineaz-04-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/l-endive-118894.aspx;L'endive;dessert;2;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit
+cuisineaz-04-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/l-endive-118894.aspx;L'endive;dessert;3;cuire;casserole;sans_duree;;;;;
+cuisineaz-04-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/l-endive-118894.aspx;L'endive;dessert;7;congeler;congelateur;attente;28800;43200;;;une nuit
+cuisineaz-04-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/bouchee-a-la-reine-gastronomique-121420.aspx;Bouchée à la reine;autre;2;revenir;poele;sans_duree;;;;;
+cuisineaz-04-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/bouchee-a-la-reine-gastronomique-121420.aspx;Bouchée à la reine;autre;2;dorer;poele;sans_duree;;;;;
+cuisineaz-04-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/bouchee-a-la-reine-gastronomique-121420.aspx;Bouchée à la reine;autre;2;cuire;poele;cuisson;480;600;;;
+cuisineaz-04-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/bouchee-a-la-reine-gastronomique-121420.aspx;Bouchée à la reine;autre;3;épaissir;casserole;sans_duree;;;;;
+cuisineaz-04-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/bouchee-a-la-reine-gastronomique-121420.aspx;Bouchée à la reine;autre;4;cuire;four;cuisson;900;900;;;
+cuisineaz-04-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/crevettes-sautees-a-l-ail-122745.aspx;Crevettes sautées à l'ail;poisson;3;sauter;poele;sans_duree;;;;;aucune duree
+cuisineaz-04-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/crevettes-sautees-a-l-ail-122745.aspx;Crevettes sautées à l'ail;poisson;4;sauter;poele;sans_duree;;;2 ou 3 fois;;aucune duree
+cuisineaz-04-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-de-riz-au-poulet-et-coriandre-facon-vietnamienne-86240.aspx;Soupe de riz au poulet façon vietnamienne;soupe;4;cuire;cocotte;sans_duree;;;;;
+cuisineaz-04-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-de-riz-au-poulet-et-coriandre-facon-vietnamienne-86240.aspx;Soupe de riz au poulet façon vietnamienne;soupe;7;mijoter;cocotte;sans_duree;;;;;
+cuisineaz-04-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-de-riz-au-poulet-et-coriandre-facon-vietnamienne-86240.aspx;Soupe de riz au poulet façon vietnamienne;soupe;12;cuire;cocotte;cuisson;600;600;;;
+cuisineaz-04-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/saumon-en-papillote-de-charline-stengel-115287.aspx;Saumon en papillote;poisson;5;mariner;refrigerateur;attente;1800;1800;;;
+cuisineaz-04-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/saumon-en-papillote-de-charline-stengel-115287.aspx;Saumon en papillote;poisson;10;cuire;four;cuisson;900;900;;;environ
+cuisineaz-04-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartiflette-facile-express-50708.aspx;Tartiflette express;feculents;1;cuire;casserole;sans_duree;;;;;aucune duree
+cuisineaz-04-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartiflette-facile-express-50708.aspx;Tartiflette express;feculents;4;dorer;poele;sans_duree;;;;;aucune duree
+cuisineaz-04-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartiflette-facile-express-50708.aspx;Tartiflette express;feculents;8;cuire;four;sans_duree;;;;;aucune duree
+cuisineaz-04-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/mini-cakes-aux-legumes-et-au-thon-82236.aspx;Mini-cakes aux légumes et au thon;autre;10;cuire;four;cuisson;1800;1800;;;
+cuisineaz-04-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/osso-bucco-a-la-piemontaise-35470.aspx;Osso bucco à la piémontaise;viande;1;blondir;poele;cuisson;240;240;;;
+cuisineaz-04-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/osso-bucco-a-la-piemontaise-35470.aspx;Osso bucco à la piémontaise;viande;1;colorer;poele;cuisson;900;900;;;environ
+cuisineaz-04-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/osso-bucco-a-la-piemontaise-35470.aspx;Osso bucco à la piémontaise;viande;4;cuire;poele;cuisson;1800;1800;;;
+cuisineaz-04-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/osso-bucco-a-la-piemontaise-35470.aspx;Osso bucco à la piémontaise;viande;4;cuire;poele;cuisson;1800;1800;;;
+cuisineaz-04-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/lotte-a-la-provencale-90980.aspx;Lotte à la provençale;poisson;2;cuire;autre;cuisson;300;300;;;
+cuisineaz-04-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/lotte-a-la-provencale-90980.aspx;Lotte à la provençale;poisson;4;cuire;autre;cuisson;900;900;;;
+cuisineaz-04-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/lotte-a-la-provencale-90980.aspx;Lotte à la provençale;poisson;4;cuire;vapeur;cuisson;600;600;;;
+cuisineaz-04-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/lotte-a-la-provencale-90980.aspx;Lotte à la provençale;poisson;5;griller;gril;sans_duree;;;;;
+cuisineaz-04-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-pousses-d-epinard-et-brochettes-de-saumon-au-sesame-58506.aspx;Salade de pousses d'épinard et brochettes de saumon au sésame;poisson;3;dorer;poele;cuisson;120;120;x2 par cote;;environ
+cuisineaz-04-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartiflette-savoyarde-a-la-poele-118391.aspx;Tartiflette savoyarde à la poêle;feculents;2;revenir;poele;cuisson;300;300;;;
+cuisineaz-04-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartiflette-savoyarde-a-la-poele-118391.aspx;Tartiflette savoyarde à la poêle;feculents;2;cuire;poele;cuisson;300;300;;;
+cuisineaz-04-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartiflette-savoyarde-a-la-poele-118391.aspx;Tartiflette savoyarde à la poêle;feculents;3;rissoler;poele;cuisson;600;600;;;
+cuisineaz-04-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartiflette-savoyarde-a-la-poele-118391.aspx;Tartiflette savoyarde à la poêle;feculents;4;cuire;poele;cuisson;600;600;;;
+cuisineaz-04-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-quinoa-la-recette-de-base-123996.aspx;Salade de quinoa;feculents;1;cuire;casserole;sans_duree;;;;;aucune duree
+cuisineaz-04-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/buche-facon-rocher-a-faire-avec-votre-airfryer-126753.aspx;Bûche façon rocher à l'Airfryer;dessert;1;préchauffer;autre;cuisson;180;180;;;si votre modèle le permet
+cuisineaz-04-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/buche-facon-rocher-a-faire-avec-votre-airfryer-126753.aspx;Bûche façon rocher à l'Airfryer;dessert;2;fouetter;;preparation;180;240;;;
+cuisineaz-04-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/buche-facon-rocher-a-faire-avec-votre-airfryer-126753.aspx;Bûche façon rocher à l'Airfryer;dessert;3;cuire;autre;cuisson;1800;2400;;;
+cuisineaz-04-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/buche-facon-rocher-a-faire-avec-votre-airfryer-126753.aspx;Bûche façon rocher à l'Airfryer;dessert;3;prolonger;autre;cuisson;180;180;;;si nécessaire
+cuisineaz-04-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/buche-facon-rocher-a-faire-avec-votre-airfryer-126753.aspx;Bûche façon rocher à l'Airfryer;dessert;4;attendre;;attente;600;600;;;
+cuisineaz-04-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/buche-facon-rocher-a-faire-avec-votre-airfryer-126753.aspx;Bûche façon rocher à l'Airfryer;dessert;4;refroidir;;attente;3600;3600;;;environ
+cuisineaz-04-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/buche-facon-rocher-a-faire-avec-votre-airfryer-126753.aspx;Bûche façon rocher à l'Airfryer;dessert;7;réfrigérer;refrigerateur;attente;14400;14400;;;au moins
+cuisineaz-04-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/buche-facon-rocher-a-faire-avec-votre-airfryer-126753.aspx;Bûche façon rocher à l'Airfryer;dessert;9;égoutter;;attente;;;;;quelques minutes
+cuisineaz-04-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/buche-facon-rocher-a-faire-avec-votre-airfryer-126753.aspx;Bûche façon rocher à l'Airfryer;dessert;9;réfrigérer;refrigerateur;attente;3600;3600;;;au moins
+cuisineaz-04-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/buche-facon-rocher-a-faire-avec-votre-airfryer-126753.aspx;Bûche façon rocher à l'Airfryer;dessert;10;reposer;;attente;600;600;;;environ
+cuisineaz-04-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/princesse-jasmine-le-meilleur-patissier-saison-5-90551.aspx;Princesse Jasmine;patisserie;10;cuire;four;cuisson;3000;3000;;;environ
+cuisineaz-04-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/princesse-jasmine-le-meilleur-patissier-saison-5-90551.aspx;Princesse Jasmine;patisserie;21;congeler;congelateur;attente;3600;3600;;;
+cuisineaz-04-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/princesse-jasmine-le-meilleur-patissier-saison-5-90551.aspx;Princesse Jasmine;patisserie;23;reposer;refrigerateur;attente;1800;1800;;;
+cuisineaz-04-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/princesse-jasmine-le-meilleur-patissier-saison-5-90551.aspx;Princesse Jasmine;patisserie;23;cuire;four;cuisson;900;900;;;environ
+cuisineaz-04-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/princesse-jasmine-le-meilleur-patissier-saison-5-90551.aspx;Princesse Jasmine;patisserie;29;sécher;four;attente;900;900;;;
+cuisineaz-04-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/pintade-a-l-ail-facile-a-faire-116827.aspx;Pintade à l'ail;volaille;3;saisir;poele;sans_duree;;;;;
+cuisineaz-04-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/pintade-a-l-ail-facile-a-faire-116827.aspx;Pintade à l'ail;volaille;4;cuire;four;cuisson;2700;3600;;;environ
+cuisineaz-04-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/pintade-a-l-ail-facile-a-faire-116827.aspx;Pintade à l'ail;volaille;5;reposer;;attente;600;600;;;
+cuisineaz-04-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-pommes-de-terre-et-scipions-37569.aspx;Salade pommes de terre et scipions;poisson;1;cuire;casserole;sans_duree;;;;;aucune duree

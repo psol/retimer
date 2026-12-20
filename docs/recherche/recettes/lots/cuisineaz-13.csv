@@ -1,0 +1,61 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-13-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-cremeux-aux-coquillettes-jambon-95780.aspx;Risotto crémeux coquillettes;feculents;2;cuire;casserole;cuisson;60;120;;;
+cuisineaz-13-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-cremeux-aux-coquillettes-jambon-95780.aspx;Risotto crémeux coquillettes;feculents;2;cuire;casserole;sans_duree;;;;;
+cuisineaz-13-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-cremeux-aux-coquillettes-jambon-95780.aspx;Risotto crémeux coquillettes;feculents;3;réduire;casserole;sans_duree;;;;;
+cuisineaz-13-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-petits-pois-aux-lardons-632.aspx;Velouté petits pois lardons;soupe;3;suer;casserole;sans_duree;;;;;
+cuisineaz-13-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-petits-pois-aux-lardons-632.aspx;Velouté petits pois lardons;soupe;6;cuire;casserole;cuisson;2400;2400;;;
+cuisineaz-13-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-petits-pois-aux-lardons-632.aspx;Velouté petits pois lardons;soupe;7;étuver;casserole;sans_duree;;;;;
+cuisineaz-13-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-petits-pois-aux-lardons-632.aspx;Velouté petits pois lardons;soupe;8;rissoler;poele;sans_duree;;;;;
+cuisineaz-13-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-au-thon-et-creme-fraiche-semi-liquide-38467.aspx;Tarte au thon;autre;6;cuire;four;cuisson;1200;1200;;;
+cuisineaz-13-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-impossible-38633.aspx;Tarte impossible;dessert;4;cuire;four;cuisson;2100;2100;;;environ
+cuisineaz-13-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/blanquette-de-veau-a-preparer-a-l-avance-122936.aspx;Blanquette de veau;viande;2;mijoter;cocotte;cuisson;5400;5400;;;
+cuisineaz-13-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/blanquette-de-veau-a-preparer-a-l-avance-122936.aspx;Blanquette de veau;viande;3;revenir;poele;sans_duree;;;;;
+cuisineaz-13-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/blanquette-de-veau-a-preparer-a-l-avance-122936.aspx;Blanquette de veau;viande;4;cuire;casserole;cuisson;120;180;;;
+cuisineaz-13-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/blanquette-de-veau-a-preparer-a-l-avance-122936.aspx;Blanquette de veau;viande;5;mijoter;casserole;cuisson;;;;;quelques minutes
+cuisineaz-13-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/blanquette-de-veau-a-preparer-a-l-avance-122936.aspx;Blanquette de veau;viande;6;cuire;cocotte;cuisson;900;900;;;
+cuisineaz-13-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/chouquettes-legeres-version-allegee-125587.aspx;Chouquettes légères;patisserie;4;cuire;casserole;cuisson;60;120;;;
+cuisineaz-13-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/chouquettes-legeres-version-allegee-125587.aspx;Chouquettes légères;patisserie;5;tiédir;;attente;;;;;quelques minutes
+cuisineaz-13-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/chouquettes-legeres-version-allegee-125587.aspx;Chouquettes légères;patisserie;7;cuire;four;cuisson;1200;1500;;;environ
+cuisineaz-13-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/chouquettes-legeres-version-allegee-125587.aspx;Chouquettes légères;patisserie;8;refroidir;;attente;;;;;quelques minutes
+cuisineaz-13-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/sauce-mousseline-au-companion-115535.aspx;Sauce mousseline Companion;sauce;1;fouetter;autre;preparation;180;180;;;
+cuisineaz-13-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/sauce-mousseline-au-companion-115535.aspx;Sauce mousseline Companion;sauce;3;cuire;autre;cuisson;480;480;;;
+cuisineaz-13-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/sauce-mousseline-au-companion-115535.aspx;Sauce mousseline Companion;sauce;4;mélanger;autre;preparation;60;60;;;
+cuisineaz-13-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/endives-aux-pommes-32493.aspx;Endives aux pommes;legumes;4;dorer;casserole;cuisson;120;180;x2 par cote;;
+cuisineaz-13-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/endives-aux-pommes-32493.aspx;Endives aux pommes;legumes;5;cuire;four;cuisson;1500;1800;;;
+cuisineaz-13-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/mille-feuilles-de-rouget-et-creme-de-pommes-de-terre-acidulee-94738.aspx;Mille-feuilles de rouget;poisson;3;cuire;casserole;sans_duree;;;;;
+cuisineaz-13-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/mille-feuilles-de-rouget-et-creme-de-pommes-de-terre-acidulee-94738.aspx;Mille-feuilles de rouget;poisson;9;cuire;casserole;sans_duree;;;;;
+cuisineaz-13-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/mille-feuilles-de-rouget-et-creme-de-pommes-de-terre-acidulee-94738.aspx;Mille-feuilles de rouget;poisson;12;revenir;poele;sans_duree;;;;;
+cuisineaz-13-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/mille-feuilles-de-rouget-et-creme-de-pommes-de-terre-acidulee-94738.aspx;Mille-feuilles de rouget;poisson;16;poêler;poele;sans_duree;;;;;
+cuisineaz-13-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/mille-feuilles-de-rouget-et-creme-de-pommes-de-terre-acidulee-94738.aspx;Mille-feuilles de rouget;poisson;18;poêler;poele;sans_duree;;;;;
+cuisineaz-13-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/mille-feuilles-de-rouget-et-creme-de-pommes-de-terre-acidulee-94738.aspx;Mille-feuilles de rouget;poisson;21;poêler;poele;cuisson;;;;;quelques minutes
+cuisineaz-13-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/spaghetti-aux-abricots-et-aux-noisettes-49547.aspx;Spaghetti abricots noisettes;feculents;1;tremper;;attente;3600;3600;;;environ
+cuisineaz-13-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/spaghetti-aux-abricots-et-aux-noisettes-49547.aspx;Spaghetti abricots noisettes;feculents;2;revenir;poele;cuisson;;;;;quelques minutes
+cuisineaz-13-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/spaghetti-aux-abricots-et-aux-noisettes-49547.aspx;Spaghetti abricots noisettes;feculents;2;mijoter;casserole;cuisson;;;;;quelques minutes
+cuisineaz-13-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/spaghetti-aux-abricots-et-aux-noisettes-49547.aspx;Spaghetti abricots noisettes;feculents;3;mijoter;casserole;cuisson;120;120;;;
+cuisineaz-13-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/spaghetti-aux-abricots-et-aux-noisettes-49547.aspx;Spaghetti abricots noisettes;feculents;4;cuire;casserole;sans_duree;;;;;
+cuisineaz-13-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/milkshake-chocolat-au-thermomix-120574.aspx;Milkshake chocolat Thermomix;boisson;1;émulsionner;autre;preparation;75;75;;;
+cuisineaz-13-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/burger-monster-90636.aspx;Burger Monster;viande;2;cuire;poele;cuisson;240;240;x2 par cote;;environ
+cuisineaz-13-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/burger-monster-90636.aspx;Burger Monster;viande;3;griller;autre;cuisson;;;;;quelques minutes
+cuisineaz-13-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/coq-faisan-a-la-puree-de-celeri-rave-31288.aspx;Coq faisan purée céleri rave;volaille;1;revenir;casserole;sans_duree;;;;;
+cuisineaz-13-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/coq-faisan-a-la-puree-de-celeri-rave-31288.aspx;Coq faisan purée céleri rave;volaille;1;cuire;casserole;cuisson;2700;2700;;;
+cuisineaz-13-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/coq-faisan-a-la-puree-de-celeri-rave-31288.aspx;Coq faisan purée céleri rave;volaille;2;cuire;casserole;cuisson;3600;3600;;;environ
+cuisineaz-13-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/legumes-aux-cereales-gourmandes-47593.aspx;Légumes céréales gourmandes;legumes;1;gonfler;;attente;600;600;;;environ
+cuisineaz-13-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/legumes-aux-cereales-gourmandes-47593.aspx;Légumes céréales gourmandes;legumes;3;cuire;four;cuisson;1800;1800;;;environ
+cuisineaz-13-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/cake-a-la-noix-de-coco-et-au-the-matcha-92000.aspx;Cake coco matcha;dessert;3;ramollir;micro-ondes;cuisson;;;;;quelques secondes
+cuisineaz-13-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/cake-a-la-noix-de-coco-et-au-the-matcha-92000.aspx;Cake coco matcha;dessert;9;cuire;four;cuisson;900;900;;;
+cuisineaz-13-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/cake-a-la-noix-de-coco-et-au-the-matcha-92000.aspx;Cake coco matcha;dessert;9;cuire;four;cuisson;2100;2100;;;
+cuisineaz-13-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-potimarron-a-la-citronnelle-51480.aspx;Velouté potimarron citronnelle;soupe;2;cuire;casserole;sans_duree;;;;;
+cuisineaz-13-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-potimarron-a-la-citronnelle-51480.aspx;Velouté potimarron citronnelle;soupe;3;cuire;casserole;sans_duree;;;;;
+cuisineaz-13-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/mini-pains-aux-raisins-recette-bouchees-125637.aspx;Mini pains aux raisins;patisserie;1;gonfler;;attente;600;600;;;environ
+cuisineaz-13-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/mini-pains-aux-raisins-recette-bouchees-125637.aspx;Mini pains aux raisins;patisserie;2;tiédir;casserole;cuisson;;;;;quelques secondes
+cuisineaz-13-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/mini-pains-aux-raisins-recette-bouchees-125637.aspx;Mini pains aux raisins;patisserie;2;reposer;;attente;;;;;quelques minutes
+cuisineaz-13-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/mini-pains-aux-raisins-recette-bouchees-125637.aspx;Mini pains aux raisins;patisserie;4;pétrir;;preparation;;;;;plusieurs minutes
+cuisineaz-13-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/mini-pains-aux-raisins-recette-bouchees-125637.aspx;Mini pains aux raisins;patisserie;8;reposer;;attente;900;900;;;environ
+cuisineaz-13-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/mini-pains-aux-raisins-recette-bouchees-125637.aspx;Mini pains aux raisins;patisserie;9;cuire;four;sans_duree;;;;;
+cuisineaz-13-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/mini-pains-aux-raisins-recette-bouchees-125637.aspx;Mini pains aux raisins;patisserie;9;tiédir;;attente;;;;;quelques minutes
+cuisineaz-13-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/mini-pains-aux-raisins-recette-bouchees-125637.aspx;Mini pains aux raisins;patisserie;11;reposer;;attente;;;;;quelques minutes
+cuisineaz-13-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-aux-oeufs-47319.aspx;Gratin aux oeufs;oeufs;4;cuire;four;cuisson;900;900;;;
+cuisineaz-13-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-au-pommes-de-terre-38424.aspx;Tarte pommes de terre;autre;5;cuire;four;sans_duree;;;;;
+cuisineaz-13-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-au-pommes-de-terre-38424.aspx;Tarte pommes de terre;autre;6;cuire;four;cuisson;2100;2400;;;
+cuisineaz-13-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-de-citrouille-et-pomme-granny-smith-117702.aspx;Soupe citrouille pomme;soupe;2;revenir;cocotte;cuisson;300;300;;;
+cuisineaz-13-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-de-citrouille-et-pomme-granny-smith-117702.aspx;Soupe citrouille pomme;soupe;2;mijoter;cocotte;cuisson;1200;1200;;;

@@ -1,0 +1,61 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+750g-07-01;750g;fr;https://www.750g.com/croquettes-de-pommes-de-terre-au-air-fryer-r209591.htm;Croquettes pommes de terre Air Fryer;feculents;2;cuire;casserole;cuisson;2400;2400;;;environ
+750g-07-01;750g;fr;https://www.750g.com/croquettes-de-pommes-de-terre-au-air-fryer-r209591.htm;Croquettes pommes de terre Air Fryer;feculents;14;cuire;autre;cuisson;600;600;;;
+750g-07-01;750g;fr;https://www.750g.com/croquettes-de-pommes-de-terre-au-air-fryer-r209591.htm;Croquettes pommes de terre Air Fryer;feculents;15;cuire;autre;cuisson;600;600;;;
+750g-07-02;750g;fr;https://www.750g.com/raviole-aux-epinards-chevre-frais-ricotta-et-pignons-sauce-au-parmesan-r202131.htm;Raviole aux épinards et ricotta;feculents;1;faire revenir;poele;cuisson;300;300;;;
+750g-07-02;750g;fr;https://www.750g.com/raviole-aux-epinards-chevre-frais-ricotta-et-pignons-sauce-au-parmesan-r202131.htm;Raviole aux épinards et ricotta;feculents;1;cuire;poele;sans_duree;;;;;
+750g-07-02;750g;fr;https://www.750g.com/raviole-aux-epinards-chevre-frais-ricotta-et-pignons-sauce-au-parmesan-r202131.htm;Raviole aux épinards et ricotta;feculents;1;cuire;poele;cuisson;120;120;;;
+750g-07-02;750g;fr;https://www.750g.com/raviole-aux-epinards-chevre-frais-ricotta-et-pignons-sauce-au-parmesan-r202131.htm;Raviole aux épinards et ricotta;feculents;2;reposer;refrigerateur;attente;1800;1800;;;
+750g-07-02;750g;fr;https://www.750g.com/raviole-aux-epinards-chevre-frais-ricotta-et-pignons-sauce-au-parmesan-r202131.htm;Raviole aux épinards et ricotta;feculents;5;chauffer;;cuisson;120;180;;;
+750g-07-02;750g;fr;https://www.750g.com/raviole-aux-epinards-chevre-frais-ricotta-et-pignons-sauce-au-parmesan-r202131.htm;Raviole aux épinards et ricotta;feculents;5;chauffer;casserole;cuisson;120;120;;;
+750g-07-02;750g;fr;https://www.750g.com/raviole-aux-epinards-chevre-frais-ricotta-et-pignons-sauce-au-parmesan-r202131.htm;Raviole aux épinards et ricotta;feculents;5;pocher;casserole;cuisson;180;180;;;
+750g-07-03;750g;fr;https://www.750g.com/pommes-dauphine-r95259.htm;Pommes Dauphine;feculents;2;dessécher;casserole;cuisson;;;;;quelques secondes
+750g-07-03;750g;fr;https://www.750g.com/pommes-dauphine-r95259.htm;Pommes Dauphine;feculents;3;frire;friteuse;sans_duree;;;;;
+750g-07-04;750g;fr;https://www.750g.com/cuisses-de-canard-au-four-r11216.htm;Cuisses de canard au four;volaille;3;cuire;four;cuisson;5400;5400;;;
+750g-07-05;750g;fr;https://www.750g.com/risotto-au-fenouil-orange-et-cabillaud-r72868.htm;Risotto fenouil orange cabillaud;feculents;1;cuire;vapeur;cuisson;900;1200;;;
+750g-07-05;750g;fr;https://www.750g.com/risotto-au-fenouil-orange-et-cabillaud-r72868.htm;Risotto fenouil orange cabillaud;feculents;4;cuire;cocotte;cuisson;1200;1320;;;environ
+750g-07-05;750g;fr;https://www.750g.com/risotto-au-fenouil-orange-et-cabillaud-r72868.htm;Risotto fenouil orange cabillaud;feculents;6;frémir;poele;cuisson;180;180;;;
+750g-07-05;750g;fr;https://www.750g.com/risotto-au-fenouil-orange-et-cabillaud-r72868.htm;Risotto fenouil orange cabillaud;feculents;6;frémir;poele;cuisson;60;120;;;
+750g-07-05;750g;fr;https://www.750g.com/risotto-au-fenouil-orange-et-cabillaud-r72868.htm;Risotto fenouil orange cabillaud;feculents;7;reposer;;attente;300;300;;;
+750g-07-06;750g;fr;https://www.750g.com/tagliatelles-aux-fruits-de-mer-r67916.htm;Tagliatelles aux fruits de mer;feculents;1;suer;poele;cuisson;180;240;;;
+750g-07-06;750g;fr;https://www.750g.com/tagliatelles-aux-fruits-de-mer-r67916.htm;Tagliatelles aux fruits de mer;feculents;2;réduire;;cuisson;600;600;;;environ
+750g-07-06;750g;fr;https://www.750g.com/tagliatelles-aux-fruits-de-mer-r67916.htm;Tagliatelles aux fruits de mer;feculents;3;réduire;;cuisson;300;360;;;
+750g-07-06;750g;fr;https://www.750g.com/tagliatelles-aux-fruits-de-mer-r67916.htm;Tagliatelles aux fruits de mer;feculents;4;cuire;;sans_duree;;;;;
+750g-07-07;750g;fr;https://www.750g.com/sushi-au-thon-et-concombre-r87346.htm;Sushi au thon et concombre;feculents;1;cuire;;sans_duree;;;;;
+750g-07-07;750g;fr;https://www.750g.com/sushi-au-thon-et-concombre-r87346.htm;Sushi au thon et concombre;feculents;2;mouiller;;preparation;2;3;;;
+750g-07-08;750g;fr;https://www.750g.com/roti-de-porc-facon-orloff-r13941.htm;Rôti de porc façon Orloff;viande;2;cuire;four;cuisson;3000;3000;;;
+750g-07-08;750g;fr;https://www.750g.com/roti-de-porc-facon-orloff-r13941.htm;Rôti de porc façon Orloff;viande;3;refroidir;;attente;2400;2400;;;environ
+750g-07-08;750g;fr;https://www.750g.com/roti-de-porc-facon-orloff-r13941.htm;Rôti de porc façon Orloff;viande;5;chauffer;;cuisson;1200;1500;;;
+750g-07-09;750g;fr;https://www.750g.com/risotto-aux-oignons-et-au-parmesan-r95806.htm;Risotto oignons et parmesan;feculents;1;faire revenir;poele;sans_duree;;;;;
+750g-07-09;750g;fr;https://www.750g.com/risotto-aux-oignons-et-au-parmesan-r95806.htm;Risotto oignons et parmesan;feculents;4;cuire;poele;cuisson;600;600;;;environ
+750g-07-09;750g;fr;https://www.750g.com/risotto-aux-oignons-et-au-parmesan-r95806.htm;Risotto oignons et parmesan;feculents;5;mijoter;poele;sans_duree;;;;;
+750g-07-10;750g;fr;https://www.750g.com/tagliatelles-a-la-carbonara-au-parmigiano-giovanni-ferrari-r83016.htm;Tagliatelles carbonara au parmigiano;feculents;1;cuire;casserole;sans_duree;;;;;aucune duree
+750g-07-11;750g;fr;https://www.750g.com/pates-au-saumon-r83370.htm;Pâtes au saumon fumé et crème;feculents;1;cuire;casserole;sans_duree;;;;;aucune duree
+750g-07-12;750g;fr;https://www.750g.com/gateau-a-la-mousse-au-chocolat-r73905.htm;Gâteau à la mousse au chocolat;patisserie;2;cuire;four;cuisson;2100;2100;;;environ
+750g-07-13;750g;fr;https://www.750g.com/oreos-maison-r98653.htm;Oréo maison;patisserie;1;réserver;refrigerateur;attente;3600;3600;;;
+750g-07-13;750g;fr;https://www.750g.com/oreos-maison-r98653.htm;Oréo maison;patisserie;2;cuire;four;cuisson;900;900;;;
+750g-07-14;750g;fr;https://www.750g.com/champignons-farcis-r5087.htm;Champignons farcis fromage frais;legumes;1;cuire;four;cuisson;900;900;;;lecture incertaine th 6 et 15 minutes
+750g-07-15;750g;fr;https://www.750g.com/lasagnes-bolognaises-r33360.htm;Lasagnes bolognaise maison;feculents;1;faire revenir;;sans_duree;;;;;
+750g-07-15;750g;fr;https://www.750g.com/lasagnes-bolognaises-r33360.htm;Lasagnes bolognaise maison;feculents;2;mijoter;;sans_duree;;;;;
+750g-07-15;750g;fr;https://www.750g.com/lasagnes-bolognaises-r33360.htm;Lasagnes bolognaise maison;feculents;3;cuire;;sans_duree;;;;;
+750g-07-15;750g;fr;https://www.750g.com/lasagnes-bolognaises-r33360.htm;Lasagnes bolognaise maison;feculents;5;cuire;four;cuisson;2100;2400;;;
+750g-07-16;750g;fr;https://www.750g.com/spaghetti-au-thon-a-litalienne-r73931.htm;Spaghetti au thon à l'italienne;feculents;1;faire revenir;poele;sans_duree;;;;;
+750g-07-16;750g;fr;https://www.750g.com/spaghetti-au-thon-a-litalienne-r73931.htm;Spaghetti au thon à l'italienne;feculents;2;cuire;poele;cuisson;300;300;;;
+750g-07-16;750g;fr;https://www.750g.com/spaghetti-au-thon-a-litalienne-r73931.htm;Spaghetti au thon à l'italienne;feculents;3;mijoter;poele;cuisson;900;900;;;environ
+750g-07-16;750g;fr;https://www.750g.com/spaghetti-au-thon-a-litalienne-r73931.htm;Spaghetti au thon à l'italienne;feculents;4;cuire;casserole;sans_duree;;;;;1 minute de moins que le paquet
+750g-07-17;750g;fr;https://www.750g.com/paella-r87453.htm;Paella valenciana;feculents;1;faire dorer;poele;sans_duree;;;;;
+750g-07-17;750g;fr;https://www.750g.com/paella-r87453.htm;Paella valenciana;feculents;1;rissoler;poele;sans_duree;;;;;
+750g-07-17;750g;fr;https://www.750g.com/paella-r87453.htm;Paella valenciana;feculents;2;cuire;poele;sans_duree;;;;;
+750g-07-17;750g;fr;https://www.750g.com/paella-r87453.htm;Paella valenciana;feculents;2;cuire;poele;sans_duree;;;;;
+750g-07-17;750g;fr;https://www.750g.com/paella-r87453.htm;Paella valenciana;feculents;3;faire revenir;poele;sans_duree;;;;;
+750g-07-17;750g;fr;https://www.750g.com/paella-r87453.htm;Paella valenciana;feculents;3;cuire;poele;cuisson;1500;1500;;;environ
+750g-07-17;750g;fr;https://www.750g.com/paella-r87453.htm;Paella valenciana;feculents;3;reposer;poele;attente;300;300;;;
+750g-07-17;750g;fr;https://www.750g.com/paella-r87453.htm;Paella valenciana;feculents;5;cuire;poele;sans_duree;;;;;
+750g-07-17;750g;fr;https://www.750g.com/paella-r87453.htm;Paella valenciana;feculents;6;mijoter;poele;sans_duree;;;;;
+750g-07-18;750g;fr;https://www.750g.com/pommes-de-terre-gratinees-au-saint-agur-r83894.htm;Pommes de terre gratinées Saint Agur;feculents;1;précuire;casserole;sans_duree;;;;;
+750g-07-18;750g;fr;https://www.750g.com/pommes-de-terre-gratinees-au-saint-agur-r83894.htm;Pommes de terre gratinées Saint Agur;feculents;3;cuire;four;cuisson;1800;1800;;;environ
+750g-07-19;750g;fr;https://www.750g.com/courgettes-farcies-a-la-chair-a-saucisse-r20504.htm;Courgettes farcies chair à saucisse;legumes;4;cuire;four;cuisson;2700;3600;;;
+750g-07-20;750g;fr;https://www.750g.com/risotto-aux-champignons-r40709.htm;Risotto aux champignons facile;feculents;2;faire fondre;poele;sans_duree;;;;;
+750g-07-20;750g;fr;https://www.750g.com/risotto-aux-champignons-r40709.htm;Risotto aux champignons facile;feculents;3;cuire;poele;cuisson;;;;;quelques minutes
+750g-07-20;750g;fr;https://www.750g.com/risotto-aux-champignons-r40709.htm;Risotto aux champignons facile;feculents;5;cuire;poele;sans_duree;;;;;
+750g-07-20;750g;fr;https://www.750g.com/risotto-aux-champignons-r40709.htm;Risotto aux champignons facile;feculents;8;cuire;poele;sans_duree;;;;;

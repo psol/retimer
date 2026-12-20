@@ -1,0 +1,58 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-11-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3134958-moelleux-chocolat-mascarpone-aux-poires;Moelleux chocolat mascarpone poires;dessert;3;cuire;four;cuisson;2100;2100;;;environ
+jdf-11-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/304452-petites-tourtes-de-morue-au-boursin;Petites tourtes de morue au boursin;poisson;1;réfrigérer;refrigerateur;attente;3600;3600;;;
+jdf-11-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/304452-petites-tourtes-de-morue-au-boursin;Petites tourtes de morue au boursin;poisson;1;reposer;refrigerateur;attente;3600;3600;;;
+jdf-11-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/304452-petites-tourtes-de-morue-au-boursin;Petites tourtes de morue au boursin;poisson;1;reposer;;attente;3600;3600;;;
+jdf-11-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/304452-petites-tourtes-de-morue-au-boursin;Petites tourtes de morue au boursin;poisson;4;cuire;four;cuisson;1800;1800;;;
+jdf-11-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/307881-parmentier-de-poulet-a-la-puree-au-fromage-de-chevre;Parmentier de poulet au chèvre;volaille;1;cuire;casserole;cuisson;1200;1200;;;
+jdf-11-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/307881-parmentier-de-poulet-a-la-puree-au-fromage-de-chevre;Parmentier de poulet au chèvre;volaille;2;revenir;casserole;sans_duree;;;;;
+jdf-11-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/307881-parmentier-de-poulet-a-la-puree-au-fromage-de-chevre;Parmentier de poulet au chèvre;volaille;2;dorer;casserole;sans_duree;;;;;
+jdf-11-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/307881-parmentier-de-poulet-a-la-puree-au-fromage-de-chevre;Parmentier de poulet au chèvre;volaille;2;mijoter;casserole;cuisson;1500;1500;;;
+jdf-11-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/307881-parmentier-de-poulet-a-la-puree-au-fromage-de-chevre;Parmentier de poulet au chèvre;volaille;4;cuire;four;cuisson;600;600;;;
+jdf-11-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3141276-flan-de-ravioles-au-st-marcellin-creme-de-safran;Flan de ravioles au St-Marcellin;autre;1;revenir;casserole;sans_duree;;;;;
+jdf-11-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3141276-flan-de-ravioles-au-st-marcellin-creme-de-safran;Flan de ravioles au St-Marcellin;autre;2;cuire;four;cuisson;1500;1500;;;environ
+jdf-11-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3141276-flan-de-ravioles-au-st-marcellin-creme-de-safran;Flan de ravioles au St-Marcellin;autre;3;revenir;casserole;sans_duree;;;;;
+jdf-11-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3140364-maquereau-a-l-escabeche;Maquereau à l'escabeche;poisson;2;bouillir;casserole;sans_duree;;;;;
+jdf-11-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3140364-maquereau-a-l-escabeche;Maquereau à l'escabeche;poisson;2;mariner;;attente;3600;3600;;;
+jdf-11-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/318321-gateau-de-semoule-framboises-cassis;Gâteau de semoule framboises-cassis;dessert;2;cuire;casserole;sans_duree;;;;;
+jdf-11-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/318321-gateau-de-semoule-framboises-cassis;Gâteau de semoule framboises-cassis;dessert;3;cuire;four;cuisson;1800;1800;;;environ
+jdf-11-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/323073-sushis-et-makis;Sushis et makis;poisson;1;cuire;;sans_duree;;;;;
+jdf-11-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/323073-sushis-et-makis;Sushis et makis;poisson;5;réfrigérer;refrigerateur;attente;1200;1800;;;
+jdf-11-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/323073-sushis-et-makis;Sushis et makis;poisson;5;sortir;refrigerateur;attente;900;900;;;avant service
+jdf-11-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/316355-haddock-et-pommes-de-terre-sautees;Haddock et pommes de terre sautées;poisson;1;bouillir;casserole;sans_duree;;;;;
+jdf-11-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/316355-haddock-et-pommes-de-terre-sautees;Haddock et pommes de terre sautées;poisson;1;cuire;casserole;cuisson;600;600;;;
+jdf-11-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/316355-haddock-et-pommes-de-terre-sautees;Haddock et pommes de terre sautées;poisson;1;rissoler;poele;sans_duree;;;;;
+jdf-11-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/316355-haddock-et-pommes-de-terre-sautees;Haddock et pommes de terre sautées;poisson;3;rissoler;poele;sans_duree;;;;;
+jdf-11-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/316355-haddock-et-pommes-de-terre-sautees;Haddock et pommes de terre sautées;poisson;3;réchauffer;micro-ondes;sans_duree;;;;;
+jdf-11-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3096709-poelee-d-endives-aux-cepes-et-noisettes;Poêlée d'endives aux cèpes;legumes;3;suer;poele;cuisson;600;600;;;
+jdf-11-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3096709-poelee-d-endives-aux-cepes-et-noisettes;Poêlée d'endives aux cèpes;legumes;4;saisir;poele;cuisson;300;300;;;
+jdf-11-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/340560-cailles-aux-fruits-secs-et-cannelle;Cailles aux fruits secs et cannelle;volaille;1;macérer;;attente;;;;;quelques heures
+jdf-11-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/340560-cailles-aux-fruits-secs-et-cannelle;Cailles aux fruits secs et cannelle;volaille;3;revenir;cocotte;sans_duree;;;;;
+jdf-11-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/340560-cailles-aux-fruits-secs-et-cannelle;Cailles aux fruits secs et cannelle;volaille;3;mijoter;cocotte;cuisson;2700;2700;;;
+jdf-11-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/340560-cailles-aux-fruits-secs-et-cannelle;Cailles aux fruits secs et cannelle;volaille;4;incorporer;cocotte;cuisson;600;600;;;avant la fin de la cuisson
+jdf-11-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/333073-potage-de-legumes-aux-lentilles;Potage de légumes aux lentilles;soupe;1;revenir;cocotte;sans_duree;;;;;
+jdf-11-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/333073-potage-de-legumes-aux-lentilles;Potage de légumes aux lentilles;soupe;2;cuire;cocotte;cuisson;1200;1200;;;
+jdf-11-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110457-tarte-briochee-aux-pommes-en-spirale;Tarte briochée aux pommes;patisserie;1;reposer;;attente;300;300;;;
+jdf-11-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110457-tarte-briochee-aux-pommes-en-spirale;Tarte briochée aux pommes;patisserie;1;pétrir;;preparation;120;120;;;
+jdf-11-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110457-tarte-briochee-aux-pommes-en-spirale;Tarte briochée aux pommes;patisserie;1;lever;;attente;3600;5400;;;
+jdf-11-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3110457-tarte-briochee-aux-pommes-en-spirale;Tarte briochée aux pommes;patisserie;3;cuire;four;cuisson;1500;1500;;;environ
+jdf-11-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3265087-verrines-fraises-mascarpone-crumble-pistache;Verrines fraises mascarpone;dessert;;;;sans_duree;;;;;aucune duree
+jdf-11-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114167-raviolis-chinois-au-porc-et-au-chou;Raviolis chinois au porc et au chou;autre;1;blanchir;casserole;cuisson;120;180;;;
+jdf-11-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114167-raviolis-chinois-au-porc-et-au-chou;Raviolis chinois au porc et au chou;autre;1;bouillir;casserole;sans_duree;;;;;
+jdf-11-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114167-raviolis-chinois-au-porc-et-au-chou;Raviolis chinois au porc et au chou;autre;3;reposer;;attente;3600;3600;;;
+jdf-11-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3114167-raviolis-chinois-au-porc-et-au-chou;Raviolis chinois au porc et au chou;autre;5;pocher;casserole;cuisson;300;600;;;environ
+jdf-11-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/346151-soupe-tomates-pomme;Soupe tomates-pomme;soupe;2;mijoter;casserole;cuisson;1200;1200;;;
+jdf-11-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/346151-soupe-tomates-pomme;Soupe tomates-pomme;soupe;2;cuire;casserole;cuisson;600;600;;;
+jdf-11-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/324980-tiramisu-fraises-framboises;Tiramisu fraises framboises;dessert;4;réfrigérer;refrigerateur;attente;14400;14400;;;au moins
+jdf-11-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111829-veloute-potimarron-a-la-raclette;Velouté potimarron à la raclette;soupe;1;revenir;cocotte;sans_duree;;;;;
+jdf-11-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111829-veloute-potimarron-a-la-raclette;Velouté potimarron à la raclette;soupe;1;revenir;cocotte;cuisson;;;;;quelques instants
+jdf-11-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111829-veloute-potimarron-a-la-raclette;Velouté potimarron à la raclette;soupe;2;cuire;cocotte;cuisson;1200;1200;;;
+jdf-11-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111829-veloute-potimarron-a-la-raclette;Velouté potimarron à la raclette;soupe;3;cuire;four;cuisson;360;360;;;
+jdf-11-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/348334-fougasses-aux-herbes-et-aux-olives;Fougasses aux herbes et aux olives;pain;1;pétrir;;preparation;300;300;;;au moins
+jdf-11-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/348334-fougasses-aux-herbes-et-aux-olives;Fougasses aux herbes et aux olives;pain;2;reposer;;attente;900;900;;;
+jdf-11-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/348334-fougasses-aux-herbes-et-aux-olives;Fougasses aux herbes et aux olives;pain;3;reposer;;attente;5400;5400;;;
+jdf-11-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/348334-fougasses-aux-herbes-et-aux-olives;Fougasses aux herbes et aux olives;pain;4;cuire;four;cuisson;1500;1500;;;
+jdf-11-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3137890-tarte-aux-poires-aux-amandes-et-aux-eclats-de-pralines-roses;Tarte aux poires et pralines roses;patisserie;4;pocher;;sans_duree;;;;;
+jdf-11-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3137890-tarte-aux-poires-aux-amandes-et-aux-eclats-de-pralines-roses;Tarte aux poires et pralines roses;patisserie;5;cuire;four;cuisson;2700;2700;;;environ
+jdf-11-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355337-cheesecake-au-saumon-et-chevre-frais;Cheesecake saumon et chèvre;autre;4;cuire;four;cuisson;1800;1800;;;
+jdf-11-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355337-cheesecake-au-saumon-et-chevre-frais;Cheesecake saumon et chèvre;autre;5;réfrigérer;refrigerateur;attente;21600;21600;;;au moins

@@ -1,0 +1,87 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+guardian-05-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/feb/27/candy-beetroot-lentils-yuzu-ottolenghi;Candy beetroot with lentils and yuzu;legumes;13;cuire;casserole;cuisson;3600;3600;;;environ
+guardian-05-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/feb/27/candy-beetroot-lentils-yuzu-ottolenghi;Candy beetroot with lentils and yuzu;legumes;14;cuire;casserole;cuisson;900;1200;;;
+guardian-05-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/20/vegetarianfood.recipes;Sweetcorn polenta with aubergine sauce;feculents;18;frire;poele;cuisson;900;900;;;
+guardian-05-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/20/vegetarianfood.recipes;Sweetcorn polenta with aubergine sauce;feculents;18;cuire;poele;cuisson;120;120;;;
+guardian-05-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/20/vegetarianfood.recipes;Sweetcorn polenta with aubergine sauce;feculents;18;cuire;poele;cuisson;60;60;;;
+guardian-05-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/20/vegetarianfood.recipes;Sweetcorn polenta with aubergine sauce;feculents;18;cuire;poele;cuisson;300;300;;;
+guardian-05-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/20/vegetarianfood.recipes;Sweetcorn polenta with aubergine sauce;feculents;19;cuire;casserole;cuisson;720;720;;;
+guardian-05-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/20/vegetarianfood.recipes;Sweetcorn polenta with aubergine sauce;feculents;19;broyer;;preparation;;;;;quelques minutes
+guardian-05-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/20/vegetarianfood.recipes;Sweetcorn polenta with aubergine sauce;feculents;20;cuire;casserole;cuisson;600;900;;;environ
+guardian-05-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/20/vegetarianfood.recipes;Sweetcorn polenta with aubergine sauce;feculents;20;cuire;casserole;cuisson;120;120;;;
+guardian-05-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/congee-rice-porridge-recipe;Congee;feculents;15;mijoter;casserole;cuisson;1200;1800;;;
+guardian-05-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/mar/05/kibbeh-pearl-barley-tabouleh-recipe;Open kibbeh;viande;20;reposer;;attente;1800;1800;;;
+guardian-05-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/mar/05/kibbeh-pearl-barley-tabouleh-recipe;Open kibbeh;viande;21;faire revenir;poele;sans_duree;;;;;
+guardian-05-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/mar/05/kibbeh-pearl-barley-tabouleh-recipe;Open kibbeh;viande;21;cuire;poele;cuisson;300;300;;;
+guardian-05-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/mar/05/kibbeh-pearl-barley-tabouleh-recipe;Open kibbeh;viande;21;cuire;poele;cuisson;;;;;quelques minutes
+guardian-05-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/mar/05/kibbeh-pearl-barley-tabouleh-recipe;Open kibbeh;viande;22;cuire;four;cuisson;1200;1200;;;
+guardian-05-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/mar/05/kibbeh-pearl-barley-tabouleh-recipe;Open kibbeh;viande;23;cuire;four;cuisson;600;600;;;
+guardian-05-04b;guardian;en;https://www.theguardian.com/lifeandstyle/2011/mar/05/kibbeh-pearl-barley-tabouleh-recipe;Pearl barley tabouleh with marinated feta;feculents;41;cuire;casserole;cuisson;1800;2100;;;
+guardian-05-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/feb/10/foodanddrink.recipes;Sweet potato cakes;feculents;18;cuire;vapeur;sans_duree;;;;;
+guardian-05-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/feb/10/foodanddrink.recipes;Sweet potato cakes;feculents;18;égoutter;;attente;3600;3600;;;
+guardian-05-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/feb/10/foodanddrink.recipes;Sweet potato cakes;feculents;20;frire;poele;cuisson;360;360;;;environ
+guardian-05-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/mar/24/foodanddrink.recipes1;Raw root vegetable remoulade;legumes;;;;sans_duree;;;;;aucune duree
+guardian-05-07a;guardian;en;https://www.theguardian.com/theguardian/2007/dec/08/weekend7.weekend15;Potato lasagne;feculents;18;faire revenir;poele;cuisson;1200;1200;;;environ
+guardian-05-07a;guardian;en;https://www.theguardian.com/theguardian/2007/dec/08/weekend7.weekend15;Potato lasagne;feculents;20;cuire;four;cuisson;1800;1800;;;
+guardian-05-07a;guardian;en;https://www.theguardian.com/theguardian/2007/dec/08/weekend7.weekend15;Potato lasagne;feculents;20;cuire;four;cuisson;1800;1800;;;
+guardian-05-07a;guardian;en;https://www.theguardian.com/theguardian/2007/dec/08/weekend7.weekend15;Potato lasagne;feculents;20;cuire;four;cuisson;1200;1200;;;
+guardian-05-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/27/smoky-polenta-chips-recipe-ottolenghi;Smoky polenta chips;feculents;16;cuire;casserole;cuisson;300;300;;;
+guardian-05-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/27/smoky-polenta-chips-recipe-ottolenghi;Smoky polenta chips;feculents;16;réfrigérer;refrigerateur;attente;1800;1800;;;au moins
+guardian-05-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/27/smoky-polenta-chips-recipe-ottolenghi;Smoky polenta chips;feculents;17;cuire;poele;cuisson;900;900;;;
+guardian-05-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/27/smoky-polenta-chips-recipe-ottolenghi;Smoky polenta chips;feculents;18;cuire;poele;cuisson;180;180;;;
+guardian-05-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/27/smoky-polenta-chips-recipe-ottolenghi;Smoky polenta chips;feculents;19;frire;casserole;cuisson;180;180;;;
+guardian-05-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/07/cheese-taleggio-vegetarian;Stuffed portobello with taleggio;legumes;12;cuire;four;cuisson;900;900;;;environ
+guardian-05-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/07/cheese-taleggio-vegetarian;Stuffed portobello with taleggio;legumes;13;faire revenir;poele;cuisson;300;600;;;
+guardian-05-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/07/cheese-taleggio-vegetarian;Stuffed portobello with taleggio;legumes;13;cuire;poele;cuisson;;;;;quelques minutes
+guardian-05-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/07/cheese-taleggio-vegetarian;Stuffed portobello with taleggio;legumes;15;cuire;four;cuisson;600;600;;;environ
+guardian-05-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/sep/11/sweetcorn-soup-chipotle-lime-vegetarian;Sweetcorn soup with chipotle and lime;soupe;18;faire revenir;casserole;cuisson;720;720;;;
+guardian-05-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/sep/11/sweetcorn-soup-chipotle-lime-vegetarian;Sweetcorn soup with chipotle and lime;soupe;19;mijoter;casserole;cuisson;900;900;;;
+guardian-05-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/sep/11/sweetcorn-soup-chipotle-lime-vegetarian;Sweetcorn soup with chipotle and lime;soupe;19;cuire;casserole;cuisson;300;300;;;
+guardian-05-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/feb/12/spiced-chickpea-salad-vegetarian-recipe;Spiced chickpea salad;legumes;21;faire tremper;;attente;28800;43200;;;une nuit
+guardian-05-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/feb/12/spiced-chickpea-salad-vegetarian-recipe;Spiced chickpea salad;legumes;21;mijoter;casserole;cuisson;3600;3600;;;
+guardian-05-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/feb/12/spiced-chickpea-salad-vegetarian-recipe;Spiced chickpea salad;legumes;23;frire;poele;cuisson;120;180;;;
+guardian-05-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/dec/30/pithivier-rice-noodle-ottolenghi-recipes;Potato and Jerusalem artichoke pithivier;patisserie;16;reposer;refrigerateur;attente;1800;1800;;;
+guardian-05-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/dec/30/pithivier-rice-noodle-ottolenghi-recipes;Potato and Jerusalem artichoke pithivier;patisserie;17;blanchir;casserole;cuisson;240;240;;;
+guardian-05-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/dec/30/pithivier-rice-noodle-ottolenghi-recipes;Potato and Jerusalem artichoke pithivier;patisserie;19;reposer;refrigerateur;attente;1800;1800;;;
+guardian-05-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/dec/30/pithivier-rice-noodle-ottolenghi-recipes;Potato and Jerusalem artichoke pithivier;patisserie;20;cuire;four;cuisson;1800;1800;;;
+guardian-05-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/dec/30/pithivier-rice-noodle-ottolenghi-recipes;Potato and Jerusalem artichoke pithivier;patisserie;20;cuire;four;cuisson;600;600;;;
+guardian-05-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/dec/30/pithivier-rice-noodle-ottolenghi-recipes;Potato and Jerusalem artichoke pithivier;patisserie;20;reposer;;attente;1200;1200;;;
+guardian-05-12b;guardian;en;https://www.theguardian.com/lifeandstyle/2011/dec/30/pithivier-rice-noodle-ottolenghi-recipes;Rice noodle salad;feculents;42;cuire;casserole;sans_duree;;;;;
+guardian-05-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/16/foodanddrink.recipe;Whole black bream with pine nuts and lemon;poisson;31;mariner;;attente;1800;7200;;;
+guardian-05-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/16/foodanddrink.recipe;Whole black bream with pine nuts and lemon;poisson;32;mijoter;casserole;cuisson;600;600;;;
+guardian-05-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/16/foodanddrink.recipe;Whole black bream with pine nuts and lemon;poisson;33;cuire;casserole;cuisson;360;360;;;environ
+guardian-05-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/16/foodanddrink.recipe;Whole black bream with pine nuts and lemon;poisson;34;cuire;four;cuisson;720;720;;;
+guardian-05-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/16/foodanddrink.recipe;Whole black bream with pine nuts and lemon;poisson;35;cuire;four;cuisson;1800;1800;;;
+guardian-05-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/16/foodanddrink.recipe;Whole black bream with pine nuts and lemon;poisson;35;cuire;four;cuisson;300;900;;;
+guardian-05-13b;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/16/foodanddrink.recipe;Round courgettes with lamb and pistachio;viande;59;faire revenir;casserole;cuisson;300;300;;;
+guardian-05-13b;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/16/foodanddrink.recipe;Round courgettes with lamb and pistachio;viande;60;tremper;;attente;60;60;;;environ
+guardian-05-13b;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/16/foodanddrink.recipe;Round courgettes with lamb and pistachio;viande;61;mijoter;casserole;cuisson;5400;5400;;;
+guardian-05-13c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/16/foodanddrink.recipe;Tomatoes with herbs;legumes;77;faire revenir;poele;cuisson;120;180;;;
+guardian-05-13c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/16/foodanddrink.recipe;Tomatoes with herbs;legumes;78;cuire;four;cuisson;1200;1200;;;environ
+guardian-05-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/13/curry-laksa-recipe-yotam-ottolenghi;Curry laksa;soupe;23;faire revenir;poele;cuisson;1200;1200;;;
+guardian-05-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/13/curry-laksa-recipe-yotam-ottolenghi;Curry laksa;soupe;23;mijoter;casserole;cuisson;1800;1800;;;
+guardian-05-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/13/curry-laksa-recipe-yotam-ottolenghi;Curry laksa;soupe;24;cuire;casserole;cuisson;180;180;;;
+guardian-05-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/13/curry-laksa-recipe-yotam-ottolenghi;Curry laksa;soupe;24;blanchir;casserole;sans_duree;;;;;
+guardian-05-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/13/curry-laksa-recipe-yotam-ottolenghi;Curry laksa;soupe;24;cuire;casserole;cuisson;180;180;;;
+guardian-05-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/07/vegetarian-recipe-spiced-lentils-yogurt;Spiced lentils with cucumber yogurt;legumes;25;faire tremper;;attente;1800;1800;;;
+guardian-05-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/07/vegetarian-recipe-spiced-lentils-yogurt;Spiced lentils with cucumber yogurt;legumes;26;faire revenir;casserole;sans_duree;;;;;
+guardian-05-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/07/vegetarian-recipe-spiced-lentils-yogurt;Spiced lentils with cucumber yogurt;legumes;26;faire revenir;casserole;cuisson;600;600;;;
+guardian-05-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/07/vegetarian-recipe-spiced-lentils-yogurt;Spiced lentils with cucumber yogurt;legumes;26;cuire;casserole;cuisson;300;300;;;
+guardian-05-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/07/vegetarian-recipe-spiced-lentils-yogurt;Spiced lentils with cucumber yogurt;legumes;26;mijoter;casserole;cuisson;1800;1800;;;environ
+guardian-05-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink11;New potatoes with horseradish;feculents;11;mijoter;casserole;cuisson;1500;1800;;;
+guardian-05-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/27/21;Best brunch (rice and poached eggs);feculents;19;faire revenir;casserole;cuisson;480;480;;;
+guardian-05-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/27/21;Best brunch (rice and poached eggs);feculents;19;cuire;casserole;cuisson;240;240;;;
+guardian-05-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/27/21;Best brunch (rice and poached eggs);feculents;19;cuire;four;cuisson;1500;1500;;;
+guardian-05-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/27/21;Best brunch (rice and poached eggs);feculents;20;pocher;casserole;cuisson;240;240;;;environ
+guardian-05-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/sweetcorn-cakes-recipe;Sweetcorn cakes;feculents;2;reposer;;attente;300;300;;;
+guardian-05-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/sweetcorn-cakes-recipe;Sweetcorn cakes;feculents;3;préchauffer;poele;cuisson;;;;;quelques minutes
+guardian-05-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/sweetcorn-cakes-recipe;Sweetcorn cakes;feculents;4;cuire;poele;cuisson;180;180;x2 par cote;;environ
+guardian-05-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/15/foodanddrink.shopping2;Fatayer;pain;20;reposer;;attente;600;600;;;
+guardian-05-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/15/foodanddrink.shopping2;Fatayer;pain;20;pétrir;;preparation;240;240;;;
+guardian-05-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/15/foodanddrink.shopping2;Fatayer;pain;20;pétrir;;preparation;480;480;;;
+guardian-05-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/15/foodanddrink.shopping2;Fatayer;pain;20;lever;;attente;2700;2700;;;
+guardian-05-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/15/foodanddrink.shopping2;Fatayer;pain;21;reposer;;attente;900;900;;;
+guardian-05-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/15/foodanddrink.shopping2;Fatayer;pain;23;lever;;attente;900;900;;;
+guardian-05-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/15/foodanddrink.shopping2;Fatayer;pain;23;cuire;four;cuisson;1200;1200;;;
+guardian-05-20a;guardian;en;https://www.theguardian.com/theguardian/2007/oct/13/weekend7.weekend6;Wild mushroom parcels;legumes;16;cuire;four;cuisson;1020;1020;;;
+guardian-05-20a;guardian;en;https://www.theguardian.com/theguardian/2007/oct/13/weekend7.weekend6;Wild mushroom parcels;legumes;16;reposer;;attente;60;60;;;

@@ -1,0 +1,48 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-07-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3099051-salade-grecque-aux-pois-chiches-concombre-et-haricots-verts;Salade grecque aux pois chiches;legumes;;;;sans_duree;;;;;aucune duree
+jdf-07-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355013-creme-au-nougat;Crème au nougat;dessert;1;chauffer;casserole;sans_duree;;;;;
+jdf-07-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355013-creme-au-nougat;Crème au nougat;dessert;3;cuire;casserole;cuisson;600;600;;;
+jdf-07-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355013-creme-au-nougat;Crème au nougat;dessert;4;réfrigérer;refrigerateur;attente;7200;7200;;;
+jdf-07-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3105885-veloute-de-chou-fleur-aux-eclats-de-noisettes-et-chips-de-jambon-cru-aoste;Velouté de chou-fleur;soupe;1;cuire;four;cuisson;600;600;;;
+jdf-07-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3105885-veloute-de-chou-fleur-aux-eclats-de-noisettes-et-chips-de-jambon-cru-aoste;Velouté de chou-fleur;soupe;2;torréfier;four;cuisson;900;900;;300;
+jdf-07-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3105885-veloute-de-chou-fleur-aux-eclats-de-noisettes-et-chips-de-jambon-cru-aoste;Velouté de chou-fleur;soupe;3;cuire;casserole;cuisson;1200;1200;;;environ
+jdf-07-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3131154-petites-tartines-de-chevre-frais-a-la-pate-d-olive-et-aux-graines-germees;Petites tartines de chèvre frais;pain;1;griller;autre;sans_duree;;;;;
+jdf-07-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/324546-quiche-epicee;Quiche épicée;autre;2;cuire;four;cuisson;600;600;;;
+jdf-07-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/324546-quiche-epicee;Quiche épicée;autre;5;cuire;four;cuisson;900;900;;;
+jdf-07-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128100-creme-glacee-a-la-peche-et-fleur-d-oranger-sans-oeufs-ni-gluten;Crème glacée pêche et fleur d'oranger;dessert;1;chauffer;casserole;cuisson;120;180;;;
+jdf-07-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128100-creme-glacee-a-la-peche-et-fleur-d-oranger-sans-oeufs-ni-gluten;Crème glacée pêche et fleur d'oranger;dessert;2;congeler;congelateur;attente;14400;14400;;;au moins
+jdf-07-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3128100-creme-glacee-a-la-peche-et-fleur-d-oranger-sans-oeufs-ni-gluten;Crème glacée pêche et fleur d'oranger;dessert;3;attendre;;attente;3600;3600;;;
+jdf-07-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/344603-verrine-aux-oeufs-moscovites;Verrines aux oeufs moscovites;autre;1;cuire;casserole;cuisson;120;180;;;
+jdf-07-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/344603-verrine-aux-oeufs-moscovites;Verrines aux oeufs moscovites;autre;1;cuire;casserole;sans_duree;;;;;
+jdf-07-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/308543-buns-au-citron;Buns au citron;patisserie;3;cuire;four;cuisson;1200;1500;;;
+jdf-07-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3107801-carpaccio-de-st-jacques-aux-fruits-de-la-passion;Carpaccio de St-Jacques;poisson;;;;sans_duree;;;;;aucune duree
+jdf-07-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3107453-figues-roties-au-cognac-et-sa-glace-vanille;Figues rôties au cognac;dessert;3;revenir;poele;cuisson;180;240;;;
+jdf-07-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3107453-figues-roties-au-cognac-et-sa-glace-vanille;Figues rôties au cognac;dessert;4;flamber;poele;sans_duree;;;;;
+jdf-07-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/348729-crumble-tomate-et-thon-a-la-moutarde;Crumble tomate et thon;poisson;5;cuire;four;cuisson;480;600;;;
+jdf-07-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/318966-brioche-super-bonne;Brioche super bonne;pain;1;lever;;attente;14400;14400;;;au moins
+jdf-07-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3112029-petits-choux-au-praline-et-a-la-framboise;Petits choux au praliné et framboise;patisserie;1;chauffer;casserole;sans_duree;;;;;
+jdf-07-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3112029-petits-choux-au-praline-et-a-la-framboise;Petits choux au praliné et framboise;patisserie;1;réfrigérer;refrigerateur;attente;3600;3600;;;
+jdf-07-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3112029-petits-choux-au-praline-et-a-la-framboise;Petits choux au praliné et framboise;patisserie;2;cuire;four;cuisson;1020;1020;;;
+jdf-07-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3112029-petits-choux-au-praline-et-a-la-framboise;Petits choux au praliné et framboise;patisserie;3;cuire;casserole;sans_duree;;;;;
+jdf-07-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3112029-petits-choux-au-praline-et-a-la-framboise;Petits choux au praliné et framboise;patisserie;3;réfrigérer;refrigerateur;attente;3600;3600;;;
+jdf-07-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306805-quiche-aux-legumes;Quiche aux légumes et au jambon;autre;2;cuire;poele;cuisson;600;600;;;environ
+jdf-07-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/306805-quiche-aux-legumes;Quiche aux légumes et au jambon;autre;5;cuire;four;cuisson;2100;2100;;;environ
+jdf-07-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356707-brioche-moelleuse-a-lacreme-fraiche;Brioche moelleuse à la crème fraîche;pain;1;mélanger;;preparation;60;60;;;
+jdf-07-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356707-brioche-moelleuse-a-lacreme-fraiche;Brioche moelleuse à la crème fraîche;pain;2;mélanger;;preparation;600;600;;;
+jdf-07-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356707-brioche-moelleuse-a-lacreme-fraiche;Brioche moelleuse à la crème fraîche;pain;2;chauffer;micro-ondes;cuisson;15;15;;;
+jdf-07-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356707-brioche-moelleuse-a-lacreme-fraiche;Brioche moelleuse à la crème fraîche;pain;4;lever;;attente;3600;3600;;;
+jdf-07-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356707-brioche-moelleuse-a-lacreme-fraiche;Brioche moelleuse à la crème fraîche;pain;5;pétrir;;preparation;60;60;;;environ
+jdf-07-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356707-brioche-moelleuse-a-lacreme-fraiche;Brioche moelleuse à la crème fraîche;pain;6;cuire;four;cuisson;600;600;;;
+jdf-07-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356707-brioche-moelleuse-a-lacreme-fraiche;Brioche moelleuse à la crème fraîche;pain;6;cuire;four;sans_duree;;;;;
+jdf-07-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3098573-fondue-de-legumes-au-reblochon;Fondue de légumes au reblochon;autre;2;blanchir;casserole;cuisson;120;300;;;
+jdf-07-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3098573-fondue-de-legumes-au-reblochon;Fondue de légumes au reblochon;autre;3;cuire;four;cuisson;600;600;;;
+jdf-07-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109063-truite-briochee-par-jean-imbert;Truite briochée par Jean Imbert;poisson;1;réduire;casserole;sans_duree;;;;;
+jdf-07-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109063-truite-briochee-par-jean-imbert;Truite briochée par Jean Imbert;poisson;2;revenir;;sans_duree;;;;;
+jdf-07-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109063-truite-briochee-par-jean-imbert;Truite briochée par Jean Imbert;poisson;2;reposer;refrigerateur;attente;3600;3600;;;
+jdf-07-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109063-truite-briochee-par-jean-imbert;Truite briochée par Jean Imbert;poisson;4;reposer;refrigerateur;attente;1800;1800;;;
+jdf-07-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3109063-truite-briochee-par-jean-imbert;Truite briochée par Jean Imbert;poisson;4;cuire;four;cuisson;900;900;;;
+jdf-07-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/329732-paillassons-epices-de-potimarron-et-de-courgettes;Paillassons épicés potimarron et courgettes;legumes;1;cuire;four;cuisson;600;600;;;environ
+jdf-07-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/329732-paillassons-epices-de-potimarron-et-de-courgettes;Paillassons épicés potimarron et courgettes;legumes;4;cuire;poele;cuisson;300;300;;150;mi-cuisson
+jdf-07-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/311643-salade-coleslaw;Salade coleslaw;legumes;4;reposer;refrigerateur;attente;7200;7200;;;
+jdf-07-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/336674-cake-aux-poireaux-et-a-la-fourme-d-ambert;Cake aux poireaux et fourme d'Ambert;autre;1;cuire;vapeur;sans_duree;;;;;
+jdf-07-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/336674-cake-aux-poireaux-et-a-la-fourme-d-ambert;Cake aux poireaux et fourme d'Ambert;autre;4;cuire;four;cuisson;2400;2400;;;

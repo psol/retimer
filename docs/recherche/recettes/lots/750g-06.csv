@@ -1,0 +1,61 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+750g-06-01;750g;fr;https://www.750g.com/escalopes-au-fromage-r1509.htm;Escalopes au fromage;viande;3;cuire;poele;sans_duree;;;;;
+750g-06-02;750g;fr;https://www.750g.com/pates-linguine-aux-crevettes-sauce-cremeuse-a-lail-paprika-fume-et-citron-r99385.htm;Linguine aux crevettes;feculents;1;cuire;casserole;cuisson;480;480;;;environ
+750g-06-02;750g;fr;https://www.750g.com/pates-linguine-aux-crevettes-sauce-cremeuse-a-lail-paprika-fume-et-citron-r99385.htm;Linguine aux crevettes;feculents;2;cuire;poele;cuisson;120;180;x2 par cote;;
+750g-06-02;750g;fr;https://www.750g.com/pates-linguine-aux-crevettes-sauce-cremeuse-a-lail-paprika-fume-et-citron-r99385.htm;Linguine aux crevettes;feculents;3;mijoter;poele;cuisson;;;;;quelques minutes
+750g-06-03;750g;fr;https://www.750g.com/lasagnes-au-saumon-et-aux-epinards-r44805.htm;Lasagnes saumon epinards;feculents;1;cuire;casserole;cuisson;600;600;;;environ
+750g-06-03;750g;fr;https://www.750g.com/lasagnes-au-saumon-et-aux-epinards-r44805.htm;Lasagnes saumon epinards;feculents;1;réduire;casserole;sans_duree;;;;;
+750g-06-03;750g;fr;https://www.750g.com/lasagnes-au-saumon-et-aux-epinards-r44805.htm;Lasagnes saumon epinards;feculents;1;cuire;poele;sans_duree;;;;;
+750g-06-03;750g;fr;https://www.750g.com/lasagnes-au-saumon-et-aux-epinards-r44805.htm;Lasagnes saumon epinards;feculents;3;cuire;four;cuisson;2400;2400;;;
+750g-06-03;750g;fr;https://www.750g.com/lasagnes-au-saumon-et-aux-epinards-r44805.htm;Lasagnes saumon epinards;feculents;3;griller;gril;cuisson;300;300;;;si nécessaire
+750g-06-04;750g;fr;https://www.750g.com/lasagne-au-saumon-et-aux-epinards-r204073.htm;Lasagne saumon epinards;feculents;3;cuire;four;cuisson;3600;4500;;;
+750g-06-05;750g;fr;https://www.750g.com/ratatouille-r70548.htm;Ratatouille;legumes;2;cuire;poele;cuisson;600;600;;;environ
+750g-06-05;750g;fr;https://www.750g.com/ratatouille-r70548.htm;Ratatouille;legumes;3;cuire;poele;cuisson;1800;1800;;;environ
+750g-06-06;750g;fr;https://www.750g.com/tarte-aux-pommes-r96140.htm;Tarte aux pommes;patisserie;2;cuire;casserole;sans_duree;;;;;
+750g-06-06;750g;fr;https://www.750g.com/tarte-aux-pommes-r96140.htm;Tarte aux pommes;patisserie;5;cuire;four;cuisson;1500;2100;;1050;mi-cuisson
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paella;feculents;1;saisir;autre;sans_duree;;;;;
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paella;feculents;1;saisir;autre;sans_duree;;;;;
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paella;feculents;1;revenir;autre;cuisson;120;180;;;
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paella;feculents;1;revenir;autre;sans_duree;;;;;
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paella;feculents;2;revenir;autre;cuisson;120;180;;;
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paella;feculents;2;réduire;autre;sans_duree;;;;;
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paella;feculents;2;cuire;autre;cuisson;600;600;;;
+750g-06-07;750g;fr;https://www.750g.com/paella-r204362.htm;Paella;feculents;3;cuire;autre;cuisson;300;300;;;
+750g-06-08;750g;fr;https://www.750g.com/lasagnes-roulees-aux-epinards-et-a-la-ricotta-r33599.htm;Lasagnes roulees epinards ricotta;feculents;1;cuire;poele;sans_duree;;;;;
+750g-06-08;750g;fr;https://www.750g.com/lasagnes-roulees-aux-epinards-et-a-la-ricotta-r33599.htm;Lasagnes roulees epinards ricotta;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-06-08;750g;fr;https://www.750g.com/lasagnes-roulees-aux-epinards-et-a-la-ricotta-r33599.htm;Lasagnes roulees epinards ricotta;feculents;2;cuire;four;cuisson;600;900;;;
+750g-06-09;750g;fr;https://www.750g.com/wraps-avocat-salade-et-tranches-vege-haricots-rouges-r209854.htm;Wraps avocat;pain;;;;sans_duree;;;;;aucune duree
+750g-06-10;750g;fr;https://www.750g.com/riz-pilaf-au-potimarron-r206837.htm;Riz pilaf au potimarron;feculents;3;revenir;cocotte;cuisson;300;300;;;
+750g-06-10;750g;fr;https://www.750g.com/riz-pilaf-au-potimarron-r206837.htm;Riz pilaf au potimarron;feculents;4;revenir;cocotte;cuisson;120;120;;;
+750g-06-10;750g;fr;https://www.750g.com/riz-pilaf-au-potimarron-r206837.htm;Riz pilaf au potimarron;feculents;6;cuire;four;cuisson;2400;2400;;;
+750g-06-11;750g;fr;https://www.750g.com/genoise-ganache-chocolat-r93737.htm;Genoise ganache chocolat;patisserie;1;cuire;four;cuisson;1200;1200;;;
+750g-06-11;750g;fr;https://www.750g.com/genoise-ganache-chocolat-r93737.htm;Genoise ganache chocolat;patisserie;2;monter;;preparation;600;600;;;
+750g-06-12;750g;fr;https://www.750g.com/penne-gorgonzola-poires-et-noix-r88610.htm;Penne gorgonzola poires;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-06-12;750g;fr;https://www.750g.com/penne-gorgonzola-poires-et-noix-r88610.htm;Penne gorgonzola poires;feculents;2;revenir;casserole;cuisson;;;;;quelques minutes
+750g-06-13;750g;fr;https://www.750g.com/tomates-farcies-r146.htm;Tomates farcies;viande;5;cuire;four;cuisson;2400;2400;;;
+750g-06-14;750g;fr;https://www.750g.com/gnudi-a-la-ricotta-et-aux-epinards-r208107.htm;Gnudi ricotta epinards;feculents;1;cuire;casserole;cuisson;;;;;quelques minutes
+750g-06-14;750g;fr;https://www.750g.com/gnudi-a-la-ricotta-et-aux-epinards-r208107.htm;Gnudi ricotta epinards;feculents;4;cuire;casserole;sans_duree;;;;;
+750g-06-14;750g;fr;https://www.750g.com/gnudi-a-la-ricotta-et-aux-epinards-r208107.htm;Gnudi ricotta epinards;feculents;4;saisir;poele;cuisson;60;60;;;
+750g-06-15;750g;fr;https://www.750g.com/lasagnes-maison-r42646.htm;Lasagnes maison;feculents;1;cuire;casserole;cuisson;600;600;;;environ
+750g-06-15;750g;fr;https://www.750g.com/lasagnes-maison-r42646.htm;Lasagnes maison;feculents;2;revenir;poele;sans_duree;;;;;
+750g-06-15;750g;fr;https://www.750g.com/lasagnes-maison-r42646.htm;Lasagnes maison;feculents;3;revenir;poele;cuisson;300;300;;;
+750g-06-15;750g;fr;https://www.750g.com/lasagnes-maison-r42646.htm;Lasagnes maison;feculents;4;mijoter;poele;cuisson;3600;3600;;;environ
+750g-06-15;750g;fr;https://www.750g.com/lasagnes-maison-r42646.htm;Lasagnes maison;feculents;7;cuire;four;cuisson;1800;2400;;;
+750g-06-15;750g;fr;https://www.750g.com/lasagnes-maison-r42646.htm;Lasagnes maison;feculents;7;reposer;;attente;600;600;;;
+750g-06-16;750g;fr;https://www.750g.com/tarte-au-chocolat-r7542.htm;Tarte au chocolat;patisserie;2;cuire;four;cuisson;1500;1500;;;
+750g-06-16;750g;fr;https://www.750g.com/tarte-au-chocolat-r7542.htm;Tarte au chocolat;patisserie;3;cuire;casserole;sans_duree;;;;;
+750g-06-16;750g;fr;https://www.750g.com/tarte-au-chocolat-r7542.htm;Tarte au chocolat;patisserie;4;cuire;casserole;cuisson;;;;;quelques minutes
+750g-06-16;750g;fr;https://www.750g.com/tarte-au-chocolat-r7542.htm;Tarte au chocolat;patisserie;5;réfrigérer;refrigerateur;attente;1800;1800;;;
+750g-06-16;750g;fr;https://www.750g.com/tarte-au-chocolat-r7542.htm;Tarte au chocolat;patisserie;6;bouillir;casserole;sans_duree;;;;;
+750g-06-16;750g;fr;https://www.750g.com/tarte-au-chocolat-r7542.htm;Tarte au chocolat;patisserie;7;réfrigérer;refrigerateur;attente;3600;3600;;;
+750g-06-17;750g;fr;https://www.750g.com/sandwich-naan-vegetarien-curry-cumin-r209856.htm;Sandwich naan vegetarien curry cumin;pain;1;chauffer;poele;sans_duree;;;;;
+750g-06-17;750g;fr;https://www.750g.com/sandwich-naan-vegetarien-curry-cumin-r209856.htm;Sandwich naan vegetarien curry cumin;pain;2;chauffer;poele;sans_duree;;;;;
+750g-06-18;750g;fr;https://www.750g.com/falafels-r200218.htm;Falafels;legumes;1;tremper;;attente;43200;43200;;;
+750g-06-18;750g;fr;https://www.750g.com/falafels-r200218.htm;Falafels;legumes;6;reposer;refrigerateur;attente;3600;3600;;;
+750g-06-18;750g;fr;https://www.750g.com/falafels-r200218.htm;Falafels;legumes;11;frire;casserole;cuisson;300;360;;180;mi-cuisson
+750g-06-19;750g;fr;https://www.750g.com/california-rolls-r74612.htm;California rolls;poisson;1;cuire;casserole;cuisson;600;600;;;
+750g-06-19;750g;fr;https://www.750g.com/california-rolls-r74612.htm;California rolls;poisson;1;reposer;;attente;600;600;;;
+750g-06-20;750g;fr;https://www.750g.com/risotto-lardons-chorizo-et-petits-pois-r72723.htm;Risotto lardons chorizo petits pois;feculents;1;revenir;autre;sans_duree;;;;;
+750g-06-20;750g;fr;https://www.750g.com/risotto-lardons-chorizo-et-petits-pois-r72723.htm;Risotto lardons chorizo petits pois;feculents;2;cuire;autre;sans_duree;;;;;
+750g-06-20;750g;fr;https://www.750g.com/risotto-lardons-chorizo-et-petits-pois-r72723.htm;Risotto lardons chorizo petits pois;feculents;4;cuire;autre;cuisson;600;600;;;
+750g-06-20;750g;fr;https://www.750g.com/risotto-lardons-chorizo-et-petits-pois-r72723.htm;Risotto lardons chorizo petits pois;feculents;5;cuire;autre;sans_duree;;;;;

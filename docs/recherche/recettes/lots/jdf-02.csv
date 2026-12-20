@@ -1,0 +1,59 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+jdf-02-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/332377-bouillon-de-poulet-aux-vermicelles;Bouillon de poulet aux vermicelles;soupe;1;porter à ébullition;casserole;sans_duree;;;;;
+jdf-02-01;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/332377-bouillon-de-poulet-aux-vermicelles;Bouillon de poulet aux vermicelles;soupe;2;cuire;casserole;cuisson;600;600;;;
+jdf-02-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3130278-pizza-aux-spaghetti;Pizza aux spaghetti;autre;1;réchauffer;poele;sans_duree;;;;;
+jdf-02-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3130278-pizza-aux-spaghetti;Pizza aux spaghetti;autre;1;mijoter;poele;cuisson;600;600;;;environ
+jdf-02-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3130278-pizza-aux-spaghetti;Pizza aux spaghetti;autre;3;cuire;four;cuisson;600;600;;;
+jdf-02-02;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3130278-pizza-aux-spaghetti;Pizza aux spaghetti;autre;4;cuire;four;sans_duree;;;;;
+jdf-02-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/325861-tartare-tomate-concombre-feta;Tartare tomate, concombre, feta;legumes;1;dégorger;;attente;3600;3600;;;
+jdf-02-03;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/325861-tartare-tomate-concombre-feta;Tartare tomate, concombre, feta;legumes;2;réfrigérer;refrigerateur;attente;3600;3600;;;
+jdf-02-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3119348-veloute-de-radis-noir-et-pommes-de-terre;Velouté de Radis Noir et pommes de terre;soupe;1;cuire;autre;cuisson;2700;2700;;;
+jdf-02-04;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3119348-veloute-de-radis-noir-et-pommes-de-terre;Velouté de Radis Noir et pommes de terre;soupe;2;revenir;autre;cuisson;300;300;;;
+jdf-02-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355759-millefeuille-de-crepes-tartiflette;Millefeuille de crêpes tartiflette;autre;1;reposer;refrigerateur;attente;3600;7200;;;
+jdf-02-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355759-millefeuille-de-crepes-tartiflette;Millefeuille de crêpes tartiflette;autre;2;cuire;poele;sans_duree;;;;;
+jdf-02-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355759-millefeuille-de-crepes-tartiflette;Millefeuille de crêpes tartiflette;autre;2;cuire;poele;cuisson;60;60;;;environ
+jdf-02-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355759-millefeuille-de-crepes-tartiflette;Millefeuille de crêpes tartiflette;autre;3;cuire;vapeur;sans_duree;;;;;
+jdf-02-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355759-millefeuille-de-crepes-tartiflette;Millefeuille de crêpes tartiflette;autre;3;suer;;sans_duree;;;;;
+jdf-02-05;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/355759-millefeuille-de-crepes-tartiflette;Millefeuille de crêpes tartiflette;autre;4;cuire;four;cuisson;600;600;;;environ
+jdf-02-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3135222-pates-de-konjac-facon-wok;Pâtes de konjac façon wok;feculents;1;dorer;poele;sans_duree;;;;;
+jdf-02-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3135222-pates-de-konjac-facon-wok;Pâtes de konjac façon wok;feculents;3;cuire;casserole;cuisson;120;120;;;
+jdf-02-06;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3135222-pates-de-konjac-facon-wok;Pâtes de konjac façon wok;feculents;3;cuire;poele;cuisson;60;60;;;
+jdf-02-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/351750-croque-monsieur-et-croque-madame;Croque-Madame;autre;4;cuire;poele;sans_duree;;;;;
+jdf-02-07;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/351750-croque-monsieur-et-croque-madame;Croque-Madame;autre;5;cuire;four;cuisson;900;900;;;
+jdf-02-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322955-blesotto-de-saint-jacques-au-curry-et-a-la-tomate;Blésotto de Saint-Jacques au curry et à la tomate;feculents;1;cuire;casserole;cuisson;600;600;;;
+jdf-02-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322955-blesotto-de-saint-jacques-au-curry-et-a-la-tomate;Blésotto de Saint-Jacques au curry et à la tomate;feculents;2;fondre;;sans_duree;;;;;
+jdf-02-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322955-blesotto-de-saint-jacques-au-curry-et-a-la-tomate;Blésotto de Saint-Jacques au curry et à la tomate;feculents;2;réduire;;cuisson;300;300;;;environ
+jdf-02-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322955-blesotto-de-saint-jacques-au-curry-et-a-la-tomate;Blésotto de Saint-Jacques au curry et à la tomate;feculents;4;mijoter;;cuisson;600;600;;;environ
+jdf-02-08;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/322955-blesotto-de-saint-jacques-au-curry-et-a-la-tomate;Blésotto de Saint-Jacques au curry et à la tomate;feculents;6;colorer;;sans_duree;;;;;
+jdf-02-09;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/344852-pates-au-pesto-de-noix-comte-vieux;Pâtes au pesto de noix & Comté vieux;feculents;1;cuire;casserole;sans_duree;;;;;
+jdf-02-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356642-pate-en-croute-aux-champignons;Pâté en croûte aux champignons;autre;1;revenir;poele;cuisson;240;240;;;
+jdf-02-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356642-pate-en-croute-aux-champignons;Pâté en croûte aux champignons;autre;1;revenir;poele;cuisson;600;600;;;environ
+jdf-02-10;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/356642-pate-en-croute-aux-champignons;Pâté en croûte aux champignons;autre;4;cuire;four;cuisson;2700;3600;;;
+jdf-02-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3275133-lasagnes-aux-legumes;Lasagnes aux légumes;feculents;2;revenir;;sans_duree;;;;;
+jdf-02-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3275133-lasagnes-aux-legumes;Lasagnes aux légumes;feculents;2;mijoter;;cuisson;600;600;;;
+jdf-02-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3275133-lasagnes-aux-legumes;Lasagnes aux légumes;feculents;3;revenir;;cuisson;;;;;quelques minutes
+jdf-02-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3275133-lasagnes-aux-legumes;Lasagnes aux légumes;feculents;7;cuire;four;cuisson;2100;2100;;;environ
+jdf-02-11;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3275133-lasagnes-aux-legumes;Lasagnes aux légumes;feculents;7;reposer;;attente;;;;;quelques minutes
+jdf-02-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3106193-brownie-sapin-chocolat-blanc-aux-pepites-de-chocolat-noir-et-caramel;Brownie-Sapin chocolat blanc;patisserie;2;porter à ébullition;casserole;sans_duree;;;;;
+jdf-02-12;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3106193-brownie-sapin-chocolat-blanc-aux-pepites-de-chocolat-noir-et-caramel;Brownie-Sapin chocolat blanc;patisserie;7;cuire;four;cuisson;1200;1200;;;
+jdf-02-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3101237-petits-bigoudens;Petits bigoudens;patisserie;2;réfrigérer;refrigerateur;attente;3600;3600;;;
+jdf-02-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3101237-petits-bigoudens;Petits bigoudens;patisserie;5;réfrigérer;refrigerateur;attente;2700;3600;;;
+jdf-02-13;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3101237-petits-bigoudens;Petits bigoudens;patisserie;7;cuire;four;cuisson;660;900;;450;mi-cuisson, intervalle sur borne haute
+jdf-02-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/337041-flan-de-courgettes;Flan de courgettes aux échalotes;legumes;2;revenir;poele;cuisson;300;300;;;
+jdf-02-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/337041-flan-de-courgettes;Flan de courgettes aux échalotes;legumes;2;cuire;poele;cuisson;120;180;;;
+jdf-02-14;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/337041-flan-de-courgettes;Flan de courgettes aux échalotes;legumes;5;cuire;four;sans_duree;;;;;
+jdf-02-15;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3137536-smoothie-fraisilic-a-la-fraise-et-basilic;Smoothie fraisilic à la fraise et basilic;boisson;;;;sans_duree;;;;;aucune duree
+jdf-02-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/312574-home-burger;Hamburger maison facile;viande;1;cuire;four;cuisson;300;300;;;
+jdf-02-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/312574-home-burger;Hamburger maison facile;viande;2;cuire;poele;cuisson;300;300;;;
+jdf-02-16;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/312574-home-burger;Hamburger maison facile;viande;4;cuire;four;cuisson;600;600;;;
+jdf-02-17;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/348325-verrine-de-foret-noire-revisitee;Verrine de forêt noire revisitée;dessert;1;cuire;four;sans_duree;;;;;
+jdf-02-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111899-panna-cotta-raffaello;Panna cotta Raffaello;dessert;2;faire chauffer;casserole;sans_duree;;;;;
+jdf-02-18;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/3111899-panna-cotta-raffaello;Panna cotta Raffaello;dessert;3;réfrigérer;refrigerateur;attente;43200;43200;;;demi-journée
+jdf-02-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343095-porc-aux-poivrons;Porc aux poivrons;viande;2;fondre;autre;cuisson;300;300;;;
+jdf-02-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343095-porc-aux-poivrons;Porc aux poivrons;viande;3;revenir;autre;cuisson;60;60;;;
+jdf-02-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343095-porc-aux-poivrons;Porc aux poivrons;viande;3;cuire;autre;cuisson;180;180;;;
+jdf-02-19;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/343095-porc-aux-poivrons;Porc aux poivrons;viande;4;épaissir;autre;sans_duree;;;;;
+jdf-02-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/332718-briochettes-vanillees-au-fromage-blanc;Briochettes vanillées au fromage blanc;patisserie;2;pétrir;;preparation;600;600;;;au moins
+jdf-02-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/332718-briochettes-vanillees-au-fromage-blanc;Briochettes vanillées au fromage blanc;patisserie;2;lever;;attente;3600;3600;;;
+jdf-02-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/332718-briochettes-vanillees-au-fromage-blanc;Briochettes vanillées au fromage blanc;patisserie;4;cuire;four;cuisson;1200;1200;;;
+jdf-02-20;jdf;fr;https://cuisine.journaldesfemmes.fr/recette/332718-briochettes-vanillees-au-fromage-blanc;Briochettes vanillées au fromage blanc;patisserie;4;attendre;;attente;;;;;quelques minutes

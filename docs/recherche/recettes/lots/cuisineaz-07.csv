@@ -1,0 +1,62 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-07-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/yaourt-aux-boulettes-de-boeuf-epicees-69037.aspx;Yaourt aux boulettes de bœuf épicées;viande;6;rissoler;poele;sans_duree;;;;;
+cuisineaz-07-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/tagliatelles-maison-a-la-carbonara-49420.aspx;Tagliatelles maison à la carbonara;feculents;2;pétrir;;preparation;600;600;;;
+cuisineaz-07-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/tagliatelles-maison-a-la-carbonara-49420.aspx;Tagliatelles maison à la carbonara;feculents;2;reposer;;attente;1800;1800;;;
+cuisineaz-07-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/tagliatelles-maison-a-la-carbonara-49420.aspx;Tagliatelles maison à la carbonara;feculents;3;reposer;;attente;1800;1800;;;
+cuisineaz-07-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/tagliatelles-maison-a-la-carbonara-49420.aspx;Tagliatelles maison à la carbonara;feculents;6;cuire;casserole;cuisson;300;300;;;environ
+cuisineaz-07-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/tagliatelles-maison-a-la-carbonara-49420.aspx;Tagliatelles maison à la carbonara;feculents;7;dorer;poele;cuisson;180;180;;;
+cuisineaz-07-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/tagliatelles-maison-a-la-carbonara-49420.aspx;Tagliatelles maison à la carbonara;feculents;8;épaissir;poele;cuisson;180;180;;;
+cuisineaz-07-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/calisson-d-agneau-au-curcuma-48945.aspx;Calisson d'agneau au curcuma;viande;2;reposer;;attente;1800;1800;;;
+cuisineaz-07-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/calisson-d-agneau-au-curcuma-48945.aspx;Calisson d'agneau au curcuma;viande;3;dorer;;sans_duree;;;;;
+cuisineaz-07-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/calisson-d-agneau-au-curcuma-48945.aspx;Calisson d'agneau au curcuma;viande;9;cuire;gril;cuisson;300;300;x2 par cote;;
+cuisineaz-07-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/cannelloni-d-aubergines-40477.aspx;Cannelloni d'aubergines;legumes;2;suer;;sans_duree;;;;;
+cuisineaz-07-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/cannelloni-d-aubergines-40477.aspx;Cannelloni d'aubergines;legumes;3;sauter;poele;sans_duree;;;;;
+cuisineaz-07-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/cannelloni-d-aubergines-40477.aspx;Cannelloni d'aubergines;legumes;5;cuire;four;sans_duree;;;;;
+cuisineaz-07-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/escalopes-au-citron-sans-gluten-63442.aspx;Escalopes au citron sans gluten;viande;4;revenir;poele;cuisson;60;120;;;
+cuisineaz-07-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/escalopes-au-citron-sans-gluten-63442.aspx;Escalopes au citron sans gluten;viande;4;cuire;poele;cuisson;60;60;x2 par cote;;
+cuisineaz-07-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/escalopes-au-citron-sans-gluten-63442.aspx;Escalopes au citron sans gluten;viande;5;cuire;poele;cuisson;300;360;;;
+cuisineaz-07-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/escalopes-au-citron-sans-gluten-63442.aspx;Escalopes au citron sans gluten;viande;5;cuire;poele;cuisson;60;60;;;
+cuisineaz-07-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/filet-mignon-de-porc-au-beurre-de-basilic-47887.aspx;Filet mignon de porc au beurre de basilic;viande;2;dorer;poele;sans_duree;;;;;
+cuisineaz-07-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/filet-mignon-de-porc-au-beurre-de-basilic-47887.aspx;Filet mignon de porc au beurre de basilic;viande;12;cuire;four;cuisson;900;1200;;;
+cuisineaz-07-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/filet-mignon-de-porc-au-beurre-de-basilic-47887.aspx;Filet mignon de porc au beurre de basilic;viande;13;cuire;;sans_duree;;;;;
+cuisineaz-07-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/filet-mignon-de-porc-au-beurre-de-basilic-47887.aspx;Filet mignon de porc au beurre de basilic;viande;14;dorer;four;cuisson;300;300;;;
+cuisineaz-07-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/etoile-du-cherif-au-chocolat-87542.aspx;Etoile du chérif au chocolat;patisserie;7;cuire;four;cuisson;900;900;;;
+cuisineaz-07-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/navarin-de-la-mer-de-cyril-lignac-118869.aspx;Navarin de la mer de Cyril Lignac;poisson;1;revenir;cocotte;cuisson;300;300;;;
+cuisineaz-07-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/navarin-de-la-mer-de-cyril-lignac-118869.aspx;Navarin de la mer de Cyril Lignac;poisson;1;revenir;cocotte;cuisson;300;300;;;
+cuisineaz-07-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/navarin-de-la-mer-de-cyril-lignac-118869.aspx;Navarin de la mer de Cyril Lignac;poisson;1;mijoter;cocotte;cuisson;900;1200;;;
+cuisineaz-07-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/navarin-de-la-mer-de-cyril-lignac-118869.aspx;Navarin de la mer de Cyril Lignac;poisson;2;cuire;cocotte;cuisson;300;300;;;
+cuisineaz-07-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-betteraves-legere-55121.aspx;Salade de betteraves légère;legumes;;;;sans_duree;;;;;aucune duree
+cuisineaz-07-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-d-endives-franc-comtoise-43433.aspx;Salade d'endives franc-comtoise;legumes;;;;sans_duree;;;;;aucune duree
+cuisineaz-07-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-au-chocolat-et-aux-noisettes-38366.aspx;Tarte au chocolat et aux noisettes;patisserie;1;cuire;four;cuisson;1200;1200;;;
+cuisineaz-07-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/filet-de-volaille-aux-flocons-d-avoine-et-rutabaga-48977.aspx;Filet de volaille aux flocons d'avoine et rutabaga;volaille;1;cuire;casserole;cuisson;600;600;;;environ
+cuisineaz-07-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/filet-de-volaille-aux-flocons-d-avoine-et-rutabaga-48977.aspx;Filet de volaille aux flocons d'avoine et rutabaga;volaille;3;sauter;poele;sans_duree;;;;;
+cuisineaz-07-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-aux-daim-84903.aspx;Tarte aux Daim ®;patisserie;1;mixer;autre;preparation;120;120;;;
+cuisineaz-07-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-aux-daim-84903.aspx;Tarte aux Daim ®;patisserie;1;réfrigérer;refrigerateur;attente;900;900;;;
+cuisineaz-07-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-aux-daim-84903.aspx;Tarte aux Daim ®;patisserie;2;réfrigérer;refrigerateur;attente;;;;;quelques instants
+cuisineaz-07-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-aux-daim-84903.aspx;Tarte aux Daim ®;patisserie;3;cuire;four;cuisson;900;900;;;
+cuisineaz-07-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-aux-daim-84903.aspx;Tarte aux Daim ®;patisserie;5;réfrigérer;refrigerateur;attente;14400;18000;;;
+cuisineaz-07-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-aux-daim-84903.aspx;Tarte aux Daim ®;patisserie;6;réfrigérer;refrigerateur;attente;7200;7200;;;
+cuisineaz-07-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/tarte-aux-daim-84903.aspx;Tarte aux Daim ®;patisserie;7;congeler;congelateur;attente;;;;;quelques minutes
+cuisineaz-07-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/chouquettes-au-thermomix-120415.aspx;Chouquettes au Thermomix;patisserie;2;cuire;autre;cuisson;240;240;;;
+cuisineaz-07-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/chouquettes-au-thermomix-120415.aspx;Chouquettes au Thermomix;patisserie;2;mixer;autre;preparation;90;90;;;
+cuisineaz-07-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/chouquettes-au-thermomix-120415.aspx;Chouquettes au Thermomix;patisserie;3;mixer;autre;preparation;30;30;;;
+cuisineaz-07-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/chouquettes-au-thermomix-120415.aspx;Chouquettes au Thermomix;patisserie;5;cuire;four;cuisson;900;900;;;
+cuisineaz-07-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/chouquettes-au-thermomix-120415.aspx;Chouquettes au Thermomix;patisserie;5;cuire;four;cuisson;900;900;;;
+cuisineaz-07-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/macaron-pistache-de-maud-leboeuf-115363.aspx;Macaron pistache de Maud Leboeuf;patisserie;1;cuire;casserole;sans_duree;;;;;
+cuisineaz-07-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/macaron-pistache-de-maud-leboeuf-115363.aspx;Macaron pistache de Maud Leboeuf;patisserie;5;cuire;four;cuisson;720;720;;;environ
+cuisineaz-07-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/macaron-pistache-de-maud-leboeuf-115363.aspx;Macaron pistache de Maud Leboeuf;patisserie;8;réfrigérer;refrigerateur;attente;3600;3600;;;
+cuisineaz-07-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/macaron-pistache-de-maud-leboeuf-115363.aspx;Macaron pistache de Maud Leboeuf;patisserie;9;reposer;;attente;86400;86400;;;
+cuisineaz-07-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-legumes-a-la-provencale-122725.aspx;Gratin de légumes à la provençale;legumes;2;cuire;casserole;cuisson;300;300;;;
+cuisineaz-07-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-legumes-a-la-provencale-122725.aspx;Gratin de légumes à la provençale;legumes;2;précuire;;cuisson;180;240;;;
+cuisineaz-07-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-legumes-a-la-provencale-122725.aspx;Gratin de légumes à la provençale;legumes;4;cuire;four;cuisson;3000;3000;;;
+cuisineaz-07-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/curry-de-crevettes-83125.aspx;Curry de crevettes;poisson;6;cuire;casserole;cuisson;1800;1800;;;
+cuisineaz-07-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/curry-de-crevettes-83125.aspx;Curry de crevettes;poisson;10;sauter;casserole;cuisson;420;480;;;
+cuisineaz-07-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/curry-de-crevettes-83125.aspx;Curry de crevettes;poisson;12;mijoter;casserole;cuisson;120;180;;;
+cuisineaz-07-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/whoopies-au-citron-et-pavot-91923.aspx;Whoopies au citron et pavot;patisserie;2;réfrigérer;refrigerateur;attente;1800;1800;;;
+cuisineaz-07-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/whoopies-au-citron-et-pavot-91923.aspx;Whoopies au citron et pavot;patisserie;4;cuire;four;cuisson;600;900;;;
+cuisineaz-07-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/whoopies-au-citron-et-pavot-91923.aspx;Whoopies au citron et pavot;patisserie;6;cuire;casserole;sans_duree;;;;;
+cuisineaz-07-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/whoopies-au-citron-et-pavot-91923.aspx;Whoopies au citron et pavot;patisserie;6;réfrigérer;refrigerateur;attente;3600;3600;;;
+cuisineaz-07-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/legumes-a-la-plancha-115157.aspx;Légumes à la plancha;legumes;4;cuire;gril;cuisson;1200;1200;;;environ
+cuisineaz-07-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-persil-et-de-pois-chiches-a-la-grecque-64485.aspx;Salade de persil et de pois chiches à la grecque;autre;1;cuire;casserole;cuisson;900;900;;;
+cuisineaz-07-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-persil-et-de-pois-chiches-a-la-grecque-64485.aspx;Salade de persil et de pois chiches à la grecque;autre;1;reposer;;attente;300;300;;;
+cuisineaz-07-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-persil-et-de-pois-chiches-a-la-grecque-64485.aspx;Salade de persil et de pois chiches à la grecque;autre;3;reposer;;attente;1800;1800;;;au moins

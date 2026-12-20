@@ -1,0 +1,68 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+guardian-04-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/mar/10/foodanddrink.recipes;Cannellini bruschetta;legumes;15;cuire;four;cuisson;720;840;;;
+guardian-04-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/mar/10/foodanddrink.recipes;Cannellini bruschetta;legumes;16;rôtir;four;cuisson;2100;2100;;;
+guardian-04-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/mar/10/foodanddrink.recipes;Cannellini bruschetta;legumes;17;cuire;casserole;cuisson;4800;5400;;;
+guardian-04-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/feb/23/foodanddrink.shopping1;Aubergine and lemon risotto;feculents;16;griller;gril;cuisson;3600;3600;;;environ
+guardian-04-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/feb/23/foodanddrink.shopping1;Aubergine and lemon risotto;feculents;18;cuire;poele;cuisson;180;180;;;
+guardian-04-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/feb/23/foodanddrink.shopping1;Aubergine and lemon risotto;feculents;18;frire;poele;cuisson;120;180;;;
+guardian-04-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/feb/23/foodanddrink.shopping1;Aubergine and lemon risotto;feculents;18;réduire;poele;cuisson;120;180;;;
+guardian-04-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/feb/23/foodanddrink.shopping1;Aubergine and lemon risotto;feculents;19;cuire;casserole;cuisson;600;900;;;
+guardian-04-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/feb/23/foodanddrink.shopping1;Aubergine and lemon risotto;feculents;20;reposer;;attente;300;300;;;
+guardian-04-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/stuffed-peppers-swede-gruyere-recipe;Stuffed peppers with fondant swede;legumes;14;cuire;poele;cuisson;1800;1800;;;environ
+guardian-04-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/stuffed-peppers-swede-gruyere-recipe;Stuffed peppers with fondant swede;legumes;15;griller;four;cuisson;;;;;quelques minutes
+guardian-04-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/stuffed-peppers-swede-gruyere-recipe;Stuffed peppers with fondant swede;legumes;17;rôtir;four;cuisson;600;600;;;
+guardian-04-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/stuffed-peppers-swede-gruyere-recipe;Stuffed peppers with fondant swede;legumes;17;cuire;four;cuisson;1200;1200;;;
+guardian-04-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/stuffed-peppers-swede-gruyere-recipe;Stuffed peppers with fondant swede;legumes;18;faire fondre;four;cuisson;;;;;quelques minutes
+guardian-04-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/sep/30/foodanddrink.recipes1;Seriously zesty bread salad;legumes;14;cuire;four;cuisson;1200;1200;;;
+guardian-04-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink1;Watermelon and feta;legumes;;;;sans_duree;;;;;aucune duree
+guardian-04-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/oct/21/foodanddrink.recipes4;Warm bruschetta with burnt aubergine;legumes;13;cuire;four;cuisson;720;720;;;
+guardian-04-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/oct/21/foodanddrink.recipes4;Warm bruschetta with burnt aubergine;legumes;14;rôtir;autre;cuisson;720;720;;;
+guardian-04-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/oct/21/foodanddrink.recipes4;Warm bruschetta with burnt aubergine;legumes;14;égoutter;;attente;600;600;;;
+guardian-04-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/oct/21/foodanddrink.recipes4;Warm bruschetta with burnt aubergine;legumes;15;réchauffer;four;cuisson;;;;;quelques minutes
+guardian-04-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jul/12/recipe.foodanddrink1;Aubergine with buttermilk sauce;legumes;16;rôtir;four;cuisson;2100;2400;;;
+guardian-04-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jun/21/foodanddrink.recipe1;Cold yogurt soup;soupe;25;réfrigérer;refrigerateur;attente;86400;86400;;;
+guardian-04-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jun/21/foodanddrink.recipe1;Cold yogurt soup;soupe;26;cuire;four;cuisson;480;600;;;
+guardian-04-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/pink-grapefuit-star-anise-recipe;Grilled pink grapefruit with star anise;dessert;8;griller;gril;cuisson;120;240;;;
+guardian-04-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/28/food-drink-vegetables-recipes-leeks;Fried leeks;legumes;20;mijoter;casserole;cuisson;1200;1200;;;
+guardian-04-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/28/food-drink-vegetables-recipes-leeks;Fried leeks;legumes;21;cuire;casserole;cuisson;900;900;;;
+guardian-04-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/feb/28/food-drink-vegetables-recipes-leeks;Fried leeks;legumes;22;frire;poele;cuisson;30;30;x2 par cote;;
+guardian-04-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/23/foodanddrink.recipes;Warm courgette tarts;legumes;13;cuire;four;cuisson;300;420;;;
+guardian-04-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/23/foodanddrink.recipes;Warm courgette tarts;legumes;14;frire;poele;sans_duree;;;;;
+guardian-04-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/23/foodanddrink.recipes;Warm courgette tarts;legumes;14;sauter;poele;cuisson;600;600;;;
+guardian-04-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/02/vegetarian.foodanddrink;Baked ricotta with figs and lavender honey;autre;19;cuire;four;cuisson;1200;1200;;;environ, ramequins
+guardian-04-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/02/vegetarian.foodanddrink;Baked ricotta with figs and lavender honey;autre;19;cuire;four;cuisson;1680;1680;;;grand plat
+guardian-04-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/aug/02/vegetarian.foodanddrink;Baked ricotta with figs and lavender honey;autre;19;cuire;four;cuisson;480;480;;;
+guardian-04-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/may/05/foodanddrink.shopping5;Polenta cakes with rocket salsa;feculents;17;cuire;casserole;cuisson;240;240;;;
+guardian-04-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/may/05/foodanddrink.shopping5;Polenta cakes with rocket salsa;feculents;19;frire;poele;sans_duree;;;;;
+guardian-04-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jun/12/chermoula-aubergine-bulgar-recipe-ottolenghi;Chermoula aubergine with bulgar and yoghurt;legumes;21;rôtir;four;cuisson;2400;2400;;;
+guardian-04-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jun/12/chermoula-aubergine-bulgar-recipe-ottolenghi;Chermoula aubergine with bulgar and yoghurt;legumes;22;tremper;;attente;600;600;;;
+guardian-04-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/sep/16/sweet-potato-figs-tuna-fishcake-recipes;Roasted sweet potatoes with figs;legumes;12;rôtir;four;cuisson;1500;1500;;;
+guardian-04-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/sep/16/sweet-potato-figs-tuna-fishcake-recipes;Roasted sweet potatoes with figs;legumes;13;réduire;casserole;cuisson;120;240;;;
+guardian-04-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/sep/16/sweet-potato-figs-tuna-fishcake-recipes;Roasted sweet potatoes with figs;legumes;14;faire revenir;casserole;cuisson;240;300;;;
+guardian-04-15b;guardian;en;https://www.theguardian.com/lifeandstyle/2011/sep/16/sweet-potato-figs-tuna-fishcake-recipes;Tuna cakes with yuzu yoghurt;poisson;35;faire revenir;poele;cuisson;480;480;;;environ
+guardian-04-15b;guardian;en;https://www.theguardian.com/lifeandstyle/2011/sep/16/sweet-potato-figs-tuna-fishcake-recipes;Tuna cakes with yuzu yoghurt;poisson;35;cuire;poele;cuisson;60;60;;;
+guardian-04-15b;guardian;en;https://www.theguardian.com/lifeandstyle/2011/sep/16/sweet-potato-figs-tuna-fishcake-recipes;Tuna cakes with yuzu yoghurt;poisson;36;égoutter;;attente;600;600;;;
+guardian-04-15b;guardian;en;https://www.theguardian.com/lifeandstyle/2011/sep/16/sweet-potato-figs-tuna-fishcake-recipes;Tuna cakes with yuzu yoghurt;poisson;37;frire;poele;cuisson;300;420;;210;1 fois
+guardian-04-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink13;Chocolate and raspberry tart;patisserie;23;réfrigérer;refrigerateur;attente;3600;3600;;;au moins
+guardian-04-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink13;Chocolate and raspberry tart;patisserie;23;mijoter;casserole;cuisson;600;600;;;environ
+guardian-04-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink13;Chocolate and raspberry tart;patisserie;24;cuire;four;cuisson;1500;1500;;;environ
+guardian-04-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink13;Chocolate and raspberry tart;patisserie;24;cuire;four;cuisson;900;900;;;
+guardian-04-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink13;Chocolate and raspberry tart;patisserie;25;cuire;four;cuisson;1200;1200;;;
+guardian-04-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/06/aubergine-cheesecake-vegetarian-recipe-ottolenghi;Aubergine cheesecake;autre;13;rôtir;four;cuisson;2400;2400;;;
+guardian-04-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/mar/06/aubergine-cheesecake-vegetarian-recipe-ottolenghi;Aubergine cheesecake;autre;16;cuire;four;cuisson;1800;1800;;;
+guardian-04-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/17/two-potato-vindaloo;Two potato vindaloo;legumes;25;torréfier;poele;sans_duree;;;;;
+guardian-04-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/17/two-potato-vindaloo;Two potato vindaloo;legumes;26;faire revenir;casserole;cuisson;480;480;;;
+guardian-04-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/17/two-potato-vindaloo;Two potato vindaloo;legumes;26;cuire;casserole;cuisson;180;180;;;
+guardian-04-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/17/two-potato-vindaloo;Two potato vindaloo;legumes;27;mijoter;casserole;cuisson;1200;1200;;;
+guardian-04-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/17/two-potato-vindaloo;Two potato vindaloo;legumes;27;mijoter;casserole;cuisson;1200;1200;;;
+guardian-04-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/17/two-potato-vindaloo;Two potato vindaloo;legumes;27;cuire;casserole;cuisson;2400;2400;;;environ
+guardian-04-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/17/two-potato-vindaloo;Two potato vindaloo;legumes;27;réduire;casserole;cuisson;600;600;;;environ
+guardian-04-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/10/new-vegetarian-yotam-ottolenghi;Swiss chard, chickpea and tamarind stew;legumes;21;blanchir;casserole;cuisson;120;120;;;
+guardian-04-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/10/new-vegetarian-yotam-ottolenghi;Swiss chard, chickpea and tamarind stew;legumes;22;faire revenir;casserole;cuisson;600;600;;;
+guardian-04-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/10/new-vegetarian-yotam-ottolenghi;Swiss chard, chickpea and tamarind stew;legumes;22;cuire;casserole;cuisson;60;60;;;environ
+guardian-04-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/10/new-vegetarian-yotam-ottolenghi;Swiss chard, chickpea and tamarind stew;legumes;22;mijoter;casserole;cuisson;1800;1800;;;
+guardian-04-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/10/new-vegetarian-yotam-ottolenghi;Swiss chard, chickpea and tamarind stew;legumes;23;cuire;casserole;cuisson;900;1200;;;
+guardian-04-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/jan/10/new-vegetarian-yotam-ottolenghi;Swiss chard, chickpea and tamarind stew;legumes;23;reposer;;attente;300;300;;;
+guardian-04-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/23/udon-noodles-miso-walnut-ottolenghi;Udon noodles with miso and walnuts;feculents;19;frire;poele;sans_duree;;;;;
+guardian-04-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/23/udon-noodles-miso-walnut-ottolenghi;Udon noodles with miso and walnuts;feculents;20;faire revenir;poele;cuisson;120;120;;;environ
+guardian-04-20a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/23/udon-noodles-miso-walnut-ottolenghi;Udon noodles with miso and walnuts;feculents;20;cuire;poele;cuisson;300;300;;;

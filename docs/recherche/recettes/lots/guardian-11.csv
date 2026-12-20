@@ -1,0 +1,60 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+guardian-11-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/nov/18/foodanddrink.recipes1;Nutty endive with Roquefort;legumes;11;griller;poele;sans_duree;;;;;
+guardian-11-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/apr/11/yotam-ottolenghi-new-vegetarian;Marinated shimeji mushrooms with broad beans;legumes;17;mariner;;attente;3600;3600;;;
+guardian-11-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/apr/11/yotam-ottolenghi-new-vegetarian;Marinated shimeji mushrooms with broad beans;legumes;19;blanchir;casserole;cuisson;60;60;;;
+guardian-11-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink20;Rocket and walnut pesto;sauce;;;;sans_duree;;;;;aucune duree
+guardian-11-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/feb/13/winter-saffron-gratin-recipe;Winter saffron gratin;legumes;18;blanchir;casserole;cuisson;60;60;;;
+guardian-11-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/feb/13/winter-saffron-gratin-recipe;Winter saffron gratin;legumes;19;cuire;casserole;cuisson;;;;;quelques minutes
+guardian-11-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/feb/13/winter-saffron-gratin-recipe;Winter saffron gratin;legumes;19;cuire;casserole;cuisson;;;;;quelques minutes
+guardian-11-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/feb/13/winter-saffron-gratin-recipe;Winter saffron gratin;legumes;20;cuire;four;cuisson;2400;2400;;;
+guardian-11-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/feb/13/winter-saffron-gratin-recipe;Winter saffron gratin;legumes;20;cuire;four;cuisson;900;900;;;
+guardian-11-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/feb/13/winter-saffron-gratin-recipe;Winter saffron gratin;legumes;20;reposer;;attente;600;600;;;
+guardian-11-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/oct/28/foodanddrink.recipes1;Roast pumpkin with herb crust;legumes;14;cuire;four;cuisson;720;720;;;environ
+guardian-11-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/oct/28/foodanddrink.recipes1;Roast pumpkin with herb crust;legumes;15;saisir;poele;cuisson;;;;;quelques minutes
+guardian-11-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2006/oct/28/foodanddrink.recipes1;Roast pumpkin with herb crust;legumes;15;cuire;poele;cuisson;;;;;quelques secondes
+guardian-11-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jul/06/artichoke-salad-cauliflower-pakora-recipe;Globe artichoke salad with preserved lemon mayonnaise;legumes;21;mijoter;casserole;cuisson;600;900;;;
+guardian-11-06b;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jul/06/artichoke-salad-cauliflower-pakora-recipe;Cauliflower pakoras;legumes;45;frire;poele;cuisson;90;120;x2 par cote;;
+guardian-11-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/29/recipe.foodanddrink;Purple-sprouting broccoli with rice noodles;legumes;25;sauter;casserole;cuisson;120;180;;;
+guardian-11-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/29/recipe.foodanddrink;Purple-sprouting broccoli with rice noodles;legumes;25;cuire;casserole;cuisson;120;120;;;
+guardian-11-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/29/recipe.foodanddrink;Purple-sprouting broccoli with rice noodles;legumes;25;mijoter;casserole;cuisson;300;300;;;
+guardian-11-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/mar/29/recipe.foodanddrink;Purple-sprouting broccoli with rice noodles;legumes;26;cuire;casserole;cuisson;60;120;;;
+guardian-11-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/16/yotam-ottolenghi-sundal;Sundal;legumes;17;mijoter;casserole;cuisson;3600;3600;;;au moins
+guardian-11-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/16/yotam-ottolenghi-sundal;Sundal;legumes;18;mijoter;casserole;cuisson;10800;10800;;;
+guardian-11-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/16/yotam-ottolenghi-sundal;Sundal;legumes;19;cuire;casserole;cuisson;300;300;;;environ
+guardian-11-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/14/foodanddrink.recipes;Soba noodles with mango and aubergine;feculents;16;chauffer;casserole;cuisson;60;60;;;au plus
+guardian-11-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/14/foodanddrink.recipes;Soba noodles with mango and aubergine;feculents;17;frire;poele;sans_duree;;;;;
+guardian-11-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/14/foodanddrink.recipes;Soba noodles with mango and aubergine;feculents;18;cuire;casserole;cuisson;300;480;;;
+guardian-11-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/14/foodanddrink.recipes;Soba noodles with mango and aubergine;feculents;19;reposer;;attente;3600;7200;;;
+guardian-11-10a;guardian;en;https://www.theguardian.com/theguardian/2007/nov/24/weekend7.weekend3;Brussels sprouts and tofu;legumes;17;cuire;poele;cuisson;120;120;;;
+guardian-11-10a;guardian;en;https://www.theguardian.com/theguardian/2007/nov/24/weekend7.weekend3;Brussels sprouts and tofu;legumes;18;sauter;poele;cuisson;60;120;;;
+guardian-11-10a;guardian;en;https://www.theguardian.com/theguardian/2007/nov/24/weekend7.weekend3;Brussels sprouts and tofu;legumes;19;saisir;poele;cuisson;120;120;x2 par cote;;
+guardian-11-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/09/yotam-ottolenghi-vegetarian;Sagnarelli with broad beans;feculents;14;blanchir;casserole;cuisson;30;30;;;
+guardian-11-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/may/09/yotam-ottolenghi-vegetarian;Sagnarelli with broad beans;feculents;15;sauter;casserole;cuisson;360;360;;;environ
+guardian-11-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jun/14/foodanddrink.vegetarian;Scrambled smoky duck eggs on sourdough;oeufs;15;tremper;;attente;900;900;;;
+guardian-11-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jun/14/foodanddrink.vegetarian;Scrambled smoky duck eggs on sourdough;oeufs;16;griller;gril;sans_duree;;;;;
+guardian-11-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jun/14/foodanddrink.vegetarian;Scrambled smoky duck eggs on sourdough;oeufs;17;faire revenir;poele;sans_duree;;;;;
+guardian-11-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jun/14/foodanddrink.vegetarian;Scrambled smoky duck eggs on sourdough;oeufs;17;cuire;poele;cuisson;60;120;;;
+guardian-11-12a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jun/14/foodanddrink.vegetarian;Scrambled smoky duck eggs on sourdough;oeufs;18;brouiller;poele;cuisson;20;30;;;
+guardian-11-13a;guardian;en;https://www.theguardian.com/theguardian/2007/nov/17/weekend7.weekend15;Savoy cabbage and Parmesan soup with croutons;soupe;19;sauter;casserole;cuisson;300;300;;;environ
+guardian-11-13a;guardian;en;https://www.theguardian.com/theguardian/2007/nov/17/weekend7.weekend15;Savoy cabbage and Parmesan soup with croutons;soupe;19;cuire;casserole;cuisson;120;120;;;
+guardian-11-13a;guardian;en;https://www.theguardian.com/theguardian/2007/nov/17/weekend7.weekend15;Savoy cabbage and Parmesan soup with croutons;soupe;19;cuire;casserole;cuisson;120;180;;;
+guardian-11-13a;guardian;en;https://www.theguardian.com/theguardian/2007/nov/17/weekend7.weekend15;Savoy cabbage and Parmesan soup with croutons;soupe;19;mijoter;casserole;cuisson;600;600;;;
+guardian-11-13a;guardian;en;https://www.theguardian.com/theguardian/2007/nov/17/weekend7.weekend15;Savoy cabbage and Parmesan soup with croutons;soupe;19;refroidir;;attente;;;;;quelques minutes
+guardian-11-13a;guardian;en;https://www.theguardian.com/theguardian/2007/nov/17/weekend7.weekend15;Savoy cabbage and Parmesan soup with croutons;soupe;20;griller;gril;cuisson;120;120;x2 par cote;;
+guardian-11-13a;guardian;en;https://www.theguardian.com/theguardian/2007/nov/17/weekend7.weekend15;Savoy cabbage and Parmesan soup with croutons;soupe;21;cuire;poele;cuisson;180;240;;;
+guardian-11-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/apr/14/foodanddrink.shopping2;Pappardelle with mushrooms and broccoli;feculents;15;blanchir;casserole;cuisson;120;120;;;
+guardian-11-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/apr/14/foodanddrink.shopping2;Pappardelle with mushrooms and broccoli;feculents;16;sauter;casserole;sans_duree;;;;;
+guardian-11-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/apr/14/foodanddrink.shopping2;Pappardelle with mushrooms and broccoli;feculents;17;griller;poele;sans_duree;;;;;
+guardian-11-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/apr/04/vegetarian-food-and-drink;Okra with tomato, lemon and coriander;legumes;18;sauter;casserole;cuisson;600;600;;;
+guardian-11-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/apr/04/vegetarian-food-and-drink;Okra with tomato, lemon and coriander;legumes;18;cuire;casserole;cuisson;300;300;;;
+guardian-11-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/apr/04/vegetarian-food-and-drink;Okra with tomato, lemon and coriander;legumes;18;mijoter;casserole;cuisson;900;900;;;
+guardian-11-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/apr/04/vegetarian-food-and-drink;Okra with tomato, lemon and coriander;legumes;18;cuire;casserole;cuisson;300;300;;;environ
+guardian-11-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/apr/04/vegetarian-food-and-drink;Okra with tomato, lemon and coriander;legumes;19;rôtir;four;cuisson;900;1200;;;
+guardian-11-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/mar/31/foodanddrink.shopping3;Bulgur pilaf;feculents;15;sauter;poele;cuisson;600;600;;;environ
+guardian-11-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/mar/31/foodanddrink.shopping3;Bulgur pilaf;feculents;15;cuire;casserole;cuisson;600;600;;;
+guardian-11-16a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/mar/31/foodanddrink.shopping3;Bulgur pilaf;feculents;15;reposer;;attente;300;300;;;environ
+guardian-11-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/feb/20/legume-noodle-soup-yotam-ottolenghi;Legume noodle soup;soupe;20;cuire;casserole;cuisson;1500;3300;;;
+guardian-11-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/feb/20/legume-noodle-soup-yotam-ottolenghi;Legume noodle soup;soupe;21;sauter;casserole;cuisson;1200;1200;;;
+guardian-11-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/feb/20/legume-noodle-soup-yotam-ottolenghi;Legume noodle soup;soupe;22;mijoter;casserole;cuisson;1800;1800;;;
+guardian-11-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/feb/20/legume-noodle-soup-yotam-ottolenghi;Legume noodle soup;soupe;22;cuire;casserole;cuisson;900;900;;;
+guardian-11-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/feb/20/legume-noodle-soup-yotam-ottolenghi;Legume noodle soup;soupe;23;cuire;casserole;cuisson;600;600;;;environ

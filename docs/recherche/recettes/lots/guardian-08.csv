@@ -1,0 +1,80 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+guardian-08-01a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink15;Tahini parsley sauce;sauce;;;;sans_duree;;;;;aucune duree
+guardian-08-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/may/25/baked-onions-chicken-salad-recipes;Baked red onions with walnut salsa;legumes;15;rôtir;four;cuisson;1200;1200;;;
+guardian-08-02a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/may/25/baked-onions-chicken-salad-recipes;Baked red onions with walnut salsa;legumes;15;griller;gril;cuisson;;;;;quelques minutes
+guardian-08-02b;guardian;en;https://www.theguardian.com/lifeandstyle/2012/may/25/baked-onions-chicken-salad-recipes;Chicken salad with garlic and yoghurt;volaille;32;mariner;refrigerateur;attente;7200;10800;;;
+guardian-08-02b;guardian;en;https://www.theguardian.com/lifeandstyle/2012/may/25/baked-onions-chicken-salad-recipes;Chicken salad with garlic and yoghurt;volaille;33;cuire;four;cuisson;1200;1200;;;environ
+guardian-08-02b;guardian;en;https://www.theguardian.com/lifeandstyle/2012/may/25/baked-onions-chicken-salad-recipes;Chicken salad with garlic and yoghurt;volaille;34;saisir;poele;cuisson;60;120;x2 par cote;;
+guardian-08-02b;guardian;en;https://www.theguardian.com/lifeandstyle/2012/may/25/baked-onions-chicken-salad-recipes;Chicken salad with garlic and yoghurt;volaille;34;rôtir;four;cuisson;600;900;;;
+guardian-08-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jun/28/recipe.foodanddrink;Gado gado;legumes;29;cuire;casserole;cuisson;2400;3000;;;
+guardian-08-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jun/28/recipe.foodanddrink;Gado gado;legumes;29;cuire;casserole;cuisson;600;600;;;
+guardian-08-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jun/28/recipe.foodanddrink;Gado gado;legumes;29;mijoter;casserole;cuisson;1200;1500;;;
+guardian-08-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jun/28/recipe.foodanddrink;Gado gado;legumes;30;blanchir;casserole;sans_duree;;;;;
+guardian-08-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jun/28/recipe.foodanddrink;Gado gado;legumes;30;blanchir;casserole;cuisson;60;60;;;
+guardian-08-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jun/28/recipe.foodanddrink;Gado gado;legumes;30;blanchir;casserole;cuisson;30;30;;;
+guardian-08-03a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/jun/28/recipe.foodanddrink;Gado gado;legumes;30;blanchir;casserole;cuisson;240;240;;;
+guardian-08-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/29/braised-leek-goats-curd-recipe;Braised leeks with goat's curd;legumes;16;mijoter;casserole;cuisson;1800;3600;;;
+guardian-08-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/29/braised-leek-goats-curd-recipe;Braised leeks with goat's curd;legumes;17;réduire;casserole;sans_duree;;;;;
+guardian-08-04a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/29/braised-leek-goats-curd-recipe;Braised leeks with goat's curd;legumes;18;frire;poele;cuisson;120;120;x2 par cote;;environ
+guardian-08-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/14/wheat-farro;Farro salad with peppers and feta;feculents;16;cuire;casserole;sans_duree;;;;;
+guardian-08-05a;guardian;en;https://www.theguardian.com/lifeandstyle/2009/mar/14/wheat-farro;Farro salad with peppers and feta;feculents;17;griller;gril;cuisson;1800;1800;;;au moins
+guardian-08-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink8;Warm mackerel with potato and wild garlic;poisson;19;cuire;casserole;cuisson;2700;2700;;;environ
+guardian-08-06a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jul/07/recipes.foodanddrink8;Warm mackerel with potato and wild garlic;poisson;20;frire;poele;cuisson;60;120;x2 par cote;;
+guardian-08-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/06/recipes;Artichoke, rice and herb stuffed vine leaves;legumes;27;sauter;poele;cuisson;600;600;;;environ
+guardian-08-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/06/recipes;Artichoke, rice and herb stuffed vine leaves;legumes;27;cuire;poele;cuisson;120;120;;;
+guardian-08-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/06/recipes;Artichoke, rice and herb stuffed vine leaves;legumes;27;sauter;poele;cuisson;600;600;;;
+guardian-08-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/06/recipes;Artichoke, rice and herb stuffed vine leaves;legumes;30;mijoter;casserole;cuisson;3600;3600;;;
+guardian-08-07a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/06/recipes;Artichoke, rice and herb stuffed vine leaves;legumes;30;reposer;;attente;1800;1800;;;
+guardian-08-07b;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/06/recipes;Lamb, tomato and sweet spice stuffed vine leaves;viande;56;cuire;casserole;cuisson;60;120;;;
+guardian-08-07b;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/06/recipes;Lamb, tomato and sweet spice stuffed vine leaves;viande;56;mijoter;casserole;cuisson;1200;1200;;;
+guardian-08-07b;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/06/recipes;Lamb, tomato and sweet spice stuffed vine leaves;viande;59;mijoter;casserole;cuisson;4200;4200;;;
+guardian-08-07c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/06/recipes;Date-stuffed whole mackerel;poisson;70;chauffer;casserole;cuisson;60;60;;;environ
+guardian-08-07c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/06/recipes;Date-stuffed whole mackerel;poisson;74;griller;poele;cuisson;120;120;x2 par cote;;
+guardian-08-07c;guardian;en;https://www.theguardian.com/lifeandstyle/2008/sep/06/recipes;Date-stuffed whole mackerel;poisson;74;rôtir;four;cuisson;240;240;;;
+guardian-08-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/oct/02/cauliflower-cake-recipe-yotam-ottolenghi;Cauliflower cake;legumes;15;mijoter;casserole;cuisson;900;900;;;
+guardian-08-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/oct/02/cauliflower-cake-recipe-yotam-ottolenghi;Cauliflower cake;legumes;16;sauter;poele;cuisson;480;480;;;
+guardian-08-08a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/oct/02/cauliflower-cake-recipe-yotam-ottolenghi;Cauliflower cake;legumes;19;cuire;four;cuisson;2700;2700;;;
+guardian-08-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/sep/18/beetroot-saffron-rice-recipe-ottolenghi;Beetroot and saffron rice;feculents;12;cuire;poele;sans_duree;;;;;
+guardian-08-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/sep/18/beetroot-saffron-rice-recipe-ottolenghi;Beetroot and saffron rice;feculents;13;cuire;casserole;cuisson;180;240;;;
+guardian-08-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/sep/18/beetroot-saffron-rice-recipe-ottolenghi;Beetroot and saffron rice;feculents;14;frire;poele;cuisson;420;420;;;
+guardian-08-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/sep/18/beetroot-saffron-rice-recipe-ottolenghi;Beetroot and saffron rice;feculents;15;cuire;casserole;cuisson;480;480;;;
+guardian-08-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/sep/18/beetroot-saffron-rice-recipe-ottolenghi;Beetroot and saffron rice;feculents;15;cuire;casserole;cuisson;2700;2700;;;
+guardian-08-09a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/sep/18/beetroot-saffron-rice-recipe-ottolenghi;Beetroot and saffron rice;feculents;15;reposer;;attente;300;600;;;
+guardian-08-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/16/salsify-celeriac-lemon-aioli-recipe;Salsify and celeriac with boiled lemon aioli;legumes;15;mijoter;casserole;cuisson;1800;1800;;;
+guardian-08-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/16/salsify-celeriac-lemon-aioli-recipe;Salsify and celeriac with boiled lemon aioli;legumes;16;cuire;casserole;cuisson;360;480;;;
+guardian-08-10a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/jan/16/salsify-celeriac-lemon-aioli-recipe;Salsify and celeriac with boiled lemon aioli;legumes;17;cuire;casserole;cuisson;600;600;;;environ
+guardian-08-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/22/herb-soup-recipe-yotam-ottolenghi;Herb soup;soupe;18;sauter;casserole;cuisson;300;300;;;environ
+guardian-08-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/22/herb-soup-recipe-yotam-ottolenghi;Herb soup;soupe;18;faire revenir;casserole;cuisson;120;120;;;environ
+guardian-08-11a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/22/herb-soup-recipe-yotam-ottolenghi;Herb soup;soupe;18;cuire;casserole;cuisson;600;600;;;
+guardian-08-12a;guardian;en;https://www.theguardian.com/theguardian/2007/oct/20/weekend7.weekend6;Celeriac and lentils with hazelnut and mint;legumes;14;rôtir;four;cuisson;900;900;;;
+guardian-08-12a;guardian;en;https://www.theguardian.com/theguardian/2007/oct/20/weekend7.weekend6;Celeriac and lentils with hazelnut and mint;legumes;15;mijoter;casserole;cuisson;900;1200;;;
+guardian-08-12a;guardian;en;https://www.theguardian.com/theguardian/2007/oct/20/weekend7.weekend6;Celeriac and lentils with hazelnut and mint;legumes;16;mijoter;casserole;cuisson;720;720;;;
+guardian-08-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/08/ottolenghi-coconut-rice;Coconut rice with sambal and okra;feculents;22;mijoter;poele;cuisson;600;900;;;
+guardian-08-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/08/ottolenghi-coconut-rice;Coconut rice with sambal and okra;feculents;23;mijoter;casserole;cuisson;720;720;;;
+guardian-08-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/08/ottolenghi-coconut-rice;Coconut rice with sambal and okra;feculents;23;reposer;;attente;600;600;;;
+guardian-08-13a;guardian;en;https://www.theguardian.com/lifeandstyle/2008/nov/08/ottolenghi-coconut-rice;Coconut rice with sambal and okra;feculents;24;cuire;casserole;cuisson;120;180;;;
+guardian-08-14a;guardian;en;https://www.theguardian.com/lifeandstyle/2011/jan/15/grilled-sourdough-ricotta-herb-paste-recipe;Grilled sourdough with ricotta and herb paste;pain;11;griller;gril;cuisson;300;300;;;environ
+guardian-08-15a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/jun/02/foodanddrink.shopping3;Broad bean and radish salad with tahini;legumes;16;mijoter;casserole;cuisson;60;120;;;
+guardian-08-16a;guardian;en;https://www.theguardian.com/theguardian/2007/dec/15/weekend7.weekend9;Fresh winter salad;legumes;14;cuire;casserole;cuisson;900;1200;;;
+guardian-08-16a;guardian;en;https://www.theguardian.com/theguardian/2007/dec/15/weekend7.weekend9;Fresh winter salad;legumes;15;cuire;four;cuisson;480;480;;;
+guardian-08-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/may/12/foodanddrink.shopping2;Asparagus, lentils and watercress salad;legumes;12;mijoter;casserole;cuisson;900;900;;;
+guardian-08-17a;guardian;en;https://www.theguardian.com/lifeandstyle/2007/may/12/foodanddrink.shopping2;Asparagus, lentils and watercress salad;legumes;13;cuire;casserole;cuisson;120;120;;;
+guardian-08-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/13/chicken-soup-parmesan-rice-recipes;Chicken soup with egg vermicelli;soupe;22;saisir;casserole;cuisson;180;240;;;
+guardian-08-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/13/chicken-soup-parmesan-rice-recipes;Chicken soup with egg vermicelli;soupe;22;cuire;casserole;cuisson;60;60;;;
+guardian-08-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/13/chicken-soup-parmesan-rice-recipes;Chicken soup with egg vermicelli;soupe;23;mijoter;casserole;cuisson;2700;2700;;;
+guardian-08-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/13/chicken-soup-parmesan-rice-recipes;Chicken soup with egg vermicelli;soupe;23;cuire;casserole;cuisson;2700;2700;;;
+guardian-08-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/13/chicken-soup-parmesan-rice-recipes;Chicken soup with egg vermicelli;soupe;23;reposer;;attente;3600;3600;;;facultatif
+guardian-08-18a;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/13/chicken-soup-parmesan-rice-recipes;Chicken soup with egg vermicelli;soupe;24;cuire;casserole;cuisson;180;180;;;environ
+guardian-08-18b;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/13/chicken-soup-parmesan-rice-recipes;Parmesan rice with chicken and buttered almonds;feculents;36;cuire;casserole;cuisson;900;900;;;
+guardian-08-18b;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/13/chicken-soup-parmesan-rice-recipes;Parmesan rice with chicken and buttered almonds;feculents;36;reposer;;attente;300;300;;;
+guardian-08-18b;guardian;en;https://www.theguardian.com/lifeandstyle/2012/jan/13/chicken-soup-parmesan-rice-recipes;Parmesan rice with chicken and buttered almonds;feculents;37;cuire;poele;cuisson;180;180;;;environ
+guardian-08-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/03/seasonal-greens-peppercorns-recipe-ottolenghi;Seasonal greens with crushed peppercorns;legumes;18;mijoter;casserole;cuisson;1500;1500;;;
+guardian-08-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/03/seasonal-greens-peppercorns-recipe-ottolenghi;Seasonal greens with crushed peppercorns;legumes;18;sauter;casserole;cuisson;900;900;;;
+guardian-08-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/03/seasonal-greens-peppercorns-recipe-ottolenghi;Seasonal greens with crushed peppercorns;legumes;18;cuire;casserole;cuisson;600;600;;;
+guardian-08-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/03/seasonal-greens-peppercorns-recipe-ottolenghi;Seasonal greens with crushed peppercorns;legumes;19;blanchir;casserole;cuisson;60;60;;;
+guardian-08-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/03/seasonal-greens-peppercorns-recipe-ottolenghi;Seasonal greens with crushed peppercorns;legumes;19;cuire;casserole;cuisson;240;240;;;au plus
+guardian-08-19a;guardian;en;https://www.theguardian.com/lifeandstyle/2010/apr/03/seasonal-greens-peppercorns-recipe-ottolenghi;Seasonal greens with crushed peppercorns;legumes;20;cuire;poele;cuisson;300;300;;;
+guardian-08-20a;guardian;en;https://www.theguardian.com/theguardian/2007/aug/18/weekend7.weekend6;Tomato salad with couscous and fregola;legumes;17;mijoter;casserole;cuisson;1080;1080;;;
+guardian-08-20a;guardian;en;https://www.theguardian.com/theguardian/2007/aug/18/weekend7.weekend6;Tomato salad with couscous and fregola;legumes;17;gonfler;;attente;720;720;;;
+guardian-08-20a;guardian;en;https://www.theguardian.com/theguardian/2007/aug/18/weekend7.weekend6;Tomato salad with couscous and fregola;legumes;18;cuire;four;cuisson;1200;1200;;;
+guardian-08-20a;guardian;en;https://www.theguardian.com/theguardian/2007/aug/18/weekend7.weekend6;Tomato salad with couscous and fregola;legumes;18;cuire;four;cuisson;720;720;;;

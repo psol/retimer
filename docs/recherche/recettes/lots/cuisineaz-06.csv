@@ -1,0 +1,59 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-06-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/souffle-glace-aux-oranges-confites-et-nougatine-37978.aspx;Soufflé glacé oranges confites;dessert;3;congeler;congelateur;attente;14400;14400;;;au moins
+cuisineaz-06-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-d-epices-au-chutney-35572.aspx;Pain d'épices au chutney;autre;1;infuser;;attente;300;300;;;
+cuisineaz-06-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-d-epices-au-chutney-35572.aspx;Pain d'épices au chutney;autre;2;gonfler;;attente;3600;3600;;;
+cuisineaz-06-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-d-epices-au-chutney-35572.aspx;Pain d'épices au chutney;autre;3;cuire;casserole;cuisson;1200;1200;;;
+cuisineaz-06-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-d-epices-au-chutney-35572.aspx;Pain d'épices au chutney;autre;4;griller;autre;sans_duree;;;;;
+cuisineaz-06-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/endives-braisees-express-10687.aspx;Endives braisées express;legumes;2;mijoter;casserole;cuisson;900;900;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;1;cuire;cocotte;sans_duree;;;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;3;blanchir;casserole;sans_duree;;;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;4;blondir;cocotte;sans_duree;;;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;6;cuire;;cuisson;300;300;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;8;mijoter;;cuisson;1200;1200;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;11;cuire;vapeur;cuisson;1200;1800;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;12;cuire;cocotte;cuisson;300;300;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;12;cuire;cocotte;cuisson;600;600;;;
+cuisineaz-06-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/zarzuela-697.aspx;Zarzuela;poisson;13;cuire;;cuisson;240;240;;;
+cuisineaz-06-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/guacamole-de-brocoli-115196.aspx;Guacamole de brocoli;legumes;1;cuire;casserole;cuisson;600;600;;;environ
+cuisineaz-06-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-nicoise-express-pour-la-fete-des-meres-122968.aspx;Salade niçoise express;autre;2;cuire;casserole;cuisson;540;540;;;
+cuisineaz-06-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-courgettes-jaunes-a-l-ail-et-menthe-68599.aspx;Salade courgettes jaunes;legumes;2;blanchir;casserole;cuisson;60;60;;;
+cuisineaz-06-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-courgettes-jaunes-a-l-ail-et-menthe-68599.aspx;Salade courgettes jaunes;legumes;5;blanchir;;cuisson;60;60;;;
+cuisineaz-06-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-courgettes-jaunes-a-l-ail-et-menthe-68599.aspx;Salade courgettes jaunes;legumes;11;macérer;refrigerateur;attente;3600;3600;;;
+cuisineaz-06-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-d-epices-aux-fruits-rouges-50424.aspx;Pain d'épices aux fruits rouges;dessert;1;sécher;four;cuisson;180;180;;;
+cuisineaz-06-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-d-epices-aux-fruits-rouges-50424.aspx;Pain d'épices aux fruits rouges;dessert;3;revenir;poele;cuisson;60;60;;;
+cuisineaz-06-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-d-epices-aux-fruits-rouges-50424.aspx;Pain d'épices aux fruits rouges;dessert;4;caraméliser;;sans_duree;;;;;
+cuisineaz-06-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-d-epices-aux-fruits-rouges-50424.aspx;Pain d'épices aux fruits rouges;dessert;5;cuire;poele;cuisson;120;120;;;
+cuisineaz-06-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/brochettes-de-crevettes-a-la-mangue-pour-l-aperitif-de-noel-126373.aspx;Brochettes crevettes mangue;poisson;4;réchauffer;poele;cuisson;120;180;;90;mi-cuisson
+cuisineaz-06-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/brochettes-de-crevettes-a-la-mangue-pour-l-aperitif-de-noel-126373.aspx;Brochettes crevettes mangue;poisson;5;enrober;poele;cuisson;;;;;quelques secondes
+cuisineaz-06-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/poulet-gratine-a-la-sauce-moutarde-et-vin-blanc-68219.aspx;Poulet gratiné moutarde;volaille;3;dorer;;sans_duree;;;;;
+cuisineaz-06-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/poulet-gratine-a-la-sauce-moutarde-et-vin-blanc-68219.aspx;Poulet gratiné moutarde;volaille;6;faire fondre;;sans_duree;;;;;
+cuisineaz-06-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/poulet-gratine-a-la-sauce-moutarde-et-vin-blanc-68219.aspx;Poulet gratiné moutarde;volaille;7;cuire;;cuisson;600;600;;;
+cuisineaz-06-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/poulet-gratine-a-la-sauce-moutarde-et-vin-blanc-68219.aspx;Poulet gratiné moutarde;volaille;8;cuire;;cuisson;300;300;;;
+cuisineaz-06-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/poulet-gratine-a-la-sauce-moutarde-et-vin-blanc-68219.aspx;Poulet gratiné moutarde;volaille;10;cuire;;cuisson;600;600;;;
+cuisineaz-06-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/poulet-gratine-a-la-sauce-moutarde-et-vin-blanc-68219.aspx;Poulet gratiné moutarde;volaille;14;gratiner;four;cuisson;600;600;;;environ
+cuisineaz-06-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/pate-brisee-2-36719.aspx;Pâte brisée 2;patisserie;3;reposer;;attente;900;900;;;
+cuisineaz-06-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/mousse-au-citron-au-thermomix-120685.aspx;Mousse au citron Thermomix;dessert;2;fouetter;autre;preparation;4;4;;;
+cuisineaz-06-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/mousse-au-citron-au-thermomix-120685.aspx;Mousse au citron Thermomix;dessert;4;mixer;autre;preparation;5;5;;;
+cuisineaz-06-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/mousse-au-citron-au-thermomix-120685.aspx;Mousse au citron Thermomix;dessert;5;cuire;autre;cuisson;420;420;;;
+cuisineaz-06-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/mousse-au-citron-au-thermomix-120685.aspx;Mousse au citron Thermomix;dessert;7;réfrigérer;refrigerateur;attente;7200;7200;;;au moins
+cuisineaz-06-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/homard-aux-herbes-en-feuille-de-chou-34326.aspx;Homard aux herbes en feuille de chou;poisson;1;cuire;;cuisson;300;300;;;
+cuisineaz-06-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/homard-aux-herbes-en-feuille-de-chou-34326.aspx;Homard aux herbes en feuille de chou;poisson;2;blanchir;;sans_duree;;;;;
+cuisineaz-06-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/homard-aux-herbes-en-feuille-de-chou-34326.aspx;Homard aux herbes en feuille de chou;poisson;4;cuire;;sans_duree;;;;;
+cuisineaz-06-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/espumas-de-citrouille-52471.aspx;Espumas de citrouille;legumes;4;réchauffer;;sans_duree;;;;;
+cuisineaz-06-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/espumas-de-citrouille-52471.aspx;Espumas de citrouille;legumes;5;réfrigérer;refrigerateur;attente;10800;10800;;;au moins
+cuisineaz-06-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/plateau-tele-a-ma-facon-94520.aspx;Plateau télé à ma façon;autre;4;poêler;poele;cuisson;120;120;;;
+cuisineaz-06-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/plateau-tele-a-ma-facon-94520.aspx;Plateau télé à ma façon;autre;6;cuire;;cuisson;900;900;;;environ
+cuisineaz-06-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/aspic-au-jambon-82621.aspx;Aspic au jambon;autre;1;dégeler;;attente;300;300;;;
+cuisineaz-06-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/aspic-au-jambon-82621.aspx;Aspic au jambon;autre;2;réfrigérer;refrigerateur;attente;14400;14400;;;
+cuisineaz-06-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/macarons-chocolat-34623.aspx;Macarons chocolat;patisserie;3;croûter;;attente;600;600;;;
+cuisineaz-06-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/macarons-chocolat-34623.aspx;Macarons chocolat;patisserie;3;cuire;four;cuisson;600;600;;;environ
+cuisineaz-06-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/macarons-chocolat-34623.aspx;Macarons chocolat;patisserie;4;chauffer;casserole;sans_duree;;;;;
+cuisineaz-06-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/declinaison-de-pates-a-l-italienne-95496.aspx;Déclinaison de pâtes italienne;feculents;5;chauffer;;sans_duree;;;;;
+cuisineaz-06-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/declinaison-de-pates-a-l-italienne-95496.aspx;Déclinaison de pâtes italienne;feculents;12;cuire;;sans_duree;;;;;
+cuisineaz-06-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/declinaison-de-pates-a-l-italienne-95496.aspx;Déclinaison de pâtes italienne;feculents;17;cuire;casserole;cuisson;1200;1200;;;
+cuisineaz-06-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/declinaison-de-pates-a-l-italienne-95496.aspx;Déclinaison de pâtes italienne;feculents;18;poêler;poele;sans_duree;;;;;
+cuisineaz-06-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/galette-des-rois-frangipane-33218.aspx;Galette des Rois frangipane;patisserie;3;cuire;four;cuisson;1200;1200;;;
+cuisineaz-06-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-poivrons-et-oignons-rotis-vegetarien-64433.aspx;Crème de poivrons oignons rôtis;soupe;2;mijoter;casserole;cuisson;900;900;;;environ
+cuisineaz-06-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-poivrons-et-oignons-rotis-vegetarien-64433.aspx;Crème de poivrons oignons rôtis;soupe;3;cuire;four;cuisson;900;900;;;environ
+cuisineaz-06-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-poivrons-et-oignons-rotis-vegetarien-64433.aspx;Crème de poivrons oignons rôtis;soupe;4;tiédir;;attente;600;600;;;environ
+cuisineaz-06-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-poivrons-et-oignons-rotis-vegetarien-64433.aspx;Crème de poivrons oignons rôtis;soupe;4;cuire;;cuisson;120;180;;;

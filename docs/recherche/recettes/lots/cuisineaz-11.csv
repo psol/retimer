@@ -1,0 +1,42 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-11-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-aux-asperges-pauvre-en-sel-63940.aspx;Risotto aux asperges;feculents;3;garder au chaud;autre;cuisson;1200;1200;;;environ
+cuisineaz-11-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-aux-asperges-pauvre-en-sel-63940.aspx;Risotto aux asperges;feculents;4;faire revenir;casserole;cuisson;120;180;;;
+cuisineaz-11-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-aux-asperges-pauvre-en-sel-63940.aspx;Risotto aux asperges;feculents;5;faire sauter;casserole;cuisson;60;120;;;
+cuisineaz-11-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-aux-asperges-pauvre-en-sel-63940.aspx;Risotto aux asperges;feculents;6;cuire;casserole;sans_duree;;;;;
+cuisineaz-11-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/risotto-aux-asperges-pauvre-en-sel-63940.aspx;Risotto aux asperges;feculents;6;reposer;;attente;120;120;;;
+cuisineaz-11-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/riz-sucre-au-lait-a-la-banane-et-vanille-68773.aspx;Riz sucré au lait et banane;dessert;1;cuire;casserole;cuisson;300;300;;;
+cuisineaz-11-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/riz-sucre-au-lait-a-la-banane-et-vanille-68773.aspx;Riz sucré au lait et banane;dessert;8;cuire;casserole;cuisson;3600;3600;;;
+cuisineaz-11-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/breakfast-bowl-91199.aspx;Breakfast bowl;dessert;;;;sans_duree;;;;;aucune duree
+cuisineaz-11-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/gateau-pour-la-fete-des-grands-meres-122339.aspx;Gâteau fête des grands-mères;dessert;3;cuire;four;cuisson;2100;2400;;;environ
+cuisineaz-11-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/gateau-pour-la-fete-des-grands-meres-122339.aspx;Gâteau fête des grands-mères;dessert;4;tiédir;;attente;600;600;;;
+cuisineaz-11-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/terrine-de-saumon-a-preparer-a-l-avance-121604.aspx;Terrine de saumon;poisson;4;cuire;four;cuisson;2400;2700;;;environ
+cuisineaz-11-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/terrine-de-saumon-a-preparer-a-l-avance-121604.aspx;Terrine de saumon;poisson;5;réfrigérer;refrigerateur;attente;21600;21600;;;au moins
+cuisineaz-11-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/terrine-de-saumon-a-preparer-a-l-avance-121604.aspx;Terrine de saumon;poisson;5;réfrigérer;refrigerateur;attente;28800;43200;;;une nuit
+cuisineaz-11-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/salade-de-feta-a-la-grecque-53656.aspx;Salade de feta à la grecque;autre;;;;sans_duree;;;;;aucune duree
+cuisineaz-11-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/bissara-soupe-de-petits-pois-55781.aspx;Bissara;soupe;2;faire bouillir;casserole;sans_duree;;;;;
+cuisineaz-11-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-patissiere-pour-pains-aux-raisins-125625.aspx;Crème pâtissière pour pains aux raisins;patisserie;1;chauffer;casserole;sans_duree;;;;;
+cuisineaz-11-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-patissiere-pour-pains-aux-raisins-125625.aspx;Crème pâtissière pour pains aux raisins;patisserie;5;cuire;casserole;cuisson;;;;;quelques minutes
+cuisineaz-11-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/petits-souffles-aux-trois-fromages-55170.aspx;Petits soufflés aux trois fromages;oeufs;3;cuire;casserole;cuisson;180;180;;;environ
+cuisineaz-11-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/petits-souffles-aux-trois-fromages-55170.aspx;Petits soufflés aux trois fromages;oeufs;7;cuire;four;cuisson;1800;2100;;;
+cuisineaz-11-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-de-betteraves-legere-56650.aspx;Soupe de betteraves légère;soupe;1;cuire;casserole;cuisson;900;900;;;
+cuisineaz-11-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/soupe-de-betteraves-legere-56650.aspx;Soupe de betteraves légère;soupe;2;chauffer;casserole;sans_duree;;;;;
+cuisineaz-11-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartelettes-au-gorgonzola-jambon-fume-et-pamplemousse-55543.aspx;Tartelettes gorgonzola et pamplemousse;autre;1;cuire;casserole;cuisson;2100;2100;;;
+cuisineaz-11-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartelettes-au-gorgonzola-jambon-fume-et-pamplemousse-55543.aspx;Tartelettes gorgonzola et pamplemousse;autre;3;cuire;four;cuisson;480;480;;;
+cuisineaz-11-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/tartelettes-au-gorgonzola-jambon-fume-et-pamplemousse-55543.aspx;Tartelettes gorgonzola et pamplemousse;autre;3;cuire;four;cuisson;480;480;;;
+cuisineaz-11-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/tiramisu-madeleine-de-mamie-tiktok-118487.aspx;Tiramisu madeleine;dessert;5;réfrigérer;refrigerateur;attente;3600;3600;;;au moins
+cuisineaz-11-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/bonhommes-en-pain-d-epices-61478.aspx;Bonhommes en pain d’épices;dessert;2;réfrigérer;refrigerateur;attente;7200;7200;;;
+cuisineaz-11-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/bonhommes-en-pain-d-epices-61478.aspx;Bonhommes en pain d’épices;dessert;5;cuire;four;cuisson;600;600;;;
+cuisineaz-11-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/muffins-au-chocolat-120865.aspx;Muffins au chocolat;patisserie;2;chauffer;micro-ondes;cuisson;90;90;;;
+cuisineaz-11-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/muffins-au-chocolat-120865.aspx;Muffins au chocolat;patisserie;5;cuire;four;cuisson;900;1200;;;
+cuisineaz-11-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-courgettes-a-la-ricotta-123078.aspx;Gratin de courgettes à la ricotta;legumes;6;cuire;four;cuisson;3600;3600;;;
+cuisineaz-11-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/riz-au-lait-arome-vanille-et-cannelle-84125.aspx;Riz au lait vanille et cannelle;dessert;5;cuire;casserole;cuisson;2400;2400;;;
+cuisineaz-11-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/riz-au-lait-arome-vanille-et-cannelle-84125.aspx;Riz au lait vanille et cannelle;dessert;9;chauffer;casserole;cuisson;;;;;quelques minutes
+cuisineaz-11-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/pate-sucree-toute-fraiche-48284.aspx;Pâte sucrée;patisserie;;;;sans_duree;;;;;aucune duree
+cuisineaz-11-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/glace-au-citron-minceur-33403.aspx;Glace au citron minceur;dessert;6;congeler;congelateur;attente;3600;3600;;;au moins
+cuisineaz-11-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/glace-au-citron-minceur-33403.aspx;Glace au citron minceur;dessert;9;congeler;congelateur;attente;3600;3600;;;
+cuisineaz-11-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/glace-au-citron-minceur-33403.aspx;Glace au citron minceur;dessert;9;remettre au froid;congelateur;attente;3600;3600;;;
+cuisineaz-11-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/gateau-au-chocolat-facile-express-54614.aspx;Gâteau au chocolat facile express;dessert;5;cuire;four;cuisson;1500;1500;;;
+cuisineaz-11-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepes-legeres-de-sarrasin-aux-saint-jacques-endives-et-curry-56918.aspx;Crêpes de sarrasin aux Saint-Jacques;poisson;3;reposer;;attente;3600;3600;;;
+cuisineaz-11-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepes-legeres-de-sarrasin-aux-saint-jacques-endives-et-curry-56918.aspx;Crêpes de sarrasin aux Saint-Jacques;poisson;4;cuire;poele;sans_duree;;;;;
+cuisineaz-11-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepes-legeres-de-sarrasin-aux-saint-jacques-endives-et-curry-56918.aspx;Crêpes de sarrasin aux Saint-Jacques;poisson;6;colorer;poele;sans_duree;;;;;
+cuisineaz-11-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/crepes-legeres-de-sarrasin-aux-saint-jacques-endives-et-curry-56918.aspx;Crêpes de sarrasin aux Saint-Jacques;poisson;7;colorer;poele;sans_duree;;;;;

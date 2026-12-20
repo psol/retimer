@@ -1,0 +1,47 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+750g-05-01;750g;fr;https://www.750g.com/bonhommes-en-pain-depice-r63535.htm;Bonhommes en pain d'épice;patisserie;3;reposer;refrigerateur;attente;3600;3600;;;environ
+750g-05-01;750g;fr;https://www.750g.com/bonhommes-en-pain-depice-r63535.htm;Bonhommes en pain d'épice;patisserie;5;cuire;four;cuisson;480;480;;;environ
+750g-05-02;750g;fr;https://www.750g.com/lasagnes-saumon-et-poireaux-r7039.htm;Lasagnes saumon et poireaux;feculents;1;revenir;poele;cuisson;900;900;;;environ
+750g-05-02;750g;fr;https://www.750g.com/lasagnes-saumon-et-poireaux-r7039.htm;Lasagnes saumon et poireaux;feculents;6;reposer;refrigerateur;attente;7200;7200;;;
+750g-05-02;750g;fr;https://www.750g.com/lasagnes-saumon-et-poireaux-r7039.htm;Lasagnes saumon et poireaux;feculents;7;cuire;four;cuisson;2100;2100;;;
+750g-05-03;750g;fr;https://www.750g.com/sables-de-noel-r96219.htm;Sablés de Noël et glaçage en sucre glace;patisserie;3;reposer;refrigerateur;attente;1200;1200;;;
+750g-05-03;750g;fr;https://www.750g.com/sables-de-noel-r96219.htm;Sablés de Noël et glaçage en sucre glace;patisserie;6;cuire;four;cuisson;900;900;;;
+750g-05-04;750g;fr;https://www.750g.com/verrines-des-fetes-a-la-truite-fumee-r209769.htm;Verrines des Fêtes à la truite fumée;poisson;4;reposer;refrigerateur;attente;1800;3600;;;
+750g-05-04;750g;fr;https://www.750g.com/verrines-des-fetes-a-la-truite-fumee-r209769.htm;Verrines des Fêtes à la truite fumée;poisson;8;cuire;four;cuisson;1200;1500;;;
+750g-05-05;750g;fr;https://www.750g.com/riz-espagnol-r4311.htm;Riz espagnol;feculents;2;cuire;poele;sans_duree;;;;;
+750g-05-06;750g;fr;https://www.750g.com/quatre-quarts-breton-r97384.htm;Quatre-quarts breton;patisserie;7;cuire;four;cuisson;2700;2700;;;
+750g-05-07;750g;fr;https://www.750g.com/nouilles-sautees-a-la-dinde-et-legumes-r57680.htm;Nouilles sautées à la dinde et légumes;feculents;2;cuire;poele;cuisson;240;300;;;
+750g-05-07;750g;fr;https://www.750g.com/nouilles-sautees-a-la-dinde-et-legumes-r57680.htm;Nouilles sautées à la dinde et légumes;feculents;2;cuire;poele;cuisson;240;300;;;
+750g-05-07;750g;fr;https://www.750g.com/nouilles-sautees-a-la-dinde-et-legumes-r57680.htm;Nouilles sautées à la dinde et légumes;feculents;3;cuire;casserole;sans_duree;;;;;
+750g-05-07;750g;fr;https://www.750g.com/nouilles-sautees-a-la-dinde-et-legumes-r57680.htm;Nouilles sautées à la dinde et légumes;feculents;4;saisir;poele;cuisson;300;300;;;environ
+750g-05-07;750g;fr;https://www.750g.com/nouilles-sautees-a-la-dinde-et-legumes-r57680.htm;Nouilles sautées à la dinde et légumes;feculents;4;chauffer;poele;cuisson;60;120;;;
+750g-05-08;750g;fr;https://www.750g.com/lasagnes-bolognaises-au-fromage-rape-sublime-filante-giovanni-ferrari-r83059.htm;Lasagnes bolognaises au fromage râpé;feculents;1;mijoter;;sans_duree;;;;;
+750g-05-08;750g;fr;https://www.750g.com/lasagnes-bolognaises-au-fromage-rape-sublime-filante-giovanni-ferrari-r83059.htm;Lasagnes bolognaises au fromage râpé;feculents;2;cuire;casserole;sans_duree;;;;;
+750g-05-08;750g;fr;https://www.750g.com/lasagnes-bolognaises-au-fromage-rape-sublime-filante-giovanni-ferrari-r83059.htm;Lasagnes bolognaises au fromage râpé;feculents;4;cuire;four;cuisson;2400;2400;;;
+750g-05-09;750g;fr;https://www.750g.com/sandwich-baguette-fromage-frais-concombre-pickles-et-tranches-vege-curry-cumin-r209853.htm;Sandwich baguette fromage frais concombre pickles;autre;;;;sans_duree;;;;;aucune duree
+750g-05-10;750g;fr;https://www.750g.com/pave-de-biche-sauce-canelle-vin-puree-celeri-pomme-granny-smith-r11968.htm;Pavé de biche sauce cannelle vin, purée céleri pomme;viande;1;cuire;casserole;cuisson;900;900;;;environ
+750g-05-10;750g;fr;https://www.750g.com/pave-de-biche-sauce-canelle-vin-puree-celeri-pomme-granny-smith-r11968.htm;Pavé de biche sauce cannelle vin, purée céleri pomme;viande;1;cuire;poele;cuisson;300;300;;150;environ, mi-cuisson
+750g-05-10;750g;fr;https://www.750g.com/pave-de-biche-sauce-canelle-vin-puree-celeri-pomme-granny-smith-r11968.htm;Pavé de biche sauce cannelle vin, purée céleri pomme;viande;1;réduire;poele;cuisson;360;480;;;environ
+750g-05-10;750g;fr;https://www.750g.com/pave-de-biche-sauce-canelle-vin-puree-celeri-pomme-granny-smith-r11968.htm;Pavé de biche sauce cannelle vin, purée céleri pomme;viande;1;réchauffer;poele;cuisson;60;60;;;
+750g-05-11;750g;fr;https://www.750g.com/canette-aux-pommes-et-foie-gras-r19529.htm;Canette aux pommes et foie gras;volaille;4;cuire;four;cuisson;3600;3600;;;environ
+750g-05-12;750g;fr;https://www.750g.com/pommes-de-terres-farcies-a-la-cancoillotte-r21989.htm;Pommes de terre farcies à la cancoillotte;feculents;1;cuire;vapeur;cuisson;720;720;;;
+750g-05-12;750g;fr;https://www.750g.com/pommes-de-terres-farcies-a-la-cancoillotte-r21989.htm;Pommes de terre farcies à la cancoillotte;feculents;1;cuire;four;cuisson;720;720;;;
+750g-05-12;750g;fr;https://www.750g.com/pommes-de-terres-farcies-a-la-cancoillotte-r21989.htm;Pommes de terre farcies à la cancoillotte;feculents;1;cuire;micro-ondes;cuisson;240;240;;;
+750g-05-13;750g;fr;https://www.750g.com/paella-r7892.htm;La traditionnelle paëlla espagnole;feculents;3;cuire;casserole;cuisson;300;300;;;
+750g-05-13;750g;fr;https://www.750g.com/paella-r7892.htm;La traditionnelle paëlla espagnole;feculents;4;cuire;casserole;cuisson;300;300;;;
+750g-05-13;750g;fr;https://www.750g.com/paella-r7892.htm;La traditionnelle paëlla espagnole;feculents;5;cuire;cocotte;cuisson;300;300;;;
+750g-05-13;750g;fr;https://www.750g.com/paella-r7892.htm;La traditionnelle paëlla espagnole;feculents;6;cuire;casserole;cuisson;300;300;;;
+750g-05-13;750g;fr;https://www.750g.com/paella-r7892.htm;La traditionnelle paëlla espagnole;feculents;12;dorer;poele;sans_duree;;;;;
+750g-05-13;750g;fr;https://www.750g.com/paella-r7892.htm;La traditionnelle paëlla espagnole;feculents;17;cuire;poele;cuisson;900;900;;;
+750g-05-13;750g;fr;https://www.750g.com/paella-r7892.htm;La traditionnelle paëlla espagnole;feculents;19;cuire;poele;cuisson;1500;1500;;;
+750g-05-13;750g;fr;https://www.750g.com/paella-r7892.htm;La traditionnelle paëlla espagnole;feculents;21;reposer;;attente;300;300;;;
+750g-05-14;750g;fr;https://www.750g.com/potatoes-au-airfryer-r209293.htm;Potatoes au Air Fryer;feculents;6;cuire;autre;cuisson;1800;1800;;900;mi-cuisson
+750g-05-15;750g;fr;https://www.750g.com/carottes-rapees-sauce-legere-r33862.htm;Carottes râpées sauce légère;legumes;;;;sans_duree;;;;;aucune duree
+750g-05-16;750g;fr;https://www.750g.com/tarte-a-la-rhubarbe-r3763.htm;Tarte à la rhubarbe;patisserie;4;blanchir;casserole;cuisson;60;60;;;
+750g-05-16;750g;fr;https://www.750g.com/tarte-a-la-rhubarbe-r3763.htm;Tarte à la rhubarbe;patisserie;7;cuire;casserole;cuisson;300;300;;;
+750g-05-16;750g;fr;https://www.750g.com/tarte-a-la-rhubarbe-r3763.htm;Tarte à la rhubarbe;patisserie;8;cuire;four;cuisson;2100;2100;;;
+750g-05-17;750g;fr;https://www.750g.com/moelleux-au-chocolat-blanc-r52013.htm;Moelleux au chocolat blanc facile;patisserie;3;cuire;four;cuisson;900;900;;;
+750g-05-18;750g;fr;https://www.750g.com/puree-de-carottes-r100194.htm;Purée de carottes et pommes de terre;legumes;2;cuire;;sans_duree;;;;;
+750g-05-18;750g;fr;https://www.750g.com/puree-de-carottes-r100194.htm;Purée de carottes et pommes de terre;legumes;3;dessécher;casserole;cuisson;60;60;;;une petite minute
+750g-05-19;750g;fr;https://www.750g.com/tarte-aux-poires-fraiches-r6353.htm;Tarte aux poires fraîches;patisserie;12;cuire;four;cuisson;1800;1800;;;environ
+750g-05-20;750g;fr;https://www.750g.com/kipferle-r203773.htm;Kipferle;patisserie;4;cuire;four;cuisson;720;900;;;

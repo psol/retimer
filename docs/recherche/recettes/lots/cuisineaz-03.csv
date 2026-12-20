@@ -1,0 +1,64 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+cuisineaz-03-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-tomates-de-ma-grand-mere-sans-gluten-pauvre-en-sel-63540.aspx;Crème de tomates sans gluten;soupe;1;cuire;casserole;cuisson;180;180;;;
+cuisineaz-03-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-tomates-de-ma-grand-mere-sans-gluten-pauvre-en-sel-63540.aspx;Crème de tomates sans gluten;soupe;3;cuire;casserole;cuisson;240;300;;;
+cuisineaz-03-01;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-de-tomates-de-ma-grand-mere-sans-gluten-pauvre-en-sel-63540.aspx;Crème de tomates sans gluten;soupe;3;cuire;casserole;cuisson;300;300;;;
+cuisineaz-03-02;cuisineaz;fr;https://www.cuisineaz.com/recettes/makroute-34681.aspx;Makroute;patisserie;4;frire;;sans_duree;;;;;aucune duree
+cuisineaz-03-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/knepfles-grilles-beurre-au-agrumes-et-oeufs-de-truite-115889.aspx;Knepfles grillés, beurre aux agrumes;feculents;1;reposer;;attente;1800;1800;;;au moins
+cuisineaz-03-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/knepfles-grilles-beurre-au-agrumes-et-oeufs-de-truite-115889.aspx;Knepfles grillés, beurre aux agrumes;feculents;3;sauter;poele;sans_duree;;;;;
+cuisineaz-03-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/knepfles-grilles-beurre-au-agrumes-et-oeufs-de-truite-115889.aspx;Knepfles grillés, beurre aux agrumes;feculents;3;torréfier;four;sans_duree;;;;;
+cuisineaz-03-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/knepfles-grilles-beurre-au-agrumes-et-oeufs-de-truite-115889.aspx;Knepfles grillés, beurre aux agrumes;feculents;4;cuire;casserole;cuisson;600;600;;;
+cuisineaz-03-03;cuisineaz;fr;https://www.cuisineaz.com/recettes/knepfles-grilles-beurre-au-agrumes-et-oeufs-de-truite-115889.aspx;Knepfles grillés, beurre aux agrumes;feculents;5;dorer;poele;sans_duree;;;;;
+cuisineaz-03-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/riz-saute-aux-legumes-a-rechauffer-au-micro-ondes-125124.aspx;Riz sauté aux légumes micro-ondes;feculents;1;cuire;casserole;sans_duree;;;;;
+cuisineaz-03-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/riz-saute-aux-legumes-a-rechauffer-au-micro-ondes-125124.aspx;Riz sauté aux légumes micro-ondes;feculents;1;refroidir;;attente;;;;;quelques minutes
+cuisineaz-03-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/riz-saute-aux-legumes-a-rechauffer-au-micro-ondes-125124.aspx;Riz sauté aux légumes micro-ondes;feculents;3;cuire;micro-ondes;cuisson;;;;;quelques minutes, remuer à mi-cuisson
+cuisineaz-03-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/riz-saute-aux-legumes-a-rechauffer-au-micro-ondes-125124.aspx;Riz sauté aux légumes micro-ondes;feculents;4;cuire;micro-ondes;cuisson;;;;;quelques minutes, remuer à mi-parcours
+cuisineaz-03-04;cuisineaz;fr;https://www.cuisineaz.com/recettes/riz-saute-aux-legumes-a-rechauffer-au-micro-ondes-125124.aspx;Riz sauté aux légumes micro-ondes;feculents;6;réchauffer;micro-ondes;sans_duree;;;;;
+cuisineaz-03-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/panna-cotta-a-l-avocat-et-son-coulis-de-framboise-89311.aspx;Panna cotta à l'avocat et coulis de framboise;dessert;2;porter;casserole;sans_duree;;;;;
+cuisineaz-03-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/panna-cotta-a-l-avocat-et-son-coulis-de-framboise-89311.aspx;Panna cotta à l'avocat et coulis de framboise;dessert;3;mélanger;;preparation;120;180;;;
+cuisineaz-03-05;cuisineaz;fr;https://www.cuisineaz.com/recettes/panna-cotta-a-l-avocat-et-son-coulis-de-framboise-89311.aspx;Panna cotta à l'avocat et coulis de framboise;dessert;5;reposer;;attente;3600;3600;;;
+cuisineaz-03-06;cuisineaz;fr;https://www.cuisineaz.com/recettes/fondant-au-chocolat-de-corinne-32996.aspx;Fondant au chocolat de Corinne;patisserie;5;cuire;four;cuisson;360;360;;;
+cuisineaz-03-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/cassolettes-de-saint-jacques-au-cidre-90395.aspx;Cassolettes de Saint-Jacques au cidre;poisson;1;revenir;poele;sans_duree;;;;;
+cuisineaz-03-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/cassolettes-de-saint-jacques-au-cidre-90395.aspx;Cassolettes de Saint-Jacques au cidre;poisson;3;dorer;poele;cuisson;120;180;x2 par cote;;
+cuisineaz-03-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/cassolettes-de-saint-jacques-au-cidre-90395.aspx;Cassolettes de Saint-Jacques au cidre;poisson;4;cuire;poele;cuisson;900;900;;;
+cuisineaz-03-07;cuisineaz;fr;https://www.cuisineaz.com/recettes/cassolettes-de-saint-jacques-au-cidre-90395.aspx;Cassolettes de Saint-Jacques au cidre;poisson;5;mijoter;poele;cuisson;600;600;;;environ
+cuisineaz-03-08;cuisineaz;fr;https://www.cuisineaz.com/recettes/flognarde-alcoolise-32933.aspx;Flognarde alcoolisée;dessert;5;cuire;four;cuisson;1800;1800;;;
+cuisineaz-03-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/sole-a-la-bonne-femme-37906.aspx;Sole à la bonne femme;poisson;2;cuire;;cuisson;300;300;;;
+cuisineaz-03-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/sole-a-la-bonne-femme-37906.aspx;Sole à la bonne femme;poisson;4;cuire;;cuisson;600;720;;;
+cuisineaz-03-09;cuisineaz;fr;https://www.cuisineaz.com/recettes/sole-a-la-bonne-femme-37906.aspx;Sole à la bonne femme;poisson;5;glacer;four;sans_duree;;;;;
+cuisineaz-03-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-potiron-facile-18363.aspx;Velouté de potiron facile;soupe;2;mijoter;casserole;cuisson;1500;1500;;;environ
+cuisineaz-03-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-potiron-facile-18363.aspx;Velouté de potiron facile;soupe;3;chauffer;casserole;cuisson;60;120;;;
+cuisineaz-03-10;cuisineaz;fr;https://www.cuisineaz.com/recettes/veloute-de-potiron-facile-18363.aspx;Velouté de potiron facile;soupe;4;reposer;;attente;60;60;;;
+cuisineaz-03-11;cuisineaz;fr;https://www.cuisineaz.com/recettes/roquette-croquante-55238.aspx;Roquette croquante;legumes;;;;sans_duree;;;;;aucune duree
+cuisineaz-03-12;cuisineaz;fr;https://www.cuisineaz.com/recettes/papillote-de-cabillaud-au-brie-35684.aspx;Papillote de cabillaud au brie;poisson;4;cuire;four;cuisson;900;900;;;
+cuisineaz-03-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-brulee-exotique-86284.aspx;Crème brûlée exotique;dessert;2;chauffer;casserole;sans_duree;;;;;
+cuisineaz-03-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-brulee-exotique-86284.aspx;Crème brûlée exotique;dessert;3;tiédir;;attente;;;;;quelques minutes
+cuisineaz-03-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-brulee-exotique-86284.aspx;Crème brûlée exotique;dessert;6;reposer;refrigerateur;attente;7200;7200;;;
+cuisineaz-03-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-brulee-exotique-86284.aspx;Crème brûlée exotique;dessert;9;cuire;four;cuisson;4500;4500;;;
+cuisineaz-03-13;cuisineaz;fr;https://www.cuisineaz.com/recettes/creme-brulee-exotique-86284.aspx;Crème brûlée exotique;dessert;12;caraméliser;autre;sans_duree;;;;;
+cuisineaz-03-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/crevettes-sautees-au-vin-blanc-sans-lactose-64549.aspx;Crevettes sautées au vin blanc sans lactose;poisson;1;cuire;;sans_duree;;;;;
+cuisineaz-03-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/crevettes-sautees-au-vin-blanc-sans-lactose-64549.aspx;Crevettes sautées au vin blanc sans lactose;poisson;2;sauter;poele;cuisson;60;60;;;
+cuisineaz-03-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/crevettes-sautees-au-vin-blanc-sans-lactose-64549.aspx;Crevettes sautées au vin blanc sans lactose;poisson;2;porter;poele;sans_duree;;;;;
+cuisineaz-03-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/crevettes-sautees-au-vin-blanc-sans-lactose-64549.aspx;Crevettes sautées au vin blanc sans lactose;poisson;2;mijoter;poele;cuisson;180;240;;;
+cuisineaz-03-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/crevettes-sautees-au-vin-blanc-sans-lactose-64549.aspx;Crevettes sautées au vin blanc sans lactose;poisson;3;sauter;poele;cuisson;60;60;;;
+cuisineaz-03-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/crevettes-sautees-au-vin-blanc-sans-lactose-64549.aspx;Crevettes sautées au vin blanc sans lactose;poisson;3;cuire;poele;cuisson;120;180;;;
+cuisineaz-03-14;cuisineaz;fr;https://www.cuisineaz.com/recettes/crevettes-sautees-au-vin-blanc-sans-lactose-64549.aspx;Crevettes sautées au vin blanc sans lactose;poisson;4;réchauffer;;sans_duree;;;;;
+cuisineaz-03-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/foie-de-veau-aux-oignons-et-pomme-a-la-sauce-au-porto-53974.aspx;Foie de veau aux oignons et pomme, sauce au porto;viande;2;cuire;poele;sans_duree;;;;;
+cuisineaz-03-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/foie-de-veau-aux-oignons-et-pomme-a-la-sauce-au-porto-53974.aspx;Foie de veau aux oignons et pomme, sauce au porto;viande;4;réduire;poele;sans_duree;;;;;
+cuisineaz-03-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/foie-de-veau-aux-oignons-et-pomme-a-la-sauce-au-porto-53974.aspx;Foie de veau aux oignons et pomme, sauce au porto;viande;5;réduire;poele;sans_duree;;;;;
+cuisineaz-03-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/foie-de-veau-aux-oignons-et-pomme-a-la-sauce-au-porto-53974.aspx;Foie de veau aux oignons et pomme, sauce au porto;viande;10;saisir;poele;sans_duree;;;;;
+cuisineaz-03-15;cuisineaz;fr;https://www.cuisineaz.com/recettes/foie-de-veau-aux-oignons-et-pomme-a-la-sauce-au-porto-53974.aspx;Foie de veau aux oignons et pomme, sauce au porto;viande;11;cuire;poele;cuisson;300;300;;;environ
+cuisineaz-03-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/buns-chorizo-poireaux-et-fromage-126403.aspx;Buns chorizo, poireaux et fromage;patisserie;2;revenir;poele;cuisson;120;120;;;
+cuisineaz-03-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/buns-chorizo-poireaux-et-fromage-126403.aspx;Buns chorizo, poireaux et fromage;patisserie;2;cuire;poele;sans_duree;;;;;
+cuisineaz-03-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/buns-chorizo-poireaux-et-fromage-126403.aspx;Buns chorizo, poireaux et fromage;patisserie;5;cuire;four;cuisson;1200;1500;;;
+cuisineaz-03-16;cuisineaz;fr;https://www.cuisineaz.com/recettes/buns-chorizo-poireaux-et-fromage-126403.aspx;Buns chorizo, poireaux et fromage;patisserie;5;tiédir;;attente;;;;;quelques minutes
+cuisineaz-03-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/ailerons-de-poulet-et-poivrons-mijotes-de-cyril-lignac-la-recette-du-jeudi-9-juillet-dans-tous-en-cuisine-123593.aspx;Ailerons de poulet et poivrons mijotés de Cyril Lignac;volaille;2;fondre;poele;cuisson;;;;;quelques minutes
+cuisineaz-03-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/ailerons-de-poulet-et-poivrons-mijotes-de-cyril-lignac-la-recette-du-jeudi-9-juillet-dans-tous-en-cuisine-123593.aspx;Ailerons de poulet et poivrons mijotés de Cyril Lignac;volaille;2;cuire;poele;sans_duree;;;;;
+cuisineaz-03-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/ailerons-de-poulet-et-poivrons-mijotes-de-cyril-lignac-la-recette-du-jeudi-9-juillet-dans-tous-en-cuisine-123593.aspx;Ailerons de poulet et poivrons mijotés de Cyril Lignac;volaille;3;mijoter;cocotte;cuisson;1200;1200;;;environ
+cuisineaz-03-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/ailerons-de-poulet-et-poivrons-mijotes-de-cyril-lignac-la-recette-du-jeudi-9-juillet-dans-tous-en-cuisine-123593.aspx;Ailerons de poulet et poivrons mijotés de Cyril Lignac;volaille;6;frire;friteuse;sans_duree;;;;;
+cuisineaz-03-17;cuisineaz;fr;https://www.cuisineaz.com/recettes/ailerons-de-poulet-et-poivrons-mijotes-de-cyril-lignac-la-recette-du-jeudi-9-juillet-dans-tous-en-cuisine-123593.aspx;Ailerons de poulet et poivrons mijotés de Cyril Lignac;volaille;7;cuire;cocotte;cuisson;;;;;quelques minutes, si la sauce est trop liquide
+cuisineaz-03-18;cuisineaz;fr;https://www.cuisineaz.com/recettes/tourtiere-creme-de-jaunet-et-pruneaux-traditionnelle-115035.aspx;Tourtière crème de jaunet et pruneaux;patisserie;2;cuire;four;cuisson;360;360;;;
+cuisineaz-03-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-brioche-au-lait-de-ma-grand-mere-83428.aspx;Pain brioché au lait de grand-mère;pain;7;cuire;four;cuisson;2100;2100;;;
+cuisineaz-03-19;cuisineaz;fr;https://www.cuisineaz.com/recettes/pain-brioche-au-lait-de-ma-grand-mere-83428.aspx;Pain brioché au lait de grand-mère;pain;8;reposer;;attente;10800;10800;;;
+cuisineaz-03-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-polenta-au-beaufort-55265.aspx;Gratin de polenta au beaufort;feculents;1;dorer;casserole;sans_duree;;;;;
+cuisineaz-03-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-polenta-au-beaufort-55265.aspx;Gratin de polenta au beaufort;feculents;1;cuire;casserole;sans_duree;;;;;
+cuisineaz-03-20;cuisineaz;fr;https://www.cuisineaz.com/recettes/gratin-de-polenta-au-beaufort-55265.aspx;Gratin de polenta au beaufort;feculents;2;cuire;four;cuisson;2400;2400;;;

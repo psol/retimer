@@ -1,0 +1,57 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+750g-08-01;750g;fr;https://www.750g.com/bo-bun-r37185.htm;Bo bun;feculents;1;mariner;;attente;;;;;quelques heures
+750g-08-01;750g;fr;https://www.750g.com/bo-bun-r37185.htm;Bo bun;feculents;3;cuire;casserole;cuisson;240;300;;;
+750g-08-01;750g;fr;https://www.750g.com/bo-bun-r37185.htm;Bo bun;feculents;6;rissoler;poele;cuisson;30;30;;;
+750g-08-02;750g;fr;https://www.750g.com/spritz-lorrains-r1390.htm;Spritz Lorrains;patisserie;1;reposer;refrigerateur;attente;900;900;;;facultatif
+750g-08-02;750g;fr;https://www.750g.com/spritz-lorrains-r1390.htm;Spritz Lorrains;patisserie;2;cuire;four;sans_duree;;;;;
+750g-08-03;750g;fr;https://www.750g.com/la-meilleure-facon-de-faire-une-puree-maison-r208188.htm;Purée maison;feculents;3;cuire;casserole;sans_duree;;;;;
+750g-08-03;750g;fr;https://www.750g.com/la-meilleure-facon-de-faire-une-puree-maison-r208188.htm;Purée maison;feculents;6;chauffer;casserole;sans_duree;;;;;
+750g-08-04;750g;fr;https://www.750g.com/tian-de-legumes-r1432.htm;Tian de légumes;legumes;6;cuire;four;cuisson;2400;2400;;;
+750g-08-05;750g;fr;https://www.750g.com/pain-depices-maison-r3921.htm;Pain d'épices;patisserie;2;chauffer;casserole;sans_duree;;;;;
+750g-08-05;750g;fr;https://www.750g.com/pain-depices-maison-r3921.htm;Pain d'épices;patisserie;2;faire fondre;casserole;sans_duree;;;;;
+750g-08-05;750g;fr;https://www.750g.com/pain-depices-maison-r3921.htm;Pain d'épices;patisserie;5;cuire;four;cuisson;4500;4500;;;au moins
+750g-08-06;750g;fr;https://www.750g.com/pates-au-curry-r43455.htm;Pâtes au curry;feculents;1;faire bouillir;casserole;sans_duree;;;;;
+750g-08-06;750g;fr;https://www.750g.com/pates-au-curry-r43455.htm;Pâtes au curry;feculents;1;faire revenir;poele;sans_duree;;;;;
+750g-08-06;750g;fr;https://www.750g.com/pates-au-curry-r43455.htm;Pâtes au curry;feculents;1;faire revenir;poele;sans_duree;;;;;
+750g-08-06;750g;fr;https://www.750g.com/pates-au-curry-r43455.htm;Pâtes au curry;feculents;2;cuire;casserole;cuisson;360;480;;;
+750g-08-07;750g;fr;https://www.750g.com/tarte-aux-peches-r4272.htm;Tarte aux pêches;patisserie;5;cuire;four;cuisson;1800;2100;;;
+750g-08-08;750g;fr;https://www.750g.com/courge-butternut-farcie-r31510.htm;Courge butternut farcie;legumes;2;faire revenir;poele;cuisson;300;300;;;
+750g-08-08;750g;fr;https://www.750g.com/courge-butternut-farcie-r31510.htm;Courge butternut farcie;legumes;3;cuire;poele;cuisson;300;300;;;
+750g-08-08;750g;fr;https://www.750g.com/courge-butternut-farcie-r31510.htm;Courge butternut farcie;legumes;6;cuire;four;cuisson;3600;3600;;;
+750g-08-08;750g;fr;https://www.750g.com/courge-butternut-farcie-r31510.htm;Courge butternut farcie;legumes;7;cuire;four;cuisson;300;300;;;
+750g-08-09;750g;fr;https://www.750g.com/risotto-au-saumon-frais-r32854.htm;Risotto au saumon;feculents;1;faire revenir;poele;sans_duree;;;;;
+750g-08-09;750g;fr;https://www.750g.com/risotto-au-saumon-frais-r32854.htm;Risotto au saumon;feculents;1;cuire;poele;cuisson;300;300;;;environ
+750g-08-09;750g;fr;https://www.750g.com/risotto-au-saumon-frais-r32854.htm;Risotto au saumon;feculents;2;cuire;poele;cuisson;60;120;;;
+750g-08-09;750g;fr;https://www.750g.com/risotto-au-saumon-frais-r32854.htm;Risotto au saumon;feculents;2;cuire;casserole;cuisson;1200;1200;;;environ
+750g-08-09;750g;fr;https://www.750g.com/risotto-au-saumon-frais-r32854.htm;Risotto au saumon;feculents;3;reposer;;attente;300;300;;;
+750g-08-10;750g;fr;https://www.750g.com/gnocchi-au-gorgonzola-aop-et-pistaches-grillees-r207577.htm;Gnocchi gorgonzola;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-08-10;750g;fr;https://www.750g.com/gnocchi-au-gorgonzola-aop-et-pistaches-grillees-r207577.htm;Gnocchi gorgonzola;feculents;7;cuire;poele;cuisson;300;300;;;
+750g-08-10;750g;fr;https://www.750g.com/gnocchi-au-gorgonzola-aop-et-pistaches-grillees-r207577.htm;Gnocchi gorgonzola;feculents;8;cuire;casserole;sans_duree;;;;;
+750g-08-11;750g;fr;https://www.750g.com/risotto-aux-noix-de-saint-jacques-r97137.htm;Risotto St-Jacques;feculents;1;faire revenir;poele;sans_duree;;;;;
+750g-08-11;750g;fr;https://www.750g.com/risotto-aux-noix-de-saint-jacques-r97137.htm;Risotto St-Jacques;feculents;1;cuire;poele;sans_duree;;;;;
+750g-08-11;750g;fr;https://www.750g.com/risotto-aux-noix-de-saint-jacques-r97137.htm;Risotto St-Jacques;feculents;2;réduire;poele;sans_duree;;;;;
+750g-08-11;750g;fr;https://www.750g.com/risotto-aux-noix-de-saint-jacques-r97137.htm;Risotto St-Jacques;feculents;3;cuire;casserole;sans_duree;;;;;
+750g-08-11;750g;fr;https://www.750g.com/risotto-aux-noix-de-saint-jacques-r97137.htm;Risotto St-Jacques;feculents;5;poêler;poele;sans_duree;;;;;
+750g-08-12;750g;fr;https://www.750g.com/campanare-r2000.htm;Campanare;patisserie;4;cuire;four;cuisson;1200;1500;;;
+750g-08-13;750g;fr;https://www.750g.com/petit-bonhomme-en-pain-depices-r62814.htm;Petit bonhomme pain d'épices;patisserie;8;cuire;four;cuisson;420;420;;;environ
+750g-08-13;750g;fr;https://www.750g.com/petit-bonhomme-en-pain-depices-r62814.htm;Petit bonhomme pain d'épices;patisserie;9;laisser refroidir;;attente;;;;;quelques instants
+750g-08-14;750g;fr;https://www.750g.com/cuisses-de-grenouilles-au-riesling-r35187.htm;Cuisses de grenouilles;viande;1;faire revenir;poele;sans_duree;;;;;
+750g-08-14;750g;fr;https://www.750g.com/cuisses-de-grenouilles-au-riesling-r35187.htm;Cuisses de grenouilles;viande;1;cuire;poele;cuisson;600;900;;;
+750g-08-14;750g;fr;https://www.750g.com/cuisses-de-grenouilles-au-riesling-r35187.htm;Cuisses de grenouilles;viande;2;réduire;poele;sans_duree;;;;;
+750g-08-15;750g;fr;https://www.750g.com/cupcakes-au-kinder-bueno-r78993.htm;Cupcakes Kinder Bueno;patisserie;3;cuire;four;cuisson;1200;1200;;;environ
+750g-08-15;750g;fr;https://www.750g.com/cupcakes-au-kinder-bueno-r78993.htm;Cupcakes Kinder Bueno;patisserie;4;faire fondre;casserole;cuisson;;;;;quelques minutes
+750g-08-16;750g;fr;https://www.750g.com/andouillette-grillee-a-la-moutarde-r51675.htm;Andouillette au barbecue;viande;1;griller;barbecue;sans_duree;;;;;
+750g-08-16;750g;fr;https://www.750g.com/andouillette-grillee-a-la-moutarde-r51675.htm;Andouillette au barbecue;viande;2;faire revenir;poele;sans_duree;;;;;
+750g-08-17;750g;fr;https://www.750g.com/chapon-de-fete-au-champagne-r6345.htm;Chapon au champagne;volaille;4;cuire;four;cuisson;3600;3600;;;
+750g-08-17;750g;fr;https://www.750g.com/chapon-de-fete-au-champagne-r6345.htm;Chapon au champagne;volaille;7;réduire;autre;sans_duree;;;;;
+750g-08-17;750g;fr;https://www.750g.com/chapon-de-fete-au-champagne-r6345.htm;Chapon au champagne;volaille;7;épaissir;autre;cuisson;300;300;;;
+750g-08-18;750g;fr;https://www.750g.com/lasagnes-de-blanc-de-poireaux-au-maroilles-r34787.htm;Lasagnes poireaux maroilles;feculents;1;cuire;casserole;cuisson;900;900;;;
+750g-08-18;750g;fr;https://www.750g.com/lasagnes-de-blanc-de-poireaux-au-maroilles-r34787.htm;Lasagnes poireaux maroilles;feculents;4;cuire;four;cuisson;2700;2700;;;environ
+750g-08-19;750g;fr;https://www.750g.com/nori-maki-r13811.htm;Nori maki;feculents;1;égoutter;;attente;1200;1200;;;au moins
+750g-08-19;750g;fr;https://www.750g.com/nori-maki-r13811.htm;Nori maki;feculents;1;cuire;casserole;cuisson;120;120;;;
+750g-08-19;750g;fr;https://www.750g.com/nori-maki-r13811.htm;Nori maki;feculents;1;mijoter;casserole;cuisson;600;600;;;
+750g-08-19;750g;fr;https://www.750g.com/nori-maki-r13811.htm;Nori maki;feculents;2;chauffer;casserole;cuisson;120;120;;;
+750g-08-19;750g;fr;https://www.750g.com/nori-maki-r13811.htm;Nori maki;feculents;2;reposer;casserole;attente;600;600;;;
+750g-08-19;750g;fr;https://www.750g.com/nori-maki-r13811.htm;Nori maki;feculents;4;réduire;casserole;sans_duree;;;;;
+750g-08-19;750g;fr;https://www.750g.com/nori-maki-r13811.htm;Nori maki;feculents;5;réfrigérer;refrigerateur;attente;1800;1800;;;
+750g-08-20;750g;fr;https://www.750g.com/tarte-crumble-aux-pommes-r53241.htm;Tarte crumble aux pommes;patisserie;4;cuire;four;cuisson;2100;2100;;;

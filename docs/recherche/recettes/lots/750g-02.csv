@@ -1,0 +1,61 @@
+recette_id;source;langue;url;plat;categorie;etape;action;appareil;nature;duree_min_s;duree_max_s;repetition;intervalle_rappel_s;remarque
+750g-02-01;750g;fr;https://www.750g.com/riz-de-chou-fleur-aux-crevettes-facon-riz-saute-r207302.htm;Riz de chou-fleur aux crevettes;legumes;6;faire revenir;poele;cuisson;;;;;quelques minutes
+750g-02-01;750g;fr;https://www.750g.com/riz-de-chou-fleur-aux-crevettes-facon-riz-saute-r207302.htm;Riz de chou-fleur aux crevettes;legumes;7;faire revenir;poele;cuisson;60;60;;;
+750g-02-01;750g;fr;https://www.750g.com/riz-de-chou-fleur-aux-crevettes-facon-riz-saute-r207302.htm;Riz de chou-fleur aux crevettes;legumes;7;cuire;poele;cuisson;300;300;;;
+750g-02-01;750g;fr;https://www.750g.com/riz-de-chou-fleur-aux-crevettes-facon-riz-saute-r207302.htm;Riz de chou-fleur aux crevettes;legumes;8;cuire;poele;cuisson;;;;;quelques minutes
+750g-02-02;750g;fr;https://www.750g.com/ratatouille-a-la-viande-hachee-r17965.htm;Ratatouille à la viande hachée;viande;1;faire revenir;poele;cuisson;;;;;quelques minutes
+750g-02-02;750g;fr;https://www.750g.com/ratatouille-a-la-viande-hachee-r17965.htm;Ratatouille à la viande hachée;viande;1;cuire;casserole;cuisson;2700;3600;;;
+750g-02-03;750g;fr;https://www.750g.com/endives-braisees-r60817.htm;Endives braisées;legumes;5;faire revenir;poele;sans_duree;;;;300;environ
+750g-02-03;750g;fr;https://www.750g.com/endives-braisees-r60817.htm;Endives braisées;legumes;9;mijoter;poele;cuisson;2700;2700;;;
+750g-02-04;750g;fr;https://www.750g.com/risotto-au-chorizo-avec-le-cookeo-r208823.htm;Risotto au chorizo avec le Cookeo;feculents;2;faire fondre;autre;sans_duree;;;;;
+750g-02-04;750g;fr;https://www.750g.com/risotto-au-chorizo-avec-le-cookeo-r208823.htm;Risotto au chorizo avec le Cookeo;feculents;3;rissoler;autre;cuisson;60;60;;;
+750g-02-04;750g;fr;https://www.750g.com/risotto-au-chorizo-avec-le-cookeo-r208823.htm;Risotto au chorizo avec le Cookeo;feculents;4;rissoler;autre;cuisson;60;60;;;
+750g-02-04;750g;fr;https://www.750g.com/risotto-au-chorizo-avec-le-cookeo-r208823.htm;Risotto au chorizo avec le Cookeo;feculents;7;cuire;autre;cuisson;360;360;;;
+750g-02-05;750g;fr;https://www.750g.com/poke-bowl-au-poulet-teriyaki-r206832.htm;Poke bowl au poulet teriyaki;autre;1;cuire;casserole;cuisson;900;900;;;
+750g-02-05;750g;fr;https://www.750g.com/poke-bowl-au-poulet-teriyaki-r206832.htm;Poke bowl au poulet teriyaki;autre;1;reposer;casserole;attente;600;600;;;environ
+750g-02-05;750g;fr;https://www.750g.com/poke-bowl-au-poulet-teriyaki-r206832.htm;Poke bowl au poulet teriyaki;autre;4;chauffer;casserole;sans_duree;;;;;
+750g-02-05;750g;fr;https://www.750g.com/poke-bowl-au-poulet-teriyaki-r206832.htm;Poke bowl au poulet teriyaki;autre;6;faire revenir;poele;cuisson;360;360;;;
+750g-02-06;750g;fr;https://www.750g.com/risotto-aux-gambas-et-aux-asperges-vertes-r71888.htm;Risotto aux gambas et asperges vertes;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-02-06;750g;fr;https://www.750g.com/risotto-aux-gambas-et-aux-asperges-vertes-r71888.htm;Risotto aux gambas et asperges vertes;feculents;1;faire revenir;;sans_duree;;;;;
+750g-02-06;750g;fr;https://www.750g.com/risotto-aux-gambas-et-aux-asperges-vertes-r71888.htm;Risotto aux gambas et asperges vertes;feculents;2;mijoter;;sans_duree;;;;;
+750g-02-06;750g;fr;https://www.750g.com/risotto-aux-gambas-et-aux-asperges-vertes-r71888.htm;Risotto aux gambas et asperges vertes;feculents;4;faire revenir;;sans_duree;;;;;
+750g-02-06;750g;fr;https://www.750g.com/risotto-aux-gambas-et-aux-asperges-vertes-r71888.htm;Risotto aux gambas et asperges vertes;feculents;5;mijoter;;cuisson;300;300;;;
+750g-02-07;750g;fr;https://www.750g.com/boeuf-glace-miel-et-moutarde-r23534.htm;Bœuf glacé miel et moutarde;viande;1;cuire;poele;cuisson;120;120;x2 par cote;;
+750g-02-07;750g;fr;https://www.750g.com/boeuf-glace-miel-et-moutarde-r23534.htm;Bœuf glacé miel et moutarde;viande;1;cuire;poele;cuisson;240;360;x2 par cote;;à point
+750g-02-07;750g;fr;https://www.750g.com/boeuf-glace-miel-et-moutarde-r23534.htm;Bœuf glacé miel et moutarde;viande;1;cuire;poele;cuisson;120;180;x2 par cote;;saignant
+750g-02-07;750g;fr;https://www.750g.com/boeuf-glace-miel-et-moutarde-r23534.htm;Bœuf glacé miel et moutarde;viande;3;mijoter;poele;cuisson;240;240;;;
+750g-02-08;750g;fr;https://www.750g.com/scones-maison-r97401.htm;Scones maison;patisserie;4;cuire;four;cuisson;420;480;;;
+750g-02-09;750g;fr;https://www.750g.com/filet-mignon-a-lestragon-r3499.htm;Filet mignon à l'estragon;viande;1;colorer;poele;sans_duree;;;;;
+750g-02-09;750g;fr;https://www.750g.com/filet-mignon-a-lestragon-r3499.htm;Filet mignon à l'estragon;viande;2;réduire;poele;sans_duree;;;;;
+750g-02-09;750g;fr;https://www.750g.com/filet-mignon-a-lestragon-r3499.htm;Filet mignon à l'estragon;viande;3;cuire;poele;cuisson;600;600;;;
+750g-02-10;750g;fr;https://www.750g.com/risotto-aux-truffes-r72983.htm;Risotto aux truffes;feculents;1;bouillir;casserole;cuisson;1800;1800;;;
+750g-02-10;750g;fr;https://www.750g.com/risotto-aux-truffes-r72983.htm;Risotto aux truffes;feculents;2;faire revenir;casserole;sans_duree;;;;;
+750g-02-10;750g;fr;https://www.750g.com/risotto-aux-truffes-r72983.htm;Risotto aux truffes;feculents;4;cuire;casserole;cuisson;1080;1080;;;environ
+750g-02-11;750g;fr;https://www.750g.com/pates-a-la-bolognaise-vegetarienne-r34392.htm;Pâtes à la bolognaise végétarienne;feculents;1;faire revenir;casserole;cuisson;300;300;;;
+750g-02-11;750g;fr;https://www.750g.com/pates-a-la-bolognaise-vegetarienne-r34392.htm;Pâtes à la bolognaise végétarienne;feculents;2;cuire;casserole;cuisson;120;120;;;
+750g-02-11;750g;fr;https://www.750g.com/pates-a-la-bolognaise-vegetarienne-r34392.htm;Pâtes à la bolognaise végétarienne;feculents;2;mijoter;casserole;cuisson;3600;5400;;;
+750g-02-11;750g;fr;https://www.750g.com/pates-a-la-bolognaise-vegetarienne-r34392.htm;Pâtes à la bolognaise végétarienne;feculents;2;réhydrater;;attente;600;600;;;
+750g-02-11;750g;fr;https://www.750g.com/pates-a-la-bolognaise-vegetarienne-r34392.htm;Pâtes à la bolognaise végétarienne;feculents;3;cuire;casserole;cuisson;600;720;;;
+750g-02-12;750g;fr;https://www.750g.com/tarte-a-lananas-r1339.htm;Tarte à l'ananas;patisserie;2;cuire;four;sans_duree;;;;;
+750g-02-12;750g;fr;https://www.750g.com/tarte-a-lananas-r1339.htm;Tarte à l'ananas;patisserie;3;préparer la crème;;sans_duree;;;;;
+750g-02-12;750g;fr;https://www.750g.com/tarte-a-lananas-r1339.htm;Tarte à l'ananas;patisserie;4;dorer;four;sans_duree;;;;;
+750g-02-13;750g;fr;https://www.750g.com/penne-aux-brocolis-r79209.htm;Pâtes aux brocolis;feculents;2;pocher;casserole;cuisson;600;600;;;environ
+750g-02-13;750g;fr;https://www.750g.com/penne-aux-brocolis-r79209.htm;Pâtes aux brocolis;feculents;3;faire revenir;poele;sans_duree;;;;;
+750g-02-13;750g;fr;https://www.750g.com/penne-aux-brocolis-r79209.htm;Pâtes aux brocolis;feculents;4;cuire;casserole;sans_duree;;;;;
+750g-02-14;750g;fr;https://www.750g.com/frites-de-courgettes-r200971.htm;Frites de courgettes;legumes;6;cuire;four;cuisson;600;900;;;environ
+750g-02-15;750g;fr;https://www.750g.com/le-gateau-des-anges-r56721.htm;Le gâteau des anges ou angel cake;patisserie;4;cuire;four;cuisson;1500;1800;;;
+750g-02-16;750g;fr;https://www.750g.com/risotto-aux-girolles-r18257.htm;Risotto aux girolles;feculents;1;faire fondre;poele;sans_duree;;;;;
+750g-02-16;750g;fr;https://www.750g.com/risotto-aux-girolles-r18257.htm;Risotto aux girolles;feculents;1;saisir;poele;cuisson;120;180;;;
+750g-02-16;750g;fr;https://www.750g.com/risotto-aux-girolles-r18257.htm;Risotto aux girolles;feculents;2;faire revenir;poele;cuisson;60;60;;;environ
+750g-02-16;750g;fr;https://www.750g.com/risotto-aux-girolles-r18257.htm;Risotto aux girolles;feculents;3;cuire;poele;cuisson;1080;1080;;;environ
+750g-02-16;750g;fr;https://www.750g.com/risotto-aux-girolles-r18257.htm;Risotto aux girolles;feculents;3;mélanger;poele;cuisson;120;120;;;
+750g-02-17;750g;fr;https://www.750g.com/magrets-de-canard-a-lorange-r2771.htm;Magrets de canard à l'orange;volaille;2;dorer;poele;cuisson;120;180;;;
+750g-02-17;750g;fr;https://www.750g.com/magrets-de-canard-a-lorange-r2771.htm;Magrets de canard à l'orange;volaille;2;cuire;poele;cuisson;120;120;;;
+750g-02-17;750g;fr;https://www.750g.com/magrets-de-canard-a-lorange-r2771.htm;Magrets de canard à l'orange;volaille;3;mijoter;poele;cuisson;300;300;;;environ
+750g-02-18;750g;fr;https://www.750g.com/crique-ardechoise-r5088.htm;Crique ardéchoise;legumes;2;cuire;poele;sans_duree;;;;;
+750g-02-19;750g;fr;https://www.750g.com/gateau-tout-chocolat-r1843.htm;Gâteau tout chocolat;patisserie;2;faire fondre;casserole;sans_duree;;;;;
+750g-02-19;750g;fr;https://www.750g.com/gateau-tout-chocolat-r1843.htm;Gâteau tout chocolat;patisserie;5;cuire;four;cuisson;1500;1500;;;environ
+750g-02-20;750g;fr;https://www.750g.com/pates-au-poulet-r83373.htm;Pâtes au poulet;feculents;1;cuire;casserole;sans_duree;;;;;
+750g-02-20;750g;fr;https://www.750g.com/pates-au-poulet-r83373.htm;Pâtes au poulet;feculents;2;faire revenir;poele;sans_duree;;;;;
+750g-02-20;750g;fr;https://www.750g.com/pates-au-poulet-r83373.htm;Pâtes au poulet;feculents;3;faire revenir;poele;cuisson;;;;;quelques instants
+750g-02-20;750g;fr;https://www.750g.com/pates-au-poulet-r83373.htm;Pâtes au poulet;feculents;3;mijoter;poele;sans_duree;;;;;
