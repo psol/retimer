@@ -400,6 +400,10 @@ void render_format_duration(int64_t duration_ms, ktimer_level_t level,
 #define BATTERY_X (RENDER_WIDTH - MARGIN - 26)
 #define BATTERY_Y RENDER_GAUGE_Y
 
+/* Lettre du profil d'essai : entre la jauge (x < 96) et la batterie (x > 168). */
+#define TRIAL_LETTER_X 124
+#define TRIAL_LETTER_Y 4
+
 static void battery_indicator(render_image_t *im, battery_level_t level)
 {
     int segments;
@@ -742,6 +746,10 @@ void render_draw(render_image_t *im, const ktimer_view_t *view,
     /* CMD-08, INK-70 : toujours, figée en VEILLE (dernière valeur mesurée). */
     if (options != NULL) {
         battery_indicator(im, options->battery);
+        if (options->trial_letter != 0) {
+            const char letter[2] = {options->trial_letter, '\0'};
+            text(im, TRIAL_LETTER_X, TRIAL_LETTER_Y, letter, 2);
+        }
     }
 
     /* Alertes à l'écran (docs/EINK.md, INK-41) : zone du rappel ou écran entier. */

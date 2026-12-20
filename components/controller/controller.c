@@ -3,6 +3,8 @@
  */
 #include "controller.h"
 
+#include "adjust.h"
+
 void controller_init(controller_t *c)
 {
     c->shown_ms = 0;
@@ -48,6 +50,23 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
         c->gauge_lag = false;
     }
     return r;
+}
+
+bool controller_trial_profile(controller_t *c, const ktimer_t *m,
+                              const input_event_t *ev, int64_t now,
+                              uint8_t *profile)
+{
+    if (ev->type != EV_LAST_PROGRAM || m->state != STATE_ZERO) {
+        return false;
+    }
+    size_t count = adjust_trial_profile_count();
+    *profile = (uint8_t)((*profile + 1) % count);
+    adjust_set_profile(adjust_trial_profile(*profile));
+    /* Un geste comme un autre : il retarde la veille et annule une sonnerie. */
+    c->input_ms = now;
+    c->input_seen = true;
+    c->ring_pending = SIGNAL_NONE;
+    return true;
 }
 
 bool controller_wake(controller_t *c, ktimer_t *m, uint32_t wake_button,

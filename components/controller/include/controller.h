@@ -54,6 +54,19 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
                                      const input_event_t *ev, int64_t now);
 
 /*
+ * Firmware d'essai à profils (RETIMER_TRIAL_PROFILES, docs/PLAN.md, étape 4) :
+ * P, à ZÉRO, passe au profil de réglage suivant (A, B, C, D, E, puis A) au lieu
+ * de recharger le dernier programme. `profile` est le numéro du profil en
+ * vigueur, gardé par l'appelant (il survit à la veille profonde). Rend vrai
+ * si l'événement est consommé : il ne va pas à la machine. Le profil choisi est
+ * aussitôt donné à `adjust`. À tout autre moment, ou pour un autre
+ * événement, rend faux sans rien changer.
+ */
+bool controller_trial_profile(controller_t *c, const ktimer_t *m,
+                              const input_event_t *ev, int64_t now,
+                              uint8_t *profile);
+
+/*
  * INK-68 : la carte vient de sortir de la veille profonde par le bouton
  * `wake_button` (masque INPUT_MASK de power_wake_button). La molette haut et
  * le bouton R valent G+ et R, que la table de la VEILLE traduit en réveil

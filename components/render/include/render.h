@@ -97,6 +97,12 @@ typedef struct {
      * rafraîchissement complet (négatif, puis image ; docs/EINK.md, INK-18).
      */
     bool negative;
+    /*
+     * Firmware d'essai à profils : lettre du profil de réglage, dessinée dans
+     * la bande du haut entre la jauge et la batterie ; 0 : rien (version
+     * normale).
+     */
+    char trial_letter;
 } render_options_t;
 
 /*
