@@ -602,7 +602,7 @@ quand SPEC.md en faisait une transition (ETA-15, ETA-16).
 - **INK-71. Pas d'extinction manuelle.** Maintenir le bouton marche n'éteint
   plus la carte : en cuisine, une fois la cuisson finie, on sert le plat, on
   n'éteint pas la minuterie. L'arrêt est automatique, CST-12 après la dernière action
-  (ETA-29), donc 28 min de VEILLE après ZÉRO. Les durées de veille seront revues pour l'autonomie.
+  (ETA-29), donc 28 min de VEILLE après ZÉRO.
 - **INK-72. Dernier programme (P).** Le bouton au-dessus de l'écran recharge
   le dernier programme (DEM-07) en ZÉRO, en DÉMARRAGE et en DÉMARRAGE LIÉ
   avant tout départ, et en DÉPASSEMENT ; sans programme mémorisé, il ramène

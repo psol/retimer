@@ -20,23 +20,12 @@ Certitude : **net**, **à confirmer**, **pas d'avis**.
 
 | Id | Observé | Proposition | Certitude |
 |---|---|---|---|
-| OUV-01 | | | |
-| OUV-02 | | | |
-| OUV-07 | | | |
-| OUV-08 | | | |
-| CST-01 | | | |
 | CST-03 | | | |
 | CST-04 | | | |
-| CST-05 | | | |
-| CST-06 | | | |
-| CST-07 | | | |
-| CST-08 | | | |
-| CST-09 | | | |
-| CST-10 | | | |
 
 ## 4. Points d'observation du CoreInk
 
-| Point (CLAUDE.md) | Observé |
+| Point (docs/DEVELOPMENT.md, section 2.1) | Observé |
 |---|---|
 | 1. Lisibilité et traces | |
 | 2. Clignotement de démarrage imminent | |

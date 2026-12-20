@@ -8,9 +8,10 @@ L'affichage sur cet écran et l'enchaînement des écrans sont détaillés dans
 temps ; elle n'est pas responsable de la cuisson. La cuisson n'apparaît ici que comme cas d'usage.
 Le document est en deux parties :
 
-- la **partie 1** rassemble ce qui est établi ;
-- la **partie 2** rassemble ce qui reste à définir : le matériel, et les valeurs
-  et comportements à fixer lors des essais d'utilisation.
+- la **partie 1** rassemble ce qui est établi, y compris le matériel et les
+  constantes déjà retenues ;
+- la **partie 2** rassemble ce qui reste à définir : les valeurs et
+  comportements à fixer lors des essais d'utilisation.
 
 Les **essais d'utilisation** se font sur une version préliminaire de la
 minuterie : on développe une première version, on l'utilise quelques jours en
@@ -36,9 +37,13 @@ Règles :
 - une exigence abandonnée est retirée du document et inscrite, avec la raison
   et ce qui la remplace, au [journal des identifiants retirés](docs/identifiants-retires.md),
   qui empêche de réutiliser son numéro (`tools/coverage.py` le vérifie) ;
-- quand un point de la partie 2 est tranché, il devient une exigence de la
-  partie 1 avec un nouvel identifiant, et le point d'origine passe au journal
-  avec un renvoi.
+- quand une question de la partie 2 (OUV) est tranchée, elle devient une
+  exigence de la partie 1 avec un nouvel identifiant, ou confirme une
+  exigence existante, qui garde le sien ; la question passe au journal avec
+  un renvoi ;
+- quand une constante de la partie 2 (CST) est retenue, elle passe en
+  partie 1 avec son identifiant : seule sa valeur était à fixer, et le
+  besoin qu'elle règle ne change pas.
 
 | Préfixe | Thème |
 |---|---|
@@ -53,9 +58,9 @@ Règles :
 | ETA | États et transitions |
 | ERR | Comportement en cas d'erreur |
 | HP | Hors périmètre |
-| MAT | Matériel à choisir (partie 2, tranché : CoreInk) |
-| CST | Constantes à fixer lors des essais d'utilisation (partie 2) |
-| OUV | Comportements à valider lors des essais d'utilisation (partie 2) |
+| MAT | Matériel à choisir (tranché : CoreInk ; identifiants tous retirés) |
+| CST | Constantes : retenues (partie 1) ou à fixer lors des essais d'utilisation (partie 2) |
+| OUV | Comportements à valider lors des essais d'utilisation (partie 2, aucun ouvert aujourd'hui) |
 
 ## Contexte
 
@@ -252,8 +257,7 @@ doit souvent allonger ou raccourcir les temps.
 
 - **MOD-01.** La molette modifie le temps restant de la minuterie globale.
 - **MOD-04.** Après ACQ-02, on peut réactiver la minuterie rappel en la
-  remontant pendant le même décompte ; c'est un nouveau réglage. A priori, à
-  confirmer lors des essais (OUV-08).
+  remontant pendant le même décompte ; c'est un nouveau réglage.
 - **MOD-05.** **Le décompte est suspendu pendant une modification.** Dès
   qu'on modifie une minuterie, les deux minuteries s'arrêtent ; le décompte
   reprend à la fin du délai de démarrage (DEM-06), à partir des valeurs
@@ -275,8 +279,8 @@ Par les commandes de réglage :
 - **ACQ-02.** **Ramener la minuterie rappel à l'arrêt** acquitte l'échéance de rappel
   en cours et désactive la minuterie rappel pour la suite du décompte.
 - **ACQ-03.** Toute autre modification d'une minuterie dont l'échéance n'est pas
-  acquittée vaut probablement acquittement (par exemple, passer la minuterie
-  rappel de 5 à 10 min). À confirmer lors des essais (voir OUV-01).
+  acquittée vaut acquittement (par exemple, passer la minuterie rappel de 5 à
+  10 min).
 
 Par l'appui sur la molette :
 
@@ -359,38 +363,45 @@ Seules les commandes qui réveillent l'appareil comptent en Veille (ETA-29) : un
   alerte). Le CoreInk n'en a pas ; un capteur pourra être branché plus tard
   sur son port Grove.
 
----
-
-# Partie 2 : ce qui reste à définir
-
 ## 12. Matériel
 
 Tranché : M5Stack CoreInk (CLAUDE.md, « Choix du matériel » ; capacités de la
 carte dans [docs/coreink.md](docs/coreink.md)). Les points MAT-01 à MAT-12
 sont au [journal des identifiants retirés](docs/identifiants-retires.md).
 
-## 13. À fixer lors des essais d'utilisation
+## 13. Constantes retenues
 
-Valeurs à placer dans les tables de constantes (GEN-06) :
+Valeurs placées dans les tables de constantes (GEN-06), qui ne sont plus à
+fixer en essai. Elles restent ajustables, comme toutes les constantes.
 
-| Id | Constante | Valeur de départ |
+| Id | Constante | Valeur retenue |
 |---|---|---|
 | CST-01 | Délai de démarrage | 4 s (la jauge de démarrage d'EINK.md, INK-33, compte un cran de moins que de secondes : 3 s ne donneraient que 2 crans) |
 | CST-02 | Délai d'inactivité en réglage avant la veille | 2 min |
+| CST-05 | Motif de la sonnerie | rappel : trois bips de 120 ms séparés de 120 ms (0,6 s) ; fin : deux groupes de trois bips de 120 ms séparés de 80 ms, 400 ms entre les groupes (1,44 s) ; une seule fois, sans répétition ; 2,7 kHz sur le CoreInk |
+| CST-06 | Motifs des alertes | rappel : zone du rappel inversée ; fin : écran entier inversé ; sans clignotement (docs/EINK.md, INK-41, INK-67) |
+| CST-07 | Rafraîchissement de l'affichage en décompte | à chaque changement de la valeur affichée, selon son niveau de précision, au plus une mise à jour par seconde hors geste (docs/EINK.md, INK-16, INK-18, INK-19, INK-74) |
+| CST-08 | Seuils de passage entre les niveaux d'affichage | docs/EINK.md, INK-05 et section 11 : globale précis jusqu'à 2 min, dizaine jusqu'à 20 min, minute au-delà ; rappel précis jusqu'à 20 s, dizaine jusqu'à 10 min, minute au-delà |
+| CST-09 | Seuil de batterie faible | moins de 10 % (niveau le plus bas de l'indicateur, docs/EINK.md, INK-53) ; tension : docs/EINK.md, section 11 |
+| CST-10 | Durée du dépassement : chronomètre et alerte de fin avant le passage en Veille (ECH-09, ETA-28) | 10 min |
+| CST-12 | Délai d'inactivité avant l'Arrêt (ETA-29), compté depuis la dernière action (depuis l'échéance de la globale après un dépassement). Il englobe le délai qui précède la Veille (CST-02, CST-10) : la Veille dure CST-12 moins ce délai | 30 min, soit une Veille de 28 min après ZÉRO (20 min après un dépassement) |
+
+---
+
+# Partie 2 : ce qui reste à définir
+
+## 14. À fixer lors des essais d'utilisation
+
+Valeurs à placer dans les tables de constantes (GEN-06), à confirmer ou à
+changer à l'issue des essais d'utilisation (docs/PLAN.md). Une valeur retenue
+passe en section 13.
+
+| Id | Constante | Valeur de départ |
+|---|---|---|
 | CST-03 | Pas initial selon la valeur de départ | 5 s à partir de 0 ; 5 min à partir de 2 h ; paliers intermédiaires à définir |
 | CST-04 | Accélération selon la durée du maintien de la molette | par exemple 5 s, 10 s, 30 s ; 5 min, 10 min |
-| CST-05 | Motif de la sonnerie | rappel : trois bips de 120 ms séparés de 120 ms (0,6 s) ; fin : deux groupes de trois bips de 120 ms séparés de 80 ms, 400 ms entre les groupes (1,44 s) ; une seule fois, sans répétition ; 2,7 kHz sur le CoreInk. Retenu tel quel après les essais. |
-| CST-06 | Motifs des alertes | rappel : zone du rappel inversée ; fin : écran entier inversé ; sans clignotement (docs/EINK.md, INK-41, INK-67) |
-| CST-07 | Rafraîchissement de l'affichage en décompte | à chaque changement de la valeur affichée, selon son niveau de précision (docs/EINK.md, INK-16 à INK-19) |
-| CST-08 | Seuils de passage entre les niveaux d'affichage | valeurs retenues (docs/EINK.md, INK-05) : globale précis jusqu'à 2 min, dizaine jusqu'à 20 min, minute au-delà ; rappel précis jusqu'à 20 s, dizaine jusqu'à 10 min, minute au-delà |
-| CST-09 | Seuil de batterie faible | moins de 10 % (niveau le plus bas de l'indicateur, docs/EINK.md, INK-53) ; tension retenue : docs/EINK.md, section 11 |
-| CST-10 | Durée du dépassement : chronomètre et alerte de fin avant le passage en Veille (ECH-09, ETA-28) | 10 min |
-| CST-12 | Délai d'inactivité avant l'Arrêt (ETA-29), compté depuis la dernière action (depuis l'échéance de la globale après un dépassement). Il englobe le délai qui précède la Veille (CST-02, CST-10) : la Veille dure CST-12 moins ce délai | 30 min, soit une Veille de 28 min après ZÉRO (20 min après un dépassement) ; à revoir pour l'autonomie |
 
-Comportements à trancher. Seules les questions à valider pendant les essais
-restent ici. Les questions de conception sont tranchées et passent en partie 1.
-
-| Id | Question |
-|---|---|
-| OUV-01 | Modifier une minuterie dont l'échéance n'est pas acquittée vaut-il acquittement ? A priori oui (ACQ-03). |
-| OUV-08 | Après ACQ-02, peut-on réactiver la minuterie rappel pendant le même décompte (MOD-04) ? A priori oui. |
+Comportements à valider pendant les essais (OUV) : aucun pour l'instant.
+OUV-01 et OUV-08 sont tranchés par la machine à états des écrans
+(docs/EINK.md, section 14) et confirment ACQ-03 et MOD-04 ; les questions de
+conception ne viennent pas ici, elles se tranchent directement (CLAUDE.md).
