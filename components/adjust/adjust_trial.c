@@ -1,10 +1,10 @@
 /*
  * Profils du firmware d'essai (adjust.h, docs/PLAN.md étape 4) : A, B, C, E
- * (jalons) et D (pas ronds au maintien). Les valeurs sont dans `constants`.
+ * (jalons), D (pas ronds au maintien), F et G (jalons et bonus de 30 min). Les valeurs sont dans `constants`.
  */
 #include "adjust.h"
 
-#define TRIAL_PROFILE_COUNT 5
+#define TRIAL_PROFILE_COUNT 7
 
 static adjust_profile_t profiles[TRIAL_PROFILE_COUNT];
 static bool ready;
@@ -41,6 +41,16 @@ static void build(void)
     profiles[4].milestones = CST_MILESTONES_E_MS;
     profiles[4].milestone_count = CST_MILESTONES_E_COUNT;
     profiles[4].milestone_tail_ms = CST_MILESTONE_TAIL_MS;
+    /* F : P ajoute 30 min en réglage ; G : l'appui de la molette. */
+    for (size_t i = 5; i < 7; i++) {
+        profiles[i] = base();
+        profiles[i].milestones = CST_MILESTONES_FG_MS;
+        profiles[i].milestone_count = CST_MILESTONES_FG_COUNT;
+        profiles[i].milestone_tail_ms = CST_MILESTONE_TAIL_MS;
+        profiles[i].bonus_ms = CST_TRIAL_BONUS_MS;
+    }
+    profiles[5].bonus_button = ADJUST_BONUS_PROGRAM;
+    profiles[6].bonus_button = ADJUST_BONUS_PUSH;
     profiles[3] = base();
     profiles[3].hold_floors = CST_TRIAL_D_FLOORS;
     profiles[3].hold_floor_count = CST_TRIAL_D_FLOOR_COUNT;

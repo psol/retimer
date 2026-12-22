@@ -127,7 +127,10 @@ int64_t adjust_total(int64_t value_ms, adjust_direction_t direction,
     bool below_first_milestone = p->milestones != NULL &&
                                  direction == ADJUST_DOWN &&
                                  value_ms <= p->milestones[0];
-    if (p->milestones != NULL && p->milestone_count > 0 && repeat > 0 &&
+    if (repeat == ADJUST_BONUS_REPEAT && direction == ADJUST_UP) {
+        /* Profils F et G : saut de bonus_ms, sans changer l'alignement. */
+        updated = value_ms + p->bonus_ms;
+    } else if (p->milestones != NULL && p->milestone_count > 0 && repeat > 0 &&
         !below_first_milestone) {
         /* Molette tenue, profils à jalons : l'appui bref a déjà fait un pas. */
         updated = milestone_beyond(p, value_ms, direction);

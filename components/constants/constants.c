@@ -75,6 +75,21 @@ const int64_t CST_MILESTONES_E_MS[] = {
 };
 const size_t CST_MILESTONES_E_COUNT = COUNT_OF(CST_MILESTONES_E_MS);
 
+/* F et G : E, avec chaque minute de 6 à 15 min (11 et 14 atteignables), puis C. */
+const int64_t CST_MILESTONES_FG_MS[] = {
+    30 * SECOND_MS, 60 * SECOND_MS,  90 * SECOND_MS,  120 * SECOND_MS,
+    150 * SECOND_MS, 180 * SECOND_MS, 210 * SECOND_MS, 240 * SECOND_MS,
+    270 * SECOND_MS, 300 * SECOND_MS,
+    6 * MINUTE_MS,  7 * MINUTE_MS,  8 * MINUTE_MS,  9 * MINUTE_MS,
+    10 * MINUTE_MS, 11 * MINUTE_MS, 12 * MINUTE_MS, 13 * MINUTE_MS,
+    14 * MINUTE_MS, 15 * MINUTE_MS, 20 * MINUTE_MS, 25 * MINUTE_MS,
+    30 * MINUTE_MS, 35 * MINUTE_MS, 40 * MINUTE_MS, 45 * MINUTE_MS,
+    50 * MINUTE_MS, 55 * MINUTE_MS, 60 * MINUTE_MS, 75 * MINUTE_MS,
+    90 * MINUTE_MS, 105 * MINUTE_MS, 120 * MINUTE_MS, 135 * MINUTE_MS,
+    150 * MINUTE_MS, 165 * MINUTE_MS, 180 * MINUTE_MS,
+};
+const size_t CST_MILESTONES_FG_COUNT = COUNT_OF(CST_MILESTONES_FG_MS);
+
 /*
  * D : pas ronds au maintien. Les répétitions suivent le rythme de l'écran
  * (environ une demi-seconde chacune) : 1 min après ~2 s, 5 min après ~5 s,

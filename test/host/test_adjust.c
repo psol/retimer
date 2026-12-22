@@ -605,6 +605,35 @@ static void test_REG_03_milestones_down_below_first_milestone_uses_steps(void)
     TEST_ASSERT_EQUAL_INT64(0, adjust_total(S(5), ADJUST_DOWN, 1));
 }
 
+/* Profils F et G : le bonus ajoute 30 min, borné à 24 h, sans toucher aux autres profils. */
+static void test_REG_02_bonus_adds_30_min(void)
+{
+    for (size_t i = 5; i < 7; i++) {
+        use_trial(i);
+        TEST_ASSERT_EQUAL_INT64(M(35), adjust_total(M(5), ADJUST_UP, ADJUST_BONUS_REPEAT));
+        TEST_ASSERT_EQUAL_INT64(H(1) + M(11), adjust_total(H(1) + M(11) - M(30), ADJUST_UP, ADJUST_BONUS_REPEAT));
+        TEST_ASSERT_EQUAL_INT64(M(30), adjust_total(0, ADJUST_UP, ADJUST_BONUS_REPEAT));
+        TEST_ASSERT_EQUAL_INT64(H(24), adjust_total(H(23) + M(45), ADJUST_UP, ADJUST_BONUS_REPEAT));
+    }
+    TEST_ASSERT_EQUAL_CHAR('F', adjust_trial_profile_letter(5));
+    TEST_ASSERT_EQUAL_CHAR('G', adjust_trial_profile_letter(6));
+    TEST_ASSERT_EQUAL(ADJUST_BONUS_PROGRAM, adjust_trial_profile(5)->bonus_button);
+    TEST_ASSERT_EQUAL(ADJUST_BONUS_PUSH, adjust_trial_profile(6)->bonus_button);
+    for (size_t i = 0; i < 5; i++) {
+        TEST_ASSERT_EQUAL(ADJUST_BONUS_NONE, adjust_trial_profile(i)->bonus_button);
+    }
+}
+
+/* F et G : 11 et 14 min, 35 min sont des arrêts de la molette tenue. */
+static void test_REG_03_milestones_FG_reach_11_14_35(void)
+{
+    use_trial(5);
+    TEST_ASSERT_EQUAL_INT64(M(11), adjust_total(M(10), ADJUST_UP, 1));
+    TEST_ASSERT_EQUAL_INT64(M(14), adjust_total(M(13), ADJUST_UP, 1));
+    TEST_ASSERT_EQUAL_INT64(M(35), adjust_total(M(30), ADJUST_UP, 1));
+    TEST_ASSERT_EQUAL_INT64(M(3) + S(30), adjust_total(M(3), ADJUST_UP, 1));
+}
+
 /* Le profil par défaut ne change pas : ni jalons ni plancher. */
 static void test_REG_03_default_profile_has_no_milestones(void)
 {
@@ -660,6 +689,8 @@ int main(void)
     RUN_TEST(test_REG_03_D_round_steps_while_held);
     RUN_TEST(test_REG_02_D_floor_never_below_tier);
     RUN_TEST(test_REG_03_D_no_inherited_multiplier);
+    RUN_TEST(test_REG_02_bonus_adds_30_min);
+    RUN_TEST(test_REG_03_milestones_FG_reach_11_14_35);
     RUN_TEST(test_REG_03_milestones_E_every_30_s_up_to_5_min);
     RUN_TEST(test_REG_03_milestones_down_below_first_milestone_uses_steps);
     RUN_TEST(test_REG_03_default_profile_has_no_milestones);

@@ -732,6 +732,55 @@ static void test_INK_76_REG_03_trial_hold_goes_milestone_to_milestone(void)
     adjust_set_profile(NULL);
 }
 
+/* F : P ajoute 30 min en réglage et pendant le démarrage ; ailleurs P garde son rôle. */
+static void test_REG_02_trial_F_P_adds_30_min_in_setting(void)
+{
+    adjust_set_profile(adjust_trial_profile(5));
+    press(EV_TOTAL_PLUS, 0, T0); /* RÉGLAGE, 0:05 */
+    press(EV_LAST_PROGRAM, 0, T0 + 10);
+    TEST_ASSERT_EQUAL_INT64(M(30) + S(5), m.total_ms);
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    press(EV_RELEASED, 0, T0 + 20); /* DÉMARRAGE */
+    TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
+    press(EV_LAST_PROGRAM, 0, T0 + 30);
+    TEST_ASSERT_EQUAL_INT64(M(60) + S(5), m.total_ms);
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    adjust_set_profile(NULL);
+}
+
+/* F : l'appui de la molette garde son rôle ; G : P garde le sien. */
+static void test_REG_02_trial_F_other_button_keeps_its_role(void)
+{
+    adjust_set_profile(adjust_trial_profile(5));
+    press(EV_TOTAL_PLUS, 0, T0);
+    press(EV_ACKNOWLEDGE, 0, T0 + 10);
+    TEST_ASSERT_EQUAL_INT64(S(5), m.total_ms);
+    adjust_set_profile(adjust_trial_profile(6));
+    press(EV_LAST_PROGRAM, 0, T0 + 20); /* P : dernier programme, rien en mémoire */
+    TEST_ASSERT_EQUAL_INT64(S(5), m.total_ms);
+    adjust_set_profile(NULL);
+}
+
+/* G : l'appui de la molette ajoute 30 min en réglage, pas à ZÉRO ni en décompte. */
+static void test_REG_02_trial_G_push_adds_30_min_only_in_setting(void)
+{
+    adjust_set_profile(adjust_trial_profile(6));
+    press(EV_ACKNOWLEDGE, 0, T0); /* ZÉRO : sans effet */
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+    press(EV_TOTAL_PLUS, 0, T0 + 10);
+    press(EV_TOTAL_PLUS, 1, T0 + 700); /* maintien : 0:30 (jalon) */
+    press(EV_ACKNOWLEDGE, 0, T0 + 800);
+    TEST_ASSERT_EQUAL_INT64(M(30) + S(30), m.total_ms);
+    /* Décompte lancé : l'appui reprend son rôle (aucun bonus). */
+    press(EV_RELEASED, 0, T0 + 900);
+    ktimer_advance(&m, T0 + 900 + CST_START_DELAY_MS);
+    int64_t before = m.total_ms;
+    press(EV_ACKNOWLEDGE, 0, T0 + 900 + CST_START_DELAY_MS + 1000);
+    TEST_ASSERT_EQUAL_INT64(before, m.total_ms);
+    adjust_set_profile(NULL);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -763,6 +812,9 @@ int main(void)
     RUN_TEST(test_INK_77_GEN_05_display_off_needs_nothing);
     RUN_TEST(test_INK_77_GEN_05_wake_button_counts_as_handling);
     RUN_TEST(test_REG_03_trial_P_at_zero_cycles_profiles);
+    RUN_TEST(test_REG_02_trial_F_P_adds_30_min_in_setting);
+    RUN_TEST(test_REG_02_trial_F_other_button_keeps_its_role);
+    RUN_TEST(test_REG_02_trial_G_push_adds_30_min_only_in_setting);
     RUN_TEST(test_REG_03_trial_P_elsewhere_is_not_consumed);
     RUN_TEST(test_INK_76_REG_03_trial_hold_goes_milestone_to_milestone);
     return UNITY_END();

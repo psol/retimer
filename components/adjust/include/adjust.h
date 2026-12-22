@@ -23,6 +23,19 @@
  * deux délais) : les essais comparent ainsi plusieurs profils sans changer la
  * logique.
  */
+/* Bouton qui ajoute `bonus_ms` pendant un réglage (profils F et G). */
+typedef enum {
+    ADJUST_BONUS_NONE = 0,
+    ADJUST_BONUS_PROGRAM, /* F : P */
+    ADJUST_BONUS_PUSH,    /* G : appui de la molette */
+} adjust_bonus_button_t;
+
+/*
+ * `repeat` d'un cran qui ajoute `bonus_ms` à la globale au lieu d'un pas
+ * (profils F et G) ; aucune molette n'atteint cette valeur.
+ */
+#define ADJUST_BONUS_REPEAT UINT32_MAX
+
 typedef struct {
     const cst_tier_t *tiers;               /* pas selon la valeur (CST-03) */
     size_t tier_count;
@@ -42,6 +55,9 @@ typedef struct {
     int64_t milestone_tail_ms;
     const cst_hold_floor_t *hold_floors;
     size_t hold_floor_count;
+    /* Profils F et G : un bouton ajoute bonus_ms (ADJUST_BONUS_REPEAT). */
+    adjust_bonus_button_t bonus_button;
+    int64_t bonus_ms;
 } adjust_profile_t;
 
 /*

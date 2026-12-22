@@ -127,6 +127,11 @@ extern const int64_t CST_MILESTONES_C_MS[];
 extern const size_t CST_MILESTONES_C_COUNT;
 extern const int64_t CST_MILESTONES_E_MS[];
 extern const size_t CST_MILESTONES_E_COUNT;
+/* F et G : 30 s jusqu'à 5 min, chaque minute jusqu'à 15 min, puis les listes de C. */
+extern const int64_t CST_MILESTONES_FG_MS[];
+extern const size_t CST_MILESTONES_FG_COUNT;
+/* F et G : saut de la molette (G) ou de P (F) pendant un réglage. */
+#define CST_TRIAL_BONUS_MS (30 * MINUTE_MS)
 #define CST_MILESTONE_TAIL_MS (30 * MINUTE_MS)
 
 /*

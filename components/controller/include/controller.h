@@ -55,7 +55,7 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
 
 /*
  * Firmware d'essai à profils (RETIMER_TRIAL_PROFILES, docs/PLAN.md, étape 4) :
- * P, à ZÉRO, passe au profil de réglage suivant (A, B, C, D, E, puis A) au lieu
+ * P, à ZÉRO, passe au profil de réglage suivant (A à G, puis A) au lieu
  * de recharger le dernier programme. `profile` est le numéro du profil en
  * vigueur, gardé par l'appelant (il survit à la veille profonde). Rend vrai
  * si l'événement est consommé : il ne va pas à la machine. Le profil choisi est
