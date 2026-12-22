@@ -781,6 +781,27 @@ static void test_REG_02_trial_G_push_adds_30_min_only_in_setting(void)
     adjust_set_profile(NULL);
 }
 
+/* H : l'appui de la molette suit le sens du dernier geste ; G ajoute toujours. */
+static void test_REG_02_trial_H_push_follows_last_direction(void)
+{
+    adjust_set_profile(adjust_trial_profile(7));
+    press(EV_TOTAL_PLUS, 0, T0); /* 0:05 */
+    press(EV_TOTAL_PLUS, 1, T0 + 700); /* 0:30 */
+    press(EV_ACKNOWLEDGE, 0, T0 + 800); /* dernier geste : haut → +30 min */
+    TEST_ASSERT_EQUAL_INT64(M(30) + S(30), m.total_ms);
+    press(EV_TOTAL_MINUS, 0, T0 + 900); /* un pas du palier */
+    int64_t after_down = m.total_ms;
+    press(EV_ACKNOWLEDGE, 0, T0 + 1000); /* dernier geste : bas → −30 min */
+    TEST_ASSERT_EQUAL_INT64(after_down - M(30), m.total_ms);
+    adjust_set_profile(adjust_trial_profile(6));
+    controller_init(&c);
+    press(EV_TOTAL_MINUS, 0, T0 + 1100);
+    int64_t g_before = m.total_ms;
+    press(EV_ACKNOWLEDGE, 0, T0 + 1200); /* G : toujours +30 min */
+    TEST_ASSERT_EQUAL_INT64(g_before + M(30), m.total_ms);
+    adjust_set_profile(NULL);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -815,6 +836,7 @@ int main(void)
     RUN_TEST(test_REG_02_trial_F_P_adds_30_min_in_setting);
     RUN_TEST(test_REG_02_trial_F_other_button_keeps_its_role);
     RUN_TEST(test_REG_02_trial_G_push_adds_30_min_only_in_setting);
+    RUN_TEST(test_REG_02_trial_H_push_follows_last_direction);
     RUN_TEST(test_REG_03_trial_P_elsewhere_is_not_consumed);
     RUN_TEST(test_INK_76_REG_03_trial_hold_goes_milestone_to_milestone);
     return UNITY_END();

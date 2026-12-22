@@ -4,7 +4,7 @@
  */
 #include "adjust.h"
 
-#define TRIAL_PROFILE_COUNT 7
+#define TRIAL_PROFILE_COUNT 8
 
 static adjust_profile_t profiles[TRIAL_PROFILE_COUNT];
 static bool ready;
@@ -51,6 +51,9 @@ static void build(void)
     }
     profiles[5].bonus_button = ADJUST_BONUS_PROGRAM;
     profiles[6].bonus_button = ADJUST_BONUS_PUSH;
+    /* H : G, avec le bonus dans le sens du dernier geste de molette. */
+    profiles[7] = profiles[6];
+    profiles[7].bonus_follows_direction = true;
     profiles[3] = base();
     profiles[3].hold_floors = CST_TRIAL_D_FLOORS;
     profiles[3].hold_floor_count = CST_TRIAL_D_FLOOR_COUNT;

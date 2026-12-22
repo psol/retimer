@@ -14,6 +14,7 @@ void controller_init(controller_t *c)
     c->input_seen = false;
     c->ring_pending = SIGNAL_NONE;
     c->ring_at_ms = 0;
+    c->last_turn_down = false;
 }
 
 /* Action abstraite de la saisie → événement de la machine. */
@@ -42,8 +43,8 @@ static ktimer_event_t to_event(input_type_t type)
  * l'appui de la molette) vaut un cran de globale de `bonus_ms`. Ailleurs, le
  * bouton garde son rôle (dernier programme, acquittement).
  */
-static bool bonus_event(const ktimer_t *m, const input_event_t *ev,
-                        input_event_t *out)
+static bool bonus_event(const controller_t *c, const ktimer_t *m,
+                        const input_event_t *ev, input_event_t *out)
 {
     const adjust_profile_t *p = adjust_profile();
     if (p->bonus_button == ADJUST_BONUS_NONE) {
@@ -58,7 +59,9 @@ static bool bonus_event(const ktimer_t *m, const input_event_t *ev,
     if (ev->type != button || !setting) {
         return false;
     }
-    out->type = EV_TOTAL_PLUS;
+    out->type = p->bonus_follows_direction && c->last_turn_down
+                    ? EV_TOTAL_MINUS
+                    : EV_TOTAL_PLUS;
     out->repeat = ADJUST_BONUS_REPEAT;
     return true;
 }
@@ -71,8 +74,10 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
     c->input_seen = true;
     c->ring_pending = SIGNAL_NONE; /* un geste annule la sonnerie en attente */
     input_event_t bonus;
-    if (bonus_event(m, ev, &bonus)) {
+    if (bonus_event(c, m, ev, &bonus)) {
         ev = &bonus;
+    } else if (ev->type == EV_TOTAL_PLUS || ev->type == EV_TOTAL_MINUS) {
+        c->last_turn_down = ev->type == EV_TOTAL_MINUS;
     }
     r.signals = ktimer_event(m, now, to_event(ev->type), ev->repeat);
     r.after = m->state;

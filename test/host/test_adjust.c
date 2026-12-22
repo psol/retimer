@@ -634,6 +634,18 @@ static void test_REG_03_milestones_FG_reach_11_14_35(void)
     TEST_ASSERT_EQUAL_INT64(M(3) + S(30), adjust_total(M(3), ADJUST_UP, 1));
 }
 
+/* Profil H : le bonus peut aussi retirer 30 min, borné à 0. */
+static void test_REG_02_bonus_down_subtracts_30_min(void)
+{
+    use_trial(7);
+    TEST_ASSERT_EQUAL_CHAR('H', adjust_trial_profile_letter(7));
+    TEST_ASSERT_TRUE(adjust_trial_profile(7)->bonus_follows_direction);
+    TEST_ASSERT_FALSE(adjust_trial_profile(6)->bonus_follows_direction);
+    TEST_ASSERT_EQUAL_INT64(H(1), adjust_total(H(1) + M(30), ADJUST_DOWN, ADJUST_BONUS_REPEAT));
+    TEST_ASSERT_EQUAL_INT64(0, adjust_total(M(20), ADJUST_DOWN, ADJUST_BONUS_REPEAT));
+    TEST_ASSERT_EQUAL_INT64(M(5), adjust_total(M(35), ADJUST_DOWN, ADJUST_BONUS_REPEAT));
+}
+
 /* Le profil par défaut ne change pas : ni jalons ni plancher. */
 static void test_REG_03_default_profile_has_no_milestones(void)
 {
@@ -690,6 +702,7 @@ int main(void)
     RUN_TEST(test_REG_02_D_floor_never_below_tier);
     RUN_TEST(test_REG_03_D_no_inherited_multiplier);
     RUN_TEST(test_REG_02_bonus_adds_30_min);
+    RUN_TEST(test_REG_02_bonus_down_subtracts_30_min);
     RUN_TEST(test_REG_03_milestones_FG_reach_11_14_35);
     RUN_TEST(test_REG_03_milestones_E_every_30_s_up_to_5_min);
     RUN_TEST(test_REG_03_milestones_down_below_first_milestone_uses_steps);

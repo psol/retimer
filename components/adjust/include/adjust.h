@@ -23,7 +23,7 @@
  * deux délais) : les essais comparent ainsi plusieurs profils sans changer la
  * logique.
  */
-/* Bouton qui ajoute `bonus_ms` pendant un réglage (profils F et G). */
+/* Bouton qui ajoute `bonus_ms` pendant un réglage (profils F, G et H). */
 typedef enum {
     ADJUST_BONUS_NONE = 0,
     ADJUST_BONUS_PROGRAM, /* F : P */
@@ -58,6 +58,8 @@ typedef struct {
     /* Profils F et G : un bouton ajoute bonus_ms (ADJUST_BONUS_REPEAT). */
     adjust_bonus_button_t bonus_button;
     int64_t bonus_ms;
+    /* Profil H : le bonus suit le sens du dernier geste de molette (+ ou −). */
+    bool bonus_follows_direction;
 } adjust_profile_t;
 
 /*

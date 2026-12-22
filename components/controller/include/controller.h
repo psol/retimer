@@ -36,6 +36,8 @@ typedef struct {
     /* INK-74 : sonnerie de rappel différée d'une seconde (controller_defer_ring). */
     uint32_t ring_pending;
     int64_t ring_at_ms;
+    /* Profil H du firmware d'essai : le dernier geste de molette descendait. */
+    bool last_turn_down;
 } controller_t;
 
 typedef struct {
@@ -55,7 +57,7 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
 
 /*
  * Firmware d'essai à profils (RETIMER_TRIAL_PROFILES, docs/PLAN.md, étape 4) :
- * P, à ZÉRO, passe au profil de réglage suivant (A à G, puis A) au lieu
+ * P, à ZÉRO, passe au profil de réglage suivant (A à H, puis A) au lieu
  * de recharger le dernier programme. `profile` est le numéro du profil en
  * vigueur, gardé par l'appelant (il survit à la veille profonde). Rend vrai
  * si l'événement est consommé : il ne va pas à la machine. Le profil choisi est
