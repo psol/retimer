@@ -3,6 +3,8 @@
  */
 #include "controller.h"
 
+#include "adjust.h"
+
 void controller_init(controller_t *c)
 {
     c->shown_ms = 0;
@@ -12,6 +14,7 @@ void controller_init(controller_t *c)
     c->input_seen = false;
     c->ring_pending = SIGNAL_NONE;
     c->ring_at_ms = 0;
+    c->last_turn_down = false;
 }
 
 /* Action abstraite de la saisie → événement de la machine. */
@@ -34,6 +37,35 @@ static ktimer_event_t to_event(input_type_t type)
     return KEV_RELEASED;
 }
 
+/*
+ * Profils F et G du firmware d'essai : pendant un réglage ou son démarrage
+ * (RÉGLAGE, DÉMARRAGE, et leurs formes liées), le bouton du profil (P ou
+ * l'appui de la molette) vaut un cran de globale de `bonus_ms`. Ailleurs, le
+ * bouton garde son rôle (dernier programme, acquittement).
+ */
+static bool bonus_event(const controller_t *c, const ktimer_t *m,
+                        const input_event_t *ev, input_event_t *out)
+{
+    const adjust_profile_t *p = adjust_profile();
+    if (p->bonus_button == ADJUST_BONUS_NONE) {
+        return false;
+    }
+    input_type_t button = p->bonus_button == ADJUST_BONUS_PROGRAM
+                              ? EV_LAST_PROGRAM
+                              : EV_ACKNOWLEDGE;
+    bool setting = m->state == STATE_SETTING || m->state == STATE_STARTING ||
+                   m->state == STATE_LINKED_SETTING ||
+                   m->state == STATE_LINKED_STARTING;
+    if (ev->type != button || !setting) {
+        return false;
+    }
+    out->type = p->bonus_follows_direction && c->last_turn_down
+                    ? EV_TOTAL_MINUS
+                    : EV_TOTAL_PLUS;
+    out->repeat = ADJUST_BONUS_REPEAT;
+    return true;
+}
+
 controller_result_t controller_apply(controller_t *c, ktimer_t *m,
                                      const input_event_t *ev, int64_t now)
 {
@@ -41,6 +73,12 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
     c->input_ms = now;
     c->input_seen = true;
     c->ring_pending = SIGNAL_NONE; /* un geste annule la sonnerie en attente */
+    input_event_t bonus;
+    if (bonus_event(c, m, ev, &bonus)) {
+        ev = &bonus;
+    } else if (ev->type == EV_TOTAL_PLUS || ev->type == EV_TOTAL_MINUS) {
+        c->last_turn_down = ev->type == EV_TOTAL_MINUS;
+    }
     r.signals = ktimer_event(m, now, to_event(ev->type), ev->repeat);
     r.after = m->state;
     if (r.after == STATE_SETTING || r.after == STATE_LINKED_SETTING) {
@@ -48,6 +86,23 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
         c->gauge_lag = false;
     }
     return r;
+}
+
+bool controller_trial_profile(controller_t *c, const ktimer_t *m,
+                              const input_event_t *ev, int64_t now,
+                              uint8_t *profile)
+{
+    if (ev->type != EV_LAST_PROGRAM || m->state != STATE_ZERO) {
+        return false;
+    }
+    size_t count = adjust_trial_profile_count();
+    *profile = (uint8_t)((*profile + 1) % count);
+    adjust_set_profile(adjust_trial_profile(*profile));
+    /* Un geste comme un autre : il retarde la veille et annule une sonnerie. */
+    c->input_ms = now;
+    c->input_seen = true;
+    c->ring_pending = SIGNAL_NONE;
+    return true;
 }
 
 bool controller_wake(controller_t *c, ktimer_t *m, uint32_t wake_button,

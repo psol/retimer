@@ -677,6 +677,131 @@ static void test_INK_77_GEN_05_wake_button_counts_as_handling(void)
     TEST_ASSERT_FALSE(controller_display_rest(&c, true, T0 + S(1), &wakeup));
 }
 
+/* ---- Firmware d'essai à profils (docs/PLAN.md, étape 4) ----------------- */
+
+static bool trial_key(input_type_t type, uint8_t *profile, int64_t now)
+{
+    input_event_t ev = {type, 0};
+    return controller_trial_profile(&c, &m, &ev, now, profile);
+}
+
+/* P, à ZÉRO, passe au profil suivant et ne va pas à la machine. */
+static void test_REG_03_trial_P_at_zero_cycles_profiles(void)
+{
+    uint8_t profile = 0;
+    adjust_set_profile(NULL);
+    size_t count = adjust_trial_profile_count();
+    for (size_t i = 1; i <= count + 1; i++) {
+        TEST_ASSERT_TRUE(trial_key(EV_LAST_PROGRAM, &profile, T0));
+        TEST_ASSERT_EQUAL_UINT8(i % count, profile);
+        TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    }
+    /* B (index 1) est en vigueur : jalon des pâtes. */
+    TEST_ASSERT_EQUAL_INT64(M(6), adjust_total(M(5), ADJUST_UP, 1));
+    adjust_set_profile(NULL);
+}
+
+/* Hors de ZÉRO, ou pour un autre bouton : la commande ne consomme rien. */
+static void test_REG_03_trial_P_elsewhere_is_not_consumed(void)
+{
+    uint8_t profile = 2;
+    press(EV_TOTAL_PLUS, 0, T0);
+    TEST_ASSERT_NOT_EQUAL(STATE_ZERO, m.state);
+    TEST_ASSERT_FALSE(trial_key(EV_LAST_PROGRAM, &profile, T0 + 1));
+    TEST_ASSERT_EQUAL_UINT8(2, profile);
+    ktimer_init(&m);
+    TEST_ASSERT_FALSE(trial_key(EV_TOTAL_PLUS, &profile, T0));
+    TEST_ASSERT_FALSE(trial_key(EV_NEXT_REMINDER, &profile, T0));
+    TEST_ASSERT_EQUAL_UINT8(2, profile);
+}
+
+/* Appui long avec le profil A, par la commande : de jalon en jalon. */
+static void test_INK_76_REG_03_trial_hold_goes_milestone_to_milestone(void)
+{
+    uint8_t profile = (uint8_t)(adjust_trial_profile_count() - 1); /* dernier, puis A après P */
+    TEST_ASSERT_TRUE(trial_key(EV_LAST_PROGRAM, &profile, T0));
+    TEST_ASSERT_EQUAL_UINT8(0, profile);
+    press(EV_TOTAL_PLUS, 0, T0 + 1);
+    TEST_ASSERT_EQUAL_INT64(S(5), m.total_ms);
+    press(EV_TOTAL_PLUS, 1, T0 + 700);
+    TEST_ASSERT_EQUAL_INT64(M(1), m.total_ms);
+    press(EV_TOTAL_PLUS, 2, T0 + 1200);
+    TEST_ASSERT_EQUAL_INT64(M(2), m.total_ms);
+    press(EV_TOTAL_MINUS, 3, T0 + 1700);
+    TEST_ASSERT_EQUAL_INT64(M(1), m.total_ms);
+    adjust_set_profile(NULL);
+}
+
+/* F : P ajoute 30 min en réglage et pendant le démarrage ; ailleurs P garde son rôle. */
+static void test_REG_02_trial_F_P_adds_30_min_in_setting(void)
+{
+    adjust_set_profile(adjust_trial_profile(5));
+    press(EV_TOTAL_PLUS, 0, T0); /* RÉGLAGE, 0:05 */
+    press(EV_LAST_PROGRAM, 0, T0 + 10);
+    TEST_ASSERT_EQUAL_INT64(M(30) + S(5), m.total_ms);
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    press(EV_RELEASED, 0, T0 + 20); /* DÉMARRAGE */
+    TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
+    press(EV_LAST_PROGRAM, 0, T0 + 30);
+    TEST_ASSERT_EQUAL_INT64(M(60) + S(5), m.total_ms);
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    adjust_set_profile(NULL);
+}
+
+/* F : l'appui de la molette garde son rôle ; G : P garde le sien. */
+static void test_REG_02_trial_F_other_button_keeps_its_role(void)
+{
+    adjust_set_profile(adjust_trial_profile(5));
+    press(EV_TOTAL_PLUS, 0, T0);
+    press(EV_ACKNOWLEDGE, 0, T0 + 10);
+    TEST_ASSERT_EQUAL_INT64(S(5), m.total_ms);
+    adjust_set_profile(adjust_trial_profile(6));
+    press(EV_LAST_PROGRAM, 0, T0 + 20); /* P : dernier programme, rien en mémoire */
+    TEST_ASSERT_EQUAL_INT64(S(5), m.total_ms);
+    adjust_set_profile(NULL);
+}
+
+/* G : l'appui de la molette ajoute 30 min en réglage, pas à ZÉRO ni en décompte. */
+static void test_REG_02_trial_G_push_adds_30_min_only_in_setting(void)
+{
+    adjust_set_profile(adjust_trial_profile(6));
+    press(EV_ACKNOWLEDGE, 0, T0); /* ZÉRO : sans effet */
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+    press(EV_TOTAL_PLUS, 0, T0 + 10);
+    press(EV_TOTAL_PLUS, 1, T0 + 700); /* maintien : 0:30 (jalon) */
+    press(EV_ACKNOWLEDGE, 0, T0 + 800);
+    TEST_ASSERT_EQUAL_INT64(M(30) + S(30), m.total_ms);
+    /* Décompte lancé : l'appui reprend son rôle (aucun bonus). */
+    press(EV_RELEASED, 0, T0 + 900);
+    ktimer_advance(&m, T0 + 900 + CST_START_DELAY_MS);
+    int64_t before = m.total_ms;
+    press(EV_ACKNOWLEDGE, 0, T0 + 900 + CST_START_DELAY_MS + 1000);
+    TEST_ASSERT_EQUAL_INT64(before, m.total_ms);
+    adjust_set_profile(NULL);
+}
+
+/* H : l'appui de la molette suit le sens du dernier geste ; G ajoute toujours. */
+static void test_REG_02_trial_H_push_follows_last_direction(void)
+{
+    adjust_set_profile(adjust_trial_profile(7));
+    press(EV_TOTAL_PLUS, 0, T0); /* 0:05 */
+    press(EV_TOTAL_PLUS, 1, T0 + 700); /* 0:30 */
+    press(EV_ACKNOWLEDGE, 0, T0 + 800); /* dernier geste : haut → +30 min */
+    TEST_ASSERT_EQUAL_INT64(M(30) + S(30), m.total_ms);
+    press(EV_TOTAL_MINUS, 0, T0 + 900); /* un pas du palier */
+    int64_t after_down = m.total_ms;
+    press(EV_ACKNOWLEDGE, 0, T0 + 1000); /* dernier geste : bas → −30 min */
+    TEST_ASSERT_EQUAL_INT64(after_down - M(30), m.total_ms);
+    adjust_set_profile(adjust_trial_profile(6));
+    controller_init(&c);
+    press(EV_TOTAL_MINUS, 0, T0 + 1100);
+    int64_t g_before = m.total_ms;
+    press(EV_ACKNOWLEDGE, 0, T0 + 1200); /* G : toujours +30 min */
+    TEST_ASSERT_EQUAL_INT64(g_before + M(30), m.total_ms);
+    adjust_set_profile(NULL);
+}
+
 int main(void)
 {
     UNITY_BEGIN();
@@ -707,5 +832,12 @@ int main(void)
     RUN_TEST(test_INK_77_GEN_05_display_stays_on_while_handling);
     RUN_TEST(test_INK_77_GEN_05_display_off_needs_nothing);
     RUN_TEST(test_INK_77_GEN_05_wake_button_counts_as_handling);
+    RUN_TEST(test_REG_03_trial_P_at_zero_cycles_profiles);
+    RUN_TEST(test_REG_02_trial_F_P_adds_30_min_in_setting);
+    RUN_TEST(test_REG_02_trial_F_other_button_keeps_its_role);
+    RUN_TEST(test_REG_02_trial_G_push_adds_30_min_only_in_setting);
+    RUN_TEST(test_REG_02_trial_H_push_follows_last_direction);
+    RUN_TEST(test_REG_03_trial_P_elsewhere_is_not_consumed);
+    RUN_TEST(test_INK_76_REG_03_trial_hold_goes_milestone_to_milestone);
     return UNITY_END();
 }

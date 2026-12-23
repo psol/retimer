@@ -67,7 +67,41 @@ int64_t adjust_total_step(int64_t value_ms, adjust_direction_t direction,
     if (start_value < 0) {
         start_value = 0;
     }
-    return step_for_value(start_value) * multiplier(repeat);
+    int64_t step_size = step_for_value(start_value) * multiplier(repeat);
+    /* Profil D : pas rond minimal selon la durée du maintien. */
+    const adjust_profile_t *p = adjust_profile();
+    for (size_t i = 0; i < p->hold_floor_count; i++) {
+        if (repeat >= p->hold_floors[i].from_repeat &&
+            step_size < p->hold_floors[i].step_ms) {
+            step_size = p->hold_floors[i].step_ms;
+        }
+    }
+    return step_size;
+}
+
+/* Jalon strictement au-delà de value_ms dans le sens donné, ou 0 en dessous du premier. */
+static int64_t milestone_beyond(const adjust_profile_t *p, int64_t value_ms,
+                                adjust_direction_t direction)
+{
+    int64_t last = p->milestones[p->milestone_count - 1];
+    int64_t tail = p->milestone_tail_ms;
+    if (direction == ADJUST_UP) {
+        for (size_t i = 0; i < p->milestone_count; i++) {
+            if (p->milestones[i] > value_ms) {
+                return p->milestones[i];
+            }
+        }
+        return (value_ms / tail + 1) * tail; /* `last` est multiple de `tail` */
+    }
+    if (value_ms > last) {
+        return ((value_ms + tail - 1) / tail - 1) * tail;
+    }
+    for (size_t i = p->milestone_count; i > 0; i--) {
+        if (p->milestones[i - 1] < value_ms) {
+            return p->milestones[i - 1];
+        }
+    }
+    return 0;
 }
 
 int64_t adjust_total(int64_t value_ms, adjust_direction_t direction,
@@ -82,9 +116,25 @@ int64_t adjust_total(int64_t value_ms, adjust_direction_t direction,
      * 30 s au lieu de passer au cran suivant (soirée 1, C3).
      */
     value_ms = (value_ms + SECOND_MS - 1) / SECOND_MS * SECOND_MS;
+    const adjust_profile_t *p = adjust_profile();
     int64_t step_size = adjust_total_step(value_ms, direction, repeat);
     int64_t updated;
-    if (direction == ADJUST_UP) {
+    /*
+     * Vers le bas, sous le premier jalon (ou sur lui), les pas du palier
+     * reprennent : 0:50 descend par 5 s au lieu de tomber à 0 (essai du
+     * 22/12/2026).
+     */
+    bool below_first_milestone = p->milestones != NULL &&
+                                 direction == ADJUST_DOWN &&
+                                 value_ms <= p->milestones[0];
+    if (repeat == ADJUST_BONUS_REPEAT) {
+        /* Profils F, G et H : saut de bonus_ms, dans le sens donné. */
+        updated = value_ms + (direction == ADJUST_UP ? p->bonus_ms : -p->bonus_ms);
+    } else if (p->milestones != NULL && p->milestone_count > 0 && repeat > 0 &&
+        !below_first_milestone) {
+        /* Molette tenue, profils à jalons : l'appui bref a déjà fait un pas. */
+        updated = milestone_beyond(p, value_ms, direction);
+    } else if (direction == ADJUST_UP) {
         /* Multiple du pas strictement supérieur (REG-01 : depuis l'affiché). */
         updated = (value_ms / step_size + 1) * step_size;
     } else {

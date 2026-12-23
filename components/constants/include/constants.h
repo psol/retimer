@@ -101,6 +101,52 @@ typedef struct {
 extern const cst_tier_t CST_TOTAL_TIERS[];
 extern const size_t CST_TOTAL_TIER_COUNT;
 
+/* ---- Profils du firmware d'essai (docs/PLAN.md, étapes 4 à 6) ------------ */
+
+/*
+ * Valeurs provisoires, pour comparer quatre façons de régler à la molette
+ * (option -DRETIMER_TRIAL_PROFILES) ; le profil retenu remplace ensuite
+ * CST-03 et CST-04 (étape 6). Les tables sont toujours compilées, pour
+ * être testées sur l'hôte ; seule `main` les branche, sous l'option.
+ *
+ * Pas à trois paliers, communs aux quatre profils : 5 s sous 1 min, 30 s de
+ * 1 à 5 min, 1 min au-delà (toute minute entière reste atteignable).
+ */
+extern const cst_tier_t CST_TRIAL_TIERS[];
+extern const size_t CST_TRIAL_TIER_COUNT;
+
+/*
+ * Jalons des profils A, B et C (molette tenue) : durées croissantes jusqu'à
+ * 3 h, puis un jalon tous les CST_MILESTONE_TAIL_MS jusqu'à CST_TOTAL_MAX_MS.
+ */
+extern const int64_t CST_MILESTONES_A_MS[];
+extern const size_t CST_MILESTONES_A_COUNT;
+extern const int64_t CST_MILESTONES_B_MS[];
+extern const size_t CST_MILESTONES_B_COUNT;
+extern const int64_t CST_MILESTONES_C_MS[];
+extern const size_t CST_MILESTONES_C_COUNT;
+extern const int64_t CST_MILESTONES_E_MS[];
+extern const size_t CST_MILESTONES_E_COUNT;
+/* F et G : 30 s jusqu'à 5 min, chaque minute jusqu'à 15 min, puis les listes de C. */
+extern const int64_t CST_MILESTONES_FG_MS[];
+extern const size_t CST_MILESTONES_FG_COUNT;
+/* F et G : saut de la molette (G) ou de P (F) pendant un réglage. */
+#define CST_TRIAL_BONUS_MS (30 * MINUTE_MS)
+#define CST_MILESTONE_TAIL_MS (30 * MINUTE_MS)
+
+/*
+ * Profil D : pas minimal d'un cran selon la durée du maintien. À partir de
+ * `from_repeat` répétitions, le pas vaut au moins `step_ms` (pas rond
+ * suivant : 1 min, 5 min, 15 min) ; il ne descend jamais sous celui du palier.
+ */
+typedef struct {
+    uint32_t from_repeat;
+    int64_t step_ms;
+} cst_hold_floor_t;
+
+extern const cst_hold_floor_t CST_TRIAL_D_FLOORS[];
+extern const size_t CST_TRIAL_D_FLOOR_COUNT;
+
 /* ---- Accélération au maintien (REG-03, CST-04) -------------------------- */
 
 /*
@@ -116,6 +162,10 @@ typedef struct {
 
 extern const cst_acceleration_t CST_ACCELERATION[];
 extern const size_t CST_ACCELERATION_COUNT;
+
+/* Pas de multiplicateur (×1) : les profils d'essai n'ont pas l'accélération CST-04. */
+extern const cst_acceleration_t CST_TRIAL_NO_ACCELERATION[];
+extern const size_t CST_TRIAL_NO_ACCELERATION_COUNT;
 
 /*
  * Répétition au maintien de la molette (INK-76, docs/coreink.md, section 2) :
