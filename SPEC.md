@@ -126,9 +126,9 @@ limites :
 
 | Id | Élément | Rôle |
 |---|---|---|
-| CMD-01 | Molette haut / bas | Augmenter / diminuer la minuterie globale, en la réglant ou en la modifiant ; maintenue, elle répète en accélérant (REG-03). |
+| CMD-01 | Molette haut / bas | Augmenter / diminuer la minuterie globale, en la réglant ou en la modifiant ; maintenue, elle répète en passant de jalon en jalon (REG-08). |
 | CMD-02 | Bouton du rappel (bouton marche, sous la molette) | Régler et modifier la minuterie rappel : chaque appui passe à l'intervalle suivant d'une liste prédéfinie (REG-06). Il allume aussi l'appareil à l'Arrêt (ETA-30). |
-| CMD-03 | Appui sur la molette | Acquitter l'échéance en cours. |
+| CMD-03 | Appui sur la molette (action M) | Acquitter l'échéance en cours ; pendant la jauge de démarrage, ajouter ou retirer 30 min à la globale (REG-09). |
 | CMD-05 | Écran e-ink | Montrer le temps restant de la minuterie globale, en haut, et de la minuterie rappel, en dessous, à côté des commandes qui les règlent ; signaler l'imminence du démarrage ; porter les alertes (CMD-07) et l'indicateur de batterie (CMD-08, ERR-07). Un décompte lointain s'affiche avec moins de précision. Détail : docs/EINK.md. |
 | CMD-06 | Buzzer | Émettre la sonnerie : plusieurs bips brefs sur 1 à 2 s, et non une tonalité continue. |
 | CMD-07 | Alertes à l'écran | Signaux visuels persistants jusqu'à l'acquittement, portés par l'écran ; l'alerte de rappel et l'alerte de fin sont distinguables (docs/EINK.md, INK-40 à INK-43). |
@@ -157,13 +157,11 @@ limites :
   30 min dont 10 min sont passées, l'affichage indique 20 min, et la molette
   part de 20 min, pas de 30. La minuterie rappel, elle, part de l'intervalle
   réglé (REG-06).
-- **REG-02.** Le pas d'un cran dépend de **la valeur de départ** : partant de 0,
-  on avance de 5 s ; partant de 2 h, on avance directement de 5 min.
-- **REG-03.** Le pas d'un cran dépend aussi de **la durée du maintien** de la
-  molette : plus on la maintient longtemps, plus le pas grandit. Par exemple 5 s, puis 10 s, puis 30 s ;
-  ou 5 min, puis 10 min.
-- **REG-04.** Les seuils et les pas sont définis dans des tables de constantes
-  (voir CST-03 et CST-04).
+- **REG-02.** Le pas d'un cran dépend de **la valeur de départ** : il est
+  fin pour les durées courtes (quelques secondes) et plus grossier pour les
+  durées longues (la minute, puis davantage). Les paliers sont dans CST-03.
+- **REG-04.** Les pas et les jalons sont définis dans des tables de
+  constantes (voir CST-03 et CST-13).
 - **REG-05.** **Quand on règle la minuterie globale au niveau du rappel, le
   rappel descend avec elle** : il prend la plus grande valeur réglable encore
   inférieure à la globale (PLG-04), et passe à zéro s'il n'y en a plus.
@@ -187,6 +185,18 @@ limites :
   règle rien, ne suspend pas le décompte et ne relance pas le délai de
   démarrage (DEM-01). Cela vaut en réglage comme en décompte. Affichage :
   docs/EINK.md, INK-75.
+- **REG-08.** **La molette règle la globale par jalons.** Un appui bref
+  avance d'un pas (REG-02). Maintenue, la molette répète : à chaque
+  répétition, la globale passe au jalon (CST-13) strictement au-delà de la
+  valeur affichée, vers le haut comme vers le bas, entre 0 et 24 h. Au-dessous
+  du premier jalon, en descendant, les pas de REG-02 reprennent.
+- **REG-09.** **Pendant le délai de démarrage** (DEM-01, y compris le
+  démarrage lié), **l'appui sur la molette (action M) ajoute 30 min à la
+  globale si le dernier cran de molette montait, et les retire s'il
+  descendait** ; sans cran précédent, il ajoute. La globale reste entre 0 et
+  24 h. Comme les autres actions de réglage (DEM-03), il ramène au réglage.
+  Pendant le réglage, M est ignoré : on ne tient pas deux commandes à la
+  fois. Hors réglage et délai de démarrage, M garde son rôle (CMD-03).
 
 ## 5. Démarrage
 
@@ -376,6 +386,8 @@ fixer en essai. Elles restent ajustables, comme toutes les constantes.
 
 | Id | Constante | Valeur retenue |
 |---|---|---|
+| CST-03 | Pas de réglage de la globale selon la valeur de départ | 5 s jusqu'à 1 min ; 30 s de 1 à 5 min ; 1 min au-delà (REG-02) |
+| CST-13 | Jalons de la molette maintenue (REG-08) et saut de M (REG-09) | 30 s jusqu'à 5 min ; chaque minute de 6 à 15 min ; toutes les 5 min de 20 à 60 min ; toutes les 15 min de 75 min à 3 h ; puis toutes les 30 min jusqu'à 24 h ; saut de M : 30 min |
 | CST-01 | Délai de démarrage | 4 s (la jauge de démarrage d'EINK.md, INK-33, compte un cran de moins que de secondes : 3 s ne donneraient que 2 crans) |
 | CST-02 | Délai d'inactivité en réglage avant la veille | 2 min |
 | CST-05 | Motif de la sonnerie | rappel : trois bips de 120 ms séparés de 120 ms (0,6 s) ; fin : deux groupes de trois bips de 120 ms séparés de 80 ms, 400 ms entre les groupes (1,44 s) ; une seule fois, sans répétition ; 2,7 kHz sur le CoreInk |
@@ -398,8 +410,6 @@ passe en section 13.
 
 | Id | Constante | Valeur de départ |
 |---|---|---|
-| CST-03 | Pas initial selon la valeur de départ | 5 s à partir de 0 ; 5 min à partir de 2 h ; paliers intermédiaires à définir |
-| CST-04 | Accélération selon la durée du maintien de la molette | par exemple 5 s, 10 s, 30 s ; 5 min, 10 min |
 
 Comportements à valider pendant les essais (OUV) : aucun pour l'instant.
 OUV-01 et OUV-08 sont tranchés par la machine à états des écrans
