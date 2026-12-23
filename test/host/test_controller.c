@@ -31,10 +31,10 @@ void tearDown(void) {}
 
 static void look(int64_t t) { ktimer_view(&m, t, &view); }
 
-static controller_result_t press(input_type_t type, uint32_t repeat,
+static controller_result_t press(input_type_t type, bool long_press,
                                  int64_t now)
 {
-    input_event_t ev = {type, repeat};
+    input_event_t ev = {type, long_press};
     return controller_apply(&c, &m, &ev, now);
 }
 
@@ -43,32 +43,32 @@ static controller_result_t press(input_type_t type, uint32_t repeat,
 /* Chaque action abstraite de la saisie devient l'événement de la machine. */
 static void test_INK_60_actions_reach_the_machine(void)
 {
-    controller_result_t r = press(EV_TOTAL_PLUS, 0, T0);
+    controller_result_t r = press(EV_TOTAL_PLUS, false, T0);
     TEST_ASSERT_EQUAL(STATE_ZERO, r.before);
     TEST_ASSERT_EQUAL(STATE_SETTING, r.after);
     TEST_ASSERT_EQUAL_INT64(adjust_total(0, ADJUST_UP, 0), m.total_ms);
 
-    r = press(EV_RELEASED, 0, T0 + 100);
+    r = press(EV_RELEASED, false, T0 + 100);
     TEST_ASSERT_EQUAL(STATE_STARTING, r.after);
 
     /* REG-07 : 5 s ne laissent aucun intervalle ; R est sans effet. */
-    r = press(EV_NEXT_REMINDER, 0, T0 + 200);
+    r = press(EV_NEXT_REMINDER, false, T0 + 200);
     TEST_ASSERT_EQUAL(STATE_STARTING, r.after);
     TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
 
-    press(EV_TOTAL_MINUS, 0, T0 + 300);
+    press(EV_TOTAL_MINUS, false, T0 + 300);
     TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
 }
 
 /* ZÉRO : G+ règle, R entre dans le réglage lié, les autres sont ignorées. */
 static void test_INK_63_R_from_zero_through_the_controller(void)
 {
-    controller_result_t r = press(EV_NEXT_REMINDER, 0, T0);
+    controller_result_t r = press(EV_NEXT_REMINDER, false, T0);
     TEST_ASSERT_EQUAL(STATE_LINKED_SETTING, r.after);
     ktimer_init(&m);
-    TEST_ASSERT_EQUAL(STATE_ZERO, press(EV_TOTAL_MINUS, 0, T0).after);
-    TEST_ASSERT_EQUAL(STATE_ZERO, press(EV_PUSH, 0, T0).after);
-    TEST_ASSERT_EQUAL(STATE_ZERO, press(EV_RELEASED, 0, T0).after);
+    TEST_ASSERT_EQUAL(STATE_ZERO, press(EV_TOTAL_MINUS, false, T0).after);
+    TEST_ASSERT_EQUAL(STATE_ZERO, press(EV_PUSH, false, T0).after);
+    TEST_ASSERT_EQUAL(STATE_ZERO, press(EV_RELEASED, false, T0).after);
 }
 
 /* CMD-03 : l'appui sur la molette acquitte l'alerte de rappel (ACQ-04). */
@@ -77,7 +77,7 @@ static void test_ACQ_04_acknowledge_reaches_the_machine(void)
     int64_t start = fixture_countdown(&m, T0, M(30), M(5));
     ktimer_advance(&m, start + M(5));
     TEST_ASSERT_EQUAL(STATE_REMINDER, m.state);
-    controller_result_t r = press(EV_PUSH, 0, start + M(5) + S(2));
+    controller_result_t r = press(EV_PUSH, false, start + M(5) + S(2));
     TEST_ASSERT_EQUAL(STATE_REMINDER, r.before);
     TEST_ASSERT_EQUAL(STATE_COUNTDOWN, r.after);
 }
@@ -86,7 +86,7 @@ static void test_ACQ_04_acknowledge_reaches_the_machine(void)
 static void test_ECH_02_signals_are_returned(void)
 {
     int64_t start = fixture_countdown(&m, T0, M(1), 0);
-    controller_result_t r = press(EV_RELEASED, 0, start + M(1));
+    controller_result_t r = press(EV_RELEASED, false, start + M(1));
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_END_RING, r.signals);
     TEST_ASSERT_EQUAL(STATE_OVERRUN, r.after);
 }
@@ -101,15 +101,15 @@ static void test_INK_15_INK_73_E18_held_reveal_does_not_adjust(void)
     int64_t t = start + M(1);
     ktimer_advance(&m, t);
     int64_t end = m.end_ms;
-    press(EV_TOTAL_PLUS, 0, t);
+    press(EV_TOTAL_PLUS, false, t);
     TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
     for (uint32_t i = 1; i <= 20; i++) {
         press(EV_TOTAL_PLUS, i, t + i * 100);
         TEST_ASSERT_EQUAL_INT64(end, m.end_ms);
         TEST_ASSERT_FALSE(m.suspended);
     }
-    press(EV_RELEASED, 0, t + S(3));
-    press(EV_TOTAL_PLUS, 0, t + S(5));
+    press(EV_RELEASED, false, t + S(3));
+    press(EV_TOTAL_PLUS, false, t + S(5));
     TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
     TEST_ASSERT_TRUE(m.suspended);
 }
@@ -128,13 +128,13 @@ static void test_INK_73_second_gesture_after_reveal_adjusts(void)
     TEST_ASSERT_EQUAL(LEVEL_MINUTES, view.total_level);
     TEST_ASSERT_EQUAL(LEVEL_TENS, view.reminder_level);
     int64_t interval = m.interval_ms;
-    press(EV_TOTAL_PLUS, 0, t);
-    press(EV_RELEASED, 0, t + 100);
+    press(EV_TOTAL_PLUS, false, t);
+    press(EV_RELEASED, false, t + 100);
     look(t + 100);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.reminder_level);
     TEST_ASSERT_EQUAL_INT64(interval, m.interval_ms);
-    press(EV_NEXT_REMINDER, 0, t + S(1));
+    press(EV_NEXT_REMINDER, false, t + S(1));
     TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
     TEST_ASSERT_TRUE(m.interval_ms != interval);
 }
@@ -148,8 +148,8 @@ static void test_INK_73_second_gesture_after_reveal_adjusts(void)
  */
 static void test_INK_62_quick_tap_draws_value_without_gauge(void)
 {
-    press(EV_TOTAL_PLUS, 0, T0);
-    press(EV_RELEASED, 0, T0);
+    press(EV_TOTAL_PLUS, false, T0);
+    press(EV_RELEASED, false, T0);
     look(T0);
     TEST_ASSERT_TRUE(view.gauge_shown);
     controller_mask_gauge(&c, &view);
@@ -171,10 +171,10 @@ static void test_INK_62_quick_tap_draws_value_without_gauge(void)
 /* INK-62 : sans réglage depuis la dernière image, la jauge n'est pas masquée. */
 static void test_INK_62_gauge_not_masked_without_adjustment(void)
 {
-    press(EV_TOTAL_PLUS, 0, T0);
+    press(EV_TOTAL_PLUS, false, T0);
     look(T0);
     controller_mask_gauge(&c, &view); /* image de l'appui */
-    press(EV_RELEASED, 0, T0 + 500);
+    press(EV_RELEASED, false, T0 + 500);
     look(T0 + 500);
     controller_mask_gauge(&c, &view); /* image du relâchement */
     look(T0 + 500 + S(2));
@@ -186,10 +186,10 @@ static void test_INK_62_gauge_not_masked_without_adjustment(void)
 /* INK-62 : réglage tenu, image dessinée en RÉGLAGE, puis relâché : jauge vide. */
 static void test_INK_62_gauge_empty_after_a_drawn_press(void)
 {
-    press(EV_NEXT_REMINDER, 0, T0);
+    press(EV_NEXT_REMINDER, false, T0);
     look(T0);
     controller_mask_gauge(&c, &view); /* image de l'appui (sans jauge) */
-    press(EV_RELEASED, 0, T0 + 500);
+    press(EV_RELEASED, false, T0 + 500);
     look(T0 + 500);
     controller_mask_gauge(&c, &view);
     TEST_ASSERT_TRUE(view.gauge_shown);
@@ -317,8 +317,8 @@ static void test_INK_74_deferred_reminder_ring_keeps_every_second(void)
         while (now < start + M(6) + S(15)) {
             uint32_t signals = ktimer_advance(&m, now);
             if (ack_at != 0 && now >= ack_at) {
-                press(EV_PUSH, 0, now);
-                press(EV_RELEASED, 0, now);
+                press(EV_PUSH, false, now);
+                press(EV_RELEASED, false, now);
                 ack_at = 0;
                 after_gesture = 2;
                 gestures++;
@@ -395,7 +395,7 @@ static void test_INK_74_defer_ring_unit(void)
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_END_RING | SIGNAL_REMINDER_RING, now_signals);
     /* Un geste annule la sonnerie en attente. */
     controller_defer_ring(&c, SIGNAL_REMINDER_RING, T0);
-    press(EV_PUSH, 0, T0 + 100);
+    press(EV_PUSH, false, T0 + 100);
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE, controller_due_ring(&c, T0 + S(5)));
 }
 
@@ -405,8 +405,8 @@ static void test_INK_74_coalesce_keeps_isolated_change(void)
     int64_t start = fixture_countdown(&m, T0, M(36), 0);
     int64_t t = start + S(20) + 400;
     ktimer_advance(&m, t);
-    press(EV_TOTAL_PLUS, 0, t);
-    press(EV_RELEASED, 0, t + 50);
+    press(EV_TOTAL_PLUS, false, t);
+    press(EV_RELEASED, false, t + 50);
     int64_t shown = t + 50 + CST_PRECISE_DISPLAY_MS - 100;
     controller_shown(&c, shown);
     TEST_ASSERT_FALSE(controller_coalesce(&c, &m, shown + 330));
@@ -438,8 +438,8 @@ static void test_GEN_05_INK_13_J2_wakeup_counted_from_shown_image(void)
     int64_t start = fixture_countdown(&m, T0, M(36), 0);
     int64_t t = start + S(20) + 400;
     ktimer_advance(&m, t);
-    press(EV_TOTAL_PLUS, 0, t);
-    press(EV_RELEASED, 0, t + 50);
+    press(EV_TOTAL_PLUS, false, t);
+    press(EV_RELEASED, false, t + 50);
     int64_t end_of_precision = t + 50 + CST_PRECISE_DISPLAY_MS;
     /* Dernière image en précis, juste avant la fin du temps précis. */
     int64_t shown = end_of_precision - 100;
@@ -532,12 +532,12 @@ static void fake_save(void *ctx, int64_t total_ms, int64_t interval_ms)
 /* Un départ avec le stockage simulé : réglage, relâchement, délai. */
 static void start_with_store(const program_store_t *store, int64_t t)
 {
-    controller_result_t r = press(EV_TOTAL_PLUS, 0, t);
+    controller_result_t r = press(EV_TOTAL_PLUS, false, t);
     for (uint32_t i = 1; i < 40; i++) { /* molette tenue : plusieurs minutes */
         r = press(EV_TOTAL_PLUS, i, t + (int64_t)i);
     }
     controller_save_program(&m, r.signals, store);
-    r = press(EV_RELEASED, 0, t + 10);
+    r = press(EV_RELEASED, false, t + 10);
     controller_save_program(&m, r.signals, store);
     uint32_t due = ktimer_advance(&m, t + 10 + CST_START_DELAY_MS);
     controller_save_program(&m, due, store);
@@ -555,9 +555,9 @@ static void test_DEM_07_program_written_at_first_start_only(void)
     TEST_ASSERT_EQUAL_INT64(m.program_total_ms, flash.total_ms);
     /* Suspendu par un réglage, puis repris : pas d'écriture. */
     int64_t t = T0 + 10 + CST_START_DELAY_MS + S(2);
-    controller_result_t r = press(EV_TOTAL_PLUS, 0, t);
+    controller_result_t r = press(EV_TOTAL_PLUS, false, t);
     controller_save_program(&m, r.signals, &store);
-    r = press(EV_RELEASED, 0, t + 10);
+    r = press(EV_RELEASED, false, t + 10);
     controller_save_program(&m, r.signals, &store);
     uint32_t due = ktimer_advance(&m, t + 10 + CST_START_DELAY_MS);
     controller_save_program(&m, due, &store);
@@ -580,7 +580,7 @@ static void test_ERR_09_program_survives_power_loss(void)
     TEST_ASSERT_FALSE(m.program_valid);
     controller_load_program(&m, &store);
     TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
-    press(EV_LAST_PROGRAM, 0, T0 + H(5) + S(1));
+    press(EV_LAST_PROGRAM, false, T0 + H(5) + S(1));
     TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
     TEST_ASSERT_EQUAL_INT64(total, m.total_ms);
     TEST_ASSERT_EQUAL_INT64(interval, m.interval_ms);
@@ -593,7 +593,7 @@ static void test_ERR_09_empty_flash_gives_no_program(void)
     program_store_t store = {&flash, fake_load, fake_save};
     ktimer_power_on(&m, T0);
     controller_load_program(&m, &store);
-    press(EV_LAST_PROGRAM, 0, T0 + S(1));
+    press(EV_LAST_PROGRAM, false, T0 + S(1));
     TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
     TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
 }
@@ -639,7 +639,7 @@ static void test_INK_77_GEN_05_display_rests_at_once_without_input(void)
  */
 static void test_INK_77_GEN_05_display_stays_on_while_handling(void)
 {
-    press(EV_TOTAL_PLUS, 0, T0);
+    press(EV_TOTAL_PLUS, false, T0);
     int64_t wakeup = KTIMER_NEVER;
     TEST_ASSERT_FALSE(controller_display_rest(&c, true, T0 + S(1), &wakeup));
     TEST_ASSERT_EQUAL_INT64(T0 + CST_DISPLAY_REST_DELAY_MS, wakeup);
@@ -648,7 +648,7 @@ static void test_INK_77_GEN_05_display_stays_on_while_handling(void)
     TEST_ASSERT_FALSE(controller_display_rest(&c, true, T0 + S(1), &wakeup));
     TEST_ASSERT_EQUAL_INT64(T0 + S(2), wakeup);
     /* Chaque action repousse le repos ; le relâchement compte aussi. */
-    press(EV_RELEASED, 0, T0 + S(5));
+    press(EV_RELEASED, false, T0 + S(5));
     wakeup = KTIMER_NEVER;
     TEST_ASSERT_FALSE(controller_display_rest(
         &c, true, T0 + CST_DISPLAY_REST_DELAY_MS, &wakeup));
@@ -660,7 +660,7 @@ static void test_INK_77_GEN_05_display_stays_on_while_handling(void)
 /* Pompes déjà éteintes : rien à faire, pas de réveil pour elles. */
 static void test_INK_77_GEN_05_display_off_needs_nothing(void)
 {
-    press(EV_TOTAL_PLUS, 0, T0);
+    press(EV_TOTAL_PLUS, false, T0);
     int64_t wakeup = KTIMER_NEVER;
     TEST_ASSERT_FALSE(controller_display_rest(&c, false, T0 + S(1), &wakeup));
     TEST_ASSERT_EQUAL_INT64(KTIMER_NEVER, wakeup);

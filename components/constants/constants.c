@@ -3,27 +3,28 @@
 
 #define COUNT_OF(t) (sizeof(t) / sizeof((t)[0]))
 
-/*
- * CST-03 : 5 s à partir de 0, 5 min à partir de 2 h (REG-02).
- * Paliers intermédiaires : valeurs de départ, à régler en essai.
- */
+/* CST-03 : 5 s jusqu'à 1 min, 30 s de 1 à 5 min, 1 min au-delà (REG-02). */
 const cst_tier_t CST_TOTAL_TIERS[] = {
     {0, 5 * SECOND_MS},
-    {1 * MINUTE_MS, 15 * SECOND_MS},
-    {5 * MINUTE_MS, 30 * SECOND_MS},
-    {20 * MINUTE_MS, 1 * MINUTE_MS},
-    {1 * HOUR_MS, 2 * MINUTE_MS},
-    {2 * HOUR_MS, 5 * MINUTE_MS},
+    {1 * MINUTE_MS, 30 * SECOND_MS},
+    {5 * MINUTE_MS, 1 * MINUTE_MS},
 };
 const size_t CST_TOTAL_TIER_COUNT = COUNT_OF(CST_TOTAL_TIERS);
 
-/* CST-04 : ×1 au début du maintien, puis ×2, puis ×6. */
-const cst_acceleration_t CST_ACCELERATION[] = {
-    {0, 1},
-    {6, 2},
-    {14, 6},
+/*
+ * CST-13 : un jalon toutes les 30 s jusqu'à 5 min, chaque minute jusqu'à
+ * 15 min, toutes les 5 min jusqu'à 1 h, toutes les 15 min jusqu'à 3 h, puis
+ * toutes les 30 min (REG-08). Chaque seuil est un multiple des deux pas qui
+ * l'entourent.
+ */
+const cst_tier_t CST_TOTAL_MILESTONES[] = {
+    {0, 30 * SECOND_MS},
+    {5 * MINUTE_MS, 1 * MINUTE_MS},
+    {15 * MINUTE_MS, 5 * MINUTE_MS},
+    {1 * HOUR_MS, 15 * MINUTE_MS},
+    {3 * HOUR_MS, 30 * MINUTE_MS},
 };
-const size_t CST_ACCELERATION_COUNT = COUNT_OF(CST_ACCELERATION);
+const size_t CST_TOTAL_MILESTONE_COUNT = COUNT_OF(CST_TOTAL_MILESTONES);
 
 /* docs/EINK.md, section 10 : arrêt, 1, 2, 3, 5, 10, 15, 20, 30, 45, 60 min (PLG-02 : 1 h au plus). */
 const int64_t CST_REMINDER_INTERVALS_MS[] = {

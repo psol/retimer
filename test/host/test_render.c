@@ -303,13 +303,13 @@ static void test_INK_62_INK_34_gauge_hidden_then_empty_then_removed(void)
     int widths[16];
     draw(T0 + S(2) + 500);
     TEST_ASSERT_EQUAL_INT(2, gauge_steps_drawn(widths));
-    ktimer_event(&m, T0 + S(2) + 500, KEV_TOTAL_UP, 0);
+    ktimer_event(&m, T0 + S(2) + 500, KEV_TOTAL_UP, false);
     draw(T0 + S(2) + 500);
     TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
     TEST_ASSERT_EQUAL_INT(0, gauge_ink());
     draw(T0 + S(9)); /* tenu longtemps : toujours masquée */
     TEST_ASSERT_EQUAL_INT(0, gauge_ink());
-    ktimer_event(&m, T0 + S(9), KEV_RELEASED, 0);
+    ktimer_event(&m, T0 + S(9), KEV_RELEASED, false);
     draw(T0 + S(9));
     TEST_ASSERT_EQUAL_INT(0, gauge_steps_drawn(widths));
     TEST_ASSERT_TRUE(gauge_ink() > 0);
@@ -426,7 +426,7 @@ static void test_ECH_07_spent_reminder_shows_off(void)
 {
     int64_t start_value = start_countdown(M(10), M(4));
     ktimer_advance(&m, start_value + M(4));
-    ktimer_event(&m, start_value + M(7), KEV_PUSH, 0);
+    ktimer_event(&m, start_value + M(7), KEV_PUSH, false);
     draw(start_value + M(7) + S(30));
     snapshot("08_reminder_spent");
 }
@@ -806,7 +806,7 @@ static void test_INK_16_GEN_05_wakeups_match_text_changes(void)
             break; /* le chronomètre a ses propres réveils (INK-67) */
         }
         if (m.state == STATE_REMINDER || m.state == STATE_REMINDER_PRECISE) {
-            ktimer_event(&m, t + 700, KEV_PUSH, 0); /* retard de l'appui */
+            ktimer_event(&m, t + 700, KEV_PUSH, false); /* retard de l'appui */
             t += 700;
             continue;
         }

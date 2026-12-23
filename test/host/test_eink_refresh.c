@@ -32,10 +32,10 @@ void tearDown(void) {}
 
 static void look(int64_t t) { ktimer_view(&m, t, &view); }
 
-static controller_result_t press(input_type_t type, uint32_t repeat,
+static controller_result_t press(input_type_t type, bool long_press,
                                  int64_t now)
 {
-    input_event_t ev = {type, repeat};
+    input_event_t ev = {type, long_press};
     return controller_apply(&c, &m, &ev, now);
 }
 
@@ -147,7 +147,7 @@ static void test_INK_21_B5_with_timer(void)
     look(t);
     TEST_ASSERT_TRUE(view.end_alert && view.alert_inverted);
     TEST_ASSERT_TRUE(full(&view));
-    press(EV_PUSH, 0, t + 1);
+    press(EV_PUSH, false, t + 1);
     look(t + 1);
     TEST_ASSERT_TRUE(full(&view));
 }
@@ -256,11 +256,11 @@ static void test_INK_20_full_when_leaving_idle_awake(void)
     first_display(&view);
     TEST_ASSERT_EQUAL(EINK_NONE,
                       choose(&view, false));
-    press(EV_TOTAL_PLUS, 0, T0 + S(1)); /* INK-68 : réveille seulement */
+    press(EV_TOTAL_PLUS, false, T0 + S(1)); /* INK-68 : réveille seulement */
     look(T0 + S(1));
     TEST_ASSERT_EQUAL(STATE_ZERO, view.state);
     TEST_ASSERT_EQUAL(EINK_FULL, update_of(&view));
-    press(EV_TOTAL_PLUS, 0, T0 + S(2));
+    press(EV_TOTAL_PLUS, false, T0 + S(2));
     look(T0 + S(2));
     TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
     TEST_ASSERT_EQUAL(EINK_PARTIAL, update_of(&view));
@@ -280,11 +280,11 @@ static void test_INK_20_no_full_after_end_acknowledged(void)
     ktimer_advance(&m, t);
     look(t);
     TEST_ASSERT_TRUE(full(&view)); /* entrée en alerte inversée */
-    press(EV_PUSH, 0, t + 1);
+    press(EV_PUSH, false, t + 1);
     look(t + 1);
     TEST_ASSERT_TRUE(full(&view)); /* sortie de l'alerte */
     TEST_ASSERT_EQUAL(STATE_ZERO, view.state);
-    press(EV_TOTAL_PLUS, 0, t + S(1));
+    press(EV_TOTAL_PLUS, false, t + S(1));
     look(t + S(1));
     TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
     TEST_ASSERT_FALSE(full(&view));
@@ -304,12 +304,12 @@ static void test_INK_20_full_after_deep_sleep_wake(void)
     controller_init(&c); /* réveil : RAM ordinaire perdue */
     eink_refresh_init(&r);
     m = rtc_copy;
-    press(EV_TOTAL_PLUS, 0, T0 + M(10)); /* appui qui réveille seulement */
+    press(EV_TOTAL_PLUS, false, T0 + M(10)); /* appui qui réveille seulement */
     look(T0 + M(10));
     TEST_ASSERT_EQUAL(STATE_ZERO, view.state);
     TEST_ASSERT_EQUAL(EINK_FULL,
                       choose(&view, false));
-    press(EV_TOTAL_PLUS, 0, T0 + M(10) + S(1));
+    press(EV_TOTAL_PLUS, false, T0 + M(10) + S(1));
     look(T0 + M(10) + S(1));
     TEST_ASSERT_EQUAL(STATE_SETTING, view.state);
     TEST_ASSERT_EQUAL(EINK_PARTIAL, update_of(&view));
@@ -324,13 +324,13 @@ static void test_INK_20_INK_36_countdown_start_is_partial(void)
 {
     look(T0);
     first_display(&view);
-    press(EV_TOTAL_PLUS, 0, T0); /* INK-68 : réveille seulement */
+    press(EV_TOTAL_PLUS, false, T0); /* INK-68 : réveille seulement */
     look(T0);
     TEST_ASSERT_TRUE(full(&view)); /* sortie de la Veille */
-    press(EV_TOTAL_PLUS, 0, T0 + 1);
+    press(EV_TOTAL_PLUS, false, T0 + 1);
     look(T0 + 1);
     TEST_ASSERT_FALSE(full(&view));
-    press(EV_RELEASED, 0, T0 + 1);
+    press(EV_RELEASED, false, T0 + 1);
     for (int64_t s = 1; s <= CST_START_DELAY_MS / SECOND_MS; s++) {
         int64_t t = T0 + 1 + S(s);
         ktimer_advance(&m, t);

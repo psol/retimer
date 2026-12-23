@@ -34,11 +34,14 @@ static int64_t make_state(ktimer_state_t s); /* plus bas : la table */
 
 static void look(int64_t t) { ktimer_view(&m, t, &view); }
 
-static uint32_t press_n(ktimer_event_t e, int64_t t, uint32_t repeat)
+static uint32_t press_kind(ktimer_event_t e, int64_t t, bool long_press)
 {
-    return ktimer_event(&m, t, e, repeat);
+    return ktimer_event(&m, t, e, long_press);
 }
-static uint32_t press(ktimer_event_t e, int64_t t) { return press_n(e, t, 0); }
+static uint32_t press(ktimer_event_t e, int64_t t)
+{
+    return press_kind(e, t, false);
+}
 static void release(int64_t t) { press(KEV_RELEASED, t); }
 
 /* Un appui bref : action à `t`, relâché à `t`. */
@@ -360,7 +363,7 @@ static void test_REG_05_total_down_lowers_reminder(void)
     press(KEV_TOTAL_DOWN, T0);
     TEST_ASSERT_TRUE(m.interval_ms < m.total_ms);
     while (m.total_ms > 0) {
-        press_n(KEV_TOTAL_DOWN, T0, 3);
+        press_kind(KEV_TOTAL_DOWN, T0, true);
         TEST_ASSERT_TRUE(m.interval_ms == 0 || m.interval_ms < m.total_ms);
     }
     TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
@@ -518,8 +521,8 @@ static void test_INK_14_INK_73_reveal_does_not_adjust_nor_suspend(void)
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
 }
 
-/* INK-15 : les répétitions de la révélation, molette tenue, ne règlent pas. */
-static void test_INK_15_repeats_of_reveal_do_not_adjust(void)
+/* INK-15 : l'appui long qui suit la révélation ne règle pas. */
+static void test_INK_15_long_press_of_reveal_does_not_adjust(void)
 {
     int64_t start = start_countdown(H(1), 0);
     int64_t t = start + M(1);
@@ -527,10 +530,10 @@ static void test_INK_15_repeats_of_reveal_do_not_adjust(void)
     press(KEV_TOTAL_UP, t);
     ktimer_t before = m;
     for (uint32_t i = 1; i < 6; i++) {
-        press_n(KEV_TOTAL_UP, t + (int64_t)i * 150, i);
+        press_kind(KEV_TOTAL_UP, t + (int64_t)i * 150, i > 0);
     }
     TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
-    /* Un nouvel appui (répétition 0) règle, et suspend (INK-73). */
+    /* Un nouvel appui (appui court) règle, et suspend (INK-73). */
     release(t + S(1));
     press(KEV_TOTAL_UP, t + S(2));
     TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
@@ -748,22 +751,22 @@ static void test_ACQ_10_ETA_26_ETA_27_any_action_returns_to_zero(void)
 }
 
 /*
- * ETA-27 : la molette tenue (répétitions) qui a ramené à ZÉRO ne règle rien :
- * le test échoue si les répétitions tombent en ZÉRO, où G+ règle.
+ * ETA-27 : l'appui long qui a ramené à ZÉRO ne règle rien :
+ * le test échoue si ses événements tombent en ZÉRO, où G+ règle.
  */
 static void test_ETA_27_held_wheel_does_not_adjust_after_overrun(void)
 {
     int64_t start_value = start_countdown(M(1), 0);
     int64_t end = start_value + M(1);
     ktimer_advance(&m, end);
-    press_n(KEV_TOTAL_UP, end + S(3), 0);
+    press_kind(KEV_TOTAL_UP, end + S(3), false);
     TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
     for (uint32_t r = 1; r <= 5; r++) {
-        press_n(KEV_TOTAL_UP, end + S(3) + r * 150, r);
+        press_kind(KEV_TOTAL_UP, end + S(3) + r * 150, true);
         TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
         TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
     }
-    press_n(KEV_TOTAL_DOWN, end + S(4), 1);
+    press_kind(KEV_TOTAL_DOWN, end + S(4), true);
     TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
     release(end + S(5));
     /* Un nouvel appui règle normalement. */
@@ -1459,10 +1462,10 @@ static void test_REG_07_R_without_interval_in_setting_and_starting(void)
 {
     press(KEV_TOTAL_UP, T0); /* 5 s */
     for (int i = 0; i < 8; i++) {
-        press_n(KEV_TOTAL_UP, T0 + 100 * (i + 1), 1);
+        press(KEV_TOTAL_UP, T0 + 100 * (i + 1));
     }
     int64_t total = m.total_ms;
-    TEST_ASSERT_TRUE(total > 0 && total <= M(1));
+    TEST_ASSERT_EQUAL_INT64(S(45), total);
     press(KEV_REMINDER, T0 + 1000);
     TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
     TEST_ASSERT_EQUAL_INT64(total, m.total_ms);
@@ -1675,7 +1678,7 @@ static void test_INK_60_internal_events_are_not_inputs(void)
 {
     int64_t t = make_state(STATE_COUNTDOWN);
     ktimer_t before = m;
-    ktimer_event(&m, t, KEV_TOTAL_DUE, 0);
+    ktimer_event(&m, t, KEV_TOTAL_DUE, false);
     TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
 }
 
@@ -1699,7 +1702,7 @@ static int64_t run_waffle_then_stop(void)
     int64_t start = start_countdown(M(30), M(5));
     press(KEV_TOTAL_DOWN, start + S(1)); /* suspend et règle */
     for (int i = 0; i < 1000 && m.total_ms > 0; i++) {
-        press_n(KEV_TOTAL_DOWN, start + S(1) + i, 1 + (uint32_t)i);
+        press_kind(KEV_TOTAL_DOWN, start + S(1) + i, true);
     }
     TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
     release(start + S(2));
@@ -2156,7 +2159,7 @@ static void test_ETA_33_case_a_last_command_restarts_delay(void)
     int64_t t = start + S(5); /* encore en précis : le réglage agit */
     press(KEV_TOTAL_DOWN, t); /* suspend le décompte et règle */
     for (uint32_t i = 1; i < 2000 && m.total_ms > 0; i++) {
-        press_n(KEV_TOTAL_DOWN, t, i); /* ramène à zéro : ACQ-01 */
+        press_kind(KEV_TOTAL_DOWN, t, i > 0); /* ramène à zéro : ACQ-01 */
     }
     TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
     release(t + 100);
@@ -2171,7 +2174,7 @@ static void test_ETA_33_case_a_last_command_restarts_delay(void)
 static void test_ETA_33_case_b_setting_released_at_zero(void)
 {
     press(KEV_TOTAL_UP, T0);
-    press_n(KEV_TOTAL_DOWN, T0 + 1000, 1);
+    press_kind(KEV_TOTAL_DOWN, T0 + 1000, true);
     int64_t t = T0 + 20000;
     release(t);
     TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
@@ -2234,7 +2237,7 @@ static void test_ETA_33_case_f_never_off_during_countdown(void)
 
 /*
  * ETA-33 : en ZÉRO, toute commande est une interaction, même sans effet (G−,
- * M, répétition de la molette) : elle relance le délai d'inactivité, et
+ * M, appui long sur la molette) : elle relance le délai d'inactivité, et
  * l'arrêt reste CST-12 après elle.
  */
 static void test_ETA_33_zero_commands_without_effect_restart_delay(void)
@@ -2251,7 +2254,7 @@ static void test_ETA_33_zero_commands_without_effect_restart_delay(void)
     }
     /* Répétition de la molette tenue après un retour à ZÉRO (ETA-27). */
     ktimer_power_on(&m, T0);
-    press_n(KEV_TOTAL_UP, T0 + M(1), 2);
+    press_kind(KEV_TOTAL_UP, T0 + M(1), true);
     TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
     TEST_ASSERT_EQUAL_INT64(T0 + M(1) + CST_INACTIVITY_DELAY_MS, m.limit_ms);
 }
@@ -2364,7 +2367,7 @@ int main(void)
     RUN_TEST(test_ECH_07_reminder_restart_beyond_end_goes_to_zero);
     RUN_TEST(test_ECH_07_resume_with_reminder_beyond_end);
     RUN_TEST(test_INK_14_INK_73_reveal_does_not_adjust_nor_suspend);
-    RUN_TEST(test_INK_15_repeats_of_reveal_do_not_adjust);
+    RUN_TEST(test_INK_15_long_press_of_reveal_does_not_adjust);
     RUN_TEST(test_INK_65_precise_15_s_after_reveal_release);
     RUN_TEST(test_INK_73_R_with_reminder_off_adjusts_at_once);
     RUN_TEST(test_INK_73_R_with_partial_reminder_reveals);

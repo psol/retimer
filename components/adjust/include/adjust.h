@@ -1,7 +1,7 @@
 /*
- * Réglage des minuteries : pas selon la valeur de départ et accélération
- * (REG-01 à REG-04, CST-03, CST-04), liste des intervalles de rappel
- * (docs/EINK.md, section 10).
+ * Réglage des minuteries : pas selon la valeur de départ (REG-01, REG-02,
+ * CST-03), jalons de la molette tenue (REG-08, CST-13), liste des
+ * intervalles de rappel (docs/EINK.md, section 10).
  *
  * Fonctions pures : elles calculent une nouvelle valeur à partir de la
  * valeur affichée, sans rien savoir de la minuterie ni du matériel.
@@ -15,52 +15,25 @@
 
 #include "constants.h"
 
-/*
- * Profil de réglage : tout ce qui donne à la molette son toucher (pas,
- * accélération, délai avant la répétition, temps de lecture d'une valeur,
- * INK-76). Le profil par défaut reprend les tables de `constants` ; un autre
- * profil se donne à `adjust_set_profile` (et à `input_set_profile` pour les
- * deux délais) : les essais comparent ainsi plusieurs profils sans changer la
- * logique.
- */
-typedef struct {
-    const cst_tier_t *tiers;               /* pas selon la valeur (CST-03) */
-    size_t tier_count;
-    const cst_acceleration_t *acceleration; /* multiplicateur (CST-04) */
-    size_t acceleration_count;
-    int64_t repeat_delay_ms; /* appui bref ou long : délai de la 1re répétition */
-    int64_t hold_read_ms;    /* temps de lecture d'une valeur (INK-76) */
-} adjust_profile_t;
-
-/* Profil par défaut : CST_TOTAL_TIERS, CST_ACCELERATION, CST_REPEAT_DELAY_MS,
- * CST_HOLD_READ_MS. */
-const adjust_profile_t *adjust_default_profile(void);
-
-/* Profil en vigueur ; NULL rétablit le profil par défaut. */
-void adjust_set_profile(const adjust_profile_t *profile);
-const adjust_profile_t *adjust_profile(void);
-
 typedef enum {
     ADJUST_DOWN = -1,
     ADJUST_UP = 1,
 } adjust_direction_t;
 
 /*
- * Pas d'un cran de la minuterie globale, partant de value_ms, dans le sens
- * donné, à la répétition donnée (0 = premier cran d'un appui, puis 1, 2…
- * pendant le maintien). Implémente REG-02 et REG-03.
+ * Pas d'un appui court, partant de value_ms, dans le sens donné (REG-02).
  */
-int64_t adjust_total_step(int64_t value_ms, adjust_direction_t direction,
-                          uint32_t repeat);
+int64_t adjust_total_step(int64_t value_ms, adjust_direction_t direction);
 
 /*
  * Nouvelle valeur de la minuterie globale après un cran (REG-01 : on part de
- * la valeur affichée). La valeur est alignée sur le pas, bornée à
- * [0, CST_TOTAL_MAX_MS] (ERR-06), et ne prend jamais une valeur entre 0 et
- * CST_TOTAL_MIN_MS exclus (PLG-01).
+ * la valeur affichée). Appui court (`long_press` faux) : multiple suivant du pas
+ * (REG-02). Appui long : jalon strictement au-delà (REG-08). La valeur est
+ * bornée à [0, CST_TOTAL_MAX_MS] (ERR-06) et ne prend jamais une valeur entre
+ * 0 et CST_TOTAL_MIN_MS exclus (PLG-01).
  */
 int64_t adjust_total(int64_t value_ms, adjust_direction_t direction,
-                     uint32_t repeat);
+                     bool long_press);
 
 /*
  * Intervalle de rappel suivant dans CST_REMINDER_INTERVALS_MS : le premier
@@ -93,7 +66,7 @@ typedef struct {
  *
  * `in` : les valeurs réglées et l'état du réglage lié. Le rappel est
  * l'intervalle réglé, jamais le temps restant (INK-64).
- * `repeat` : répétition de la molette (REG-03), sans effet pour R.
+ * `long_press` : appui long sur la molette (REG-08), sans effet pour R.
  *
  * Règles :
  * - G+ et G− règlent la globale et font sortir du réglage lié ; si le
@@ -108,7 +81,7 @@ typedef struct {
  *   lié se termine (INK-63).
  */
 adjust_values_t adjust_apply(adjust_values_t in, adjust_action_t action,
-                             uint32_t repeat);
+                             bool long_press);
 
 /*
  * Plus grande valeur de la liste du rappel strictement inférieure à

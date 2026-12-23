@@ -213,12 +213,12 @@ uint32_t ktimer_advance(ktimer_t *m, int64_t now);
 
 /*
  * Applique une action de la saisie (KEV_TOTAL_UP … KEV_RELEASED) à l'instant
- * donné, après les échéances passées. `repeat` : répétition de la molette
- * (REG-03), 0 au premier cran d'un appui. Un état sans ligne pour l'événement
+ * donné, après les échéances passées. `long_press` : appui long sur la
+ * molette (REG-08), faux pour l'appui court. Un état sans ligne pour l'événement
  * l'ignore (INK-60). Rend les signaux à émettre.
  */
 uint32_t ktimer_event(ktimer_t *m, int64_t now, ktimer_event_t event,
-                      uint32_t repeat);
+                      bool long_press);
 
 /* État à afficher à l'instant donné (ne modifie pas la minuterie). */
 void ktimer_view(const ktimer_t *m, int64_t now,

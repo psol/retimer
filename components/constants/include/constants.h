@@ -101,34 +101,28 @@ typedef struct {
 extern const cst_tier_t CST_TOTAL_TIERS[];
 extern const size_t CST_TOTAL_TIER_COUNT;
 
-/* ---- Accélération au maintien (REG-03, CST-04) -------------------------- */
+/* ---- Jalons de la molette tenue (REG-08, CST-13) ------------------------ */
 
 /*
- * Sur le CoreInk, l'accélération dépend de la durée du maintien de la
- * molette (docs/EINK.md, section 10). Chaque ligne donne, à partir
- * d'un nombre de répétitions, le multiplicateur du pas.
- * Exemple avec un pas de 5 s : 5 s, puis 10 s, puis 30 s.
+ * Jalons auxquels passe la globale quand on tient la molette. Même forme que
+ * les pas : à partir du seuil de chaque ligne, les jalons sont les multiples
+ * de `step_ms`. Le premier jalon est le `step_ms` de la première ligne ; en
+ * descendant, au-dessous, les pas de REG-02 reprennent.
  */
-typedef struct {
-    uint32_t from_repeat;
-    uint32_t multiplier;
-} cst_acceleration_t;
-
-extern const cst_acceleration_t CST_ACCELERATION[];
-extern const size_t CST_ACCELERATION_COUNT;
+extern const cst_tier_t CST_TOTAL_MILESTONES[];
+extern const size_t CST_TOTAL_MILESTONE_COUNT;
 
 /*
- * Répétition au maintien de la molette (INK-76, docs/coreink.md, section 2) :
- * - CST_REPEAT_DELAY_MS : délai de la première répétition (distingue l'appui
- *   bref de l'appui long) ;
+ * Appui long sur la molette (INK-76, docs/coreink.md, section 2) :
+ * - CST_LONG_PRESS_MS : durée à partir de laquelle un appui est long ;
  * - CST_HOLD_READ_MS : temps de lecture d'une valeur, laissé après la fin de
  *   la mise à jour de l'écran avant la valeur suivante (200 ms pour
  *   commencer, à régler en essai, EINK.md section 11).
- * Il n'y a plus de période de répétition fixe : `input` signale la
- * répétition à chaque lecture, la file d'événements (event_queue.h) n'en garde
- * qu'une en attente, et le rythme est celui de l'écran.
+ * Aucune période fixe : `input` signale l'appui long
+ * à chaque lecture, la file d'événements (event_queue.h) n'en garde
+ * qu'un en attente, et le rythme est celui de l'écran.
  */
-#define CST_REPEAT_DELAY_MS 500
+#define CST_LONG_PRESS_MS 500
 #define CST_HOLD_READ_MS 200
 
 /* Anti-rebond des boutons. */
@@ -141,7 +135,7 @@ extern const size_t CST_ACCELERATION_COUNT;
  *   pendant une mise à jour de l'écran (~330 ms) : un cran donné pendant la
  *   mise à jour n'est pas perdu (DEM-03, essai du 23 novembre 2026) ;
  * - CST_HELD_POLL_PERIOD_MS : pas de la boucle principale tant qu'un bouton
- *   est tenu (anti-rebond, répétition) : on reste éveillé ;
+ *   est tenu (anti-rebond, appui long) : on reste éveillé ;
  * - CST_MIN_SLEEP_MS : sous ce délai avant le prochain réveil, on attend
  *   éveillé plutôt que de mettre l'ESP32 en veille.
  */

@@ -1,7 +1,7 @@
 /*
  * Tests de la file des événements de saisie (INK-76, docs/coreink.md,
- * section 2) : molette tenue au rythme de l'écran, une seule répétition en
- * attente, numérotation, temps de lecture, appuis distincts jamais perdus,
+ * section 2) : molette tenue au rythme de l'écran, un seul appui long en
+ * attente, temps de lecture, appuis distincts jamais perdus,
  * et enchaînement avec `input` et la machine `kitchen_timer`.
  */
 #include "adjust.h"
@@ -17,48 +17,41 @@ static input_event_t out[16];
 void setUp(void) { event_queue_init(&q, CST_HOLD_READ_MS); }
 void tearDown(void) {}
 
-static input_event_t ev(input_type_t type, uint32_t repeat)
+static input_event_t ev(input_type_t type, bool long_press)
 {
-    input_event_t e = {type, repeat};
+    input_event_t e = {type, long_press};
     return e;
 }
 
-/* Une seule répétition en attente : les suivantes sont écartées. */
-static void test_INK_76_only_one_repeat_waits(void)
+/* Un seul appui long en attente : les suivants sont écartés. */
+static void test_INK_76_only_one_long_press_waits(void)
 {
     for (int i = 0; i < 100; i++) {
-        event_queue_push(&q, ev(EV_TOTAL_PLUS, 1));
+        event_queue_push(&q, ev(EV_TOTAL_PLUS, true));
     }
     TEST_ASSERT_EQUAL(1, event_queue_pop(&q, 0, out, 16));
     TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, out[0].type);
     TEST_ASSERT_FALSE(event_queue_pending(&q));
 }
 
-/* REG-03 : les répétitions gardées sont numérotées 1, 2, 3… */
-static void test_INK_76_REG_03_repeats_numbered_when_kept(void)
+/* INK-76 : un appui long prélevé, le suivant peut attendre à son tour. */
+static void test_INK_76_next_long_press_waits_after_pop(void)
 {
-    event_queue_push(&q, ev(EV_TOTAL_PLUS, 0));
-    for (uint32_t k = 1; k <= 3; k++) {
-        event_queue_push(&q, ev(EV_TOTAL_PLUS, 1));
-        event_queue_push(&q, ev(EV_TOTAL_PLUS, 1)); /* écartée */
+    event_queue_push(&q, ev(EV_TOTAL_PLUS, false));
+    for (int k = 1; k <= 3; k++) {
+        event_queue_push(&q, ev(EV_TOTAL_PLUS, true));
+        event_queue_push(&q, ev(EV_TOTAL_PLUS, true)); /* écartée */
         size_t n = event_queue_pop(&q, 1000 * k, out, 16);
         TEST_ASSERT_EQUAL(k == 1 ? 2 : 1, n);
-        TEST_ASSERT_EQUAL_UINT32(k, out[n - 1].repeat);
+        TEST_ASSERT_TRUE(out[n - 1].long_press);
     }
-    /* Un nouvel appui puis sa première répétition repartent de 1. */
-    event_queue_push(&q, ev(EV_TOTAL_MINUS, 0));
-    event_queue_push(&q, ev(EV_TOTAL_MINUS, 1));
-    size_t n = event_queue_pop(&q, 9000, out, 16);
-    TEST_ASSERT_EQUAL(2, n);
-    TEST_ASSERT_EQUAL_UINT32(0, out[0].repeat);
-    TEST_ASSERT_EQUAL_UINT32(1, out[1].repeat);
 }
 
-/* INK-76 : la répétition attend le temps de lecture après la fin du dessin. */
-static void test_INK_76_repeat_waits_for_read_time(void)
+/* INK-76 : l'appui long attend le temps de lecture après la fin du dessin. */
+static void test_INK_76_long_press_waits_for_read_time(void)
 {
-    event_queue_hold_repeats(&q, 1000);
-    event_queue_push(&q, ev(EV_TOTAL_PLUS, 1));
+    event_queue_hold_long_press(&q, 1000);
+    event_queue_push(&q, ev(EV_TOTAL_PLUS, true));
     TEST_ASSERT_EQUAL(0, event_queue_pop(&q, 1000 + CST_HOLD_READ_MS - 1, out, 16));
     TEST_ASSERT_TRUE(event_queue_pending(&q));
     TEST_ASSERT_EQUAL(1, event_queue_pop(&q, 1000 + CST_HOLD_READ_MS, out, 16));
@@ -70,44 +63,44 @@ static void test_INK_76_repeat_waits_for_read_time(void)
  */
 static void test_INK_76_distinct_presses_never_lost_or_delayed(void)
 {
-    event_queue_hold_repeats(&q, 1000);
-    event_queue_push(&q, ev(EV_TOTAL_PLUS, 1)); /* retenue */
+    event_queue_hold_long_press(&q, 1000);
+    event_queue_push(&q, ev(EV_TOTAL_PLUS, true)); /* retenue */
     for (int i = 0; i < 4; i++) {
-        event_queue_push(&q, ev(EV_TOTAL_PLUS, 0));
-        event_queue_push(&q, ev(EV_RELEASED, 0));
+        event_queue_push(&q, ev(EV_TOTAL_PLUS, false));
+        event_queue_push(&q, ev(EV_RELEASED, false));
     }
-    /* Le premier appui distinct écarte-t-il la répétition ? Non : seul le relâchement. */
+    /* Le premier appui distinct écarte-t-il l'appui long ? Non : seul le relâchement. */
     size_t n = event_queue_pop(&q, 1010, out, 16);
     int presses = 0;
     for (size_t i = 0; i < n; i++) {
-        presses += out[i].type == EV_TOTAL_PLUS && out[i].repeat == 0;
+        presses += out[i].type == EV_TOTAL_PLUS && !out[i].long_press;
     }
     TEST_ASSERT_EQUAL(4, presses);
 }
 
 /*
  * INK-76 : tenu, relâché pendant le dessin d'une valeur, puis appui bref :
- * la répétition non appliquée disparaît (la valeur réglée est celle
+ * l'appui long non appliqué disparaît (la valeur réglée est celle
  * affichée) et l'appui bref est livré aussitôt.
  */
-static void test_INK_76_release_drops_pending_repeat_then_short_press(void)
+static void test_INK_76_release_drops_pending_long_press_then_short_press(void)
 {
-    event_queue_hold_repeats(&q, 1000);
-    event_queue_push(&q, ev(EV_TOTAL_PLUS, 1));
-    event_queue_push(&q, ev(EV_RELEASED, 0));
-    event_queue_push(&q, ev(EV_TOTAL_PLUS, 0));
+    event_queue_hold_long_press(&q, 1000);
+    event_queue_push(&q, ev(EV_TOTAL_PLUS, true));
+    event_queue_push(&q, ev(EV_RELEASED, false));
+    event_queue_push(&q, ev(EV_TOTAL_PLUS, false));
     size_t n = event_queue_pop(&q, 1010, out, 16);
     TEST_ASSERT_EQUAL(2, n);
     TEST_ASSERT_EQUAL(EV_RELEASED, out[0].type);
     TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, out[1].type);
-    TEST_ASSERT_EQUAL_UINT32(0, out[1].repeat);
+    TEST_ASSERT_FALSE(out[1].long_press);
 }
 
 /* La file ne déborde pas, même si la boucle principale ne la vide pas. */
 static void test_INK_76_queue_never_overflows(void)
 {
     for (int i = 0; i < 10000; i++) {
-        event_queue_push(&q, ev(EV_TOTAL_PLUS, 1));
+        event_queue_push(&q, ev(EV_TOTAL_PLUS, true));
     }
     TEST_ASSERT_EQUAL(1, event_queue_pop(&q, 0, out, 16));
 }
@@ -145,17 +138,17 @@ static int run_held_wheel(int draw_ms)
         int steps = 0;
         for (size_t i = 0; i < n; i++) {
             if (popped[i].type == EV_TOTAL_PLUS) {
-                ktimer_event(&m, t, KEV_TOTAL_UP, popped[i].repeat);
+                ktimer_event(&m, t, KEV_TOTAL_UP, popped[i].long_press);
                 steps++;
             } else if (popped[i].type == EV_RELEASED) {
-                ktimer_event(&m, t, KEV_RELEASED, 0);
+                ktimer_event(&m, t, KEV_RELEASED, false);
             }
         }
         TEST_ASSERT_TRUE(steps <= 1); /* jamais plusieurs valeurs d'un coup */
         if (steps == 1) {
             draws++;
             draw_end = t + draw_ms;
-            event_queue_hold_repeats(&eq, draw_end);
+            event_queue_hold_long_press(&eq, draw_end);
             last_drawn = m.total_ms;
         }
     }
@@ -178,11 +171,11 @@ static void test_INK_76_held_wheel_every_value_is_drawn(void)
 int main(void)
 {
     UNITY_BEGIN();
-    RUN_TEST(test_INK_76_only_one_repeat_waits);
-    RUN_TEST(test_INK_76_REG_03_repeats_numbered_when_kept);
-    RUN_TEST(test_INK_76_repeat_waits_for_read_time);
+    RUN_TEST(test_INK_76_only_one_long_press_waits);
+    RUN_TEST(test_INK_76_next_long_press_waits_after_pop);
+    RUN_TEST(test_INK_76_long_press_waits_for_read_time);
     RUN_TEST(test_INK_76_distinct_presses_never_lost_or_delayed);
-    RUN_TEST(test_INK_76_release_drops_pending_repeat_then_short_press);
+    RUN_TEST(test_INK_76_release_drops_pending_long_press_then_short_press);
     RUN_TEST(test_INK_76_queue_never_overflows);
     RUN_TEST(test_INK_76_held_wheel_every_value_is_drawn);
     return UNITY_END();

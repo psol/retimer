@@ -64,7 +64,6 @@ NOT_ON_HOST = {
 
 # Exigences pas encore implémentées, avec l'étape qui les attend (docs/PLAN.md).
 SPEC_NOT_YET = {
-    "REG-08": "étape 7 (réglage par jalons)",
     "REG-09": "étape 7 (réglage par jalons)",
 }
 
@@ -185,11 +184,7 @@ for folder in ("components", "main"):
 cited = {m.replace("_", "-")
          for m in re.findall(r"(?<![A-Z])(?:%s)[-_]\d\d(?!\d)" % ALL_PREFIXES,
                              code)}
-# Retirés dont le code cite encore l'identifiant, en attendant que
-# l'étape 7 de docs/PLAN.md (réglage par jalons) remplace ce code. À vider
-# à cette étape.
-RETIRED_STILL_CITED = {"REG-03", "CST-04"}
-stale_citations = sorted((cited & retired) - RETIRED_STILL_CITED)
+stale_citations = sorted(cited & retired)
 if reused:
     print("Identifiants retirés réutilisés (docs/identifiants-retires.md) :",
           ", ".join(reused))

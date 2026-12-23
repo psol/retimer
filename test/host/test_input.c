@@ -1,6 +1,6 @@
 /*
  * Tests de la logique de saisie (docs/EINK.md, section 10) :
- * anti-rebond, répétition au maintien de la molette, correspondance des
+ * anti-rebond, appui court ou long, correspondance des
  * commandes avec CMD-01, CMD-02, CMD-03 et CMD-09, relâchement (INK-61),
  * pas d'extinction au maintien (INK-71), lecture du bouton P.
  */
@@ -31,7 +31,7 @@ static void test_CMD_01_wheel_up_and_down(void)
     read_input(0, UP);
     TEST_ASSERT_EQUAL(1, read_input(CST_DEBOUNCE_MS, UP));
     TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
-    TEST_ASSERT_EQUAL_UINT32(0, ev[0].repeat);
+    TEST_ASSERT_FALSE(ev[0].long_press);
     read_input(100, 0);
     read_input(100 + CST_DEBOUNCE_MS, 0);
     read_input(200, DOWN);
@@ -45,7 +45,7 @@ static void test_CMD_02_reminder_button(void)
     read_input(0, REMINDER);
     TEST_ASSERT_EQUAL(1, read_input(CST_DEBOUNCE_MS, REMINDER));
     TEST_ASSERT_EQUAL(EV_NEXT_REMINDER, ev[0].type);
-    /* Pas de répétition : un appui = un intervalle. */
+    /* Pas d'appui long : un appui = un intervalle. */
     TEST_ASSERT_EQUAL(0, read_input(CST_DEBOUNCE_MS + 2999, REMINDER));
 }
 
@@ -63,13 +63,13 @@ static void test_INK_71_held_reminder_button_has_no_effect(void)
     TEST_ASSERT_EQUAL(0, read_input(60000, REMINDER));
 }
 
-/* Lecture de P (INK-72 : l'effet est à l'étape 6) : le bouton au-dessus de l'écran donne l'action P, sans répétition. */
+/* Lecture de P (INK-72 : l'effet est à l'étape 6) : le bouton au-dessus de l'écran donne l'action P, sans appui long. */
 static void test_program_button_is_P_action(void)
 {
     read_input(0, PROGRAM);
     TEST_ASSERT_EQUAL(1, read_input(CST_DEBOUNCE_MS, PROGRAM));
     TEST_ASSERT_EQUAL(EV_LAST_PROGRAM, ev[0].type);
-    TEST_ASSERT_EQUAL_UINT32(0, ev[0].repeat);
+    TEST_ASSERT_FALSE(ev[0].long_press);
     TEST_ASSERT_EQUAL_INT64(INT64_MAX, input_next_wakeup(&s));
     TEST_ASSERT_EQUAL(0, read_input(10000, PROGRAM));
 }
@@ -92,16 +92,16 @@ static void test_INK_61_released_after_one_click(void)
     TEST_ASSERT_EQUAL(0, read_input(500, 0));
 }
 
-/* INK-61 : pas de relâchement tant que la molette tient, répétitions comprises. */
-static void test_INK_61_released_after_repeats(void)
+/* INK-61 : pas de relâchement tant que la molette tient, appui long compris. */
+static void test_INK_61_released_after_long_press(void)
 {
     int64_t t0 = CST_DEBOUNCE_MS;
     read_input(0, UP);
     read_input(t0, UP);
-    TEST_ASSERT_EQUAL(1, read_input(t0 + CST_REPEAT_DELAY_MS, UP));
+    TEST_ASSERT_EQUAL(1, read_input(t0 + CST_LONG_PRESS_MS, UP));
     TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
-    /* Plus de période fixe : une répétition à chaque lecture (INK-76). */
-    TEST_ASSERT_EQUAL(1, read_input(t0 + CST_REPEAT_DELAY_MS + 5, UP));
+    /* Plus de période fixe : un appui long à chaque lecture (INK-76). */
+    TEST_ASSERT_EQUAL(1, read_input(t0 + CST_LONG_PRESS_MS + 5, UP));
     TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
     TEST_ASSERT_EQUAL(1, release(t0 + 2000));
     TEST_ASSERT_EQUAL(EV_RELEASED, ev[0].type);
@@ -174,43 +174,30 @@ static void test_debounce(void)
 }
 
 /*
- * REG-03 (maintien) : après le délai, `input` signale une répétition à chaque
- * lecture (repeat = 1) ; la file d'événements les filtre et les numérote
- * (test_event_queue.c).
+ * REG-08 : passé le délai, `input` signale un appui long à chaque
+ * lecture ; la file d'événements les filtre (test_event_queue.c).
  */
-static void test_REG_03_repeat_while_held(void)
+static void test_REG_08_long_press_while_held(void)
 {
     int64_t t0 = CST_DEBOUNCE_MS;
     read_input(0, UP);
     read_input(t0, UP);
-    TEST_ASSERT_EQUAL(0, read_input(t0 + CST_REPEAT_DELAY_MS - 1, UP));
-    TEST_ASSERT_EQUAL_INT64(t0 + CST_REPEAT_DELAY_MS, input_next_wakeup(&s));
+    TEST_ASSERT_EQUAL(0, read_input(t0 + CST_LONG_PRESS_MS - 1, UP));
+    TEST_ASSERT_EQUAL_INT64(t0 + CST_LONG_PRESS_MS, input_next_wakeup(&s));
     for (int i = 0; i < 3; i++) {
-        TEST_ASSERT_EQUAL(1, read_input(t0 + CST_REPEAT_DELAY_MS + 5 * i, UP));
+        TEST_ASSERT_EQUAL(1, read_input(t0 + CST_LONG_PRESS_MS + 5 * i, UP));
         TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
-        TEST_ASSERT_TRUE(ev[0].repeat > 0);
+        TEST_ASSERT_TRUE(ev[0].long_press);
     }
-    /* Le relâchement arrête la répétition. */
+    /* Le relâchement arrête l'appui long. */
     TEST_ASSERT_EQUAL(1, release(t0 + 1000));
     TEST_ASSERT_EQUAL(EV_RELEASED, ev[0].type);
     TEST_ASSERT_EQUAL_INT64(INT64_MAX, input_next_wakeup(&s));
     TEST_ASSERT_FALSE(input_busy(&s));
 }
 
-/* INK-76 : le profil donne le délai de la première répétition. */
-static void test_INK_76_profile_sets_repeat_delay(void)
-{
-    adjust_profile_t p = *adjust_default_profile();
-    p.repeat_delay_ms = 300;
-    input_set_profile(&s, &p);
-    read_input(0, UP);
-    read_input(CST_DEBOUNCE_MS, UP);
-    TEST_ASSERT_EQUAL(0, read_input(CST_DEBOUNCE_MS + 299, UP));
-    TEST_ASSERT_EQUAL(1, read_input(CST_DEBOUNCE_MS + 300, UP));
-}
-
-/* Un nouvel appui repart du premier rang (pas d'accélération). */
-static void test_REG_03_new_press_starts_over(void)
+/* Un nouvel appui commence court. */
+static void test_REG_08_new_press_starts_short(void)
 {
     read_input(0, UP);
     read_input(CST_DEBOUNCE_MS, UP);
@@ -218,7 +205,7 @@ static void test_REG_03_new_press_starts_over(void)
     release(2100);
     read_input(3000, UP);
     TEST_ASSERT_EQUAL(1, read_input(3000 + CST_DEBOUNCE_MS, UP));
-    TEST_ASSERT_EQUAL_UINT32(0, ev[0].repeat);
+    TEST_ASSERT_FALSE(ev[0].long_press);
 }
 
 /*
@@ -229,12 +216,12 @@ static void test_INK_68_wake_press_is_ignored_until_release(void)
 {
     input_ignore_until_release(&s, BUTTON_UP);
     TEST_ASSERT_EQUAL(0, read_input(0, UP));
-    TEST_ASSERT_EQUAL(0, read_input(CST_REPEAT_DELAY_MS + 100, UP));
-    TEST_ASSERT_EQUAL(0, release(CST_REPEAT_DELAY_MS + 200));
-    TEST_ASSERT_EQUAL(0, read_input(CST_REPEAT_DELAY_MS + 300, 0));
+    TEST_ASSERT_EQUAL(0, read_input(CST_LONG_PRESS_MS + 100, UP));
+    TEST_ASSERT_EQUAL(0, release(CST_LONG_PRESS_MS + 200));
+    TEST_ASSERT_EQUAL(0, read_input(CST_LONG_PRESS_MS + 300, 0));
     /* Le geste suivant agit. */
-    read_input(CST_REPEAT_DELAY_MS + 1000, UP);
-    TEST_ASSERT_EQUAL(1, read_input(CST_REPEAT_DELAY_MS + 1000 + CST_DEBOUNCE_MS, UP));
+    read_input(CST_LONG_PRESS_MS + 1000, UP);
+    TEST_ASSERT_EQUAL(1, read_input(CST_LONG_PRESS_MS + 1000 + CST_DEBOUNCE_MS, UP));
     TEST_ASSERT_EQUAL(EV_TOTAL_PLUS, ev[0].type);
 }
 
@@ -269,15 +256,14 @@ int main(void)
     RUN_TEST(test_INK_71_held_reminder_button_has_no_effect);
     RUN_TEST(test_program_button_is_P_action);
     RUN_TEST(test_INK_61_released_after_one_click);
-    RUN_TEST(test_INK_61_released_after_repeats);
+    RUN_TEST(test_INK_61_released_after_long_press);
     RUN_TEST(test_INK_61_released_after_held_reminder_button);
     RUN_TEST(test_INK_61_released_when_last_button_lets_go);
     RUN_TEST(test_INK_61_released_after_program);
     RUN_TEST(test_INK_61_released_not_on_bounce);
     RUN_TEST(test_debounce);
-    RUN_TEST(test_REG_03_repeat_while_held);
-    RUN_TEST(test_REG_03_new_press_starts_over);
-    RUN_TEST(test_INK_76_profile_sets_repeat_delay);
+    RUN_TEST(test_REG_08_long_press_while_held);
+    RUN_TEST(test_REG_08_new_press_starts_short);
     RUN_TEST(test_INK_68_wake_press_is_ignored_until_release);
     RUN_TEST(test_power_on_press_is_ignored);
     RUN_TEST(test_two_buttons);

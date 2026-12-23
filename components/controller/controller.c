@@ -41,7 +41,7 @@ controller_result_t controller_apply(controller_t *c, ktimer_t *m,
     c->input_ms = now;
     c->input_seen = true;
     c->ring_pending = SIGNAL_NONE; /* un geste annule la sonnerie en attente */
-    r.signals = ktimer_event(m, now, to_event(ev->type), ev->repeat);
+    r.signals = ktimer_event(m, now, to_event(ev->type), ev->long_press);
     r.after = m->state;
     if (r.after == STATE_SETTING || r.after == STATE_LINKED_SETTING) {
         c->set_since_shown = true;
@@ -54,7 +54,7 @@ bool controller_wake(controller_t *c, ktimer_t *m, uint32_t wake_button,
                      int64_t now, controller_result_t *result)
 {
     input_event_t ev;
-    ev.repeat = 0;
+    ev.long_press = false;
     if (wake_button & INPUT_MASK(BUTTON_UP)) {
         ev.type = EV_TOTAL_PLUS;
     } else if (wake_button & INPUT_MASK(BUTTON_REMINDER)) {
