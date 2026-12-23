@@ -402,14 +402,9 @@ fixer en essai. Elles restent ajustables, comme toutes les constantes.
 
 # Partie 2 : ce qui reste à définir
 
-## 14. À fixer lors des essais d'utilisation
-
-Valeurs à placer dans les tables de constantes (GEN-06), à confirmer ou à
-changer à l'issue des essais d'utilisation (docs/PLAN.md). Une valeur retenue
-passe en section 13.
-
-| Id | Constante | Valeur de départ |
-|---|---|---|
+Aucune constante ni aucun comportement à fixer pour l'instant. Une valeur à
+fixer en essai se pose ici, dans une table de constantes (GEN-06), puis passe
+en section 13 une fois retenue.
 
 Comportements à valider pendant les essais (OUV) : aucun pour l'instant.
 OUV-01 et OUV-08 sont tranchés par la machine à états des écrans

@@ -40,7 +40,7 @@ consommation »). Ses quatre premières étapes (veille légère pendant la mise
 par seconde, journal série désactivable) sont réalisées et effacées
 (historique : `git log`). L'audit de qualité du 19 décembre 2026 y a
 ajouté le retrait du code mort. Viennent ensuite le bouton du rappel dans la
-dernière minute et le réglage à la molette (étapes 2 à 6, planifiés le
+dernière minute et le réglage à la molette (étapes 2 à 7, planifiés le
 20 décembre 2026 avec Benoît, à partir de l'étude des durées de cuisson de
 `docs/recherche/recettes/synthese.md`), puis les essais en cuisine et leurs
 suites. Les renvois « étape 4 », « étape 9 » de
@@ -104,85 +104,50 @@ la pull request.
     sur la carte, valeur au relâchement égale à la valeur affichée, temps de
     lecture).
 
-- [ ] **4. Firmware d'essai à profils** (`adjust`, `constants`, `main`,
-  `controller`, `render`, CI). Option de compilation
-  `RETIMER_TRIAL_PROFILES` (comme `RETIMER_FAST_TIMINGS`) qui embarque
-  quatre profils, tous avec les pas à trois paliers retenus par Benoît :
-  5 s sous 1 min, 30 s de 1 à 5 min, 1 min au-delà (toute minute entière
-  doit rester atteignable : 11 min, 1 h 11). Un appui bref avance d'un
-  pas ; molette tenue :
-  - **A, B, C : jalons.** La globale passe de jalon en jalon, une valeur
-    par image (INK-76), dans les deux sens, chaque fois au jalon
-    strictement au-delà de la valeur affichée : de 4 h 34, l'appui long
-    mène à 5 h 00 (vers le bas, à 4 h 30), après le pas immédiat de
-    l'appui (INK-61). Listes jusqu'à 3 h, puis toutes les 30 min jusqu'à
-    24 h :
-    A = 1, 2, 3, 4, 5, 8, 10, 15, 20, 25, 30, 40, 45 min, 1 h, 1 h 15,
-    1 h 30, 2 h, 2 h 30, 3 h (89 % des cuissons de l'étude tombent dessus) ;
-    B = A avec 6, 7, 9, 11 et 14 min (temps des paquets de pâtes) ;
-    C = chaque minute jusqu'à 15 min, chaque 5 min jusqu'à 1 h, chaque
-    quart d'heure jusqu'à 3 h.
-  - **D : multiplicateur aux valeurs rondes.** Le pas grandit avec la
-    durée du maintien, mais passe au pas rond suivant (1 min, puis 5 min,
-    puis 15 min) au lieu d'un multiple ×6.
+- [x] **4. Firmware d'essai à profils** (PR #40, tag `v2.3-profils`). Huit
+  profils de pas et de jalons (A à H) embarqués derrière l'option
+  `RETIMER_TRIAL_PROFILES`. Le code d'avant, sans profils, est au tag
+  `v2.3-avant-profils` ; la version de départ de l'étape 7 en est issue.
 
-  Le bouton P, à ZÉRO, passe au profil suivant au lieu de recharger le
-  dernier programme ; une lettre dans un coin de l'écran dit le profil.
-  Le journal série reste actif dans cette version et note chaque geste
-  (appui, relâchement, valeur affichée, valeur au relâchement). La CI la
-  compile ; la version normale ne change pas. Tests sur l'hôte des
-  parcours de jalons (dans les deux sens, depuis une valeur hors jalon)
-  et des pas.
-  - Carte : vérification rapide du changement de profil et du journal, au
-    début de la soirée de l'étape 5.
+- [x] **5. Soirée d'essais comparatifs** (22 décembre 2026, compte rendu
+  dans `verifications-carte.md`). Les jalons l'emportent sur le
+  multiplicateur. Le profil H est retenu : jalons de 30 s jusqu'à 5 min,
+  chaque minute de 6 à 15 min, puis les valeurs de CST-13 ; pendant la
+  jauge de démarrage, l'appui sur la molette ajoute 30 min si le dernier
+  cran montait et les retire s'il descendait. Temps de lecture d'INK-76
+  gardé à 200 ms.
 
-- [ ] **5. Soirée d'essais comparatifs** (une seule manipulation,
-  protocole dans `verifications-carte.md`, Mac branché pour le journal).
-  Pour chaque profil, dans un ordre alterné : une dizaine de cibles tirées
-  des durées fréquentes, dans et hors des jalons (3 min 30, 6 min, 9 min,
-  11 min, 14 min, 25 min, 35 min, 45 min, 1 h 11, 2 h 30, et une
-  modification en décompte de 18:-- à 25 min), puis une note de 1 à 5. On
-  y règle aussi le temps de lecture d'INK-76 et on vérifie le rappel grisé
-  de l'étape 2, ainsi que le mécanisme de l'étape 3 : la molette tenue
-  suit le rythme de l'écran sans sauter de valeur, relâcher sur une valeur lue
-  la garde, un appui bref pendant un dessin n'est pas perdu. Livrable : rapport d'essai (corrections comptées dans le
-  journal), profil choisi.
-  - Critère de sortie : un profil et un temps de lecture choisis par
-    Benoît, rappel grisé lisible.
+- [ ] **6. Besoins du réglage retenu** (cette PR : SPEC.md et EINK.md avec
+  l'accord de Benoît, journal des identifiants retirés, `coverage.py`).
+  REG-03 et CST-04 retirés ; REG-02, REG-04, CMD-01, CMD-03 mis à jour ;
+  REG-08 (jalons), REG-09 (action M) et CST-13 ajoutés ; CST-03 en
+  section 13 ; M ignoré pendant le réglage ; transitions d'EINK.md,
+  section 14. Le code revient à `v2.3-avant-profils`.
 
-- [ ] **6. Pas et jalons retenus** (SPEC.md et EINK.md avec l'accord de
-  Benoît, `constants`, `adjust`, tests). Le profil choisi devient le
-  profil par défaut. Besoins : CST-03 devient « 5 s à partir de 0 ; 30 s à
-  partir de 1 min ; 1 min à partir de 5 min » ; REG-02 perd l'exemple
-  « partant de 2 h, 5 min » (même principe, même identifiant) ; PLG-01 et
-  PLG-03 ne changent pas. Si les jalons l'emportent, REG-03 et CST-04 sont
-  retirés (journal des identifiants retirés) et remplacés par REG-08
-  (appui bref = un pas ; molette tenue = jalon suivant strictement
-  au-delà de la valeur affichée, dans les deux sens) et CST-13 (la liste
-  des jalons) ; si le multiplicateur l'emporte, REG-03 reste et CST-04
-  prend les nouvelles valeurs. EINK.md, section 11 : valeurs retenues
-  (pas, jalons ou multiplicateur, temps de lecture). L'option d'essai
-  reste ou part (décision de Benoît).
-  - Simplification possible du mécanisme de l'étape 3 : si les **jalons**
-    l'emportent, la durée du maintien ne sert plus à rien (le pas ne dépend
-    que de la valeur et du sens). L'événement abstrait de la saisie peut alors
-    se réduire à « appui court » et « appui long » : on supprime le champ
-    `repeat` d'`input_event_t` et sa numérotation par la file, le
-    paramètre `repeat` de `adjust_total` (et la table CST-04, avec REG-03,
-    déjà retirés ci-dessus), et le ×1/×2/×6. Si le **multiplicateur** l'emporte,
-    `repeat` reste, tel que la file le numérote (valeurs appliquées).
-    Décidé en principe avec Benoît le 20 décembre 2026, pour ne pas rouvrir
-    la discussion.
-  - Carte : rien de nouveau si le profil est celui de la soirée.
+- [ ] **7. Implémenter le réglage retenu** (`adjust`, `constants`,
+  `input`, `controller`, `kitchen_timer`, `render`, `main`, tests ; le code
+  des profils se consulte par `git diff v2.3-avant-profils v2.3-profils`).
+  - Profil H par défaut : pas de REG-02 (CST-03), jalons de CST-13 dans
+    les deux sens, appui sur la molette en jauge de démarrage et en
+    démarrage lié (REG-09), M ignoré en réglage et en réglage lié.
+  - Renommer l'action A en M dans le code (`KEV_ACKNOWLEDGE` devient
+    `KEV_PUSH`, `EV_ACKNOWLEDGE` devient `EV_PUSH`) et dans les tests.
+  - Retirer le champ `repeat` d'`input_event_t` et sa numérotation par la
+    file, le paramètre `repeat` de `adjust_total` et la table CST-04 ;
+    vider `RETIRED_STILL_CITED` de `tools/coverage.py`.
+  - Tests sur l'hôte (parcours de jalons, ±30 min selon le dernier cran,
+    bornes 0 et 24 h, M ignoré), retirer REG-08 et REG-09 de
+    `SPEC_NOT_YET`, images de référence si l'écran change.
+  - Carte : vérification rapide du réglage à la molette.
 
-- [ ] **7. Essais d'utilisation, tour suivant.** Quelques jours en cuisine
+- [ ] **8. Essais d'utilisation, tour suivant.** Quelques jours en cuisine
   (DEVELOPMENT.md, section 2), avec la nouvelle machine et les économies
   d'énergie, le rappel grisé et le réglage à la molette retenus aux
-  étapes 2 à 6. Livrable : rapport d'essai. À observer en particulier : la cloche et la
+  étapes 2 à 7. Livrable : rapport d'essai. À observer en particulier : la cloche et la
   lune, la jauge au relâchement, la suspension pendant un réglage, le
   réglage lié, la durée de la Veille, la réactivité de l'écran et de la
   molette.
-- [ ] **8. Correctifs.** Tri du rapport, corrections, constantes, évolutions
+- [ ] **9. Correctifs.** Tri du rapport, corrections, constantes, évolutions
   de SPEC.md avec l'accord de Benoît (DEVELOPMENT.md, section 3).
 
 ## 2. Étapes reportées
@@ -194,7 +159,7 @@ réalisée vient ici, avec l'accord de Benoît.
 
 Aucun pour l'instant. Les points notés jusqu'ici (accélération de la
 molette, campagne d'essais du réglage, R quand il reste moins d'une minute)
-sont repris par les étapes 2 à 6.
+sont repris par les étapes 2 à 7.
 
 **Critères de sortie** des essais : aucun défaut bloquant ou gênant ouvert, les
 OUV et CST concernés tranchés, les points d'observation du CoreInk renseignés.

@@ -624,3 +624,31 @@ Test de régression en une manipulation, le 20/12/2026, avec le commit 6a261b5 (
 | B10 : le bouton du rappel ne réveille pas | Revoir la stratégie de veille (coreink.md, section 4). |
 | B13 : extinction en veille profonde | Revoir le maintien du GPIO 12. |
 | C8 : dérive de plus de 1 s sur 10 min | Recaler l'heure sur l'horloge BM8563. |
+
+## Soirée d'essais du réglage à la molette (22 décembre 2026)
+
+Firmware d'essai à profils (tag `v2.3-profils`), huit profils A à H, journal
+série horodaté par le Mac. Benoît règle en tenant la molette dès le début ;
+les cibles sont 3 min 30, 6, 9, 11, 14, 25, 35, 45 min, 1 h 11 et 2 h 30.
+Notes (échelle libre, non bornée à 5) : G 7, F 6, C 5, D 4, B 3, A 1 ; E non
+noté. H, variante de G, a été jugée « la bonne solution ».
+
+| Profil | Constat |
+|---|---|
+| A | Saute 6, 9, 11 et 14 min ; 3 min 30 inatteignable en tenant (il faut dépasser à 4 min et redescendre). |
+| B | Même 3 min 30 ; saute 14 min après 11. |
+| C | Prévisible (chaque minute jusqu'à 15 min), mais lent au-delà. |
+| D | Pas ronds : saute 9 et 11 min, 35 min atteint le mieux. |
+| E | Bon jusqu'à 5 min ; 11, 14, 35 min et 1 h 11 demandent de dépasser. |
+| F | P ajoute 30 min : résout 35 min et 1 h 11, mais deux commandes à tenir à la fois. |
+| G | L'appui sur la molette ajoute 30 min : même effet sur la même commande, préféré à F. |
+| H | G, mais l'appui retire 30 min si le dernier cran descendait : retenu. |
+
+Décisions : les jalons l'emportent sur le multiplicateur (REG-03, CST-04
+retirés) ; temps de lecture d'INK-76 gardé à 200 ms. Constat de méthode : la
+session locale qui rouvre le port série redémarre la carte (reset à la
+mise sous tension) et les horodatages « I (ms) » du journal s'arrêtent en
+veille légère ; on utilise l'horodatage du Mac. Les vérifications S4-1 à
+S4-8 du firmware d'essai n'ont pas été jouées une à une : le firmware d'essai
+est retiré par cette PR, l'étape 7 refera une vérification rapide du réglage
+retenu.
