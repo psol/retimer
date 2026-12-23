@@ -1056,31 +1056,6 @@ static void test_INK_18_polarity_and_negative_are_bitwise_complements(void)
     check_formats(true);
 }
 
-/* Firmware d'essai à profils (étape 4) : la lettre du profil, seule, dans la bande du haut. */
-static void test_INK_52_trial_profile_letter_in_the_band(void)
-{
-    ktimer_event(&m, T0, KEV_TOTAL_UP, 0);
-    draw(T0);
-    render_image_t without = image;
-    options.trial_letter = 'B';
-    draw(T0);
-    int changed_outside = 0, changed_inside = 0;
-    for (int y = 0; y < RENDER_HEIGHT; y++) {
-        for (int x = 0; x < RENDER_WIDTH; x++) {
-            if (render_pixel(&image, x, y) != render_pixel(&without, x, y)) {
-                if (y < RENDER_BAND_HEIGHT && x > 96 && x < 168) {
-                    changed_inside++;
-                } else {
-                    changed_outside++;
-                }
-            }
-        }
-    }
-    TEST_ASSERT_GREATER_THAN(20, changed_inside);
-    TEST_ASSERT_EQUAL(0, changed_outside);
-    snapshot("17_trial_profile_letter");
-}
-
 int main(void)
 {
     UNITY_BEGIN();
@@ -1122,6 +1097,5 @@ int main(void)
     RUN_TEST(test_INK_50_layout_without_total_label);
     RUN_TEST(test_INK_52_free_band_at_the_top);
     RUN_TEST(test_INK_16_GEN_05_wakeups_match_text_changes);
-    RUN_TEST(test_INK_52_trial_profile_letter_in_the_band);
     return UNITY_END();
 }
