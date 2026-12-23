@@ -117,7 +117,7 @@ la pull request.
   cran montait et les retire s'il descendait. Temps de lecture d'INK-76
   gardé à 200 ms.
 
-- [ ] **6. Besoins du réglage retenu** (cette PR : SPEC.md et EINK.md avec
+- [x] **6. Besoins du réglage retenu** (cette PR : SPEC.md et EINK.md avec
   l'accord de Benoît, journal des identifiants retirés, `coverage.py`).
   REG-03 et CST-04 retirés ; REG-02, REG-04, CMD-01, CMD-03 mis à jour ;
   REG-08 (jalons), REG-09 (action M) et CST-13 ajoutés ; CST-03 en
