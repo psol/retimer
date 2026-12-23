@@ -152,7 +152,7 @@ static void test_CMD_03_push_acknowledges(void)
 {
     read_input(0, PUSH);
     TEST_ASSERT_EQUAL(1, read_input(CST_DEBOUNCE_MS, PUSH));
-    TEST_ASSERT_EQUAL(EV_ACKNOWLEDGE, ev[0].type);
+    TEST_ASSERT_EQUAL(EV_PUSH, ev[0].type);
     TEST_ASSERT_EQUAL(0, read_input(5000, PUSH));
 }
 

@@ -67,7 +67,7 @@ static void test_INK_63_R_from_zero_through_the_controller(void)
     TEST_ASSERT_EQUAL(STATE_LINKED_SETTING, r.after);
     ktimer_init(&m);
     TEST_ASSERT_EQUAL(STATE_ZERO, press(EV_TOTAL_MINUS, 0, T0).after);
-    TEST_ASSERT_EQUAL(STATE_ZERO, press(EV_ACKNOWLEDGE, 0, T0).after);
+    TEST_ASSERT_EQUAL(STATE_ZERO, press(EV_PUSH, 0, T0).after);
     TEST_ASSERT_EQUAL(STATE_ZERO, press(EV_RELEASED, 0, T0).after);
 }
 
@@ -77,7 +77,7 @@ static void test_ACQ_04_acknowledge_reaches_the_machine(void)
     int64_t start = fixture_countdown(&m, T0, M(30), M(5));
     ktimer_advance(&m, start + M(5));
     TEST_ASSERT_EQUAL(STATE_REMINDER, m.state);
-    controller_result_t r = press(EV_ACKNOWLEDGE, 0, start + M(5) + S(2));
+    controller_result_t r = press(EV_PUSH, 0, start + M(5) + S(2));
     TEST_ASSERT_EQUAL(STATE_REMINDER, r.before);
     TEST_ASSERT_EQUAL(STATE_COUNTDOWN, r.after);
 }
@@ -317,7 +317,7 @@ static void test_INK_74_deferred_reminder_ring_keeps_every_second(void)
         while (now < start + M(6) + S(15)) {
             uint32_t signals = ktimer_advance(&m, now);
             if (ack_at != 0 && now >= ack_at) {
-                press(EV_ACKNOWLEDGE, 0, now);
+                press(EV_PUSH, 0, now);
                 press(EV_RELEASED, 0, now);
                 ack_at = 0;
                 after_gesture = 2;
@@ -395,7 +395,7 @@ static void test_INK_74_defer_ring_unit(void)
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_END_RING | SIGNAL_REMINDER_RING, now_signals);
     /* Un geste annule la sonnerie en attente. */
     controller_defer_ring(&c, SIGNAL_REMINDER_RING, T0);
-    press(EV_ACKNOWLEDGE, 0, T0 + 100);
+    press(EV_PUSH, 0, T0 + 100);
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE, controller_due_ring(&c, T0 + S(5)));
 }
 

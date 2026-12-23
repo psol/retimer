@@ -507,7 +507,7 @@ static const transition_t TABLE[] = {
      * elle relance le délai d'inactivité (fx_to_zero). */
     {Z, KEV_TOTAL_UP, g_repeat, fx_to_zero, Z},
     {Z, KEV_TOTAL_DOWN, NULL, fx_to_zero, Z},
-    {Z, KEV_ACKNOWLEDGE, NULL, fx_to_zero, Z},
+    {Z, KEV_PUSH, NULL, fx_to_zero, Z},
     {Z, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {Z, KEV_REMINDER, NULL, fx_link_enter, LSET},
     {Z, KEV_PROGRAM, NULL, fx_load_program, SET},
@@ -573,7 +573,7 @@ static const transition_t TABLE[] = {
     {R, KEV_TOTAL_DOWN, g_total_partial, fx_reveal, RP},
     {R, KEV_REMINDER, g_no_interval, fx_cancel_reminder, D}, /* REG-07, ACQ-03 */
     {R, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
-    {R, KEV_ACKNOWLEDGE, NULL, fx_acknowledge, D},
+    {R, KEV_PUSH, NULL, fx_acknowledge, D},
     {R, KEV_TOTAL_DUE, NULL, fx_finish, OV},
 
     /* RAPPEL PRÉCIS */
@@ -584,19 +584,19 @@ static const transition_t TABLE[] = {
     {RP, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
     {RP, KEV_REMINDER, g_no_interval, fx_cancel_reminder, DP}, /* REG-07, ACQ-03 */
     {RP, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
-    {RP, KEV_ACKNOWLEDGE, NULL, fx_acknowledge, DP},
+    {RP, KEV_PUSH, NULL, fx_acknowledge, DP},
     {RP, KEV_RELEASED, g_precise_held, fx_precise_release, RP},
     {RP, KEV_PRECISE_END, NULL, fx_precise_end, R},
     {RP, KEV_TOTAL_DUE, NULL, fx_finish, OV},
 
-    /* DÉPASSEMENT : A acquitte la fin (ACQ-10, ETA-26) ; G+, G−, R arrêtent
+    /* DÉPASSEMENT : M acquitte la fin (ACQ-10, ETA-26) ; G+, G−, R arrêtent
      * le chronomètre sans régler (ETA-27) ; P l'arrête et charge le dernier
      * programme (INK-72). */
     {OV, KEV_PROGRAM, NULL, fx_load_program, SET},
     {OV, KEV_TOTAL_UP, NULL, fx_to_zero, Z},
     {OV, KEV_TOTAL_DOWN, NULL, fx_to_zero, Z},
     {OV, KEV_REMINDER, NULL, fx_to_zero, Z},
-    {OV, KEV_ACKNOWLEDGE, NULL, fx_to_zero, Z},
+    {OV, KEV_PUSH, NULL, fx_to_zero, Z},
     {OV, KEV_LIMIT, NULL, fx_overrun_expire, SLP},
 
     /*

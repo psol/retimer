@@ -426,7 +426,7 @@ static void test_ECH_07_spent_reminder_shows_off(void)
 {
     int64_t start_value = start_countdown(M(10), M(4));
     ktimer_advance(&m, start_value + M(4));
-    ktimer_event(&m, start_value + M(7), KEV_ACKNOWLEDGE, 0);
+    ktimer_event(&m, start_value + M(7), KEV_PUSH, 0);
     draw(start_value + M(7) + S(30));
     snapshot("08_reminder_spent");
 }
@@ -806,7 +806,7 @@ static void test_INK_16_GEN_05_wakeups_match_text_changes(void)
             break; /* le chronomètre a ses propres réveils (INK-67) */
         }
         if (m.state == STATE_REMINDER || m.state == STATE_REMINDER_PRECISE) {
-            ktimer_event(&m, t + 700, KEV_ACKNOWLEDGE, 0); /* retard de l'appui */
+            ktimer_event(&m, t + 700, KEV_PUSH, 0); /* retard de l'appui */
             t += 700;
             continue;
         }

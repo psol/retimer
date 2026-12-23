@@ -32,7 +32,7 @@ typedef enum {
     EV_TOTAL_PLUS = 0, /* remplace CMD-01 */
     EV_TOTAL_MINUS,    /* remplace CMD-01 */
     EV_NEXT_REMINDER,  /* remplace CMD-02 */
-    EV_ACKNOWLEDGE,    /* CMD-03 */
+    EV_PUSH,    /* CMD-03 */
     EV_LAST_PROGRAM,   /* P : dernier programme (INK-72, CMD-09) */
     EV_RELEASED,       /* plus aucun bouton enfoncé (INK-61) */
 } input_type_t;

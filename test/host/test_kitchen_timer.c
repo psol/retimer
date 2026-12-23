@@ -472,7 +472,7 @@ static void test_ECH_07_reminder_restart_beyond_end_goes_to_zero(void)
     int64_t start = start_countdown(M(10), M(4));
     ktimer_advance(&m, start + M(4));
     TEST_ASSERT_EQUAL(STATE_REMINDER, m.state);
-    press(KEV_ACKNOWLEDGE, start + M(7)); /* prochain à 11 min > 10 min */
+    press(KEV_PUSH, start + M(7)); /* prochain à 11 min > 10 min */
     TEST_ASSERT_EQUAL_INT64(0, m.interval_ms);
     TEST_ASSERT_EQUAL_INT64(KTIMER_NEVER, m.reminder_ms);
     look(start + M(8));
@@ -720,12 +720,12 @@ static void test_ETA_24_overrun_from_every_countdown_state(void)
 }
 
 /*
- * ACQ-10, ETA-26, ETA-27 : A, G+, G− ou R arrêtent le chronomètre et ramènent
+ * ACQ-10, ETA-26, ETA-27 : M, G+, G− ou R arrêtent le chronomètre et ramènent
  * à ZÉRO, minuteries à zéro, sans rien régler.
  */
 static void test_ACQ_10_ETA_26_ETA_27_any_action_returns_to_zero(void)
 {
-    ktimer_event_t actions[] = {KEV_ACKNOWLEDGE, KEV_TOTAL_UP, KEV_TOTAL_DOWN,
+    ktimer_event_t actions[] = {KEV_PUSH, KEV_TOTAL_UP, KEV_TOTAL_DOWN,
                                 KEV_REMINDER};
     for (size_t i = 0; i < sizeof actions / sizeof actions[0]; i++) {
         int64_t start_value = start_countdown(M(1), 0);
@@ -872,7 +872,7 @@ static void test_ECH_05_ETA_16_reminder_restarts_from_ack(void)
     int64_t start_value = start_countdown(M(30), M(5));
     ktimer_advance(&m, start_value + M(5));
     int64_t ack = start_value + M(5) + S(47);
-    press(KEV_ACKNOWLEDGE, ack);
+    press(KEV_PUSH, ack);
     TEST_ASSERT_EQUAL(STATE_COUNTDOWN, m.state);
     TEST_ASSERT_EQUAL_UINT32(SIGNAL_NONE,
                              ktimer_advance(&m, ack + M(5) - 1));
@@ -880,14 +880,14 @@ static void test_ECH_05_ETA_16_reminder_restarts_from_ack(void)
                              ktimer_advance(&m, ack + M(5)));
 }
 
-/* RAPPEL PRÉCIS : A ramène en DÉCOMPTE PRÉCIS, le temps précis continue. */
+/* RAPPEL PRÉCIS : M ramène en DÉCOMPTE PRÉCIS, le temps précis continue. */
 static void test_ACQ_04_acknowledge_in_precise_reminder(void)
 {
     int64_t start_value = start_countdown(M(30), M(5));
     m.reminder_ms = start_value + S(10);
     ktimer_advance(&m, start_value + S(10));
     TEST_ASSERT_EQUAL(STATE_REMINDER_PRECISE, m.state);
-    press(KEV_ACKNOWLEDGE, start_value + S(12));
+    press(KEV_PUSH, start_value + S(12));
     TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
     TEST_ASSERT_EQUAL_INT64(start_value + CST_PRECISE_DISPLAY_MS,
                             m.precise_until_ms);
@@ -989,11 +989,11 @@ static void test_ACQ_02_MOD_04_reminder_to_zero_then_reactivated(void)
     }
 }
 
-/* ACQ-05, ERR-04 : A sans échéance en attente n'a aucun effet. */
+/* ACQ-05, ERR-04 : M sans échéance en attente n'a aucun effet. */
 static void test_ACQ_05_ERR_04_push_without_deadline(void)
 {
     ktimer_t before = m;
-    press(KEV_ACKNOWLEDGE, T0);
+    press(KEV_PUSH, T0);
     /* ETA-33 : seul le délai d'inactivité est relancé, rien de visible. */
     TEST_ASSERT_EQUAL_INT64(T0 + CST_INACTIVITY_DELAY_MS, m.limit_ms);
     before.limit_ms = m.limit_ms;
@@ -1002,7 +1002,7 @@ static void test_ACQ_05_ERR_04_push_without_deadline(void)
     int64_t start_value = start_countdown(M(30), M(5));
     ktimer_advance(&m, start_value + M(1));
     before = m;
-    press(KEV_ACKNOWLEDGE, start_value + M(1));
+    press(KEV_PUSH, start_value + M(1));
     TEST_ASSERT_EQUAL_MEMORY(&before, &m, sizeof m);
 }
 
@@ -1132,7 +1132,7 @@ static void test_INK_04_INK_74_precise_reminder_shares_the_seconds_of_total(void
     int64_t start_value = start_countdown(M(3), M(1));
     ktimer_advance(&m, start_value + M(1));
     /* Acquitté 500 ms après une seconde pleine de la globale (ECH-05). */
-    press(KEV_ACKNOWLEDGE, start_value + M(1) + 500);
+    press(KEV_PUSH, start_value + M(1) + 500);
     int64_t t = start_value + M(1) + S(1); /* globale 1:59 */
     look(t);
     TEST_ASSERT_EQUAL(LEVEL_PRECISE, view.total_level);
@@ -1174,7 +1174,7 @@ static void test_INK_74_session_has_at_most_one_update_per_second(void)
             if (next_gesture != 0 && next_gesture < wake) {
                 /* Geste (acquittement) à un instant quelconque. */
                 ktimer_advance(&m, next_gesture);
-                press(KEV_ACKNOWLEDGE, next_gesture);
+                press(KEV_PUSH, next_gesture);
                 release(next_gesture);
                 now = next_gesture;
                 last_update = now; /* affiché aussitôt */
@@ -1634,8 +1634,8 @@ static int64_t make_state(ktimer_state_t s)
  * leur effet) ; pour les autres, la minuterie ne change pas d'un octet.
  */
 static const unsigned HAS_ROW[STATE_COUNT][KEV_INPUT_COUNT] = {
-    /*                      G+ G− R  A  P  rel */
-    [STATE_ZERO]            = {1, 1, 1, 1, 1, 0}, /* G−, A : relancent le délai (ETA-33) */
+    /*                      G+ G− R  M  P  rel */
+    [STATE_ZERO]            = {1, 1, 1, 1, 1, 0}, /* G−, M : relancent le délai (ETA-33) */
     [STATE_SETTING]         = {1, 1, 1, 0, 0, 1},
     [STATE_STARTING]        = {1, 1, 1, 0, 1, 0},
     [STATE_LINKED_SETTING]  = {1, 1, 0, 0, 0, 1},
@@ -1977,11 +1977,11 @@ static void test_INK_68_next_gesture_acts_after_wake(void)
     TEST_ASSERT_TRUE(m.total_ms > 0);
 }
 
-/* INK-68 : G−, A, P et le relâchement ne réveillent pas (sans ligne). */
+/* INK-68 : G−, M, P et le relâchement ne réveillent pas (sans ligne). */
 static void test_INK_68_other_actions_do_not_wake(void)
 {
     sleep_from_zero();
-    ktimer_event_t others[] = {KEV_TOTAL_DOWN, KEV_ACKNOWLEDGE, KEV_PROGRAM,
+    ktimer_event_t others[] = {KEV_TOTAL_DOWN, KEV_PUSH, KEV_PROGRAM,
                                KEV_RELEASED};
     for (size_t i = 0; i < sizeof others / sizeof others[0]; i++) {
         ktimer_t before = m;
@@ -2126,7 +2126,7 @@ static void test_ETA_30_ERR_09_off_keeps_only_last_program(void)
 static void test_INK_71_only_the_delay_leads_to_off(void)
 {
     ktimer_event_t inputs[] = {KEV_TOTAL_UP, KEV_TOTAL_DOWN, KEV_REMINDER,
-                               KEV_ACKNOWLEDGE, KEV_PROGRAM, KEV_RELEASED};
+                               KEV_PUSH, KEV_PROGRAM, KEV_RELEASED};
     for (int s = 0; s < STATE_OFF; s++) {
         for (size_t e = 0; e < sizeof inputs / sizeof inputs[0]; e++) {
             int64_t t = make_state((ktimer_state_t)s);
@@ -2188,7 +2188,7 @@ static void test_ETA_33_case_c_overrun_acknowledged(void)
     int64_t end = start + M(1);
     ktimer_advance(&m, end);
     int64_t t = end + M(5);
-    press(KEV_ACKNOWLEDGE, t);
+    press(KEV_PUSH, t);
     TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
     ktimer_advance(&m, t + CST_OFF_DELAY_MS - 1);
     TEST_ASSERT_EQUAL(STATE_SLEEP, m.state);
@@ -2234,12 +2234,12 @@ static void test_ETA_33_case_f_never_off_during_countdown(void)
 
 /*
  * ETA-33 : en ZÉRO, toute commande est une interaction, même sans effet (G−,
- * A, répétition de la molette) : elle relance le délai d'inactivité, et
+ * M, répétition de la molette) : elle relance le délai d'inactivité, et
  * l'arrêt reste CST-12 après elle.
  */
 static void test_ETA_33_zero_commands_without_effect_restart_delay(void)
 {
-    ktimer_event_t inputs[] = {KEV_TOTAL_DOWN, KEV_ACKNOWLEDGE};
+    ktimer_event_t inputs[] = {KEV_TOTAL_DOWN, KEV_PUSH};
     for (size_t i = 0; i < 2; i++) {
         ktimer_power_on(&m, T0);
         int64_t t = T0 + M(1);

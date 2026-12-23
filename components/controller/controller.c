@@ -24,8 +24,8 @@ static ktimer_event_t to_event(input_type_t type)
         return KEV_TOTAL_DOWN;
     case EV_NEXT_REMINDER:
         return KEV_REMINDER;
-    case EV_ACKNOWLEDGE:
-        return KEV_ACKNOWLEDGE;
+    case EV_PUSH:
+        return KEV_PUSH;
     case EV_LAST_PROGRAM:
         return KEV_PROGRAM;
     case EV_RELEASED:

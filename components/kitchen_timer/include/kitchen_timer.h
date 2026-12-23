@@ -39,7 +39,7 @@ typedef enum {
 } ktimer_state_t;
 
 /*
- * Événements de la machine : les actions abstraites (G+, G−, R, A, P) et le
+ * Événements de la machine : les actions abstraites (G+, G−, R, M, P) et le
  * relâchement viennent de la saisie (INK-61) ; les échéances sont internes,
  * `ktimer_advance` les produit au fil du temps.
  */
@@ -47,7 +47,7 @@ typedef enum {
     KEV_TOTAL_UP = 0, /* G+ */
     KEV_TOTAL_DOWN,   /* G− */
     KEV_REMINDER,     /* R */
-    KEV_ACKNOWLEDGE,  /* A */
+    KEV_PUSH,  /* M : appui sur la molette */
     KEV_PROGRAM,      /* P : dernier programme (DEM-07) */
     KEV_RELEASED,     /* plus aucun bouton enfoncé */
     KEV_INPUT_COUNT,

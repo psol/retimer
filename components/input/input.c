@@ -30,7 +30,7 @@ static input_type_t type_of(input_button_t b)
         return EV_LAST_PROGRAM;
     case BUTTON_PUSH:
     default:
-        return EV_ACKNOWLEDGE;
+        return EV_PUSH;
     }
 }
 

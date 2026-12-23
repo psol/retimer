@@ -147,7 +147,7 @@ static void test_INK_21_B5_with_timer(void)
     look(t);
     TEST_ASSERT_TRUE(view.end_alert && view.alert_inverted);
     TEST_ASSERT_TRUE(full(&view));
-    press(EV_ACKNOWLEDGE, 0, t + 1);
+    press(EV_PUSH, 0, t + 1);
     look(t + 1);
     TEST_ASSERT_TRUE(full(&view));
 }
@@ -280,7 +280,7 @@ static void test_INK_20_no_full_after_end_acknowledged(void)
     ktimer_advance(&m, t);
     look(t);
     TEST_ASSERT_TRUE(full(&view)); /* entrée en alerte inversée */
-    press(EV_ACKNOWLEDGE, 0, t + 1);
+    press(EV_PUSH, 0, t + 1);
     look(t + 1);
     TEST_ASSERT_TRUE(full(&view)); /* sortie de l'alerte */
     TEST_ASSERT_EQUAL(STATE_ZERO, view.state);
