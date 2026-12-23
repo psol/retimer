@@ -652,3 +652,13 @@ veille légère ; on utilise l'horodatage du Mac. Les vérifications S4-1 à
 S4-8 du firmware d'essai n'ont pas été jouées une à une : le firmware d'essai
 est retiré par cette PR, l'étape 7 refera une vérification rapide du réglage
 retenu.
+
+## Étape 7 du plan (itération molette) : réglage retenu (REG-08, REG-09)
+
+Vérification rapide du 23 décembre 2026, commit 38cbeec, version sans journal.
+
+| N° | Manipulation | Résultat attendu | Résultat |
+|---|---|---|---|
+| S7-1 | Molette haut tenue de 00:00 à environ 20 min, puis molette bas tenue jusqu'à 00:00. | Arrêts toutes les 30 s jusqu'à 5 min, chaque minute jusqu'à 15 min, puis de 5 en 5 ; mêmes valeurs en descendant ; sous 30 s, pas de 5 s. | OK |
+| S7-2 | Appui bref vers le haut, M pendant la jauge ; puis appui bref vers le bas, M pendant la jauge. | 30:05 et jauge relancée ; puis 30:00 et retour à 00:00. | OK. Appuyer sur la molette en la tenant en haut ou en bas est physiquement impossible : M ignoré pendant le réglage n'est vérifié que sur l'hôte. |
+| S7-3 | Décompte de 10 min ; après 30 s, appuis brefs vers le haut jusqu'à la jauge, puis M pendant la jauge. | La globale gagne 30 min et le décompte reprend ; pas de 30 s de 1 à 5 min, 1 min au-delà. | OK |

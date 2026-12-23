@@ -124,7 +124,7 @@ la pull request.
   section 13 ; M ignoré pendant le réglage ; transitions d'EINK.md,
   section 14. Le code revient à `v2.3-avant-profils`.
 
-- [ ] **7. Implémenter le réglage retenu** (`adjust`, `constants`,
+- [x] **7. Implémenter le réglage retenu** (`adjust`, `constants`,
   `input`, `controller`, `kitchen_timer`, `render`, `main`, tests ; le code
   des profils se consulte par `git diff v2.3-avant-profils v2.3-profils`).
   - Profil H par défaut : pas de REG-02 (CST-03), jalons de CST-13 dans
