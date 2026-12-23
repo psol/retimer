@@ -151,6 +151,20 @@ static void test_ERR_06_bounds(void)
     TEST_ASSERT_EQUAL_INT64(H(24), adjust_total(H(24) - M(1), ADJUST_UP, true));
 }
 
+/* REG-09 : le saut de M, depuis la valeur affichée, entre 0 et 24 h. */
+static void test_REG_09_jump_of_30_min_stays_in_range(void)
+{
+    TEST_ASSERT_EQUAL_INT64(M(40), adjust_total_jump(M(10), ADJUST_UP));
+    TEST_ASSERT_EQUAL_INT64(M(34) + S(35),
+                            adjust_total_jump(M(4) + S(34) + 200, ADJUST_UP));
+    TEST_ASSERT_EQUAL_INT64(M(15), adjust_total_jump(M(45), ADJUST_DOWN));
+    TEST_ASSERT_EQUAL_INT64(0, adjust_total_jump(M(10), ADJUST_DOWN));
+    TEST_ASSERT_EQUAL_INT64(H(24),
+                            adjust_total_jump(H(24) - M(10), ADJUST_UP));
+    /* PLG-01 : jamais entre 0 et 5 s. */
+    TEST_ASSERT_EQUAL_INT64(0, adjust_total_jump(M(30) + S(2), ADJUST_DOWN));
+}
+
 /* PLG-03 : 45 s pour le micro-ondes, en quelques crans. */
 static void test_PLG_03_short_countdown(void)
 {
@@ -314,6 +328,15 @@ static void test_REG_07_reminder_available(void)
     TEST_ASSERT_TRUE(adjust_reminder_available(H(2)));
 }
 
+/* REG-09, REG-05 : le rappel descend avec la globale. */
+static void test_REG_09_REG_05_jump_down_lowers_reminder(void)
+{
+    adjust_values_t v = vals(M(40), M(20), false);
+    v = adjust_apply(v, ADJUST_TOTAL_JUMP_DOWN, false);
+    TEST_ASSERT_EQUAL_INT64(M(10), v.total_ms);
+    TEST_ASSERT_EQUAL_INT64(M(5), v.reminder_ms);
+}
+
 /* INK-64 : R part de l'intervalle réglé, pas du temps restant. */
 static void test_REG_06_INK_64_reminder_starts_from_set_interval(void)
 {
@@ -408,7 +431,7 @@ static void test_PLG_04_invariant_over_random_actions(void)
     adjust_values_t v = vals(0, 0, false);
     for (int i = 0; i < 5000; i++) {
         seed = seed * 1664525u + 1013904223u;
-        adjust_action_t action = (adjust_action_t)((seed >> 16) % 3);
+        adjust_action_t action = (adjust_action_t)((seed >> 16) % 5);
         v = adjust_apply(v, action, (seed >> 8) % 2 != 0);
         TEST_ASSERT_TRUE(v.reminder_ms == 0 || v.reminder_ms < v.total_ms);
         TEST_ASSERT_TRUE(v.reminder_ms <= H(1));
@@ -429,6 +452,8 @@ int main(void)
     RUN_TEST(test_REG_08_below_first_milestone_steps_resume);
     RUN_TEST(test_REG_08_ERR_06_held_stays_in_range);
     RUN_TEST(test_PLG_01_minimum_5_s_and_zero);
+    RUN_TEST(test_REG_09_jump_of_30_min_stays_in_range);
+    RUN_TEST(test_REG_09_REG_05_jump_down_lowers_reminder);
     RUN_TEST(test_ERR_06_bounds);
     RUN_TEST(test_PLG_03_short_countdown);
     RUN_TEST(test_REG_01_round_trip);

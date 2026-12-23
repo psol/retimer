@@ -112,6 +112,9 @@ extern const size_t CST_TOTAL_TIER_COUNT;
 extern const cst_tier_t CST_TOTAL_MILESTONES[];
 extern const size_t CST_TOTAL_MILESTONE_COUNT;
 
+/* CST-13, REG-09 : saut de l'appui sur la molette pendant la jauge. */
+#define CST_PUSH_JUMP_MS (30 * MINUTE_MS)
+
 /*
  * Appui long sur la molette (INK-76, docs/coreink.md, section 2) :
  * - CST_LONG_PRESS_MS : durée à partir de laquelle un appui est long ;

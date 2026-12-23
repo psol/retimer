@@ -162,6 +162,85 @@ static void test_DEM_03_action_restarts_delay_and_hides_gauge(void)
     TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
 }
 
+/* ---- M pendant la jauge (REG-09) ---------------------------------------- */
+
+/* REG-09, DEM-03 : après un cran qui monte, M ajoute 30 min, puis le délai. */
+static void test_REG_09_push_adds_30_min_after_turning_up(void)
+{
+    tap(KEV_TOTAL_UP, T0); /* 5 s */
+    press(KEV_PUSH, T0 + S(2));
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(M(30) + S(5), m.total_ms);
+    look(T0 + S(2));
+    TEST_ASSERT_FALSE(view.gauge_shown);
+    release(T0 + S(2) + 300);
+    TEST_ASSERT_EQUAL(STATE_STARTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(T0 + S(2) + 300 + CST_START_DELAY_MS, m.limit_ms);
+}
+
+/* REG-09 : après un cran qui descend, M retire 30 min. */
+static void test_REG_09_push_removes_30_min_after_turning_down(void)
+{
+    tap(KEV_TOTAL_UP, T0);
+    tap(KEV_PUSH, T0 + 100); /* 30:05 */
+    tap(KEV_PUSH, T0 + 200); /* 1:00:05 */
+    tap(KEV_TOTAL_DOWN, T0 + 300); /* 1:00:00 */
+    tap(KEV_PUSH, T0 + 400);
+    TEST_ASSERT_EQUAL_INT64(M(30), m.total_ms);
+    tap(KEV_PUSH, T0 + 500); /* jusqu'à zéro : ACQ-01 au relâchement */
+    TEST_ASSERT_EQUAL_INT64(0, m.total_ms);
+    TEST_ASSERT_EQUAL(STATE_ZERO, m.state);
+}
+
+/* REG-09 : sans cran précédent (dernier programme, réglage lié), M ajoute. */
+static void test_REG_09_push_adds_without_previous_turn(void)
+{
+    ktimer_set_program(&m, M(10), 0);
+    tap(KEV_TOTAL_UP, T0);
+    tap(KEV_TOTAL_DOWN, T0 + 100); /* dernier cran : vers le bas, puis ZÉRO */
+    tap(KEV_PROGRAM, T0 + 200);
+    tap(KEV_PUSH, T0 + 300);
+    TEST_ASSERT_EQUAL_INT64(M(40), m.total_ms);
+
+    ktimer_init(&m);
+    tap(KEV_REMINDER, T0); /* réglage lié : 1:00 et 2:00 */
+    tap(KEV_PUSH, T0 + 100);
+    TEST_ASSERT_EQUAL(STATE_STARTING, m.state); /* règle normale (INK-64) */
+    TEST_ASSERT_EQUAL_INT64(M(32), m.total_ms);
+    TEST_ASSERT_EQUAL_INT64(M(1), m.interval_ms);
+}
+
+/* REG-09 : M est ignoré pendant le réglage et le réglage lié. */
+static void test_REG_09_push_ignored_while_setting(void)
+{
+    press(KEV_TOTAL_UP, T0);
+    press(KEV_PUSH, T0 + 100);
+    TEST_ASSERT_EQUAL(STATE_SETTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(S(5), m.total_ms);
+
+    ktimer_init(&m);
+    press(KEV_REMINDER, T0);
+    press(KEV_PUSH, T0 + 100);
+    TEST_ASSERT_EQUAL(STATE_LINKED_SETTING, m.state);
+    TEST_ASSERT_EQUAL_INT64(M(2), m.total_ms);
+}
+
+/*
+ * REG-09, MOD-05 : pendant la jauge d'une modification, M agit sur le temps
+ * restant du décompte suspendu, qui reprend avec 30 min de plus.
+ */
+static void test_REG_09_MOD_05_push_during_resume_gauge(void)
+{
+    int64_t start = start_countdown(M(10), 0);
+    tap(KEV_TOTAL_UP, start + S(1)); /* 9:59 → 10:00, suspendu */
+    int64_t push = start + S(2);
+    tap(KEV_PUSH, push);
+    ktimer_advance(&m, push + CST_START_DELAY_MS);
+    TEST_ASSERT_EQUAL(STATE_COUNTDOWN_PRECISE, m.state);
+    look(push + CST_START_DELAY_MS);
+    TEST_ASSERT_EQUAL_INT64(M(40), view.total_ms);
+}
+
 /* ETA-13, ERR-01 : globale ramenée à zéro avant le départ : retour à ZÉRO. */
 static void test_ETA_13_ERR_01_total_back_to_zero_before_start(void)
 {
@@ -1640,9 +1719,9 @@ static const unsigned HAS_ROW[STATE_COUNT][KEV_INPUT_COUNT] = {
     /*                      G+ G− R  M  P  rel */
     [STATE_ZERO]            = {1, 1, 1, 1, 1, 0}, /* G−, M : relancent le délai (ETA-33) */
     [STATE_SETTING]         = {1, 1, 1, 0, 0, 1},
-    [STATE_STARTING]        = {1, 1, 1, 0, 1, 0},
+    [STATE_STARTING]        = {1, 1, 1, 1, 1, 0},
     [STATE_LINKED_SETTING]  = {1, 1, 0, 0, 0, 1},
-    [STATE_LINKED_STARTING] = {1, 1, 1, 0, 1, 0},
+    [STATE_LINKED_STARTING] = {1, 1, 1, 1, 1, 0},
     [STATE_COUNTDOWN_PRECISE] = {1, 1, 1, 0, 0, 1},
     [STATE_COUNTDOWN]       = {1, 1, 1, 0, 0, 0},
     [STATE_REMINDER]        = {1, 1, 1, 1, 0, 0},
@@ -2345,6 +2424,11 @@ int main(void)
     RUN_TEST(test_DEM_05_delay_counts_from_release);
     RUN_TEST(test_DEM_01_DEM_04_ETA_14_start_after_delay);
     RUN_TEST(test_DEM_03_action_restarts_delay_and_hides_gauge);
+    RUN_TEST(test_REG_09_push_adds_30_min_after_turning_up);
+    RUN_TEST(test_REG_09_push_removes_30_min_after_turning_down);
+    RUN_TEST(test_REG_09_push_adds_without_previous_turn);
+    RUN_TEST(test_REG_09_push_ignored_while_setting);
+    RUN_TEST(test_REG_09_MOD_05_push_during_resume_gauge);
     RUN_TEST(test_ETA_13_ERR_01_total_back_to_zero_before_start);
     RUN_TEST(test_DEM_02_INK_32_INK_33_gauge_one_step_per_second);
     RUN_TEST(test_INK_36_gauge_wakes_up_every_second);

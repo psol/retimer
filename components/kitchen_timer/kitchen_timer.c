@@ -122,6 +122,7 @@ static void clear_all(ktimer_t *m)
     m->end_ms = KTIMER_NEVER;
     m->reminder_ms = KTIMER_NEVER;
     m->suspended = false;
+    m->turned_down = false;
     m->overrun_gave_up = false;
     m->limit_ms = KTIMER_NEVER;
     m->precise_until_ms = 0;
@@ -159,16 +160,32 @@ static void prepare_adjust(ktimer_t *m, int64_t at)
     m->limit_ms = KTIMER_NEVER;
 }
 
-static uint32_t fx_adjust_total(ktimer_t *m, const fx_ctx_t *c)
+static uint32_t set_total(ktimer_t *m, const fx_ctx_t *c,
+                          adjust_action_t action)
 {
     prepare_adjust(m, c->at);
     adjust_values_t in = {m->total_ms, m->interval_ms, false};
-    adjust_values_t out = adjust_apply(
-        in, c->event == KEV_TOTAL_UP ? ADJUST_TOTAL_UP : ADJUST_TOTAL_DOWN,
-        c->long_press);
+    adjust_values_t out = adjust_apply(in, action, c->long_press);
     m->total_ms = out.total_ms;
     m->interval_ms = out.reminder_ms;
     return SIGNAL_NONE;
+}
+
+static uint32_t fx_adjust_total(ktimer_t *m, const fx_ctx_t *c)
+{
+    bool down = c->event == KEV_TOTAL_DOWN;
+    uint32_t signals =
+        set_total(m, c, down ? ADJUST_TOTAL_DOWN : ADJUST_TOTAL_UP);
+    m->turned_down = down; /* après set_total, qui peut repartir de zéro */
+    return signals;
+}
+
+/* REG-09 : M ajoute 30 min, ou les retire si le dernier cran descendait. */
+static uint32_t fx_jump_total(ktimer_t *m, const fx_ctx_t *c)
+{
+    return set_total(m, c,
+                     m->turned_down ? ADJUST_TOTAL_JUMP_DOWN
+                                    : ADJUST_TOTAL_JUMP_UP);
 }
 
 /* INK-64 : règle normale ; jamais de réglage lié (INK-63). */
@@ -526,6 +543,7 @@ static const transition_t TABLE[] = {
     {ST, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
     {ST, KEV_REMINDER, g_no_interval, fx_cancel_reminder, ST}, /* REG-07 */
     {ST, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
+    {ST, KEV_PUSH, NULL, fx_jump_total, SET}, /* REG-09 */
     {ST, KEV_PROGRAM, g_not_suspended, fx_load_program, SET},
     {ST, KEV_LIMIT, NULL, fx_start, DP},
 
@@ -539,6 +557,7 @@ static const transition_t TABLE[] = {
     {LST, KEV_REMINDER, g_linked_continues, fx_link_next, LSET},
     {LST, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {LST, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
+    {LST, KEV_PUSH, NULL, fx_jump_total, SET}, /* REG-09 */
     {LST, KEV_PROGRAM, NULL, fx_load_program, SET},
     {LST, KEV_LIMIT, NULL, fx_start, DP},
 

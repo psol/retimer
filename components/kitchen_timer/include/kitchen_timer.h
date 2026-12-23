@@ -91,6 +91,11 @@ typedef struct {
      */
     bool suspended;
     /*
+     * REG-09 : le dernier cran de molette qui a réglé la globale descendait ;
+     * faux sans cran précédent. Donne le sens du saut de M.
+     */
+    bool turned_down;
+    /*
      * Veille atteinte au bout du dépassement (CST-10) : le dernier affichage
      * reste, avec « >10:00 » (INK-67).
      */

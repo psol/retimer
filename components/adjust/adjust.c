@@ -79,6 +79,12 @@ int64_t adjust_total(int64_t value_ms, adjust_direction_t direction,
     return bounded(updated, direction);
 }
 
+int64_t adjust_total_jump(int64_t value_ms, adjust_direction_t direction)
+{
+    int64_t jump = direction == ADJUST_UP ? CST_PUSH_JUMP_MS : -CST_PUSH_JUMP_MS;
+    return bounded(displayed_value(value_ms) + jump, direction);
+}
+
 int64_t adjust_next_reminder(int64_t interval_ms, int64_t total_ms)
 {
     for (size_t i = 0; i < CST_REMINDER_INTERVAL_COUNT; i++) {
@@ -109,10 +115,15 @@ adjust_values_t adjust_apply(adjust_values_t in, adjust_action_t action,
 {
     adjust_values_t out = in;
 
-    if (action == ADJUST_TOTAL_UP || action == ADJUST_TOTAL_DOWN) {
+    if (action != ADJUST_REMINDER) {
         adjust_direction_t direction =
-            action == ADJUST_TOTAL_UP ? ADJUST_UP : ADJUST_DOWN;
-        out.total_ms = adjust_total(in.total_ms, direction, long_press);
+            (action == ADJUST_TOTAL_UP || action == ADJUST_TOTAL_JUMP_UP)
+                ? ADJUST_UP
+                : ADJUST_DOWN;
+        out.total_ms =
+            (action == ADJUST_TOTAL_JUMP_UP || action == ADJUST_TOTAL_JUMP_DOWN)
+                ? adjust_total_jump(in.total_ms, direction)
+                : adjust_total(in.total_ms, direction, long_press);
         out.linked = false; /* INK-64 : retour à la règle normale */
         /* PLG-04, REG-05 : le rappel reste strictement sous la globale. */
         if (out.reminder_ms > 0 && out.reminder_ms >= out.total_ms) {

@@ -64,7 +64,6 @@ NOT_ON_HOST = {
 
 # Exigences pas encore implémentées, avec l'étape qui les attend (docs/PLAN.md).
 SPEC_NOT_YET = {
-    "REG-09": "étape 7 (réglage par jalons)",
 }
 
 # ---- Exceptions de docs/EINK.md ------------------------------------------

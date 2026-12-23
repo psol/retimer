@@ -36,6 +36,12 @@ int64_t adjust_total(int64_t value_ms, adjust_direction_t direction,
                      bool long_press);
 
 /*
+ * REG-09 : la globale plus ou moins CST_PUSH_JUMP_MS, depuis la valeur
+ * affichée, avec les mêmes bornes que adjust_total.
+ */
+int64_t adjust_total_jump(int64_t value_ms, adjust_direction_t direction);
+
+/*
  * Intervalle de rappel suivant dans CST_REMINDER_INTERVALS_MS : le premier
  * strictement supérieur à interval_ms, ou 0 (« arrêt ») après le dernier.
  * Si total_ms est positif, la liste s'arrête aux intervalles strictement
@@ -52,6 +58,8 @@ int64_t adjust_next_reminder(int64_t interval_ms, int64_t total_ms);
 typedef enum {
     ADJUST_TOTAL_UP,   /* G+ */
     ADJUST_TOTAL_DOWN, /* G− */
+    ADJUST_TOTAL_JUMP_UP,   /* M : saut de CST-13 (REG-09) */
+    ADJUST_TOTAL_JUMP_DOWN,
     ADJUST_REMINDER,   /* R : intervalle suivant de la liste */
 } adjust_action_t;
 
@@ -69,7 +77,7 @@ typedef struct {
  * `long_press` : appui long sur la molette (REG-08), sans effet pour R.
  *
  * Règles :
- * - G+ et G− règlent la globale et font sortir du réglage lié ; si le
+ * - G+, G− et les sauts de M règlent la globale et font sortir du réglage lié ; si le
  *   rappel n'est plus strictement inférieur à la globale, il prend la plus
  *   grande valeur de la liste encore inférieure, ou 0 (PLG-04, REG-05) ;
  * - R, hors réglage lié, passe à l'intervalle qui suit celui réglé, parmi
