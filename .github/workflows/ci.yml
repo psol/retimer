@@ -65,12 +65,6 @@ jobs:
           idf.py -B build-quiet -D SDKCONFIG=build-quiet/sdkconfig \
             -D "SDKCONFIG_DEFAULTS=sdkconfig.defaults;sdkconfig.quiet" build
           grep -q "CONFIG_LOG_DEFAULT_LEVEL_NONE=y" build-quiet/sdkconfig
-      - name: Compiler le firmware d'essai à profils
-        shell: bash
-        run: |
-          . $IDF_PATH/export.sh
-          idf.py -B build-trial -D SDKCONFIG=build-trial/sdkconfig \
-            -D CMAKE_C_FLAGS=-DRETIMER_TRIAL_PROFILES build
       - name: Binaire
         uses: actions/upload-artifact@v4
         with:

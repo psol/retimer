@@ -411,8 +411,6 @@ qu'ils n'ont pas bougé. Au bout de CST-10, l'écran reste figé sur « >10:00 �
 | S4-4 | À 9:00, 9:50, puis 10:00. | `09:--` jusqu'à 9:59 ; à 10:00, `>10:00` lisible dans l'espace de droite, écran figé (B/N), pas de nouveau complet ; la carte entre en veille profonde. | OK (12/12/2026). |
 | S4-5 | Depuis la veille profonde de S4-4 : molette haut. | La carte se réveille et règle (comportement de l'étape 5 à venir : la lune et le retour à ZÉRO sans réglage). | Reporté à l'étape 5 : repris par S5-3. |
 | S4-6 | Refaire S4-1, puis un appui sur la molette (A) pendant le chronomètre. | Retour à `00:00` / `00:00` en N/B (un complet à la sortie), sans rien régler. | OK (12/12/2026). |
-| S4-7 | Profils F (P) et G (appui de la molette) : régler 0:05, puis P (F) ou appui (G) en réglage et pendant la jauge ; hors réglage, P et l'appui. | +30 min à chaque appui en réglage ou jauge ; à ZÉRO, P garde son rôle (profil) et l'appui ne fait rien ; en décompte, l'appui acquitte. | |
-| S4-8 | Profil H : monter la globale, appuyer sur la molette, puis descendre d'un cran et appuyer de nouveau. | +30 min après un geste vers le haut, −30 min après un geste vers le bas (jamais sous 0). | |
 | S4-7 | Refaire S4-1, puis tenir la molette haut 2 s pendant le chronomètre. | Retour à ZÉRO à l'appui ; la valeur ne monte pas pendant que la molette est tenue (ETA-27) ; un nouvel appui règle. | OK (12/12/2026) : journal : retour à ZÉRO à l'appui, molette tenue 3,7 s sans réglage, un seul complet, nouvel appui règle. |
 | S4-8 | Refaire S4-1, puis la molette bas, puis (nouvel essai) le bouton R. | Même retour à ZÉRO sans réglage dans les deux cas (R : pas de réglage lié). | OK (12/12/2026). |
 | S4-9 | Rappel sonnant, globale arrivant à l'échéance sans acquitter le rappel. | La fin sonne ; la zone du rappel devient cloche et chronomètre ; plus d'alerte de rappel (ECH-04). | OK (12/12/2026). |
@@ -614,22 +612,6 @@ Test de régression en une manipulation, le 20/12/2026, avec le commit 6a261b5 (
 | S3-5 | Molettes, R (rappel), appui sur la molette après tout cela. | Rien ne se bloque. | OK. L'appui sur la molette reste incertain : défaut matériel connu (la molette bouge parfois vers le haut), pas une régression. |
 | S3-6 | Monter la globale de 0:50 à 1:10 (6e7b0c0), puis redescendre. | Rappel grisé sous 1:00 ; complet à 1:00 en montant, texte net ; sans complet en redescendant (INK-78). | OK : montée avec complet visible et noir lisible ; redescente grisée, sans complet. |
 
-## Étape 4 du plan (itération molette) : firmware d'essai à profils
-
-Vérification rapide, au début de la soirée de l'étape 5, avec le firmware compilé par
-`-DRETIMER_TRIAL_PROFILES` (DEVELOPMENT.md, section 1.5), Mac branché pour le
-journal. Poser les questions d'observation avant la manipulation. Les parcours de jalons et les pas sont
-couverts par les tests sur l'hôte ; la carte ne vérifie que ce qu'ils ne voient pas.
-
-| N° | Manipulation | Résultat attendu | Résultat |
-|---|---|---|---|
-| S4-1 | Allumage : la lettre en haut de l'écran, entre la jauge et la batterie. | « A », lisible. | |
-| S4-2 | P à ZÉRO, quatre fois. | B, C, D, puis A ; le dernier programme n'est pas rechargé ; la lettre ne gêne ni la jauge ni la batterie. | |
-| S4-3 | Profil A : molette haut tenue depuis 00:00, puis relâchée. | Jalons 1, 2, 3, 4, 5, 8, 10 min… un par image ; la valeur au relâchement est celle vue. | |
-| S4-4 | Profil D : même geste. | Pas de 5 s, puis 1 min, 5 min, 15 min en tenant ; aucun ×6. | |
-| S4-5 | Journal : un appui bref et un appui long. | Une ligne par geste (appui, répétitions, relâchement avec la valeur réglée) et par valeur affichée. | |
-| S4-6 | Réglage au profil C, veille profonde (attendre la Veille), réveil par la molette haut. | La lettre est restée C. | |
-
 ## Ce que les résultats changent
 
 | Si… | Alors… |
@@ -642,3 +624,31 @@ couverts par les tests sur l'hôte ; la carte ne vérifie que ce qu'ils ne voien
 | B10 : le bouton du rappel ne réveille pas | Revoir la stratégie de veille (coreink.md, section 4). |
 | B13 : extinction en veille profonde | Revoir le maintien du GPIO 12. |
 | C8 : dérive de plus de 1 s sur 10 min | Recaler l'heure sur l'horloge BM8563. |
+
+## Soirée d'essais du réglage à la molette (22 décembre 2026)
+
+Firmware d'essai à profils (tag `v2.3-profils`), huit profils A à H, journal
+série horodaté par le Mac. Benoît règle en tenant la molette dès le début ;
+les cibles sont 3 min 30, 6, 9, 11, 14, 25, 35, 45 min, 1 h 11 et 2 h 30.
+Notes (échelle libre, non bornée à 5) : G 7, F 6, C 5, D 4, B 3, A 1 ; E non
+noté. H, variante de G, a été jugée « la bonne solution ».
+
+| Profil | Constat |
+|---|---|
+| A | Saute 6, 9, 11 et 14 min ; 3 min 30 inatteignable en tenant (il faut dépasser à 4 min et redescendre). |
+| B | Même 3 min 30 ; saute 14 min après 11. |
+| C | Prévisible (chaque minute jusqu'à 15 min), mais lent au-delà. |
+| D | Pas ronds : saute 9 et 11 min, 35 min atteint le mieux. |
+| E | Bon jusqu'à 5 min ; 11, 14, 35 min et 1 h 11 demandent de dépasser. |
+| F | P ajoute 30 min : résout 35 min et 1 h 11, mais deux commandes à tenir à la fois. |
+| G | L'appui sur la molette ajoute 30 min : même effet sur la même commande, préféré à F. |
+| H | G, mais l'appui retire 30 min si le dernier cran descendait : retenu. |
+
+Décisions : les jalons l'emportent sur le multiplicateur (REG-03, CST-04
+retirés) ; temps de lecture d'INK-76 gardé à 200 ms. Constat de méthode : la
+session locale qui rouvre le port série redémarre la carte (reset à la
+mise sous tension) et les horodatages « I (ms) » du journal s'arrêtent en
+veille légère ; on utilise l'horodatage du Mac. Les vérifications S4-1 à
+S4-8 du firmware d'essai n'ont pas été jouées une à une : le firmware d'essai
+est retiré par cette PR, l'étape 7 refera une vérification rapide du réglage
+retenu.

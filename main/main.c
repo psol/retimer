@@ -12,7 +12,6 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "adjust.h"
 #include "boot_cause.h"
 #include "constants.h"
 #include "controller.h"
@@ -48,9 +47,6 @@ typedef struct {
     uint32_t signature;
     ktimer_t timer;
     render_image_t displayed;
-#ifdef RETIMER_TRIAL_PROFILES
-    uint8_t trial_profile; /* profil de réglage d'essai (étape 4) : 0 = A */
-#endif
 } rtc_memory_t;
 
 static RTC_DATA_ATTR rtc_memory_t rtc;
@@ -98,16 +94,6 @@ static const render_polarity_t DISPLAY_POLARITY =
 /* Applique un événement de saisie à la minuterie (composant controller). */
 static uint32_t apply(const input_event_t *ev, int64_t now)
 {
-#ifdef RETIMER_TRIAL_PROFILES
-    /* Étape 4 : P à ZÉRO choisit le profil de réglage, il ne va pas à la machine. */
-    if (controller_trial_profile(&controller, &rtc.timer, ev, now,
-                                 &rtc.trial_profile)) {
-        ESP_LOGI(TAG, "profil %c",
-                 adjust_trial_profile_letter(rtc.trial_profile));
-        return SIGNAL_NONE;
-    }
-    int64_t before_ms = rtc.timer.total_ms;
-#endif
     /* Trace pour les essais sur la carte. */
     if (ev->type == EV_LAST_PROGRAM) {
         ESP_LOGI(TAG, "P (dernier programme)");
@@ -117,19 +103,6 @@ static uint32_t apply(const input_event_t *ev, int64_t now)
     if (r.before != r.after) {
         ESP_LOGI(TAG, "état %d -> %d", (int)r.before, (int)r.after);
     }
-#ifdef RETIMER_TRIAL_PROFILES
-    /* Journal des gestes : appui (repeat 0), répétition, relâchement. */
-    if (ev->type == EV_RELEASED) {
-        ESP_LOGI(TAG, "geste profil %c : relâchement, valeur réglée %lld ms",
-                 adjust_trial_profile_letter(rtc.trial_profile),
-                 (long long)rtc.timer.total_ms);
-    } else {
-        ESP_LOGI(TAG, "geste profil %c : action %d repeat %lu, %lld -> %lld ms",
-                 adjust_trial_profile_letter(rtc.trial_profile),
-                 (int)ev->type, (unsigned long)ev->repeat,
-                 (long long)before_ms, (long long)rtc.timer.total_ms);
-    }
-#endif
     return r.signals;
 }
 
@@ -164,9 +137,6 @@ static void show_screen(int64_t now)
     render_options_t options = {
         .battery = battery,
         .polarity = DISPLAY_POLARITY,
-#ifdef RETIMER_TRIAL_PROFILES
-        .trial_letter = adjust_trial_profile_letter(rtc.trial_profile),
-#endif
     };
     render_draw(&image, &view, &options);
     /*
@@ -189,10 +159,6 @@ static void show_screen(int64_t now)
     }
     eink_show(image.bytes, negative.bytes, kind);
     if (kind != EINK_NONE) {
-#ifdef RETIMER_TRIAL_PROFILES
-        ESP_LOGI(TAG, "affiché : %lld ms (état %d)", (long long)view.total_ms,
-                 (int)view.state);
-#endif
         /* INK-76 : le temps de lecture court depuis la fin du dessin. */
         xSemaphoreTake(input_lock, portMAX_DELAY);
         event_queue_hold_repeats(&input_queue, power_now_ms());
@@ -350,12 +316,6 @@ void app_main(void)
     }
 
     controller_init(&controller);
-#ifdef RETIMER_TRIAL_PROFILES
-    /* Le profil survit à la veille profonde ; un allumage repart de A. */
-    adjust_set_profile(adjust_trial_profile(rtc.trial_profile));
-    ESP_LOGI(TAG, "firmware d'essai : profil %c",
-             adjust_trial_profile_letter(rtc.trial_profile));
-#endif
     eink_refresh_init(&refresh);
     signals_init();
     input_hw_init();

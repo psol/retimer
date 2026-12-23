@@ -401,9 +401,9 @@ dessous. Chaque commande se trouve ainsi à côté de la valeur qu'elle règle.
 | Commande CoreInk | Fonction | Besoin |
 |---|---|---|
 | Molette haut / bas | Augmente / diminue la minuterie globale, à partir de la valeur affichée. | CMD-01, REG-01 |
-| Molette maintenue en haut ou en bas | Répétition dont le pas grandit avec la durée du maintien ; chaque valeur est affichée avant la suivante. | REG-03, INK-76 |
+| Molette maintenue en haut ou en bas | Répétition de jalon en jalon (CST-13) ; chaque valeur est affichée avant la suivante. | REG-08, INK-76 |
 | Bouton sous la molette (bouton marche), appui court | Chaque appui passe à l'intervalle de rappel suivant dans une liste prédéfinie, puis revient à « arrêt » après le dernier ; sans effet quand la globale ne laisse plus d'intervalle réglable, sauf pour annuler un rappel en cours. | CMD-02, REG-06, REG-07, INK-64, INK-75 |
-| Appui sur la molette | Acquitte l'échéance en attente. | CMD-03 |
+| Appui sur la molette (M) | Acquitte l'échéance en attente ; pendant la jauge de démarrage, ajoute 30 min si le dernier cran montait, les retire s'il descendait ; ignoré pendant le réglage. | CMD-03, REG-09 |
 | Bouton sous la molette, depuis 00:00 / 00:00 | Réglage lié : le rappel monte et la globale vaut deux fois le rappel. | REG-06, INK-63 |
 | Bouton au-dessus de l'écran | Recharge le dernier programme. | CMD-09, INK-72 |
 
@@ -456,7 +456,7 @@ Valeurs retenues. Elles vivent dans `components/constants` (GEN-06).
 | entrées du journal des rafraîchissements | 50 | INK-23 |
 | `CST_START_DELAY_MS` | 4 s (CST-01 de SPEC.md), soit 3 crans | INK-33 |
 | `CST_DISPLAY_REST_DELAY_MS`, délai avant l'extinction des pompes de l'écran, compté depuis la dernière action | 10 s | INK-77 |
-| `CST_HOLD_READ_MS`, temps de lecture d'une valeur, molette tenue | 200 ms, à essayer | INK-76 |
+| `CST_HOLD_READ_MS`, temps de lecture d'une valeur, molette tenue | 200 ms, retenu après l'essai du 22 décembre 2026 | INK-76 |
 | `CST_BATTERY_66_MV`, `CST_BATTERY_33_MV`, `CST_BATTERY_10_MV` | 4 000, 3 830, 3 750 mV mesurés, calibrés sur une décharge (docs/mesures.md) | INK-53, CST-09 |
 | `CST_BATTERY_HYSTERESIS_MV` | 40 mV | INK-53 |
 
@@ -517,7 +517,7 @@ quand SPEC.md en faisait une transition (ETA-15, ETA-16).
 | **B/N** | Texte blanc sur fond noir : l'affichage inversé des alertes (INK-41). |
 | **Écran vide** | Rien n'est affiché. |
 | **Jauge masquée, vide, N crans** | Masquée : rien n'est dessiné. Vide : la ligne seule (INK-34). N crans : la ligne et N crans remplis ; pleine pendant la dernière seconde du délai (INK-32). |
-| **Actions abstraites** | G+ et G− : molette haut et bas (minuterie globale). R : bouton sous la molette (rappel suivant). A : appui sur la molette (acquitter). P : bouton au-dessus de l'écran (dernier programme, DEM-07). |
+| **Actions abstraites** | G+ et G− : molette haut et bas (minuterie globale). R : bouton sous la molette (rappel suivant). M : appui sur la molette (acquitter, ou ±30 min pendant la jauge de démarrage, REG-09). P : bouton au-dessus de l'écran (dernier programme, DEM-07). |
 | **Relâché** | Plus aucun bouton n'est enfoncé. |
 | **RTC** | L'horloge BM8563 et le réveil de la carte qu'elle provoque. On ne dit pas « alarme », réservé à la fin de la minuterie. |
 
@@ -529,7 +529,7 @@ quand SPEC.md en faisait une transition (ETA-15, ETA-16).
   écrits ci-dessous, sans sous-machine cachée (drapeau, boucle implicite) :
   un geste dans un état a toujours le même effet, et un état sans case pour
   un geste veut dire « aucun effet ». La logique reçoit des actions
-  abstraites (G+, G−, R, A, P), le relâchement et le temps, et rend un état
+  abstraites (G+, G−, R, M, P), le relâchement et le temps, et rend un état
   abstrait ; l'écran, la sonnerie et la veille se déduisent de cet état.
 - **INK-61. Action à l'appui, délais au relâchement.** Un geste agit dès
   l'appui (réaction immédiate, répétition quand on tient la molette, passage
@@ -681,7 +681,7 @@ stateDiagram-v2
     RLIE --> DLIE : relâché
     DLIE --> RLIE : R
     DLIE --> ZERO : R après 60 min
-    DLIE --> REGLAGE : G+ G− P
+    DLIE --> REGLAGE : G+ G− P M
     DLIE --> DPREC : 4 s après le relâchement
     DPREC --> REGLAGE : G+ G− R
     DPREC --> DECOMPTE : fin des 15 s
@@ -689,17 +689,17 @@ stateDiagram-v2
     DECOMPTE --> DPREC : G+ G− R, minuterie visée en partiel
     DECOMPTE --> RAPPEL : échéance du rappel
     DPREC --> RPREC : échéance du rappel
-    RAPPEL --> DECOMPTE : A, ou R sans intervalle réglable
+    RAPPEL --> DECOMPTE : M, ou R sans intervalle réglable
     RAPPEL --> REGLAGE : G+ G− globale en précis, R
     RAPPEL --> RPREC : G+ G− globale en partiel
     RPREC --> REGLAGE : G+ G− R
-    RPREC --> DPREC : A, ou R sans intervalle réglable
+    RPREC --> DPREC : M, ou R sans intervalle réglable
     RPREC --> RAPPEL : fin des 15 s
     RPREC --> DEPASS : échéance de la globale
     DECOMPTE --> DEPASS : échéance de la globale
     DPREC --> DEPASS : échéance de la globale
     RAPPEL --> DEPASS : échéance de la globale
-    DEPASS --> ZERO : A, G+ G− R
+    DEPASS --> ZERO : M, G+ G− R
     DEPASS --> REGLAGE : P
     DEPASS --> VEILLE : 10 min
     VEILLE --> ZERO : molette haut ou bouton R
@@ -743,7 +743,7 @@ et à l'arrêt, le contrôleur de l'écran est lui-même endormi.
 | ZÉRO | R | Seule entrée du réglage lié : rappel 1:00, globale 2:00 (INK-63) | RÉGLAGE LIÉ |
 | ZÉRO | P | Charge le dernier programme ; sans programme mémorisé, `00:00` / `00:00` (INK-72, ETA-32) | RÉGLAGE |
 | ZÉRO | G+ ou G−, répétition de la molette tenue (l'appui qui a ramené à ZÉRO, ETA-27) | Aucun effet, sauf le délai d'inactivité, relancé (ETA-33) | ZÉRO |
-| ZÉRO | G−, A | Aucun effet, sauf le délai d'inactivité, relancé (ETA-33) | ZÉRO |
+| ZÉRO | G−, M | Aucun effet, sauf le délai d'inactivité, relancé (ETA-33) | ZÉRO |
 | ZÉRO | 2 min sans action (CST-02) | Retour en Veille (ETA-12, ERR-01) | VEILLE |
 | RÉGLAGE | Répétition (molette tenue) | Règle | RÉGLAGE |
 | RÉGLAGE | R, aucun intervalle réglable (REG-07) | Annule le rappel d'un décompte suspendu s'il y en a un ; sinon aucun effet | RÉGLAGE |
@@ -752,12 +752,13 @@ et à l'arrêt, le contrôleur de l'écran est lui-même endormi.
 | RÉGLAGE | Relâché, globale nulle | Arrêt du décompte s'il y en avait un (ACQ-01, ETA-25) ; rappel à l'arrêt | ZÉRO |
 | DÉMARRAGE | R, aucun intervalle réglable (REG-07) | Annule le rappel d'un décompte suspendu s'il y en a un ; sinon aucun effet ; la jauge continue | DÉMARRAGE |
 | DÉMARRAGE | G+, G−, R | Règle ; jauge masquée (ETA-13) | RÉGLAGE |
+| DÉMARRAGE | M | Ajoute 30 min à la globale si le dernier cran montait (ou s'il n'y en a pas), les retire s'il descendait, entre 0 et 24 h (REG-09, CST-13) ; jauge masquée | RÉGLAGE |
 | DÉMARRAGE | P, aucun décompte suspendu | Charge le dernier programme ; sans programme mémorisé, `00:00` / `00:00` (INK-72, ETA-32) | RÉGLAGE |
 | DÉMARRAGE | 4 s après le relâchement (CST-01) | Le décompte part, ou reprend s'il était suspendu ; au premier départ, le programme est mémorisé (DEM-07, ETA-14) | DÉCOMPTE PRÉCIS |
 | RÉGLAGE LIÉ | Relâché | Jauge vide (ETA-11) | DÉMARRAGE LIÉ |
 | DÉMARRAGE LIÉ | R | Rappel suivant, globale à deux fois le rappel (ETA-13) | RÉGLAGE LIÉ |
 | DÉMARRAGE LIÉ | R après 60 min | Rappel et globale à 00:00 | ZÉRO |
-| DÉMARRAGE LIÉ | G+, G− | Règle, règle normale (INK-64, ETA-13) | RÉGLAGE |
+| DÉMARRAGE LIÉ | G+, G−, M | Règle, règle normale (INK-64, ETA-13) ; M ajoute ou retire 30 min comme en DÉMARRAGE (REG-09) | RÉGLAGE |
 | DÉMARRAGE LIÉ | P | Charge le dernier programme ; sans programme mémorisé, `00:00` / `00:00` (INK-72, ETA-32) | RÉGLAGE |
 | DÉMARRAGE LIÉ | 4 s après le relâchement | Le décompte part ; programme mémorisé (ETA-14) | DÉCOMPTE PRÉCIS |
 | DÉCOMPTE PRÉCIS, DÉCOMPTE | R, aucun intervalle réglable (REG-07) | Annule le rappel en cours s'il y en a un, sans suspendre ni révéler, et la zone du rappel passe en grisé (INK-75) ; sinon aucun effet | inchangé |
@@ -767,20 +768,20 @@ et à l'arrêt, le contrôleur de l'écran est lui-même endormi.
 | DÉCOMPTE | G+ ou G−, globale en partiel ; R, rappel en partiel | Révélation : montre les secondes sans régler ni suspendre ; les répétitions du même appui ne règlent pas (INK-14, INK-15, INK-73) | DÉCOMPTE PRÉCIS |
 | DÉCOMPTE | Échéance du rappel | Sonnerie de rappel, zone du rappel en B/N (ECH-01, ETA-15) | RAPPEL |
 | DÉCOMPTE PRÉCIS | Échéance du rappel | Sonnerie de rappel, zone du rappel en B/N ; le temps précis continue jusqu'au même instant (ETA-15) | RAPPEL PRÉCIS |
-| RAPPEL | A | Le rappel repart de l'appui (ECH-05), ou passe à l'arrêt si sa prochaine échéance tomberait à la fin ou après (ECH-07) (ETA-16) | DÉCOMPTE |
+| RAPPEL | M | Le rappel repart de l'appui (ECH-05), ou passe à l'arrêt si sa prochaine échéance tomberait à la fin ou après (ECH-07) (ETA-16) | DÉCOMPTE |
 | RAPPEL, RAPPEL PRÉCIS | R, aucun intervalle réglable (REG-07) | Acquitte le rappel (ACQ-03) et l'annule, sans suspendre ni régler ; zone du rappel grisée (INK-75) | DÉCOMPTE, DÉCOMPTE PRÉCIS |
 | RAPPEL | G+ ou G−, globale en précis ; R (rappel sans temps restant) | Acquitte le rappel (ACQ-03) ; suspend le décompte, rappel compris (MOD-05), et règle ; le rappel repartira de la reprise (ECH-05) (ETA-31) | RÉGLAGE |
 | RAPPEL | G+ ou G−, globale en partiel | Révélation : montre les secondes sans régler, sans suspendre et sans acquitter (INK-73) | RAPPEL PRÉCIS |
 | RAPPEL PRÉCIS | G+, G−, R | Comme RAPPEL en précis : acquitte, suspend et règle (ETA-31) | RÉGLAGE |
-| RAPPEL PRÉCIS | A | Comme RAPPEL (ECH-05, ECH-07) ; le temps précis continue jusqu'au même instant (ETA-16) | DÉCOMPTE PRÉCIS |
+| RAPPEL PRÉCIS | M | Comme RAPPEL (ECH-05, ECH-07) ; le temps précis continue jusqu'au même instant (ETA-16) | DÉCOMPTE PRÉCIS |
 | RAPPEL PRÉCIS | 15 s après le relâchement de la révélation ou le départ (INK-65) | Chaque minuterie reprend son niveau | RAPPEL |
 | DÉCOMPTE, DÉCOMPTE PRÉCIS, RAPPEL, RAPPEL PRÉCIS | Échéance de la globale | Sonnerie de fin ; le rappel s'arrête (ECH-04) ; le chronomètre part de zéro (ECH-09, ETA-24) | DÉPASSEMENT |
-| DÉPASSEMENT | A, G+, G−, R | Arrête le chronomètre, sans régler : A acquitte la fin (ACQ-10, ETA-26) ; G+, G−, R ne règlent rien (ETA-27) | ZÉRO |
+| DÉPASSEMENT | M, G+, G−, R | Arrête le chronomètre, sans régler : M acquitte la fin (ACQ-10, ETA-26) ; G+, G−, R ne règlent rien (ETA-27) | ZÉRO |
 | DÉPASSEMENT | P | Arrête le chronomètre, charge le dernier programme; sans programme mémorisé, `00:00` / `00:00` (INK-72, ETA-32) | RÉGLAGE |
 | DÉPASSEMENT | 10 min (CST-10) | Affiche `>10:00` (ECH-09, ETA-28) | VEILLE |
 | VEILLE | Molette haut ou bouton R | Réveille seulement (INK-68, ETA-10) | ZÉRO |
 | VEILLE | 30 min après la dernière action (CST-12) | Écran d'arrêt ; RTC armée pour 24 h si la batterie est au-dessus du seuil (section 11) (ETA-29) | ARRÊT |
-| Tout état | A hors RAPPEL, RAPPEL PRÉCIS et DÉPASSEMENT | Aucun effet (ACQ-05) | — |
+| Tout état | M hors RAPPEL, RAPPEL PRÉCIS, DÉPASSEMENT, DÉMARRAGE et DÉMARRAGE LIÉ | Aucun effet (ACQ-05) ; en RÉGLAGE et RÉGLAGE LIÉ, M est ignoré : on ne tient pas deux commandes à la fois (REG-09) | — |
 | Tout état | P hors des cas ci-dessus | Aucun effet | — |
 | Tout état allumé | Bouton marche maintenu | Aucun effet (INK-71) | — |
 

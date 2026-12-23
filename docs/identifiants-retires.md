@@ -28,6 +28,8 @@ Règles :
 
 | Identifiant | Libellé d'origine | Retiré le | Remplacé par, ou raison |
 |---|---|---|---|
+| REG-03 | Le pas d'un cran dépend aussi de la durée du maintien de la molette : plus on la maintient, plus le pas grandit (par exemple 5 s, 10 s, 30 s ; 5 min, 10 min) | 22 décembre 2026 | REG-08 : la molette maintenue passe de jalon en jalon (CST-13), l'essai du 22 décembre ayant montré que l'accélération saute les valeurs usuelles. |
+| CST-04 | Accélération selon la durée du maintien de la molette | 22 décembre 2026 | CST-13 (jalons). |
 | CMD-04 | Capteur « mains sales » | 12 décembre 2026 | Hors périmètre : HP-04. |
 | MOD-02 | L'encodeur du rappel modifie le temps restant avant la prochaine échéance et l'intervalle suivant, comportement exact à fixer en essai (OUV-02) | 6 décembre 2026 | MOD-06. |
 | MOD-03 | Le décompte continue pendant qu'on tourne | 6 décembre 2026 | MOD-05 (décompte suspendu pendant une modification). |
