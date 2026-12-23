@@ -242,8 +242,8 @@ dans la file d'événements entre `input` et la boucle principale
    écartés. Elle ne peut donc pas déborder (16 éléments suffisent) et
    plusieurs valeurs ne sont jamais appliquées d'un coup, sans avoir été
    vues.
-3. La file numérote les répétitions gardées 1, 2, 3… : l'accélération
-   (CST-04) compte les valeurs réellement appliquées, quelle que soit la
+3. Chaque appui long gardé avance d'un jalon (REG-08) : on ne compte rien,
+   la valeur suivante ne dépend que de la valeur affichée, quelle que soit la
    cadence de `input`.
 4. Temps de lecture : la boucle principale signale à la file la fin de
    chaque dessin de l'écran (`event_queue_hold_long_press`) ; la file ne livre
