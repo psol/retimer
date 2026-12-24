@@ -7,12 +7,57 @@ the roast, fold the bread dough.
 Retimer is a physical device, with its own electronics and firmware. No app, no
 phone.
 
-## Version 1 (2020): the PyBadge prototype
+## Version 2
 
 When I grill vegetables, I need a regular reminder to check on the food. I used
 to set my kitchen timer to 5 minutes and restart it every time it went off.
-Except I often forgot to restart it. The first Retimer was a quick prototype to
+Except I often forgot to restart it. The first retimer was a quick prototype to
 test a better workflow: a timer that re-triggers by itself.
+
+The second generation is a more user friendly version based on an M5Stack CoreInk.
+
+![Retimer version 2 on the M5Stack CoreInk, counting down in front of a pan](docs/img/retimer_3041.jpg)
+
+The new retimer is designed from a written specification. Its goals:
+
+- **Two timers**: a total timer, plus an optional reminder that repeats during
+  the countdown, measured from the moment you acknowledge it.
+- **No modes, no start button**: you set the time, and the countdown starts by
+  itself in a few seconds. Turning the total back to zero stops it.
+  Both timers can be adjusted while counting down.
+- **Unobtrusive alerts**: a short beep sequence once, then a silent visual alert
+  until you acknowledge it, so you can tell when you missed one. Likewise
+  a chronometer automatically starts if you don't acknowledge the main alert.
+- **Long battery life**: the microcontroller sleeps between events and is woken
+  by a hardware timer or a user action. Plus, of course, an e-ink display.
+- **Everything on the device**: no app, no connection.
+
+The hardware is an
+[M5Stack CoreInk](https://docs.m5stack.com/en/core/coreink) (ESP32, 1.54" e-ink
+display, three-way wheel, buzzer) that was available at no cost. It started as
+a tactical choice (I had one laying around) to find out whether e-ink was fast
+enough for a kitchen timer.
+
+With its built-in buzzer, battery, RTC, control wheel and small form factor, it proved
+very effective, so the project stayed on it and adjusted to it.
+
+The settings are grounded in real recipes. To choose how the wheel steps
+through durations, and which round values it should jump to when held, we
+analysed the cooking times of 1,757 recipes (1,520 French recipes from five
+sites, 237 Yotam Ottolenghi recipes from the Guardian), separating timed
+cooking from preparation and from "until golden" cues. Eight values (10, 5,
+2, 15, 20, 1, 30 and 3 minutes) cover 76% of cooking times; above 5 minutes,
+every time is a whole minute. The method, tools, data and summary (in
+French) are in [docs/recherche/recettes/](docs/recherche/recettes/synthese.md).
+
+Firmware: C11 on ESP-IDF. The timer logic is independent from the hardware and
+is unit-tested on the development machine. The whole toolchain runs natively on
+Apple Silicon Macs, without Rosetta.
+
+Note however that it compiles to a first generation CoreInk. The newer model
+have a different display controller so it would require small changes to the logic.
+
+## Version 1 (2020): the PyBadge prototype
 
 ![The 2020 prototype, alarm going off](docs/img/retimer_1055.jpg)
 
@@ -34,42 +79,6 @@ kitchen. What it also showed:
 
 The prototype is archived under the [`v1.1` tag](https://github.com/psol/retimer/tree/v1.1)
 (`git checkout v1.1`). It is no longer maintained.
-
-## Version 2 (in progress)
-
-![Retimer version 2 on the M5Stack CoreInk, counting down in front of a pan](docs/img/retimer_3041.jpg)
-
-The new Retimer is designed from a written specification. Its goals:
-
-- **Two timers**: a total timer, plus an optional reminder that repeats during
-  the countdown, measured from the moment you acknowledge it.
-- **No modes, no start button**: you turn the knobs, and the countdown starts by
-  itself a few seconds after you stop. Turning the total back to zero stops it.
-  Both timers can be adjusted while counting down.
-- **Unobtrusive alerts**: a short beep sequence once, then a silent visual alert
-  until you acknowledge it, so you can tell when you missed one.
-- **Long battery life**: the microcontroller sleeps between events and is woken
-  by a hardware timer or a user action.
-- **Everything on the device**: no app, no connection.
-
-The hardware is an
-[M5Stack CoreInk](https://docs.m5stack.com/en/core/coreink) (ESP32, 1.54" e-ink
-display, three-way wheel, buzzer) that was available at no cost. It started as
-a tactical choice to find out whether e-ink suits a kitchen timer; it proved
-good enough, so the project stays on it and adjusts to it.
-
-The settings are grounded in real recipes. To choose how the wheel steps
-through durations, and which round values it should jump to when held, we
-analysed the cooking times of 1,757 recipes (1,520 French recipes from five
-sites, 237 Yotam Ottolenghi recipes from the Guardian), separating timed
-cooking from preparation and from "until golden" cues. Eight values (10, 5,
-2, 15, 20, 1, 30 and 3 minutes) cover 76% of cooking times; above 5 minutes,
-every time is a whole minute. The method, tools, data and summary (in
-French) are in [docs/recherche/recettes/](docs/recherche/recettes/synthese.md).
-
-Firmware: C11 on ESP-IDF. The timer logic is independent from the hardware and
-is unit-tested on the development machine. The whole toolchain runs natively on
-Apple Silicon Macs, without Rosetta.
 
 Project documents (in French):
 
