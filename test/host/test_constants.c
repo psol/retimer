@@ -38,8 +38,8 @@ static void test_REG_02_CST_03_tiers(void)
     }
     const cst_tier_t *last =
         &CST_TOTAL_TIERS[CST_TOTAL_TIER_COUNT - 1];
-    TEST_ASSERT_EQUAL_INT64(2 * HOUR_MS, last->threshold_ms);
-    TEST_ASSERT_EQUAL_INT64(5 * MINUTE_MS, last->step_ms);
+    TEST_ASSERT_EQUAL_INT64(5 * MINUTE_MS, last->threshold_ms);
+    TEST_ASSERT_EQUAL_INT64(1 * MINUTE_MS, last->step_ms);
     /* Chaque seuil tombe sur un multiple de son pas : l'alignement marche. */
     for (size_t i = 0; i < CST_TOTAL_TIER_COUNT; i++) {
         TEST_ASSERT_EQUAL_INT64(0, CST_TOTAL_TIERS[i].threshold_ms %
@@ -47,17 +47,27 @@ static void test_REG_02_CST_03_tiers(void)
     }
 }
 
-/* REG-03, CST-04 : accélération croissante, à partir de ×1. */
-static void test_REG_03_CST_04_acceleration(void)
+/*
+ * REG-08, CST-13 : jalons de plus en plus espacés ; chaque seuil est un
+ * multiple des deux pas qui l'entourent, pour que la molette tenue s'y arrête
+ * dans les deux sens.
+ */
+static void test_REG_08_CST_13_milestone_table(void)
 {
-    TEST_ASSERT_EQUAL_UINT32(0, CST_ACCELERATION[0].from_repeat);
-    TEST_ASSERT_EQUAL_UINT32(1, CST_ACCELERATION[0].multiplier);
-    for (size_t i = 1; i < CST_ACCELERATION_COUNT; i++) {
-        TEST_ASSERT_TRUE(CST_ACCELERATION[i].from_repeat >
-                         CST_ACCELERATION[i - 1].from_repeat);
-        TEST_ASSERT_TRUE(CST_ACCELERATION[i].multiplier >
-                         CST_ACCELERATION[i - 1].multiplier);
+    TEST_ASSERT_EQUAL_INT64(0, CST_TOTAL_MILESTONES[0].threshold_ms);
+    TEST_ASSERT_EQUAL_INT64(30 * SECOND_MS, CST_TOTAL_MILESTONES[0].step_ms);
+    for (size_t i = 1; i < CST_TOTAL_MILESTONE_COUNT; i++) {
+        int64_t threshold = CST_TOTAL_MILESTONES[i].threshold_ms;
+        TEST_ASSERT_TRUE(threshold > CST_TOTAL_MILESTONES[i - 1].threshold_ms);
+        TEST_ASSERT_TRUE(CST_TOTAL_MILESTONES[i].step_ms >
+                         CST_TOTAL_MILESTONES[i - 1].step_ms);
+        TEST_ASSERT_EQUAL_INT64(0, threshold % CST_TOTAL_MILESTONES[i].step_ms);
+        TEST_ASSERT_EQUAL_INT64(
+            0, threshold % CST_TOTAL_MILESTONES[i - 1].step_ms);
     }
+    TEST_ASSERT_EQUAL_INT64(
+        0, CST_TOTAL_MAX_MS %
+               CST_TOTAL_MILESTONES[CST_TOTAL_MILESTONE_COUNT - 1].step_ms);
 }
 
 /* Interface réduite : arrêt d'abord, liste croissante, dans PLG-02. */
@@ -117,7 +127,7 @@ int main(void)
     RUN_TEST(test_PLG_01_PLG_02_bounds);
     RUN_TEST(test_CST_01_02_10_delays);
     RUN_TEST(test_REG_02_CST_03_tiers);
-    RUN_TEST(test_REG_03_CST_04_acceleration);
+    RUN_TEST(test_REG_08_CST_13_milestone_table);
     RUN_TEST(test_PLG_02_reminder_intervals);
     RUN_TEST(test_CMD_06_CST_05_rings);
     RUN_TEST(test_INK_74_reminder_ring_fits_in_a_second);

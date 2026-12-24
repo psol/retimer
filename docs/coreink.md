@@ -234,28 +234,27 @@ de temps, dépendante de la vitesse du matériel. Il est remplacé par un filtre
 dans la file d'événements entre `input` et la boucle principale
 (`event_queue.c`, sans matériel, testée sur l'hôte).
 
-1. Molette tenue : la première répétition attend toujours
-   `CST_REPEAT_DELAY_MS` après l'appui (elle distingue l'appui bref de
-   l'appui long). Ensuite, `input` signale une répétition à chaque lecture
+1. Molette tenue : l'appui devient long `CST_LONG_PRESS_MS` après son
+   début. Dès lors, `input` signale un appui long à chaque lecture
    des boutons : il n'y a plus de période de répétition fixe
    (`CST_REPEAT_PERIOD_MS` disparaît) et `input` ne connaît pas l'écran.
-2. La file ne garde qu'**une** répétition en attente : les suivantes sont
-   écartées. Elle ne peut donc pas déborder (16 éléments suffisent) et
+2. La file ne garde qu'**un** appui long en attente : les suivants sont
+   écartés. Elle ne peut donc pas déborder (16 éléments suffisent) et
    plusieurs valeurs ne sont jamais appliquées d'un coup, sans avoir été
    vues.
-3. La file numérote les répétitions gardées 1, 2, 3… : l'accélération
-   (CST-04) compte les valeurs réellement appliquées, quelle que soit la
+3. Chaque appui long gardé avance d'un jalon (REG-08) : on ne compte rien,
+   la valeur suivante ne dépend que de la valeur affichée, quelle que soit la
    cadence de `input`.
 4. Temps de lecture : la boucle principale signale à la file la fin de
-   chaque dessin de l'écran (`event_queue_hold_repeats`) ; la file ne livre
-   pas de répétition avant `CST_HOLD_READ_MS` après cet instant. La boucle
+   chaque dessin de l'écran (`event_queue_hold_long_press`) ; la file ne livre
+   pas d'appui long avant `CST_HOLD_READ_MS` après cet instant. La boucle
    principale est bloquée pendant le dessin : elle ne prélève rien, et il n'y
    a pas besoin d'un indicateur « écran occupé ». La cadence est celle de
    l'écran, quelle qu'elle soit.
 5. Un appui distinct (relâché puis appuyé de nouveau) est toujours livré tout
    de suite, dans l'ordre, que l'écran soit occupé ou non (INK-61) : quatre
-   appuis brefs, quatre pas. Un relâchement écarte la répétition en
-   attente, qui n'a été ni appliquée ni dessinée : la valeur réglée au
+   appuis brefs, quatre pas. Un relâchement écarte l'appui long en
+   attente, qui n'a été ni appliqué ni dessiné : la valeur réglée au
    relâchement est celle qui est affichée.
 6. `input` et la file restent sans matériel : l'état de l'écran n'est passé
    que comme l'instant de la fin du dernier dessin, ce qui se teste sur

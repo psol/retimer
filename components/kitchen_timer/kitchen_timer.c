@@ -111,7 +111,7 @@ static void levels(const ktimer_t *m, int64_t now, ktimer_level_t *total,
 typedef struct {
     ktimer_event_t event;
     int64_t at;       /* instant de l'événement (l'échéance, pour une échéance) */
-    uint32_t repeat;
+    bool long_press;        /* appui long sur la molette (REG-08) */
 } fx_ctx_t;
 
 /* ZÉRO : les deux minuteries à zéro, rien en cours. */
@@ -122,6 +122,7 @@ static void clear_all(ktimer_t *m)
     m->end_ms = KTIMER_NEVER;
     m->reminder_ms = KTIMER_NEVER;
     m->suspended = false;
+    m->turned_down = false;
     m->overrun_gave_up = false;
     m->limit_ms = KTIMER_NEVER;
     m->precise_until_ms = 0;
@@ -159,16 +160,32 @@ static void prepare_adjust(ktimer_t *m, int64_t at)
     m->limit_ms = KTIMER_NEVER;
 }
 
-static uint32_t fx_adjust_total(ktimer_t *m, const fx_ctx_t *c)
+static uint32_t set_total(ktimer_t *m, const fx_ctx_t *c,
+                          adjust_action_t action)
 {
     prepare_adjust(m, c->at);
     adjust_values_t in = {m->total_ms, m->interval_ms, false};
-    adjust_values_t out = adjust_apply(
-        in, c->event == KEV_TOTAL_UP ? ADJUST_TOTAL_UP : ADJUST_TOTAL_DOWN,
-        c->repeat);
+    adjust_values_t out = adjust_apply(in, action, c->long_press);
     m->total_ms = out.total_ms;
     m->interval_ms = out.reminder_ms;
     return SIGNAL_NONE;
+}
+
+static uint32_t fx_adjust_total(ktimer_t *m, const fx_ctx_t *c)
+{
+    bool down = c->event == KEV_TOTAL_DOWN;
+    uint32_t signals =
+        set_total(m, c, down ? ADJUST_TOTAL_DOWN : ADJUST_TOTAL_UP);
+    m->turned_down = down; /* après set_total, qui peut repartir de zéro */
+    return signals;
+}
+
+/* REG-09 : M ajoute 30 min, ou les retire si le dernier cran descendait. */
+static uint32_t fx_jump_total(ktimer_t *m, const fx_ctx_t *c)
+{
+    return set_total(m, c,
+                     m->turned_down ? ADJUST_TOTAL_JUMP_DOWN
+                                    : ADJUST_TOTAL_JUMP_UP);
 }
 
 /* INK-64 : règle normale ; jamais de réglage lié (INK-63). */
@@ -199,7 +216,7 @@ static uint32_t fx_link_enter(ktimer_t *m, const fx_ctx_t *c)
 {
     prepare_adjust(m, c->at);
     adjust_values_t in = {0, 0, false};
-    adjust_values_t out = adjust_apply(in, ADJUST_REMINDER, 0);
+    adjust_values_t out = adjust_apply(in, ADJUST_REMINDER, false);
     m->total_ms = out.total_ms;
     m->interval_ms = out.reminder_ms;
     return SIGNAL_NONE;
@@ -209,7 +226,7 @@ static uint32_t fx_link_next(ktimer_t *m, const fx_ctx_t *c)
 {
     (void)c;
     adjust_values_t in = {m->total_ms, m->interval_ms, true};
-    adjust_values_t out = adjust_apply(in, ADJUST_REMINDER, 0);
+    adjust_values_t out = adjust_apply(in, ADJUST_REMINDER, false);
     m->total_ms = out.total_ms;
     m->interval_ms = out.reminder_ms;
     m->limit_ms = KTIMER_NEVER;
@@ -385,7 +402,7 @@ static uint32_t fx_overrun_expire(ktimer_t *m, const fx_ctx_t *c)
 typedef struct {
     const ktimer_t *m;
     int64_t now;
-    uint32_t repeat;
+    bool long_press;
 } guard_ctx_t;
 
 static bool g_total_positive(const guard_ctx_t *g)
@@ -449,12 +466,12 @@ static bool g_reminder_precise(const guard_ctx_t *g)
 }
 
 /*
- * INK-15 : les répétitions de l'appui d'une révélation, tenu, ne règlent pas
+ * INK-15 : l'appui d'une révélation, prolongé en appui long, ne règle pas
  * (soirée 2, E18 : 44:02 devenait 44:00).
  */
-static bool g_held_repeat(const guard_ctx_t *g)
+static bool g_long_press_in_reveal(const guard_ctx_t *g)
 {
-    return g->m->precise_until_ms == KTIMER_NEVER && g->repeat > 0;
+    return g->m->precise_until_ms == KTIMER_NEVER && g->long_press;
 }
 
 static bool g_precise_held(const guard_ctx_t *g)
@@ -463,10 +480,10 @@ static bool g_precise_held(const guard_ctx_t *g)
 }
 
 /*
- * ETA-27 : l'appui qui a ramené à ZÉRO ne règle rien, répétitions de la
- * molette tenue comprises : elles tombent en ZÉRO, où G+ règle.
+ * ETA-27 : l'appui qui a ramené à ZÉRO ne règle rien, même prolongé en
+ * appui long : ses événements tombent en ZÉRO, où G+ règle.
  */
-static bool g_repeat(const guard_ctx_t *g) { return g->repeat > 0; }
+static bool g_long_press(const guard_ctx_t *g) { return g->long_press; }
 
 /* INK-72 : P agit avant tout départ, pas sur un décompte suspendu. */
 static bool g_not_suspended(const guard_ctx_t *g)
@@ -505,9 +522,9 @@ static const transition_t TABLE[] = {
     /* ZÉRO */
     /* ETA-33 : toute commande en ZÉRO est une interaction, même sans effet :
      * elle relance le délai d'inactivité (fx_to_zero). */
-    {Z, KEV_TOTAL_UP, g_repeat, fx_to_zero, Z},
+    {Z, KEV_TOTAL_UP, g_long_press, fx_to_zero, Z},
     {Z, KEV_TOTAL_DOWN, NULL, fx_to_zero, Z},
-    {Z, KEV_ACKNOWLEDGE, NULL, fx_to_zero, Z},
+    {Z, KEV_PUSH, NULL, fx_to_zero, Z},
     {Z, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {Z, KEV_REMINDER, NULL, fx_link_enter, LSET},
     {Z, KEV_PROGRAM, NULL, fx_load_program, SET},
@@ -526,6 +543,7 @@ static const transition_t TABLE[] = {
     {ST, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
     {ST, KEV_REMINDER, g_no_interval, fx_cancel_reminder, ST}, /* REG-07 */
     {ST, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
+    {ST, KEV_PUSH, NULL, fx_jump_total, SET}, /* REG-09 */
     {ST, KEV_PROGRAM, g_not_suspended, fx_load_program, SET},
     {ST, KEV_LIMIT, NULL, fx_start, DP},
 
@@ -539,13 +557,14 @@ static const transition_t TABLE[] = {
     {LST, KEV_REMINDER, g_linked_continues, fx_link_next, LSET},
     {LST, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {LST, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
+    {LST, KEV_PUSH, NULL, fx_jump_total, SET}, /* REG-09 */
     {LST, KEV_PROGRAM, NULL, fx_load_program, SET},
     {LST, KEV_LIMIT, NULL, fx_start, DP},
 
     /* DÉCOMPTE PRÉCIS */
-    {DP, KEV_TOTAL_UP, g_held_repeat, NULL, DP},
-    {DP, KEV_TOTAL_DOWN, g_held_repeat, NULL, DP},
-    {DP, KEV_REMINDER, g_held_repeat, NULL, DP},
+    {DP, KEV_TOTAL_UP, g_long_press_in_reveal, NULL, DP},
+    {DP, KEV_TOTAL_DOWN, g_long_press_in_reveal, NULL, DP},
+    {DP, KEV_REMINDER, g_long_press_in_reveal, NULL, DP},
     {DP, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {DP, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
     {DP, KEV_REMINDER, g_no_interval, fx_cancel_reminder, DP}, /* REG-07 */
@@ -573,30 +592,30 @@ static const transition_t TABLE[] = {
     {R, KEV_TOTAL_DOWN, g_total_partial, fx_reveal, RP},
     {R, KEV_REMINDER, g_no_interval, fx_cancel_reminder, D}, /* REG-07, ACQ-03 */
     {R, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
-    {R, KEV_ACKNOWLEDGE, NULL, fx_acknowledge, D},
+    {R, KEV_PUSH, NULL, fx_acknowledge, D},
     {R, KEV_TOTAL_DUE, NULL, fx_finish, OV},
 
     /* RAPPEL PRÉCIS */
-    {RP, KEV_TOTAL_UP, g_held_repeat, NULL, RP},
-    {RP, KEV_TOTAL_DOWN, g_held_repeat, NULL, RP},
-    {RP, KEV_REMINDER, g_held_repeat, NULL, RP},
+    {RP, KEV_TOTAL_UP, g_long_press_in_reveal, NULL, RP},
+    {RP, KEV_TOTAL_DOWN, g_long_press_in_reveal, NULL, RP},
+    {RP, KEV_REMINDER, g_long_press_in_reveal, NULL, RP},
     {RP, KEV_TOTAL_UP, NULL, fx_adjust_total, SET},
     {RP, KEV_TOTAL_DOWN, NULL, fx_adjust_total, SET},
     {RP, KEV_REMINDER, g_no_interval, fx_cancel_reminder, DP}, /* REG-07, ACQ-03 */
     {RP, KEV_REMINDER, NULL, fx_adjust_reminder, SET},
-    {RP, KEV_ACKNOWLEDGE, NULL, fx_acknowledge, DP},
+    {RP, KEV_PUSH, NULL, fx_acknowledge, DP},
     {RP, KEV_RELEASED, g_precise_held, fx_precise_release, RP},
     {RP, KEV_PRECISE_END, NULL, fx_precise_end, R},
     {RP, KEV_TOTAL_DUE, NULL, fx_finish, OV},
 
-    /* DÉPASSEMENT : A acquitte la fin (ACQ-10, ETA-26) ; G+, G−, R arrêtent
+    /* DÉPASSEMENT : M acquitte la fin (ACQ-10, ETA-26) ; G+, G−, R arrêtent
      * le chronomètre sans régler (ETA-27) ; P l'arrête et charge le dernier
      * programme (INK-72). */
     {OV, KEV_PROGRAM, NULL, fx_load_program, SET},
     {OV, KEV_TOTAL_UP, NULL, fx_to_zero, Z},
     {OV, KEV_TOTAL_DOWN, NULL, fx_to_zero, Z},
     {OV, KEV_REMINDER, NULL, fx_to_zero, Z},
-    {OV, KEV_ACKNOWLEDGE, NULL, fx_to_zero, Z},
+    {OV, KEV_PUSH, NULL, fx_to_zero, Z},
     {OV, KEV_LIMIT, NULL, fx_overrun_expire, SLP},
 
     /*
@@ -633,10 +652,10 @@ static const transition_t TABLE[] = {
 #undef OFF
 
 static const transition_t *find_row(const ktimer_t *m, int64_t now,
-                                    ktimer_event_t event, uint32_t repeat)
+                                    ktimer_event_t event, bool long_press)
 {
     ktimer_state_t s = m->state;
-    guard_ctx_t g = {m, now, repeat};
+    guard_ctx_t g = {m, now, long_press};
     for (size_t i = 0; i < TABLE_SIZE; i++) {
         const transition_t *t = &TABLE[i];
         if (t->from == s && t->event == event &&
@@ -648,9 +667,9 @@ static const transition_t *find_row(const ktimer_t *m, int64_t now,
 }
 
 static uint32_t fire(ktimer_t *m, const transition_t *t, int64_t at,
-                     uint32_t repeat)
+                     bool long_press)
 {
-    fx_ctx_t c = {t->event, at, repeat};
+    fx_ctx_t c = {t->event, at, long_press};
     uint32_t signals = t->effect != NULL ? t->effect(m, &c) : SIGNAL_NONE;
     m->state = t->to;
     return signals;
@@ -712,10 +731,10 @@ uint32_t ktimer_advance(ktimer_t *m, int64_t now)
         for (size_t i = 0; i < sizeof TIMED / sizeof TIMED[0]; i++) {
             int64_t at = due_time(m, TIMED[i]);
             const transition_t *t;
-            if (at > now || (t = find_row(m, now, TIMED[i], 0)) == NULL) {
+            if (at > now || (t = find_row(m, now, TIMED[i], false)) == NULL) {
                 continue;
             }
-            uint32_t s = fire(m, t, at, 0);
+            uint32_t s = fire(m, t, at, false);
             if (s & SIGNAL_END_RING) {
                 signals &= ~(uint32_t)SIGNAL_REMINDER_RING;
             }
@@ -728,15 +747,15 @@ uint32_t ktimer_advance(ktimer_t *m, int64_t now)
 }
 
 uint32_t ktimer_event(ktimer_t *m, int64_t now, ktimer_event_t event,
-                      uint32_t repeat)
+                      bool long_press)
 {
     uint32_t signals = ktimer_advance(m, now);
     if (event >= KEV_INPUT_COUNT) {
         return signals;
     }
-    const transition_t *t = find_row(m, now, event, repeat);
+    const transition_t *t = find_row(m, now, event, long_press);
     if (t != NULL) {
-        signals |= fire(m, t, now, repeat);
+        signals |= fire(m, t, now, long_press);
     }
     return signals;
 }

@@ -2,7 +2,7 @@
  * Logique de saisie, sans matériel. Voir input.h.
  *
  * Correspondance des commandes (docs/EINK.md, section 10) :
- * molette haut / bas → globale plus / moins, avec répétition au maintien ;
+ * molette haut / bas → globale plus / moins, en appui court ou long ;
  * bouton sous la molette (aussi bouton marche) → rappel suivant, sans
  * extinction au maintien (INK-71) ; appui sur la molette → acquitter ;
  * bouton au-dessus de l'écran → dernier programme (INK-72). Le relâchement
@@ -12,7 +12,7 @@
 
 #include "constants.h"
 
-static bool repeated(input_button_t b)
+static bool has_long_press(input_button_t b)
 {
     return b == BUTTON_UP || b == BUTTON_DOWN;
 }
@@ -30,7 +30,7 @@ static input_type_t type_of(input_button_t b)
         return EV_LAST_PROGRAM;
     case BUTTON_PUSH:
     default:
-        return EV_ACKNOWLEDGE;
+        return EV_PUSH;
     }
 }
 
@@ -40,30 +40,18 @@ void input_init(input_t *s)
         s->buttons[i].raw = false;
         s->buttons[i].stable = false;
         s->buttons[i].change_ms = 0;
-        s->buttons[i].next_repeat_ms = INT64_MAX;
-        s->buttons[i].repeat = 0;
+        s->buttons[i].next_long_press_ms = INT64_MAX;
         s->buttons[i].counted = false;
     }
-    s->held = false;
-    s->profile = NULL;
+    s->any_down = false;
 }
 
-static const adjust_profile_t *profile_of(const input_t *s)
-{
-    return s->profile != NULL ? s->profile : adjust_default_profile();
-}
-
-void input_set_profile(input_t *s, const adjust_profile_t *profile)
-{
-    s->profile = profile;
-}
-
-static size_t emit(input_type_t type, uint32_t repeat,
+static size_t emit(input_type_t type, bool long_press,
                    input_event_t *out, size_t n, size_t max)
 {
     if (n < max) {
         out[n].type = type;
-        out[n].repeat = repeat;
+        out[n].long_press = long_press;
         return n + 1;
     }
     return n;
@@ -88,40 +76,38 @@ size_t input_process(input_t *s, int64_t now, uint32_t pressed,
             b->stable = b->raw;
             if (b->stable) {
                 /* Appui : un événement tout de suite. */
-                b->repeat = 0;
                 b->counted = true;
-                n = emit(type_of((input_button_t)i), 0, out, n, max);
-                if (repeated((input_button_t)i)) {
-                    b->next_repeat_ms =
-                        now + profile_of(s)->repeat_delay_ms;
+                n = emit(type_of((input_button_t)i), false, out, n, max);
+                if (has_long_press((input_button_t)i)) {
+                    b->next_long_press_ms = now + CST_LONG_PRESS_MS;
                 } else {
-                    b->next_repeat_ms = INT64_MAX;
+                    b->next_long_press_ms = INT64_MAX;
                 }
             } else {
-                b->next_repeat_ms = INT64_MAX;
+                b->next_long_press_ms = INT64_MAX;
                 b->counted = false;
             }
         }
 
         /*
-         * Répétition au maintien (REG-03) : après le délai, une répétition à
-         * chaque lecture. Le rythme est celui de l'écran (INK-76) : la file
-         * d'événements n'en garde qu'une en attente.
+         * Appui long (REG-08) : passé le délai, un événement à chaque
+         * lecture. Le rythme est celui de l'écran (INK-76) : la file
+         * d'événements n'en garde qu'un en attente.
          */
-        if (b->stable && now >= b->next_repeat_ms) {
-            n = emit(type_of((input_button_t)i), 1, out, n, max);
+        if (b->stable && now >= b->next_long_press_ms) {
+            n = emit(type_of((input_button_t)i), true, out, n, max);
         }
     }
 
     /* INK-61 : relâchement du dernier bouton compté. */
-    bool held = false;
+    bool any_down = false;
     for (int i = 0; i < BUTTON_COUNT; i++) {
-        held = held || (s->buttons[i].stable && s->buttons[i].counted);
+        any_down = any_down || (s->buttons[i].stable && s->buttons[i].counted);
     }
-    if (s->held && !held) {
-        n = emit(EV_RELEASED, 0, out, n, max);
+    if (s->any_down && !any_down) {
+        n = emit(EV_RELEASED, false, out, n, max);
     }
-    s->held = held;
+    s->any_down = any_down;
     return n;
 }
 
@@ -133,9 +119,8 @@ void input_ignore_until_release(input_t *s, input_button_t button)
     input_button_state_t *b = &s->buttons[button];
     b->raw = true;
     b->stable = true;
-    b->repeat = 0;
     b->counted = false;
-    b->next_repeat_ms = INT64_MAX;
+    b->next_long_press_ms = INT64_MAX;
 }
 
 bool input_busy(const input_t *s)
@@ -153,8 +138,8 @@ int64_t input_next_wakeup(const input_t *s)
 {
     int64_t t = INT64_MAX;
     for (int i = 0; i < BUTTON_COUNT; i++) {
-        if (s->buttons[i].next_repeat_ms < t) {
-            t = s->buttons[i].next_repeat_ms;
+        if (s->buttons[i].next_long_press_ms < t) {
+            t = s->buttons[i].next_long_press_ms;
         }
     }
     return t;

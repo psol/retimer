@@ -39,7 +39,7 @@ typedef enum {
 } ktimer_state_t;
 
 /*
- * Événements de la machine : les actions abstraites (G+, G−, R, A, P) et le
+ * Événements de la machine : les actions abstraites (G+, G−, R, M, P) et le
  * relâchement viennent de la saisie (INK-61) ; les échéances sont internes,
  * `ktimer_advance` les produit au fil du temps.
  */
@@ -47,7 +47,7 @@ typedef enum {
     KEV_TOTAL_UP = 0, /* G+ */
     KEV_TOTAL_DOWN,   /* G− */
     KEV_REMINDER,     /* R */
-    KEV_ACKNOWLEDGE,  /* A */
+    KEV_PUSH,  /* M : appui sur la molette */
     KEV_PROGRAM,      /* P : dernier programme (DEM-07) */
     KEV_RELEASED,     /* plus aucun bouton enfoncé */
     KEV_INPUT_COUNT,
@@ -90,6 +90,11 @@ typedef struct {
      * relâchement, la jauge puis la reprise remplacent le départ.
      */
     bool suspended;
+    /*
+     * REG-09 : le dernier cran de molette qui a réglé la globale descendait ;
+     * faux sans cran précédent. Donne le sens du saut de M.
+     */
+    bool turned_down;
     /*
      * Veille atteinte au bout du dépassement (CST-10) : le dernier affichage
      * reste, avec « >10:00 » (INK-67).
@@ -213,12 +218,12 @@ uint32_t ktimer_advance(ktimer_t *m, int64_t now);
 
 /*
  * Applique une action de la saisie (KEV_TOTAL_UP … KEV_RELEASED) à l'instant
- * donné, après les échéances passées. `repeat` : répétition de la molette
- * (REG-03), 0 au premier cran d'un appui. Un état sans ligne pour l'événement
+ * donné, après les échéances passées. `long_press` : appui long sur la
+ * molette (REG-08), faux pour l'appui court. Un état sans ligne pour l'événement
  * l'ignore (INK-60). Rend les signaux à émettre.
  */
 uint32_t ktimer_event(ktimer_t *m, int64_t now, ktimer_event_t event,
-                      uint32_t repeat);
+                      bool long_press);
 
 /* État à afficher à l'instant donné (ne modifie pas la minuterie). */
 void ktimer_view(const ktimer_t *m, int64_t now,

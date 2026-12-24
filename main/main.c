@@ -161,7 +161,7 @@ static void show_screen(int64_t now)
     if (kind != EINK_NONE) {
         /* INK-76 : le temps de lecture court depuis la fin du dessin. */
         xSemaphoreTake(input_lock, portMAX_DELAY);
-        event_queue_hold_repeats(&input_queue, power_now_ms());
+        event_queue_hold_long_press(&input_queue, power_now_ms());
         xSemaphoreGive(input_lock);
     }
     rtc.displayed = image;
@@ -350,7 +350,7 @@ void app_main(void)
     }
 
     input_lock = xSemaphoreCreateMutex();
-    event_queue_init(&input_queue, adjust_profile()->hold_read_ms);
+    event_queue_init(&input_queue, CST_HOLD_READ_MS);
     /* Priorité au-dessus de la boucle principale, qui attend l'écran. */
     xTaskCreate(input_task, "saisie", 3072, NULL, 5, NULL);
 

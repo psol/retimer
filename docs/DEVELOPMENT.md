@@ -100,7 +100,7 @@ chaque étape, au besoin avec des durées réduites (`RETIMER_FAST_TIMINGS`,
 
 - `eink_display` : mise à jour partielle chaque seconde pendant une heure, puis
   observation des traces ; rafraîchissement complet ; inversion d'une zone ;
-- `input` : anti-rebond, répétition accélérée au maintien de la molette ;
+- `input` : anti-rebond, répétition au maintien de la molette ;
 - `signals` : motifs de sonnerie (CST-05) ;
 - `power` : réveil par minuterie et par chacune des commandes, conservation
   de l'état en mémoire RTC, extinction complète sur batterie (3V3 à 0 V), et
